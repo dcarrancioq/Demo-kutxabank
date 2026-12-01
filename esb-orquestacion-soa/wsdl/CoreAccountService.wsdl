@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="CoreAccountService" targetNamespace="http://esb.banco.local/core/accounts"
+             xmlns="http://schemas.xmlsoap.org/wsdl/">
+  <message name="GetBalanceRequest"><part name="iban" type="xsd:string"/></message>
+  <message name="GetBalanceResponse"><part name="availableBalance" type="xsd:decimal"/></message>
+  <portType name="CoreAccountPortType">
+    <operation name="GetBalance">
+      <input message="tns:GetBalanceRequest"/>
+      <output message="tns:GetBalanceResponse"/>
+    </operation>
+  </portType>
+  <service name="CoreAccountService">
+    <documentation>Enruta hacia core-bancario-cobol/CUENTAS01 vía CICS TG</documentation>
+  </service>
+</definitions>

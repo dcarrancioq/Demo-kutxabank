@@ -1,0 +1,22 @@
+server:
+  port: 8080
+
+upstreams:
+  esb-orquestacion-soa: http://esb-orquestacion-soa.internal:8100/soap
+  hub-pagos-iso20022: http://hub-pagos-iso20022.internal:8200/api/payments
+  tarjetas-medios-pago: http://tarjetas-medios-pago.internal:8210/api/cards
+  gestion-hipotecaria-core: http://gestion-hipotecaria-core.internal:8220/api/mortgages
+  gestion-activos-pensiones-seguros: http://gestion-activos-pensiones-seguros.internal:8230/api/wealth
+  crm-comercial-360: http://crm-comercial-360.internal:8082/api/v1/crm
+  iam-autenticacion-sca: http://iam-autenticacion-sca.internal:8443
+
+spring:
+  kafka:
+    bootstrap-servers: kafka-broker-01.internal:9092
+    consumer:
+      group-id: bff-digital-saldos-cache
+    topics:
+      saldos-cdc: bank.core.account-balances.cdc.v1
+      pagos-events: bank.payments.initiated.v1
+      # NOTA: tópico nuevo no reflejado aún en docs-arquitectura-funcional
+      notificaciones-push: bank.channels.push-alerts.v1

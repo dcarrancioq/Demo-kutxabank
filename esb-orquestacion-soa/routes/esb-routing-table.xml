@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<esb-routing-registry version="4.12" engine="enterprise-bus-soa">
+  <!-- Conexiones salientes desde ESB hacia sistemas backend y de producto -->
+  <route id="RT-CORE-ACCOUNTS" protocol="CICS-CTG">
+    <source>bff-canales-digitales, oficinas-terminal-financiero, portal-open-banking-psd2</source>
+    <target repo="core-bancario-cobol" program="CUENTAS01" queue="MQ.CORE.ACCOUNTS.REQ"/>
+    <sla-ms>350</sla-ms>
+  </route>
+
+  <route id="RT-CORE-DEPOSITS" protocol="IBM-MQ">
+    <source>oficinas-terminal-financiero, crm-comercial-360</source>
+    <target repo="core-bancario-cobol" program="DEPOSIT02" queue="MQ.CORE.DEPOSITS.REQ"/>
+  </route>
+
+  <route id="RT-MORTGAGES" protocol="CICS-CTG+REST">
+    <source>originacion-hipotecas-bpm, oficinas-terminal-financiero, bff-canales-digitales</source>
+    <target repo="gestion-hipotecaria-core" program="HIPOTEC01" endpoint="http://gestion-hipotecaria-core.internal:8220"/>
+  </route>
+
+  <route id="RT-CONSUMER-FINANCE" protocol="REST">
+    <source>oficinas-terminal-financiero, crm-comercial-360</source>
+    <target repo="financiacion-consumo-pos" endpoint="http://financiacion-consumo-pos.internal:8088"/>
+  </route>
+
+  <route id="RT-CARDS" protocol="ISO8583-BRIDGE">
+    <source>oficinas-terminal-financiero, bff-canales-digitales</source>
+    <target repo="tarjetas-medios-pago" endpoint="tcp://tarjetas-medios-pago.internal:9583"/>
+  </route>
+
+  <route id="RT-WEALTH-INSURANCE" protocol="SOAP+MFT">
+    <source>bff-canales-digitales, oficinas-terminal-financiero, crm-comercial-360</source>
+    <target repo="gestion-activos-pensiones-seguros" endpoint="http://gestion-activos-pensiones-seguros.internal:8230/soap"/>
+  </route>
+
+  <route id="RT-PAYMENTS" protocol="ISO20022-MQ">
+    <source>bff-canales-digitales, oficinas-terminal-financiero, portal-open-banking-psd2</source>
+    <target repo="hub-pagos-iso20022" queue="MQ.PAYMENTS.SEPA.IN"/>
+  </route>
+
+  <route id="RT-TREASURY-MARKETS" protocol="FIX+SOAP">
+    <source>oficinas-terminal-financiero</source>
+    <target repo="tesoreria-mercados-adapter" endpoint="http://tesoreria-mercados-adapter.internal:8310"/>
+  </route>
+
+  <route id="RT-ACCOUNTING-EOD" protocol="MFT-BATCH">
+    <source>core-bancario-cobol, hub-pagos-iso20022, tesoreria-mercados-adapter</source>
+    <target repo="contabilidad-erp-connector" path="/mft/inbound/eod-gl"/>
+  </route>
+
+  <route id="RT-ONBOARDING-CUSTOMER-CREATE" protocol="MQ">
+    <source>onboarding-digital-kyc</source>
+    <target repo="core-bancario-cobol" program="CUENTAS01" queue="MQ.CORE.CUSTOMER.CREATE"/>
+  </route>
+
+  <!-- CODIGO MUERTO: ruta antigua hacia sistema de libreta física dado de baja en 2021 -->
+  <route id="RT-LEGACY-PASSBOOK-RETIRED" protocol="SNA-3270" enabled="false">
+    <source>oficinas-terminal-financiero</source>
+    <target repo="legacy-libretas-decommissioned" program="LIBRET99"/>
+  </route>
+</esb-routing-registry>

@@ -1,0 +1,27 @@
+# Catálogo CMDB de referencia — Plataforma híbrida (Host Mainframe + Cloud/OpenShift)
+catalog_version: "2026.11"
+services:
+  - { id: banca-online-web, layer: canales, tech: "React/TypeScript", tier: "Tier 0", runtime: "cloud-cdn-k8s" }
+  - { id: banca-movil-app, layer: canales, tech: "React Native/TypeScript", tier: "Tier 0", runtime: "mobile-ios-android" }
+  - { id: oficinas-terminal-financiero, layer: canales, tech: "Java Swing/JSP Legacy", tier: "Tier 1", runtime: "onprem-citrix" }
+  - { id: portal-open-banking-psd2, layer: canales, tech: "Node.js/Express", tier: "Tier 1", runtime: "openshift-dmz" }
+  - { id: crm-comercial-360, layer: comercial-procesos, tech: "Java Spring Boot", tier: "Tier 1", runtime: "openshift-private" }
+  - { id: onboarding-digital-kyc, layer: comercial-procesos, tech: "Node.js/TypeScript", tier: "Tier 1", runtime: "cloud-k8s" }
+  - { id: originacion-hipotecas-bpm, layer: comercial-procesos, tech: "Java/BPMN/Drools", tier: "Tier 1", runtime: "openshift-private" }
+  - { id: api-gateway-config, layer: middleware, tech: "Kong Declarative YAML", tier: "Tier 0", runtime: "openshift-dmz" }
+  - { id: bff-canales-digitales, layer: middleware, tech: "Java 17/Spring Boot", tier: "Tier 0", runtime: "openshift-private" }
+  - { id: esb-orquestacion-soa, layer: middleware, tech: "XML/WSDL/IBM MQ", tier: "Tier 0", runtime: "onprem-esb" }
+  - { id: event-streaming-platform, layer: middleware, tech: "Kafka/Debezium CDC", tier: "Tier 0", runtime: "openshift-strimzi" }
+  - { id: core-bancario-cobol, layer: backend-productos, tech: "COBOL/CICS/DB2/JCL", tier: "Tier 0", runtime: "mainframe-zos" }
+  - { id: gestion-hipotecaria-core, layer: backend-productos, tech: "COBOL + Java", tier: "Tier 0", runtime: "mainframe-zos+openshift" }
+  - { id: financiacion-consumo-pos, layer: backend-productos, tech: "Java Spring Boot", tier: "Tier 1", runtime: "cloud-k8s" }
+  - { id: tarjetas-medios-pago, layer: backend-productos, tech: "C (ISO 8583) + Java", tier: "Tier 0", runtime: "onprem-hsm-switch" }
+  - { id: gestion-activos-pensiones-seguros, layer: backend-productos, tech: "Java + Python", tier: "Tier 1", runtime: "onprem-vm" }
+  - { id: hub-pagos-iso20022, layer: pagos-mercados, tech: "Java Spring Boot/XML", tier: "Tier 0", runtime: "openshift-ha" }
+  - { id: tesoreria-mercados-adapter, layer: pagos-mercados, tech: "Python/FIX + Java", tier: "Tier 0", runtime: "onprem-lowlatency" }
+  - { id: motor-riesgos-scoring, layer: control-backoffice, tech: "Python/SQL", tier: "Tier 0", runtime: "cloud-hpc" }
+  - { id: antifraude-aml-engine, layer: control-backoffice, tech: "Python/Kafka Streaming", tier: "Tier 0", runtime: "openshift-ha" }
+  - { id: contabilidad-erp-connector, layer: control-backoffice, tech: "Java/SQL Batch", tier: "Tier 0", runtime: "onprem-batch" }
+  - { id: reporting-regulatorio-batch, layer: control-backoffice, tech: "Python/SQL/XML", tier: "Tier 1", runtime: "onprem-batch" }
+  - { id: plataforma-datos-lakehouse, layer: datos-inteligencia, tech: "PySpark/dbt/Airflow", tier: "Tier 1", runtime: "cloud-lakehouse" }
+  - { id: iam-autenticacion-sca, layer: transversal-seguridad, tech: "Node.js/OIDC/SAML/HSM", tier: "Tier 0", runtime: "openshift-ha" }

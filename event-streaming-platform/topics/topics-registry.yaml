@@ -1,0 +1,38 @@
+cluster: kafka-prod-banking
+topics:
+  - name: bank.core.account-balances.cdc.v1
+    partitions: 12
+    producer: core-bancario-cobol (via debezium-db2-cdc)
+    consumers:
+      - bff-canales-digitales
+      - plataforma-datos-lakehouse
+      - crm-comercial-360
+
+  - name: bank.payments.initiated.v1
+    partitions: 12
+    producer: hub-pagos-iso20022
+    consumers:
+      - antifraude-aml-engine
+      - plataforma-datos-lakehouse
+
+  - name: bank.cards.authorizations.v1
+    partitions: 16
+    producer: tarjetas-medios-pago
+    consumers:
+      - antifraude-aml-engine
+      - plataforma-datos-lakehouse
+
+  - name: bank.risk.alerts.aml.v1
+    partitions: 6
+    producer: antifraude-aml-engine
+    consumers:
+      - hub-pagos-iso20022
+      - onboarding-digital-kyc
+      - reporting-regulatorio-batch
+
+  # NOTA DE DESFASE: tópico activo en producción no documentado en docs-arquitectura-funcional
+  - name: bank.channels.push-alerts.v1
+    partitions: 6
+    producer: bff-canales-digitales
+    consumers:
+      - banca-movil-app

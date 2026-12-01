@@ -1,0 +1,38 @@
+openapi: 3.0.3
+info:
+  title: Catálogo Corporativo API Gateway
+  version: "2.4.0"
+  description: Contrato de entrada unificado consumido por banca-online-web, banca-movil-app y portal-open-banking-psd2.
+servers:
+  - url: https://api.banco-tradicional.local
+paths:
+  /api/v2/web/posicion-global:
+    get:
+      summary: Posición global consolidada (cuentas, hipotecas, tarjetas, fondos)
+      x-upstream-repo: bff-canales-digitales
+      responses:
+        "200": { description: OK }
+  /api/v2/mobile/p2p/send:
+    post:
+      summary: Envío de pago móvil P2P inmediato
+      x-upstream-repo: bff-canales-digitales
+      responses:
+        "202": { description: Aceptado }
+  /openbanking/v1/aisp/accounts:
+    get:
+      summary: Consulta PSD2 de cuentas con consentimiento
+      x-upstream-repo: portal-open-banking-psd2
+      responses:
+        "200": { description: OK }
+  /api/v1/onboarding/start:
+    post:
+      summary: Alta digital de cliente eKYC
+      x-upstream-repo: onboarding-digital-kyc
+      responses:
+        "201": { description: Creado }
+  /api/v1/pos-financing/simulate:
+    post:
+      summary: Simulación de financiación al consumo en punto de venta
+      x-upstream-repo: financiacion-consumo-pos
+      responses:
+        "200": { description: OK }

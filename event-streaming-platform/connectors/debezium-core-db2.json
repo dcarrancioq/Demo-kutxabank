@@ -1,0 +1,13 @@
+{
+  "name": "debezium-core-bancario-db2-cdc",
+  "config": {
+    "connector.class": "io.debezium.connector.db2.Db2Connector",
+    "database.hostname": "mainframe-db2.internal",
+    "database.port": "50000",
+    "database.dbname": "COREBANK",
+    "table.include.list": "CORE.CUENTAS_SALDOS,CORE.MOVIMIENTOS_DIA,CORE.HIPOTECAS_MAESTRO",
+    "topic.prefix": "bank.core",
+    "source.repo": "core-bancario-cobol",
+    "target.repos": "plataforma-datos-lakehouse,bff-canales-digitales"
+  }
+}

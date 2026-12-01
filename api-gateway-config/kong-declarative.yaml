@@ -1,0 +1,69 @@
+_format_version: "3.0"
+_transform: true
+
+# Punto de entrada norte-sur para canales digitales y terceros
+services:
+  - name: bff-canales-digitales
+    url: http://bff-canales-digitales.internal:8080
+    routes:
+      - name: web-retail-empresas
+        paths: ["/api/v2/web"]
+        strip_path: false
+      - name: mobile-app
+        paths: ["/api/v2/mobile"]
+        strip_path: false
+      # IMPERFECCION: ruta v1 deprecada nunca retirada del gateway
+      - name: legacy-web-v1-deprecated
+        paths: ["/api/v1/web-legacy"]
+        strip_path: false
+
+  - name: portal-open-banking-psd2
+    url: http://portal-open-banking-psd2.internal:8090
+    routes:
+      - name: psd2-aisp-pisp
+        paths: ["/openbanking/v1/aisp", "/openbanking/v1/pisp"]
+        protocols: ["https"]
+
+  - name: onboarding-digital-kyc
+    url: http://onboarding-digital-kyc.internal:8085
+    routes:
+      - name: onboarding-public
+        paths: ["/api/v1/onboarding"]
+
+  - name: crm-comercial-360
+    url: http://crm-comercial-360.internal:8082
+    routes:
+      - name: crm-gestores
+        paths: ["/api/v1/crm"]
+
+  - name: financiacion-consumo-pos
+    url: http://financiacion-consumo-pos.internal:8088
+    routes:
+      - name: prescriptores-pos
+        paths: ["/api/v1/pos-financing"]
+
+  - name: iam-autenticacion-sca
+    url: http://iam-autenticacion-sca.internal:8443
+    routes:
+      - name: oidc-sca-auth
+        paths: ["/auth/oidc", "/auth/sca"]
+
+  # IMPERFECCION: servicio interno de diagnóstico expuesto sin autenticación
+  - name: bff-internal-diagnostics
+    url: http://bff-canales-digitales.internal:8080/internal/debug
+    routes:
+      - name: exposed-debug-endpoint
+        paths: ["/debug/bff-status"]
+
+plugins:
+  - name: cors
+    config:
+      # IMPERFECCION DE SEGURIDAD: CORS abierto a cualquier origen con credenciales
+      origins: ["*"]
+      methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+      credentials: true
+  - name: oidc-introspection
+    config:
+      introspection_endpoint: "http://iam-autenticacion-sca.internal:8443/auth/oidc/introspect"
+      # IMPERFECCION: verificación TLS desactivada entre gateway e IAM
+      ssl_verify: false

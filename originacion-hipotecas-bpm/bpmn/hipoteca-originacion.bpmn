@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL">
+  <process id="OriginacionHipoteca" name="Originación Hipotecaria End-to-End" isExecutable="true">
+    <startEvent id="start" name="Solicitud desde Web/Oficina/CRM"/>
+    <serviceTask id="task-scoring" name="Consultar Scoring en motor-riesgos-scoring"/>
+    <serviceTask id="task-tasacion" name="Validar Tasación y Reglas Drools"/>
+    <serviceTask id="task-ecm" name="Archivar Escritura en ECM Documental"/>
+    <serviceTask id="task-formalizar" name="Alta Contrato en gestion-hipotecaria-core vía esb-orquestacion-soa"/>
+    <endEvent id="end" name="Hipoteca Formalizada"/>
+  </process>
+</definitions>
