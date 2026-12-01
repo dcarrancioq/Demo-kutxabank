@@ -1,0 +1,9 @@
+semantic_layer: corporate-bi-v2
+datasources:
+  - data-warehouse-corporativo/DWH.FACT_BALANCES_DAILY
+  - mdm-dato-maestro-cliente/MDM_GOLDEN_RECORD
+dashboards:
+  - produccion_hipotecaria_territorial
+  - captacion_fondos_y_pensiones
+  - morosidad_y_recobros
+  - margen_banca_empresas

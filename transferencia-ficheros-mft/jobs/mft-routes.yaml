@@ -1,0 +1,20 @@
+mft_engine: corporate-mft-v3
+transfers:
+  - id: MFT-CORE-TO-GL
+    source: core-bancario-cobol:/mft/outbound/eod-gl
+    target: contabilidad-erp-connector:/mft/inbound/eod-gl
+    schedule: "0 2 * * *"
+  - id: MFT-CORE-TO-LAKEHOUSE
+    source: core-bancario-cobol:/mft/outbound/cuentas-eod
+    target: plataforma-datos-lakehouse:/landing/core
+    schedule: "30 2 * * *"
+  - id: MFT-WEALTH-TO-LAKEHOUSE
+    source: gestion-activos-pensiones-seguros:/outbound/nav
+    target: plataforma-datos-lakehouse:/landing/wealth
+    schedule: "0 4 * * *"
+  - id: MFT-REG-TO-SUPERVISOR
+    source: reporting-regulatorio-batch:/outbound/estados
+    target: external-supervisor-sftp:/inbound
+    protocol: SFTP-KEY
+    # IMPERFECCION DE SEGURIDAD: verificación de host key deshabilitada en SFTP externo
+    strict_host_key_checking: false

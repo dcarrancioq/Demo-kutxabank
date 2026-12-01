@@ -1,0 +1,4 @@
+pipeline: banking-devsecops-standard
+stages: [build, unit-test, sast-scan, dependency-check, container-sign, deploy-openshift]
+# IMPERFECCION DE SEGURIDAD: quality gate de vulnerabilidades críticas en modo solo advertencia (no bloqueante)
+sast_fail_on_critical: false

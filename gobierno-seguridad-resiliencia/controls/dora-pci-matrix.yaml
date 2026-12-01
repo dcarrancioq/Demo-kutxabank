@@ -1,0 +1,5 @@
+framework: [DORA, PCI-DSS-4.0, RGPD]
+critical_scopes:
+  - { domain: tarjetas-y-cajeros, repos: [tarjetas-medios-pago, red-cajeros-atm-tpv, criptografia-hsm-claves], standard: PCI-DSS }
+  - { domain: core-y-pagos, repos: [core-bancario-cobol, hub-pagos-iso20022, esb-orquestacion-soa], standard: DORA-ICT-Tier0 }
+  - { domain: nube-y-datos, repos: [plataforma-datos-lakehouse, infra-observabilidad-iac], standard: DORA-ThirdParty }

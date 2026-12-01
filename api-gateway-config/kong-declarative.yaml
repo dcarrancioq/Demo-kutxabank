@@ -1,7 +1,7 @@
 _format_version: "3.0"
 _transform: true
 
-# Punto de entrada norte-sur para canales digitales y terceros
+# Punto de entrada norte-sur para canales digitales, contact center, banca privada, empresas y terceros
 services:
   - name: bff-canales-digitales
     url: http://bff-canales-digitales.internal:8080
@@ -16,6 +16,12 @@ services:
       - name: legacy-web-v1-deprecated
         paths: ["/api/v1/web-legacy"]
         strip_path: false
+
+  - name: contact-center-ivr-bots
+    url: http://contact-center-ivr-bots.internal:8084
+    routes:
+      - name: contact-center-omnichannel
+        paths: ["/api/v1/contact-center"]
 
   - name: portal-open-banking-psd2
     url: http://portal-open-banking-psd2.internal:8090
@@ -42,6 +48,24 @@ services:
       - name: prescriptores-pos
         paths: ["/api/v1/pos-financing"]
 
+  - name: banca-empresas-instituciones
+    url: http://banca-empresas-instituciones.internal:8089
+    routes:
+      - name: corporate-banking
+        paths: ["/api/v1/empresas"]
+
+  - name: banca-privada-patrimonios
+    url: http://banca-privada-patrimonios.internal:8092
+    routes:
+      - name: wealth-advisory
+        paths: ["/api/v1/banca-privada"]
+
+  - name: bancaseguros-vida-novida
+    url: http://bancaseguros-vida-novida.internal:8094
+    routes:
+      - name: bancaseguros-api
+        paths: ["/api/v1/seguros"]
+
   - name: iam-autenticacion-sca
     url: http://iam-autenticacion-sca.internal:8443
     routes:
@@ -67,3 +91,6 @@ plugins:
       introspection_endpoint: "http://iam-autenticacion-sca.internal:8443/auth/oidc/introspect"
       # IMPERFECCION: verificación TLS desactivada entre gateway e IAM
       ssl_verify: false
+  - name: siem-audit-log
+    config:
+      target_repo: ciberseguridad-siem-soc

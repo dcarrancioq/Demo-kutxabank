@@ -1,12 +1,13 @@
-# Visión General de la Arquitectura de Aplicaciones
+# Visión General de la Arquitectura de Aplicaciones (47 repositorios)
 
-El banco opera sobre una arquitectura híbrida en 7 capas con dos pilares transversales (Seguridad/Identidad e Infraestructura/Operación TI):
+El banco opera sobre una arquitectura híbrida en **7 capas horizontales** y **2 pilares transversales** (cobertura 1 a 1 con el mapa de referencia):
 
-1. **Canales**: Banca Online Web (`banca-online-web`), App Móvil (`banca-movil-app`), Terminal de Oficinas (`oficinas-terminal-financiero`) y Portal Open Banking PSD2 (`portal-open-banking-psd2`).
-2. **Comercial y Procesos**: CRM 360° (`crm-comercial-360`), Onboarding Digital eKYC (`onboarding-digital-kyc`) y Originación Hipotecaria BPM (`originacion-hipotecas-bpm`).
-3. **Middleware e Integración**: API Gateway (`api-gateway-config`), capa BFF (`bff-canales-digitales`), ESB/SOA (`esb-orquestacion-soa`) y plataforma de eventos (`event-streaming-platform`).
-4. **Backend y Productos**: Core Bancario COBOL (`core-bancario-cobol`), Gestión Hipotecaria (`gestion-hipotecaria-core`), Financiación al Consumo POS (`financiacion-consumo-pos`), Tarjetas ISO 8583 (`tarjetas-medios-pago`) y Gestión de Activos, Pensiones y Seguros (`gestion-activos-pensiones-seguros`).
-5. **Pagos y Mercados**: Hub de Pagos ISO 20022 (`hub-pagos-iso20022`) y Tesorería/Mercados/Valores (`tesoreria-mercados-adapter`).
-6. **Control y Back-office**: Motor de Riesgos y Scoring (`motor-riesgos-scoring`), Antifraude y AML (`antifraude-aml-engine`), Contabilidad/ERP (`contabilidad-erp-connector`) y Reporting Regulatorio/Recobros (`reporting-regulatorio-batch`).
-7. **Datos e Inteligencia**: Plataforma de Datos y Lago de Datos (`plataforma-datos-lakehouse`, incluye DWH, MDM, BI y ML/GenAI).
-8. **Transversal**: Identidad y SCA (`iam-autenticacion-sca`) e Infraestructura Híbrida/Observabilidad (`infra-observabilidad-iac`).
+1. **Canales (6)**: `banca-online-web`, `banca-movil-app`, `oficinas-terminal-financiero`, `contact-center-ivr-bots`, `red-cajeros-atm-tpv`, `portal-open-banking-psd2`.
+2. **Comercial y Procesos (5)**: `crm-comercial-360`, `onboarding-digital-kyc`, `originacion-hipotecas-bpm`, `orquestacion-bpm-reglas`, `gestion-documental-ecm`.
+3. **Middleware (5)**: `api-gateway-config`, `bff-canales-digitales`, `esb-orquestacion-soa`, `event-streaming-platform`, `transferencia-ficheros-mft`.
+4. **Backend y Productos (8)**: `core-bancario-cobol`, `gestion-hipotecaria-core`, `financiacion-consumo-pos`, `banca-empresas-instituciones`, `tarjetas-medios-pago`, `gestion-activos-pensiones-seguros` (Gestión de Activos y Fondos), `planes-pensiones-prevision`, `bancaseguros-vida-novida`.
+5. **Pagos y Mercados (5)**: `hub-pagos-iso20022`, `tesoreria-mercados-adapter`, `custodia-valores-broker`, `banca-privada-patrimonios`, `comercio-exterior-avales`.
+6. **Control y Back-office (6)**: `motor-riesgos-scoring`, `antifraude-aml-engine`, `contabilidad-erp-connector`, `reporting-regulatorio-batch`, `recobros-morosidad-adjudicados`, `corporativo-rrhh-compras-legal`.
+7. **Datos e Inteligencia (5 repos / 6 capacidades)**: `plataforma-datos-lakehouse` (Ingesta + Lago de Datos), `data-warehouse-corporativo`, `mdm-dato-maestro-cliente`, `bi-cuadros-mando-analitica`, `plataforma-ml-genai-gobierno`.
+8. **Transversal Seguridad (4)**: `iam-autenticacion-sca`, `ciberseguridad-siem-soc`, `criptografia-hsm-claves`, `gobierno-seguridad-resiliencia`.
+9. **Transversal Infraestructura y Operación TI (2)**: `infra-observabilidad-iac` (Host Mainframe, Cloud Híbrida, Redes/DR y Observabilidad), `devsecops-entrega-continua`.

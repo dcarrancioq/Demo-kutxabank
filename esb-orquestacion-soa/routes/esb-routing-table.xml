@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<esb-routing-registry version="4.12" engine="enterprise-bus-soa">
-  <!-- Conexiones salientes desde ESB hacia sistemas backend y de producto -->
+<esb-routing-registry version="4.15" engine="enterprise-bus-soa">
+  <!-- Conexiones salientes desde ESB hacia sistemas backend, procesos, pagos, mercados y back-office -->
   <route id="RT-CORE-ACCOUNTS" protocol="CICS-CTG">
-    <source>bff-canales-digitales, oficinas-terminal-financiero, portal-open-banking-psd2</source>
+    <source>bff-canales-digitales, oficinas-terminal-financiero, portal-open-banking-psd2, red-cajeros-atm-tpv</source>
     <target repo="core-bancario-cobol" program="CUENTAS01" queue="MQ.CORE.ACCOUNTS.REQ"/>
-    <sla-ms>350</sla-ms>
   </route>
 
   <route id="RT-CORE-DEPOSITS" protocol="IBM-MQ">
@@ -13,42 +12,77 @@
   </route>
 
   <route id="RT-MORTGAGES" protocol="CICS-CTG+REST">
-    <source>originacion-hipotecas-bpm, oficinas-terminal-financiero, bff-canales-digitales</source>
+    <source>originacion-hipotecas-bpm, orquestacion-bpm-reglas, oficinas-terminal-financiero, bff-canales-digitales</source>
     <target repo="gestion-hipotecaria-core" program="HIPOTEC01" endpoint="http://gestion-hipotecaria-core.internal:8220"/>
   </route>
 
   <route id="RT-CONSUMER-FINANCE" protocol="REST">
-    <source>oficinas-terminal-financiero, crm-comercial-360</source>
+    <source>oficinas-terminal-financiero, crm-comercial-360, orquestacion-bpm-reglas</source>
     <target repo="financiacion-consumo-pos" endpoint="http://financiacion-consumo-pos.internal:8088"/>
   </route>
 
+  <route id="RT-CORPORATE-BANKING" protocol="SOAP+REST">
+    <source>oficinas-terminal-financiero, bff-canales-digitales, crm-comercial-360</source>
+    <target repo="banca-empresas-instituciones" endpoint="http://banca-empresas-instituciones.internal:8089"/>
+  </route>
+
   <route id="RT-CARDS" protocol="ISO8583-BRIDGE">
-    <source>oficinas-terminal-financiero, bff-canales-digitales</source>
+    <source>red-cajeros-atm-tpv, oficinas-terminal-financiero, bff-canales-digitales</source>
     <target repo="tarjetas-medios-pago" endpoint="tcp://tarjetas-medios-pago.internal:9583"/>
   </route>
 
-  <route id="RT-WEALTH-INSURANCE" protocol="SOAP+MFT">
-    <source>bff-canales-digitales, oficinas-terminal-financiero, crm-comercial-360</source>
+  <route id="RT-ASSET-MGMT" protocol="SOAP+MFT">
+    <source>bff-canales-digitales, oficinas-terminal-financiero, banca-privada-patrimonios</source>
     <target repo="gestion-activos-pensiones-seguros" endpoint="http://gestion-activos-pensiones-seguros.internal:8230/soap"/>
   </route>
 
+  <route id="RT-PENSIONS" protocol="SOAP+MQ">
+    <source>bff-canales-digitales, oficinas-terminal-financiero, crm-comercial-360</source>
+    <target repo="planes-pensiones-prevision" endpoint="http://planes-pensiones-prevision.internal:8235/soap"/>
+  </route>
+
+  <route id="RT-INSURANCE" protocol="REST+SOAP">
+    <source>originacion-hipotecas-bpm, oficinas-terminal-financiero, bff-canales-digitales</source>
+    <target repo="bancaseguros-vida-novida" endpoint="http://bancaseguros-vida-novida.internal:8094"/>
+  </route>
+
   <route id="RT-PAYMENTS" protocol="ISO20022-MQ">
-    <source>bff-canales-digitales, oficinas-terminal-financiero, portal-open-banking-psd2</source>
+    <source>bff-canales-digitales, oficinas-terminal-financiero, portal-open-banking-psd2, comercio-exterior-avales</source>
     <target repo="hub-pagos-iso20022" queue="MQ.PAYMENTS.SEPA.IN"/>
   </route>
 
   <route id="RT-TREASURY-MARKETS" protocol="FIX+SOAP">
-    <source>oficinas-terminal-financiero</source>
+    <source>oficinas-terminal-financiero, custodia-valores-broker</source>
     <target repo="tesoreria-mercados-adapter" endpoint="http://tesoreria-mercados-adapter.internal:8310"/>
   </route>
 
+  <route id="RT-CUSTODY-BROKER" protocol="SWIFT-MT+SOAP">
+    <source>banca-privada-patrimonios, oficinas-terminal-financiero</source>
+    <target repo="custodia-valores-broker" endpoint="http://custodia-valores-broker.internal:8320"/>
+  </route>
+
+  <route id="RT-TRADE-FINANCE" protocol="SWIFT-MT700+SOAP">
+    <source>banca-empresas-instituciones, oficinas-terminal-financiero</source>
+    <target repo="comercio-exterior-avales" endpoint="http://comercio-exterior-avales.internal:8330"/>
+  </route>
+
+  <route id="RT-ECM-ARCHIVE" protocol="CMIS+REST">
+    <source>originacion-hipotecas-bpm, onboarding-digital-kyc, oficinas-terminal-financiero, bancaseguros-vida-novida, corporativo-rrhh-compras-legal</source>
+    <target repo="gestion-documental-ecm" endpoint="http://gestion-documental-ecm.internal:8160"/>
+  </route>
+
+  <route id="RT-RECOVERY-NPL" protocol="MQ+BATCH">
+    <source>gestion-hipotecaria-core, financiacion-consumo-pos, banca-empresas-instituciones</source>
+    <target repo="recobros-morosidad-adjudicados" queue="MQ.RECOVERY.NPL.IN"/>
+  </route>
+
   <route id="RT-ACCOUNTING-EOD" protocol="MFT-BATCH">
-    <source>core-bancario-cobol, hub-pagos-iso20022, tesoreria-mercados-adapter</source>
-    <target repo="contabilidad-erp-connector" path="/mft/inbound/eod-gl"/>
+    <source>core-bancario-cobol, hub-pagos-iso20022, tesoreria-mercados-adapter, planes-pensiones-prevision, custodia-valores-broker, corporativo-rrhh-compras-legal</source>
+    <target repo="transferencia-ficheros-mft" next="contabilidad-erp-connector"/>
   </route>
 
   <route id="RT-ONBOARDING-CUSTOMER-CREATE" protocol="MQ">
-    <source>onboarding-digital-kyc</source>
+    <source>onboarding-digital-kyc, orquestacion-bpm-reglas</source>
     <target repo="core-bancario-cobol" program="CUENTAS01" queue="MQ.CORE.CUSTOMER.CREATE"/>
   </route>
 

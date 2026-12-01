@@ -1,0 +1,13 @@
+siem_rules:
+  - id: SOC-001
+    name: Intento_SQLi_Oficinas
+    source: oficinas-terminal-financiero
+    severity: CRITICAL
+  - id: SOC-002
+    name: Exposicion_Endpoint_Debug_Gateway
+    source: api-gateway-config
+    severity: HIGH
+  - id: SOC-003
+    name: Acceso_Bucket_Lakehouse_Publico
+    source: infra-observabilidad-iac
+    severity: CRITICAL

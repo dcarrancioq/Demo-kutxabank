@@ -1,0 +1,18 @@
+package es.banco.reglas;
+
+// Reglas de decisión invocadas desde originacion-hipotecas-bpm y financiacion-consumo-pos
+rule "AprobacionAutomaticaHipoteca"
+when
+    $s : SolicitudCredito( ltv <= 0.80, esfuerzoIngresos <= 0.35, score >= 650 )
+then
+    $s.setDictamen("APROBACION_AUTOMATICA");
+end
+
+// CODIGO MUERTO: regla de bonificación por tipo de interés negativo (2020)
+rule "LegacyEuriborNegativo2020"
+enabled false
+when
+    $s : SolicitudCredito( ltv <= 0.60 )
+then
+    $s.setDictamen("REVISAR_LEGACY");
+end

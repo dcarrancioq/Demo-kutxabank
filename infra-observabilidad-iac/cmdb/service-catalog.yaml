@@ -1,27 +1,66 @@
-# Catálogo CMDB de referencia — Plataforma híbrida (Host Mainframe + Cloud/OpenShift)
-catalog_version: "2026.11"
+# Catálogo CMDB completo — 1 a 1 con el landscape teórico (7 capas horizontales + 2 pilares transversales)
+catalog_version: "2026.12"
 services:
-  - { id: banca-online-web, layer: canales, tech: "React/TypeScript", tier: "Tier 0", runtime: "cloud-cdn-k8s" }
+  # 1. Canales (6)
+  - { id: banca-online-web, layer: canales, tech: "React 18/TypeScript", tier: "Tier 0", runtime: "cloud-cdn-k8s" }
   - { id: banca-movil-app, layer: canales, tech: "React Native/TypeScript", tier: "Tier 0", runtime: "mobile-ios-android" }
   - { id: oficinas-terminal-financiero, layer: canales, tech: "Java Swing/JSP Legacy", tier: "Tier 1", runtime: "onprem-citrix" }
-  - { id: portal-open-banking-psd2, layer: canales, tech: "Node.js/Express", tier: "Tier 1", runtime: "openshift-dmz" }
+  - { id: contact-center-ivr-bots, layer: canales, tech: "Python/SIP/CTI/GenAI", tier: "Tier 1", runtime: "cloud-k8s" }
+  - { id: red-cajeros-atm-tpv, layer: canales, tech: "C (NDC/DDC/ISO 8583)", tier: "Tier 0", runtime: "onprem-atm-network" }
+  - { id: portal-open-banking-psd2, layer: canales, tech: "Node.js/Express/mTLS", tier: "Tier 1", runtime: "openshift-dmz" }
+
+  # 2. Comercial y Procesos (5)
   - { id: crm-comercial-360, layer: comercial-procesos, tech: "Java Spring Boot", tier: "Tier 1", runtime: "openshift-private" }
   - { id: onboarding-digital-kyc, layer: comercial-procesos, tech: "Node.js/TypeScript", tier: "Tier 1", runtime: "cloud-k8s" }
-  - { id: originacion-hipotecas-bpm, layer: comercial-procesos, tech: "Java/BPMN/Drools", tier: "Tier 1", runtime: "openshift-private" }
+  - { id: originacion-hipotecas-bpm, layer: comercial-procesos, tech: "Java/BPMN 2.0", tier: "Tier 1", runtime: "openshift-private" }
+  - { id: orquestacion-bpm-reglas, layer: comercial-procesos, tech: "Java/Drools/DMN", tier: "Tier 1", runtime: "openshift-private" }
+  - { id: gestion-documental-ecm, layer: comercial-procesos, tech: "Java/CMIS/ECM", tier: "Tier 2", runtime: "onprem-storage" }
+
+  # 3. Middleware (5)
   - { id: api-gateway-config, layer: middleware, tech: "Kong Declarative YAML", tier: "Tier 0", runtime: "openshift-dmz" }
   - { id: bff-canales-digitales, layer: middleware, tech: "Java 17/Spring Boot", tier: "Tier 0", runtime: "openshift-private" }
   - { id: esb-orquestacion-soa, layer: middleware, tech: "XML/WSDL/IBM MQ", tier: "Tier 0", runtime: "onprem-esb" }
   - { id: event-streaming-platform, layer: middleware, tech: "Kafka/Debezium CDC", tier: "Tier 0", runtime: "openshift-strimzi" }
+  - { id: transferencia-ficheros-mft, layer: middleware, tech: "MFT/SFTP/AS2 YAML", tier: "Tier 1", runtime: "onprem-mft" }
+
+  # 4. Backend y Productos (8)
   - { id: core-bancario-cobol, layer: backend-productos, tech: "COBOL/CICS/DB2/JCL", tier: "Tier 0", runtime: "mainframe-zos" }
   - { id: gestion-hipotecaria-core, layer: backend-productos, tech: "COBOL + Java", tier: "Tier 0", runtime: "mainframe-zos+openshift" }
   - { id: financiacion-consumo-pos, layer: backend-productos, tech: "Java Spring Boot", tier: "Tier 1", runtime: "cloud-k8s" }
+  - { id: banca-empresas-instituciones, layer: backend-productos, tech: "Java Spring Boot", tier: "Tier 1", runtime: "openshift-private" }
   - { id: tarjetas-medios-pago, layer: backend-productos, tech: "C (ISO 8583) + Java", tier: "Tier 0", runtime: "onprem-hsm-switch" }
-  - { id: gestion-activos-pensiones-seguros, layer: backend-productos, tech: "Java + Python", tier: "Tier 1", runtime: "onprem-vm" }
+  - { id: gestion-activos-pensiones-seguros, layer: backend-productos, tech: "Java + Python (Fondos)", tier: "Tier 1", runtime: "onprem-vm" }
+  - { id: planes-pensiones-prevision, layer: backend-productos, tech: "Python/SQL", tier: "Tier 1", runtime: "onprem-vm" }
+  - { id: bancaseguros-vida-novida, layer: backend-productos, tech: "Java REST/SOAP", tier: "Tier 1", runtime: "openshift-private" }
+
+  # 5. Pagos y Mercados (5)
   - { id: hub-pagos-iso20022, layer: pagos-mercados, tech: "Java Spring Boot/XML", tier: "Tier 0", runtime: "openshift-ha" }
   - { id: tesoreria-mercados-adapter, layer: pagos-mercados, tech: "Python/FIX + Java", tier: "Tier 0", runtime: "onprem-lowlatency" }
+  - { id: custodia-valores-broker, layer: pagos-mercados, tech: "Java/SWIFT MT-MX", tier: "Tier 1", runtime: "onprem-vm" }
+  - { id: banca-privada-patrimonios, layer: pagos-mercados, tech: "React/TS + Java", tier: "Tier 1", runtime: "cloud-k8s" }
+  - { id: comercio-exterior-avales, layer: pagos-mercados, tech: "Java/SWIFT MT700", tier: "Tier 2", runtime: "onprem-vm" }
+
+  # 6. Control y Back-office (6)
   - { id: motor-riesgos-scoring, layer: control-backoffice, tech: "Python/SQL", tier: "Tier 0", runtime: "cloud-hpc" }
   - { id: antifraude-aml-engine, layer: control-backoffice, tech: "Python/Kafka Streaming", tier: "Tier 0", runtime: "openshift-ha" }
   - { id: contabilidad-erp-connector, layer: control-backoffice, tech: "Java/SQL Batch", tier: "Tier 0", runtime: "onprem-batch" }
   - { id: reporting-regulatorio-batch, layer: control-backoffice, tech: "Python/SQL/XML", tier: "Tier 1", runtime: "onprem-batch" }
-  - { id: plataforma-datos-lakehouse, layer: datos-inteligencia, tech: "PySpark/dbt/Airflow", tier: "Tier 1", runtime: "cloud-lakehouse" }
-  - { id: iam-autenticacion-sca, layer: transversal-seguridad, tech: "Node.js/OIDC/SAML/HSM", tier: "Tier 0", runtime: "openshift-ha" }
+  - { id: recobros-morosidad-adjudicados, layer: control-backoffice, tech: "Python/SQL", tier: "Tier 1", runtime: "onprem-vm" }
+  - { id: corporativo-rrhh-compras-legal, layer: control-backoffice, tech: "Python/ERP Bridge", tier: "Tier 2", runtime: "cloud-saas-bridge" }
+
+  # 7. Datos e Inteligencia (5 repos cubriendo las 6 cajas de datos)
+  - { id: plataforma-datos-lakehouse, layer: datos-inteligencia, tech: "PySpark/Airflow (Ingesta + Lakehouse)", tier: "Tier 1", runtime: "cloud-lakehouse" }
+  - { id: data-warehouse-corporativo, layer: datos-inteligencia, tech: "SQL/dbt DWH", tier: "Tier 1", runtime: "cloud-dwh" }
+  - { id: mdm-dato-maestro-cliente, layer: datos-inteligencia, tech: "Python/SQL MDM", tier: "Tier 1", runtime: "openshift-private" }
+  - { id: bi-cuadros-mando-analitica, layer: datos-inteligencia, tech: "Semantic YAML/SQL BI", tier: "Tier 2", runtime: "cloud-bi" }
+  - { id: plataforma-ml-genai-gobierno, layer: datos-inteligencia, tech: "Python/ML/RAG/Catálogo", tier: "Tier 2", runtime: "cloud-ai" }
+
+  # 8. Transversal Seguridad (4 repos cubriendo las 5 cajas de seguridad)
+  - { id: iam-autenticacion-sca, layer: transversal-seguridad, tech: "Node.js/OIDC/SAML/SCA", tier: "Tier 0", runtime: "openshift-ha" }
+  - { id: ciberseguridad-siem-soc, layer: transversal-seguridad, tech: "SIEM/WAF/SOC YAML", tier: "Tier 0", runtime: "secops-cloud" }
+  - { id: criptografia-hsm-claves, layer: transversal-seguridad, tech: "Java/PKCS11/HSM", tier: "Tier 0", runtime: "onprem-hsm" }
+  - { id: gobierno-seguridad-resiliencia, layer: transversal-seguridad, tech: "DORA/PCI-DSS Controls", tier: "Tier 1", runtime: "grc-platform" }
+
+  # 9. Transversal Infraestructura y Operación TI (2 repos cubriendo las 5 cajas de infra)
+  - { id: infra-observabilidad-iac, layer: transversal-infra, tech: "Terraform/CMDB/Host+Cloud", tier: "Tier 0", runtime: "hybrid-platform" }
+  - { id: devsecops-entrega-continua, layer: transversal-infra, tech: "CI/CD/SAST/DAST YAML", tier: "Tier 1", runtime: "devops-platform" }
