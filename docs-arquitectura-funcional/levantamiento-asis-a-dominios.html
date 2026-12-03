@@ -391,17 +391,17 @@ const contract=pr=>{const p=pr.toLowerCase();
 
 // ---------- navigation & builds ----------
 const PAGES=[["01","Metodología"],["02","Pasos"],["03","AS-IS reconstruido"],["04","TO-BE por dominios"],["05","Cobertura"]];
-const MAXB=[8,8,0,0,0];let cur=0;const bstate=[1,1,0,0,0];
+const MAXB=[1,8,0,0,0];let cur=0;const bstate=[1,1,0,0,0];
 document.getElementById("tabs").innerHTML=PAGES.map((p,i)=>`<button class="tab" onclick="go(${i},'full')"><b>${p[0]}</b>${p[1]}</button>`).join("");
 function applyBuild(){const b=bstate[cur];
- if(cur===0)document.querySelectorAll("#p1 .bld").forEach(el=>el.classList.toggle("in",+el.dataset.b<=b));
+ if(cur===0)document.querySelectorAll("#p1 .bld").forEach(el=>el.classList.add("in"));
  if(cur===1)showStep(b);
  const mx=MAXB[cur],hb=document.getElementById("hintbar");
  if(!mx){hb.style.display="none";return;} hb.style.display="flex";
  document.getElementById("dots").innerHTML=Array.from({length:mx},(_,i)=>`<i class="${i<b?"on":""}"></i>`).join("");
  document.getElementById("hinttx").textContent=b<mx?"Pulsa → para avanzar":"Pulsa → para la siguiente página";}
 function go(i,mode){if(i<0||i>4)return;cur=i;document.querySelectorAll(".page").forEach((p,k)=>p.classList.toggle("on",k===i));document.querySelectorAll(".tab").forEach((t,k)=>t.classList.toggle("on",k===i));document.getElementById("pgc").textContent=(i+1)+" / 5";closeD();
- if(MAXB[i])bstate[i]=mode==="full"?MAXB[i]:1; applyBuild(); if(i===4)countUp();}
+ if(MAXB[i])bstate[i]=i===1?1:mode==="full"?MAXB[i]:1; applyBuild(); if(i===4)countUp();}
 function next(){if(document.getElementById("drawer").classList.contains("on"))return;if(MAXB[cur]&&bstate[cur]<MAXB[cur]){bstate[cur]++;applyBuild();}else go(cur+1,"start");}
 function prev(){if(document.getElementById("drawer").classList.contains("on"))return;if(MAXB[cur]&&bstate[cur]>1){bstate[cur]--;applyBuild();}else go(cur-1,"full");}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeD();else if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault();next();}else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();prev();}});
