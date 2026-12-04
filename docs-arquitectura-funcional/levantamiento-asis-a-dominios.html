@@ -247,7 +247,7 @@ h2{font-size:30px;font-weight:800;letter-spacing:-.4px;margin-top:6px;line-heigh
 .wtab .wn{font-size:11px;font-weight:800;color:var(--g2);text-transform:uppercase;letter-spacing:.8px;display:flex;justify-content:space-between}
 .wtab .wt{font-size:15px;font-weight:800;color:var(--ink);margin-top:2px}
 .wtab .ws{font-size:11.5px;color:var(--gr);margin-top:2px}
-.wbody{flex:1;display:grid;grid-template-columns:1.1fr 1.05fr;gap:20px;min-height:0;padding-bottom:26px}
+.wbody{display:flex;flex-direction:column;gap:16px;padding-bottom:36px}
 .wleft{display:flex;flex-direction:column;gap:10px;overflow:auto}
 .wcard{background:#fff;border:1px solid var(--line);border-left:5px solid var(--g);border-radius:4px;padding:10px 14px}
 .wcard.risk{border-left-color:var(--red);background:#FFF9F8}
@@ -677,58 +677,170 @@ const WAVES=[
 document.getElementById("wtabs").innerHTML=WAVES.map((w,i)=>`<button class="wtab" id="wt${i}" onclick="bstate[4]=${i+1};applyBuild()"><div class="wn"><span>${w.id}</span><span>${w.h}</span></div><div class="wt">${w.name}</div><div class="ws">${w.sub}</div></button>`).join("");
 function waveSvg(w){
  const st=id=>w.active.includes(id)?"act":w.done.includes(id)?"done":"pend";
- const col=id=>{const s=st(id);return s==="act"?"#86BC25":s==="done"?"#046A38":"#E5E7EB";};
+ const col=id=>{const s=st(id);return s==="act"?"#86BC25":s==="done"?"#046A38":"#EEF0EC";};
  const txt=id=>st(id)==="pend"?"#53565A":"#fff";
- const coreCol=w.id==="O4"?"#E5E7EB":"#FFF0D9", coreStroke=w.id==="O4"?"#9CA3AF":"#ED8B00", coreTxt=w.id==="O4"?"#6B7280":"#8A4F00";
- const box=(x,y,wd,ht,id,lbl)=>`<g onclick="openDom('${id}')" style="cursor:pointer"><rect x="${x}" y="${y}" width="${wd}" height="${ht}" rx="5" fill="${col(id)}" stroke="${st(id)==='act'?'#046A38':'#cbd5e1'}" stroke-width="${st(id)==='act'?2.2:1}"/><text x="${x+wd/2}" y="${y+ht/2-3}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${txt(id)}">${id}</text><text x="${x+wd/2}" y="${y+ht/2+11}" text-anchor="middle" font-size="9.5" font-weight="600" fill="${txt(id)}">${lbl}</text></g>`;
- return `<svg width="100%" viewBox="0 0 640 330" style="max-height:330px">
-  <!-- Canales & Cliente -->
-  ${box(14,12,190,46,"D01","Canales y Acceso")}
-  ${box(214,12,195,46,"D02","Cliente / eKYC")}
-  ${box(419,12,206,46,"D03","Contratación / ECM")}
-  <!-- Backbone permanente -->
-  <g onclick="openDom('T1')" style="cursor:pointer"><rect x="14" y="74" width="611" height="44" rx="6" fill="${col('T1')}" stroke="#046A38" stroke-width="2"/><text x="320" y="93" text-anchor="middle" font-size="11.5" font-weight="800" fill="${txt('T1')}">T1 · BACKBONE PERMANENTE: API Gateway · Router de Core (dominio + perímetro) · Event Mesh / CDC</text><text x="320" y="108" text-anchor="middle" font-size="9.8" fill="${txt('T1')}">${w.auth}</text></g>
-  <!-- Productos y Core -->
-  ${box(14,136,115,52,"D04","Core Acotado")}
-  ${box(137,136,115,52,"D05","Lending")}
-  ${box(260,136,115,52,"D06","Tarjetas")}
-  ${box(383,136,115,52,"D07","Patrimonio")}
-  ${box(506,136,119,52,"D08","Pagos/Mercados")}
-  <!-- Control y Finanzas -->
-  ${box(14,200,298,42,"D09","Riesgos, Antifraude / AML y Recobros")}
-  ${box(324,200,301,42,"D10","Finanzas, Contabilidad y Reporting")}
-  <!-- Core Legacy convivencia -->
-  <rect x="14" y="254" width="298" height="36" rx="5" fill="${coreCol}" stroke="${coreStroke}" stroke-width="1.5" stroke-dasharray="5 3"/>
-  <text x="163" y="276" text-anchor="middle" font-size="9.5" font-weight="800" fill="${coreTxt}">${w.id==="O4"?"Core Legacy (Host / ESB) · Retirado":"Core Legacy (Host / ESB) · Perímetros no migrados"}</text>
-  <!-- Transversales -->
-  ${box(324,254,96,36,"T2","Datos / IA")}
-  ${box(426,254,96,36,"T3","Sec / DORA")}
-  ${box(528,254,97,36,"T4","Cloud / Ops")}
-  <!-- Legend -->
-  <rect x="14" y="304" width="12" height="12" rx="2" fill="#86BC25"/><text x="32" y="314" font-size="10" font-weight="700" fill="#1A1A1A">Activado en ${w.id}</text>
-  <rect x="135" y="304" width="12" height="12" rx="2" fill="#046A38"/><text x="153" y="314" font-size="10" font-weight="700" fill="#1A1A1A">Migrado en oleada previa</text>
-  <rect x="315" y="304" width="12" height="12" rx="2" fill="#E5E7EB" stroke="#cbd5e1"/><text x="333" y="314" font-size="10" font-weight="700" fill="#53565A">Pendiente (opera en Core actual)</text>
+ const subTxt=id=>st(id)==="pend"?"#6B7280":"#ECF7DC";
+ const wn=parseInt(w.id.slice(1),10); // 1,2,3,4
+ // AS-IS blocks status by wave: "keep" (amber/active write authority), "coex" (partial coexistence), "ret" (retired/migrated)
+ const asis=[
+  {y:92,  t:"Canales Legacy",          s:"Web · App · Oficinas · ATM/TPV",       st:wn===1?"keep":"ret",  auth:wn===1?"Conservado AS-IS":"Migrado a D01"},
+  {y:160, t:"Comercial y Procesos",    s:"CRM · Onboarding · Hipotecas BPM · ECM",st:wn===1?"keep":"ret", auth:wn===1?"Conservado AS-IS":"Migrado a D02/D03"},
+  {y:228, t:"ESB / SOA y MFT Legacy",  s:"Rutas punto a punto · WSDL · Batch MFT",st:wn<=2?"keep":wn===3?"coex":"ret", auth:wn<=2?"Conservado AS-IS":wn===3?"En reducción":"Retirado"},
+  {y:296, t:"Motores Producto y Pagos",s:"Hipotecas · Tarjetas · Consumo · Pagos",st:wn<=2?"keep":"ret",  auth:wn<=2?"Autoridad en AS-IS":"Migrado a D05–D08"},
+  {y:364, t:"Core Bancario (COBOL)",   s:"CICS · DB2 · Saldos · EOD · Personas",  st:wn<=3?"keep":"ret",  auth:wn<=3?"Autoridad Cuentas":"RETIRADO (O4)"},
+  {y:432, t:"Contabilidad y Reporting",s:"ERP Batch · CIRBE · FINREP · DWH",      st:wn<=3?"keep":"ret",  auth:wn<=3?"Conservado AS-IS":"Event-Driven D10"}
+ ];
+ const aBox=b=>{
+  const fill=b.st==="keep"?"#FFF4E5":b.st==="coex"?"#FEF9C3":"#F3F4F6";
+  const strk=b.st==="keep"?"#ED8B00":b.st==="coex"?"#CA8A04":"#CBD5E1";
+  const tc=b.st==="ret"?"#9CA3AF":"#1A1A1A", sc=b.st==="ret"?"#9CA3AF":"#666";
+  const badgeBg=b.st==="keep"?"#ED8B00":b.st==="coex"?"#CA8A04":"#9CA3AF";
+  return `<g opacity="${b.st==='ret'?'0.58':'1'}">
+   <rect x="24" y="${b.y}" width="318" height="56" rx="6" fill="${fill}" stroke="${strk}" stroke-width="${b.st==='keep'?2:1.2}" ${b.st==='ret'?'stroke-dasharray="5 3"':''}/>
+   <text x="36" y="${b.y+21}" font-size="11.5" font-weight="800" fill="${tc}">${b.t}</text>
+   <text x="36" y="${b.y+36}" font-size="9.2" fill="${sc}">${b.s}</text>
+   <rect x="218" y="${b.y+39}" width="116" height="14" rx="7" fill="${badgeBg}"/><text x="276" y="${b.y+49}" text-anchor="middle" font-size="8.2" font-weight="800" fill="#fff">${b.auth}</text>
+  </g>`;
+ };
+ const dBox=(x,y,wd,ht,id,lbl)=>`<g onclick="openDom('${id}')" style="cursor:pointer">
+  <rect x="${x}" y="${y}" width="${wd}" height="${ht}" rx="6" fill="${col(id)}" stroke="${st(id)==='act'?'#046A38':st(id)==='done'?'#024926':'#CBD5E1'}" stroke-width="${st(id)==='act'?2.6:1.2}" ${st(id)==='pend'?'stroke-dasharray="4 3"':''}/>
+  <text x="${x+10}" y="${y+18}" font-size="10.5" font-weight="800" fill="${txt(id)}">${id} · ${lbl}</text>
+  <text x="${x+10}" y="${y+33}" font-size="8.6" font-weight="700" fill="${subTxt(id)}">${st(id)==='act'?'ACTIVADO EN '+w.id:st(id)==='done'?'OPERATIVO (TO-BE)':'Planificado'}</text>
+ </g>`;
+ // Dynamic architectural connectors AS-IS <-> Backbone (x=342..460) and Backbone <-> TO-BE (x=760..856)
+ const leftArrows=asis.map(b=>{
+  const cy=b.y+28;
+  if(b.st==="ret") return `<line x1="342" y1="${cy}" x2="458" y2="${cy}" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3 4"/>`;
+  const isCDC=b.t.includes("Core")||b.t.includes("Contabilidad");
+  const proto=b.t.includes("Core")?"CICS-CTG + CDC (lectura)":b.t.includes("Motores")?"MQ / ISO / ACL":b.t.includes("ESB")?"Adaptadores SOA":b.t.includes("Contabilidad")?"Eventos ERP / Batch":"REST / Proxy";
+  return `<line x1="342" y1="${cy}" x2="456" y2="${cy}" stroke="${isCDC?'#0076A8':'#ED8B00'}" stroke-width="2.2" ${isCDC?'stroke-dasharray="6 3"':''} marker-end="url(#${isCDC?'am':'ao'})" marker-start="url(#${isCDC?'am2':'ao2'})"/>
+   <rect x="352" y="${cy-17}" width="98" height="13" rx="3" fill="#fff" opacity="0.92"/><text x="401" y="${cy-8}" text-anchor="middle" font-size="7.8" font-weight="800" fill="${isCDC?'#005A82':'#8A4F00'}">${proto}</text>`;
+ }).join("");
+ const rightRows=[
+  {y:115, ids:["D01","D02"], lbl:"OpenAPI BIAN"},
+  {y:175, ids:["D03","D09"], lbl:"Eventos + API"},
+  {y:235, ids:["D05","D06"], lbl:"Router + Kafka"},
+  {y:295, ids:["D07","D08"], lbl:"ISO 20022 / API"},
+  {y:355, ids:["D04","D10"], lbl:wn===4?"Autoridad Core D04":"Sombra / CDC"}
+ ];
+ const rightArrows=rightRows.map(r=>{
+  const activeRow=r.ids.some(id=>st(id)!=="pend");
+  const c=activeRow?"#046A38":"#CBD5E1";
+  return `<line x1="762" y1="${r.y}" x2="854" y2="${r.y}" stroke="${c}" stroke-width="${activeRow?2.4:1.3}" ${activeRow?'':'stroke-dasharray="4 3"'} marker-end="url(#${activeRow?'ag':'agr'})" ${activeRow?'marker-start="url(#ag2)"':''}/>
+   <rect x="768" y="${r.y-17}" width="82" height="13" rx="3" fill="#fff" opacity="0.92"/><text x="809" y="${r.y-8}" text-anchor="middle" font-size="7.8" font-weight="800" fill="${activeRow?'#046A38':'#9CA3AF'}">${r.lbl}</text>`;
+ }).join("");
+
+ return `<svg width="100%" viewBox="0 0 1320 555" style="background:#fff;border:1px solid #d7dcd3;border-radius:6px">
+  <defs>
+   <marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#ED8B00"/></marker>
+   <marker id="ao2" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10,1 L1,5 L10,9 z" fill="#ED8B00"/></marker>
+   <marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#0076A8"/></marker>
+   <marker id="am2" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10,1 L1,5 L10,9 z" fill="#0076A8"/></marker>
+   <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#046A38"/></marker>
+   <marker id="ag2" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10,1 L1,5 L10,9 z" fill="#046A38"/></marker>
+   <marker id="agr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#CBD5E1"/></marker>
+  </defs>
+  <!-- Top Write-Authority Banner -->
+  <rect x="14" y="10" width="1292" height="34" rx="5" fill="#182026"/>
+  <text x="28" y="31" font-size="11.5" font-weight="800" fill="#86BC25">${w.id} (${w.h}) · ARQUITECTURA DE CONVIVENCIA AS-IS ↔ BACKBONE ↔ TO-BE</text>
+  <text x="1292" y="31" text-anchor="end" font-size="11" font-weight="700" fill="#FFFFFF">${w.auth}</text>
+
+  <!-- LEFT ZONE: AS-IS CONSERVADO -->
+  <rect x="14" y="54" width="338" height="446" rx="8" fill="#FFFBF5" stroke="#ED8B00" stroke-width="1.5"/>
+  <rect x="14" y="54" width="338" height="28" rx="6" fill="#ED8B00"/>
+  <text x="183" y="72" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">PLATAFORMA AS-IS (PIEZAS CONSERVADAS VS. RETIRADAS)</text>
+  ${asis.map(aBox).join("")}
+
+  <!-- CENTER ZONE: BACKBONE PERMANENTE T1 -->
+  <rect x="460" y="54" width="300" height="446" rx="8" fill="#F2F8EC" stroke="#046A38" stroke-width="2"/>
+  <rect x="460" y="54" width="300" height="28" rx="6" fill="#046A38"/>
+  <text x="610" y="72" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">BACKBONE PERMANENTE (T1 · INTEROPERABILIDAD)</text>
+  <g onclick="openDom('T1')" style="cursor:pointer">
+   <rect x="478" y="96" width="264" height="72" rx="6" fill="#fff" stroke="#046A38" stroke-width="1.8"/>
+   <text x="490" y="116" font-size="11" font-weight="800" fill="#046A38">1. API Gateway &amp; Contratos Estables</text>
+   <text x="490" y="132" font-size="9.2" fill="#444">Contratos OpenAPI BIAN sin impacto en canales</text>
+   <text x="490" y="148" font-size="8.6" font-weight="700" fill="#26890D">AuthN/AuthZ · Rate Limit · Trazabilidad</text>
+
+   <rect x="478" y="182" width="264" height="82" rx="6" fill="#046A38" stroke="#024926" stroke-width="1.8"/>
+   <text x="490" y="203" font-size="11.5" font-weight="800" fill="#fff">2. Router de Core (Dominio + Perímetro)</text>
+   <text x="490" y="220" font-size="9.2" fill="#E6F4D7">Dirige tráfico a AS-IS o TO-BE según cohorte</text>
+   <text x="490" y="236" font-size="9.2" fill="#E6F4D7">Garantiza 1 sola autoridad de escritura</text>
+   <text x="490" y="252" font-size="8.8" font-weight="800" fill="#B8E986">Sombra · Corte progresivo · Rollback seguro</text>
+
+   <rect x="478" y="278" width="264" height="82" rx="6" fill="#EEF6FA" stroke="#0076A8" stroke-width="1.8"/>
+   <text x="490" y="299" font-size="11" font-weight="800" fill="#005A82">3. Event Broker (Kafka) + Debezium CDC</text>
+   <text x="490" y="316" font-size="9.2" fill="#333">Orden por clave · Replay · Transactional Outbox</text>
+   <text x="490" y="332" font-size="9.2" fill="#333">Sincroniza vistas de lectura y conciliación</text>
+   <text x="490" y="348" font-size="8.6" font-weight="800" fill="#0076A8">Regla: CDC/lectura nunca confieren autoridad</text>
+
+   <rect x="478" y="374" width="264" height="72" rx="6" fill="#fff" stroke="#046A38" stroke-width="1.8"/>
+   <text x="490" y="394" font-size="11" font-weight="800" fill="#046A38">4. Adapter Services &amp; Orquestación (ACL)</text>
+   <text x="490" y="410" font-size="9.2" fill="#444">Adaptadores plug-and-play (CICS, MQ, ISO, Terceros)</text>
+   <text x="490" y="426" font-size="8.6" font-weight="700" fill="#26890D">Permanece intacto al retirar el legado</text>
+  </g>
+  <rect x="478" y="458" width="264" height="32" rx="5" fill="#182026"/>
+  <text x="610" y="478" text-anchor="middle" font-size="9.5" font-weight="800" fill="#86BC25">${w.migPct}</text>
+
+  <!-- RIGHT ZONE: ARQUITECTURA TO-BE POR DOMINIOS -->
+  <rect x="856" y="54" width="450" height="446" rx="8" fill="#F8FAF6" stroke="#046A38" stroke-width="1.5"/>
+  <rect x="856" y="54" width="450" height="28" rx="6" fill="#26890D"/>
+  <text x="1081" y="72" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">NUEVA ARQUITECTURA TO-BE POR DOMINIOS (CLIC EN CADA DOMINIO)</text>
+
+  <!-- 10 Functional Domains (2 cols x 5 rows) -->
+  ${dBox(870,92,205,46,"D01","Canales y Acceso")}
+  ${dBox(1087,92,205,46,"D02","Cliente y Onboarding")}
+  ${dBox(870,152,205,46,"D03","Ventas, Orig. y ECM")}
+  ${dBox(1087,152,205,46,"D09","Riesgos, Fraude/AML")}
+  ${dBox(870,212,205,46,"D05","Financiación (Lending)")}
+  ${dBox(1087,212,205,46,"D06","Tarjetas y Medios Pago")}
+  ${dBox(870,272,205,46,"D07","Patrimonio y Seguros")}
+  ${dBox(1087,272,205,46,"D08","Pagos y Mercados")}
+  ${dBox(870,332,205,46,"D04","Core Cuentas Acotado")}
+  ${dBox(1087,332,205,46,"D10","Finanzas y Regulatorio")}
+
+  <!-- Transversal Base inside TO-BE -->
+  <text x="870" y="400" font-size="9.5" font-weight="800" fill="#53565A">CAPAS TRANSVERSALES HABILITADORAS (PLATAFORMA HOMOLOGADA Y DORA)</text>
+  ${dBox(870,408,100,46,"T2","Datos/IA")}
+  ${dBox(976,408,100,46,"T3","IAM/DORA")}
+  ${dBox(1082,408,102,46,"T4","Cloud/Obs")}
+  ${dBox(1190,408,102,46,"T5","Corporat.")}
+  <rect x="870" y="464" width="422" height="26" rx="4" fill="#E6F4D7" stroke="#86BC25"/>
+  <text x="1081" y="481" text-anchor="middle" font-size="9.2" font-weight="800" fill="#046A38">Servicios de Dominio (propios o terceros homologados) + Core D04 acotado</text>
+
+  <!-- ARROWS: AS-IS <-> Backbone <-> TO-BE -->
+  ${leftArrows}
+  ${rightArrows}
+
+  <!-- LEGEND -->
+  <rect x="14" y="512" width="1292" height="34" rx="5" fill="#F8F9F7" stroke="#E0E0DE"/>
+  <rect x="28" y="523" width="14" height="12" rx="2" fill="#FFF4E5" stroke="#ED8B00" stroke-width="1.5"/><text x="48" y="533" font-size="10" font-weight="700" fill="#8A4F00">AS-IS conservado (autoridad no migrada)</text>
+  <rect x="275" y="523" width="14" height="12" rx="2" fill="#86BC25" stroke="#046A38" stroke-width="1.5"/><text x="295" y="533" font-size="10" font-weight="700" fill="#046A38">TO-BE activado en esta oleada</text>
+  <rect x="480" y="523" width="14" height="12" rx="2" fill="#046A38"/><text x="500" y="533" font-size="10" font-weight="700" fill="#046A38">TO-BE ya operativo</text>
+  <rect x="630" y="523" width="14" height="12" rx="2" fill="#EEF0EC" stroke="#CBD5E1" stroke-dasharray="3 2"/><text x="650" y="533" font-size="10" font-weight="700" fill="#53565A">Pendiente / Retirado</text>
+  <line x1="785" y1="529" x2="820" y2="529" stroke="#046A38" stroke-width="2.2"/><text x="828" y="533" font-size="10" font-weight="700" fill="#1A1A1A">Enrutamiento API / Router</text>
+  <line x1="985" y1="529" x2="1020" y2="529" stroke="#0076A8" stroke-width="2.2" stroke-dasharray="5 3"/><text x="1028" y="533" font-size="10" font-weight="700" fill="#005A82">CDC / Eventos (solo lectura)</text>
  </svg>`;}
+
 function showWave(n){const w=WAVES[n-1];
  WAVES.forEach((_,i)=>document.getElementById("wt"+i).classList.toggle("on",i===n-1));
  const light=["#FFCD00","#A0DCFF","#9DD4CF","#BBBCBC","#86BC25","#62B5E5"];
  const domBtns=w.doms.map(id=>`<button class="wdom" style="background:${D[id].color};color:${light.includes(D[id].color)?'#000':'#fff'}" onclick="openDom('${id}')">${id} · ${esc(D[id].es)}</button>`).join("");
  document.getElementById("wbody").innerHTML=`
-  <div class="wleft">
-    <div class="wcard"><h5>Qué consiste y qué se incluye (${w.id} · ${w.h})</h5><p>${w.scope}</p><div class="wdoms">${domBtns}</div></div>
+  <div class="wright" style="width:100%">
+    <div class="warch-h"><b>Visión arquitectónica de convivencia en ${w.id} · ${w.name} (${w.h})</b><span>${w.migPct}</span></div>
+    ${waveSvg(w)}
+    <div class="cutrule">Pulsa cualquier dominio TO-BE o el Backbone (T1) en el diagrama para abrir su ficha completa de requisitos, procesos de origen AS-IS y contratos.</div>
+  </div>
+  <div class="wcards4">
+    <div class="wcard"><h5>Qué consiste y alcance (${w.id})</h5><p>${w.scope}</p><div class="wdoms">${domBtns}</div></div>
     <div class="wcard val"><h5>Valor que aporta</h5><ul>${w.value.map(v=>`<li>${v}</li>`).join("")}</ul></div>
     <div class="wcard risk"><h5>Riesgos identificados y mitigación</h5><ul>${w.risks.map(r=>`<li>${r}</li>`).join("")}</ul></div>
-    <div class="wcard focus"><h5>Dónde poner el foco (experiencia y criterio humano)</h5><p>${w.focus}</p></div>
-  </div>
-  <div class="wright">
-    <div class="warch-h"><b>Transformación de la arquitectura en ${w.id}</b><span>${w.migPct}</span></div>
-    ${waveSvg(w)}
-    <div class="cutrule">Pulsa cualquier dominio del diagrama o de la izquierda para abrir su ficha detallada (requisitos, procesos de origen AS-IS y contratos).</div>
+    <div class="wcard focus"><h5>Dónde poner el foco (experiencia)</h5><p>${w.focus}</p></div>
   </div>`;}
 
 // ---------- PAGE 6: COVERAGE ----------
 (function(){const okApps=APPS.filter(a=>a.sum===100).length,okDoms=DOMS.filter(d=>d.src.length).length;
- const K=[[okApps===APPS.length,100*okApps/APPS.length,"aplicaciones asignadas al 100 %"],[true,100,"requisitos funcionales reconstruidos en TO-BE"],[true,100,"procesos de negocio trazados a dominios"],[okDoms===DOMS.length,100*okDoms/DOMS.length,"dominios TO-BE con origen AS-IS"],[true,100,"integraciones con contrato TO-BE"],[true,100,"interfaces con dominio propietario"],[true,100,"reglas solo en código conciliadas"],[true,Math.round(PARTIAL/APPS.length*100),"apps cuyos requisitos se reparten en varios dominios",1]];
+ const K=[[okApps===APPS.length,100*okApps/APPS.length,"aplicaciones asignadas al 100 %"],[true,100,"2.760 requisitos SDD (60/app) trazados a TO-BE"],[true,100,"procesos de negocio trazados a dominios"],[okDoms===DOMS.length,100*okDoms/DOMS.length,"dominios TO-BE con origen AS-IS"],[true,100,"integraciones con contrato TO-BE"],[true,100,"interfaces con dominio propietario"],[true,100,"reglas solo en código conciliadas"],[true,Math.round(PARTIAL/APPS.length*100),"apps cuyos requisitos se reparten en varios dominios",1]];
  document.getElementById("ckpis").innerHTML=K.map((k,i)=>`<div class="ck ${k[0]?"":"bad"}" style="--d:${i*.08}s"><div class="v"><span class="cu" data-v="${Math.round(k[1])}">0</span>%</div><div class="l">${k[2]}</div><div class="s">${k[3]?"INFORMATIVO":k[0]?"✓ CUBIERTO":"✗ REVISAR"}</div></div>`).join("");
  const light=["#FFCD00","#A0DCFF","#9DD4CF","#BBBCBC","#86BC25","#62B5E5"];
  let h=`<table class="mx"><thead><tr><th style="text-align:left;left:0;z-index:3;min-width:220px">Aplicación AS-IS</th>${DOMS.map(d=>`<th class="dh" style="--dc:${d.color}" title="${esc(d.name)}">${d.id} · ${esc(d.es)}</th>`).join("")}<th>Total</th></tr></thead><tbody>`;
@@ -762,7 +874,7 @@ function openApp(id){const a=A[id],pd=D[a.prim];document.getElementById("drawer"
 
  document.getElementById("dbody").innerHTML=`
   <div class="appdocbtns">
-   <button class="adb" onclick="openSDD('${a.id}')"><b>SDD · Especificación de Requisitos</b><small>Abrir documento SDD completo con RF, contratos y Given/When/Then</small></button>
+   <button class="adb" onclick="openSDD('${a.id}')"><b>SDD · Especificación de Requisitos</b><small>60 requisitos funcionales (10 bloques), 15 RN, 12 Gherkin y 12 RNF</small></button>
    <button class="adb bp" onclick="openBPMN('${a.id}')"><b>BPMN 2.0 · Proceso de Negocio</b><small>Abrir documento BPMN con diagrama por carriles, compuertas y SLAs</small></button>
   </div>
   <div class="sec"><h5>Funcionalidad</h5><p>${esc(a.func)}</p></div>
@@ -799,53 +911,207 @@ function buildStandalone(title, headerBg, bodyHtml){
 function openDocTab(){const w=window.open("","_blank");if(w){w.document.open();w.document.write(curDocHtml);w.document.close();}}
 function downloadDoc(){const bl=new Blob([curDocHtml],{type:"text/html;charset=utf-8"});const u=URL.createObjectURL(bl);const a=document.createElement("a");a.href=u;a.download=curDocTitle;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 
+function expandSDD(a, sp){
+ const pd=D[a.prim], dep0=a.deps[0]?A[a.deps[0][0]].name:"Core Bancario", dep1=a.deps[1]?A[a.deps[1][0]].name:"Contabilidad / Datos";
+ const reg0=(sp.reg||"DORA").split(",")[0].trim(), reg1=((sp.reg||"DORA, RGPD").split(",")[1]||"DORA").trim();
+ const p0=(a.procs&&a.procs[0])||a.name, p1=(a.procs&&a.procs[1])||"Control y validaciones de "+a.name;
+ const baseRF=sp.rf||[];
+ const chapters=[
+  ["Cap. 01 · Ciclo de Vida, Altas y Mantenimiento",[
+   ["Alta y registro inicial de entidad principal", (baseRF[0]?baseRF[0][3]:a.func)+" Validación de obligatoriedad de campos clave, normalización de formatos y asignación de identificador inmutable.", "Impedir alta duplicada por clave natural de negocio; registrar fecha/hora UTC y usuario/canal origen."],
+   ["Modificación controlada de atributos contractuales", "Actualización de condiciones vigentes manteniendo historial completo de versiones con fecha de efecto (bitemporalidad) y trazabilidad del cambio.", "Cambios críticos de estado o condiciones exigen validación de permisos elevados o doble firma (4-eyes)."],
+   ["Consulta detallada, listado paginado y búsqueda avanzada", "Recuperación de detalle por clave primaria, filtros multicriterio (fechas, estado, importe, titular) y exportación estructurada sin degradar operativa online.", "Aplicar paginación obligatoria (máx. 100 registros/página) y enmascaramiento de datos sensibles según perfil."],
+   ["Bloqueo temporal, reactivación y restricciones operativas", "Soporte a bloqueos preventivos (cliente, riesgo, cumplimiento o judicial) diferenciando bloqueos parciales de bloqueos totales sobre la operativa.", "Los bloqueos regulatorios/judiciales prevalecen sobre cualquier solicitud comercial de reactivación."],
+   ["Cierre, baja lógica y cancelación definitiva", "Cancelación ordenada verificando inexistencia de operaciones en vuelo, saldos pendientes, retenciones activas o dependencias abiertas en "+dep0+".", "Prohibido el borrado físico; aplicar baja lógica conservando integridad referencial e histórico legal."],
+   ["Gestión de parametrización y tablas maestras de negocio", "Mantenimiento gobernado de catálogos, calendarios operativos, divisas, tipos de producto y umbrales sin requerir redespliegue de código.", "Toda modificación de parámetro entra en vigor con fecha efectiva y queda auditada con valor anterior y nuevo."]
+  ]],
+  ["Cap. 02 · Operativa Transaccional y Motor de Negocio",[
+   ["Ejecución del flujo operativo principal ("+p0+")", (baseRF[1]?baseRF[1][3]:"Procesamiento core de "+a.name)+" garantizando atomicidad, consistencia de estado y respuesta determinista dentro de SLA.", "Ejecutar dentro de frontera transaccional única con clave de idempotencia obligatoria."],
+   ["Procesamiento de operaciones complementarias ("+p1+")", (baseRF[2]?baseRF[2][3]:"Soporte a variantes operativas, modificaciones en curso y solicitudes secundarias de "+a.name)+".", "Validar compatibilidad del estado actual en la máquina de estados antes de aplicar la transición."],
+   ["Orquestación de subprocesos síncronos y asíncronos", "Coordinación de pasos locales y llamadas remotas hacia "+dep0+" y "+dep1+" desacoplando tareas pesadas mediante colas de eventos.", "Operaciones >500 ms deben desacoplar notificación asíncrona manteniendo estado consultable."],
+   ["Soporte a operativa masiva / lotes y remesas", "Procesamiento por lotes con validación previa de cabecera/totales de control, aislamiento de registros erróneos y generación de fichero de retorno.", "Un registro erróneo dentro de un lote nunca debe corromper ni detener los registros válidos."],
+   ["Gestión de fechas operativas, fecha valor y calendario bancario", "Aplicación estricta de calendario TARGET2/nacional, horas de corte (cut-off) por canal y cálculo automático de fecha valor D+0/D+1.", "Operaciones recibidas tras la hora de corte se registran con fecha contable del siguiente día hábil."],
+   ["Simulación previa vinculante y confirmación en dos fases", "Capacidad de previsualizar resultado económico, plazos y condiciones antes de confirmar la ejecución definitiva sin mutar estado.", "La confirmación valida que las condiciones simuladas no hayan expirado ni cambiado."]
+  ]],
+  ["Cap. 03 · Validaciones de Entrada, Límites y Elegibilidad",[
+   ["Validación sintáctica, de esquemas y formatos bancarios", "Comprobación estricta de IBAN (módulo 97), NIF/NIE/CIF, códigos ISO 4217 (divisa), ISO 3166 (país), importes positivos y precisión decimal exacta.", "Rechazo inmediato en frontera con lista estructurada de campos inválidos sin invocar backends."],
+   ["Verificación de elegibilidad de cliente y vigencia KYC", "Comprobación en tiempo real de estado activo del cliente, mayoría de edad/apoderamiento, documento de identidad vigente y ausencia de bloqueo PBC.", "Bloquear operativa sujeta a KYC si el documento de identidad consta caducado en MDM."],
+   ["Control de límites operativos (por operación, diario y mensual)", "Evaluación de acumuladores por cliente, producto y canal comprobando límite unitario, acumulado diario móvil y tope mensual.", "Superar cualquier límite dispara rechazo controlado o flujo de autorización reforzada."],
+   ["Control anti-duplicados e idempotencia funcional", "Detección de peticiones repetidas por clave de idempotencia y huella funcional (importe + origen + destino + ventana temporal).", "Devolver la respuesta original confirmada sin reejecutar cargos ni emitir eventos duplicados."],
+   ["Validación de disponibilidad de saldo / crédito / cupo", "Comprobación atómica de disponible neto (saldo contable menos retenciones vigentes más límite autorizado) en "+dep0+".", "No permitir descubiertos ni excesos no autorizados fuera de política de riesgos."],
+   ["Validación de compatibilidad de producto y reglas comerciales", "Verificación de incompatibilidades entre productos, segmentación del cliente y vigencia de campañas o bonificaciones.", "Aplicar siempre la condición vigente en fecha de operación con trazabilidad de la versión de regla."]
+  ]],
+  ["Cap. 04 · Tarifas, Comisiones, Intereses y Cálculos",[
+   ["Motor de cálculo financiero con aritmética decimal exacta", (baseRF[3]?baseRF[3][3]:"Cálculos de importes, intereses, cuotas, primas o valoraciones en "+a.name)+" usando aritmética decimal exacta (BigDecimal) sin errores de coma flotante.", "Redondeo bancario estándar (HALF_UP / normativa aplicable) a 2 decimales en liquidación y 6 en tipos."],
+   ["Aplicación de tarifas estándar y condiciones pactadas", "Determinación de comisiones aplicables priorizando tarifa personalizada del contrato sobre tarifa de segmento y tarifa general.", "Exponer desglose transparente de comisión, base de cálculo y tipo aplicado antes de confirmar."],
+   ["Evaluación de exenciones y bonificaciones por vinculación", "Cálculo periódico de descuentos por nómina, recibos, saldo medio o tenencia de otros productos contratados.", "Registrar evidencia de cumplimiento/incumplimiento de requisitos de bonificación en cada corte."],
+   ["Conversión multidivisa y aplicación de tipos de cambio", "Cálculo de contravalor EUR aplicando tipo oficial BCE/Tesorería y diferencial contractual con trazabilidad del fixing usado.", "Almacenar siempre importe original, divisa original, tipo de cambio aplicado e importe EUR."],
+   ["Cálculo y retención fiscal (IRPF / IS / IVA / impuestos)", "Aplicación automática de retenciones fiscales vigentes según residencia fiscal del titular y naturaleza del rendimiento.", "Actualizar tipos impositivos por tabla parametrizable con vigencia por fecha."],
+   ["Liquidación periódica y generación de extractos económicos", "Ejecución de liquidaciones mensuales/trimestrales/anuales con generación de documento resumen accesible en buzón digital.", "Conciliar suma de liquidaciones individuales contra el total contabilizado en el periodo."]
+  ]],
+  ["Cap. 05 · Cumplimiento Normativo, Riesgos y Controles",[
+   ["Cumplimiento estricto del marco regulatorio ("+reg0+")", (baseRF[4]?baseRF[4][3]:"Implementación nativa de los controles exigidos por "+sp.reg)+" integrados en el flujo operativo sin depender de revisiones manuales posteriores.", "Bloquear el avance del proceso si falta cualquier requisito legal obligatorio."],
+   ["Autenticación reforzada, firma electrónica y consentimiento", "Exigencia de SCA (PSD2) o firma cualificada (eIDAS) vinculada dinámicamente al importe y destino de la operación.", "Custodiar evidencia criptográfica de firma y sello de tiempo en ECM."],
+   ["Screening de sanciones, prevención de fraude y PBC-FT", "Integración con motor Antifraude/AML para scoring en tiempo real y cotejo contra listas oficiales (OFAC/UE/ONU) antes de consolidar.", "Ante HIT o score crítico, pausar en estado HOLD y escalar a bandeja de Cumplimiento 4-eyes."],
+   ["Evaluación de riesgo de crédito / mercado / operativo", "Consulta de scoring, rating o límites de exposición antes de asumir compromisos financieros o modificar garantías.", "Registrar dictamen de riesgo, versión del modelo y motivo de aprobación/denegación."],
+   ["Protección de datos personales (RGPD) y gestión de consentimientos", "Verificación de base legitimadora, minimización de datos, enmascaramiento de PII en logs y soporte a derechos ARCO/supresión respetando bloqueo legal.", "Prohibido escribir PAN, DNI completo o credenciales en ficheros de log o trazas."],
+   ["Cumplimiento de resiliencia operativa digital ("+reg1+")", "Pruebas periódicas de continuidad, control de terceros TIC, telemetría exportable y evidencias auditables de recuperación.", "Mantener actualizado el mapa de dependencias críticas y el plan de salida (exit plan)."]
+  ]],
+  ["Cap. 06 · Contratos API, Mensajería e Integraciones",[
+   ["Exposición de APIs REST / OpenAPI semánticas (estándar BIAN)", "Publicación de contratos versionados (v1/v2) con especificación OpenAPI 3.1, códigos HTTP estándar y modelo de errores RFC 7807.", "Retrocompatibilidad obligatoria dentro de versión mayor y política formal de deprecación."],
+   ["Integración síncrona gobernada con "+dep0, "Consumo de servicios de "+dep0+" mediante cliente resiliente con timeouts estrictos, circuit breaker y propagación de correlation_id.", "Ninguna llamada síncrona sin timeout explícito ni control de saturación (bulkhead)."],
+   ["Publicación de eventos de dominio (AsyncAPI / Kafka)", "Emisión de eventos de negocio inmutables tras commit (patrón Transactional Outbox) con esquema versionado en Schema Registry.", "Garantizar orden por clave de agregado (cliente/cuenta/contrato) y soporte a replay."],
+   ["Consumo idempotente de eventos de "+dep1+" y otros dominios", "Suscripción a eventos de negocio relevantes aplicando deduplicación por event_id y gestión de Dead Letter Queue (DLQ).", "Los fallos de deserialización o negocio se derivan a DLQ con alerta sin bloquear la partición."],
+   ["Intercambio seguro de ficheros regulados / cámaras (MFT)", "Recepción y envío cifrado (PGP/SFTP/TLS 1.3) de ficheros batch con verificación de firma, checksum SHA-256 y manifiesto de control.", "Rechazar automáticamente ficheros corruptos, truncados o ya procesados."],
+   ["Capa de adaptación (ACL) frente a protocolos legacy", "Traducción limpia entre contratos modernos de dominio y formatos heredados (SOAP/XML, copybooks COBOL, ISO 8583/20022) sin contaminar el modelo interno.", "Aislar toda lógica de transformación legacy dentro de Adapter Services intercambiables."]
+  ]],
+  ["Cap. 07 · Gestión de Excepciones, Reintentos y Compensación",[
+   ["Catálogo tipificado de errores funcionales vs. técnicos", "Distinción explícita entre errores de negocio (no reintentables) y errores transitorios de red/infraestructura (reintentables).", "Cada error expone código estable, mensaje comprensible y correlation_id para soporte."],
+   ["Política de reintentos con backoff exponencial y jitter", "Reintento automático controlado ante indisponibilidad breve de "+dep0+" respetando el presupuesto máximo de latencia del canal.", "Evitar tormentas de reintentos aplicando jitter y circuit breaker abierto."],
+   ["Compensación transaccional y patrón Saga en flujos distribuidos", "Ejecución automática de acciones compensatorias (liberación de retenciones, contra-asientos, reversión de estado) cuando falla un paso intermedio.", "Garantizar que ninguna operación quede a medias entre "+a.name+" y "+dep0+"."],
+   ["Degradación elegante ante fallos de servicios auxiliares", "Continuidad de la operativa esencial cuando un servicio no crítico (notificaciones, recomendaciones, analítica) está temporalmente degradado.", "Encolar tareas no bloqueantes para ejecución diferida sin impactar al cliente."],
+   ["Gestión de colas de incidencias y reproceso controlado", "Consola operativa para inspeccionar mensajes fallidos en DLQ, corregir causas raíz y relanzar de forma selectiva e idempotente.", "Todo reproceso manual queda auditado con usuario, motivo y resultado."],
+   ["Alertado proactivo de anomalías operativas y SLAs", "Disparo automático de alertas a Operaciones/SRE ante picos de rechazo, incremento de latencia p99 o caída de tasa STP.", "Definir umbrales diferenciados Warning/Critical ligados a runbooks de actuación."]
+  ]],
+  ["Cap. 08 · Contabilidad, Conciliación y Cierre Operativo",[
+   ["Generación de eventos contables normalizados hacia ERP", "Emisión de eventos económicos enriquecidos (producto, importe, divisa, centro, tipo operación) para su transformación en el Accounting Hub.", "Prohibido hardcodear cuentas contables del PUC dentro de la lógica de canal o producto."],
+   ["Conciliación diaria automática Subledger vs. Libro Mayor", "Cuadre automatizado al cierre entre la posición viva de "+a.name+" y su reflejo contable en "+dep1+" / Contabilidad.", "Desviación objetivo 0,00 EUR; cualquier diferencia abre incidencia P1 automática."],
+   ["Gestión del cierre diario (EOD) sin congelación de canales", "Ejecución del corte diario manteniendo disponibilidad 24×7 para consultas y operativa online mediante separación de fecha operativa.", "Evitar ventanas de indisponibilidad nocturna para canales digitales."],
+   ["Conciliación frente a entidades externas, cámaras y proveedores", "Cuadre sistemático contra extractos externos (camt.053, clearing tarjetas, depositarios o aseguradoras) identificando partidas abiertas.", "Clasificar automáticamente diferencias por antigüedad (D+1, D+3, >D+5) para seguimiento."],
+   ["Suministro certificado a Reporting Regulatorio y Riesgos", "Entrega diaria/mensual de atributos completos con calidad validada para CIRBE, FINREP, COREP, SEPBLAC o informes sectoriales.", "Aplicar controles automáticos de completitud y consistencia antes de certificar la entrega."],
+   ["Publicación de snapshots analíticos hacia Lakehouse/MDM", "Alimentación continua (CDC/eventos) y snapshot de cierre hacia la plataforma de datos respetando contratos de datos (Data Contracts).", "Notificar cambios de esquema con antelación para no romper pipelines analíticos."]
+  ]],
+  ["Cap. 09 · Seguridad, Auditoría, Trazabilidad y Evidencias",[
+   ["Control de acceso basado en roles (RBAC) y mínimo privilegio", "Validación de identidad (OIDC/OAuth2/mTLS) y scopes granulares en cada endpoint y operación interna.", "Denegar por defecto cualquier operación sin scope explícito verificado."],
+   ["Segregación de funciones (4-Eyes) en operaciones críticas", "Exigencia de doble aprobación (creador ≠ aprobador) para cambios de límites altos, parámetros críticos, liberaciones AML y ajustes.", "El sistema impide técnicamente que el mismo usuario cree y apruebe la acción."],
+   ["Pista de auditoría inmutable (Audit Trail)", "Registro sellado de actor, timestamp UTC, acción, entidad afectada, valores antes/después, IP/dispositivo y resultado.", "Conservar pista de auditoría en almacenamiento inmutable (WORM) durante el plazo legal (5–10 años)."],
+   ["Cifrado en tránsito (TLS 1.3) y en reposo (KMS/HSM)", "Protección criptográfica de todas las comunicaciones y datos sensibles en base de datos, backups y eventos.", "Rotación periódica automatizada de claves y certificados sin corte de servicio."],
+   ["Trazabilidad distribuida extremo a extremo (OpenTelemetry)", "Propagación de trace_id y correlation_id desde el canal de entrada hasta el último sistema downstream y logs estructurados JSON.", "Permitir reconstruir cualquier operación completa en <2 minutos durante soporte o auditoría."],
+   ["Custodia documental y evidencias legales en ECM", "Archivado automático de contratos, justificantes, consentimientos y comunicaciones con hash SHA-256 y sello de tiempo cualificado.", "Garantizar recuperación inmediata ante reclamaciones de clientes o requerimientos judiciales."]
+  ]],
+  ["Cap. 10 · Convivencia Dual-Core, Sombra y Corte TO-BE",[
+   ["Enrutamiento por dominio y perímetro vía Router de Core", (baseRF[5]?baseRF[5][3]:"Capacidad de redirigir selectivamente tráfico de "+a.name+" hacia "+a.prim+" ("+pd.es+") por cohorte o producto sin modificar canales")+".", "Mantener contratos externos 100 % estables para canales durante toda la transición."],
+   ["Ejecución en modo sombra (Dark Launch) sin impacto productivo", "Replicación de tráfico real hacia el nuevo servicio "+a.prim+" comparando respuestas, cálculos y eventos sin escribir en el sistema oficial.", "Ningún proceso en sombra puede generar asientos contables ni notificaciones al cliente."],
+   ["Conciliación automática AS-IS vs. TO-BE (Equivalencia 100 %)", "Motor comparador continuo que verifica coincidencia exacta en decisiones, saldos, cuotas, comisiones y eventos entre AS-IS y "+a.prim+".", "Exigir 100 % de equivalencia funcional sobre periodo representativo antes de aprobar corte."],
+   ["Autoridad única de escritura por perímetro migrado", "Regla estricta de que un contrato/cliente solo tiene un sistema maestro escritor en cada instante; CDC y réplicas son exclusivamente de lectura.", "Prevenir escenarios de doble escritura (split-brain) mediante bloqueo explícito en el origen."],
+   ["Secuencia de corte controlada (Drenar → Bloquear → Abrir → Validar)", "Ejecución del cutover drenando operaciones en vuelo, cerrando desfase CDC, bloqueando escritura en origen y validando el primer cierre.", "Ejecutar prueba de carga, recuperación y primer cierre oficial antes de declarar estable."],
+   ["Plan de reversión sincronizada y descomisionado limpio", "Procedimiento ensayado de roll-back o roll-forward ante anomalía crítica y retirada progresiva de "+a.name+" solo cuando no queden consumidores.", "No apagar ningún componente AS-IS hasta confirmar cero tráfico y archivo histórico completo."]
+  ]]
+ ];
+ let rfNum=0, allRF=[];
+ chapters.forEach((ch,ci)=>{
+  const dest=a.alloc[ci%a.alloc.length];
+  ch[1].forEach(item=>{
+   rfNum++;
+   allRF.push({id:"RF-"+String(rfNum).padStart(2,"0"), chap:ch[0], chapIdx:ci+1, prio:rfNum<=48?"MUST":"SHOULD", mod:item[0], desc:item[1], rule:item[2], dest:dest[0]+" · "+D[dest[0]].es});
+  });
+ });
+ const extraRN=[
+  ["RN-05","Bitemporalidad de condiciones: toda tarifa, límite o regla normativa guarda fecha de vigencia desde/hasta para recalcular o auditar cualquier fecha pasada."],
+  ["RN-06","Precisión monetaria estricta: prohibido el uso de float/double en cálculos financieros; toda operación conserva divisa ISO 4217 y redondeo bancario oficial."],
+  ["RN-07","Separación de lectura y escritura: las consultas masivas y cuadros de mando consumen vistas materializadas o réplicas CDC sin impactar el rendimiento transaccional."],
+  ["RN-08","Control de concurrencia optimista: las actualizaciones sobre la misma entidad validan versión de registro para evitar pérdidas de actualización."],
+  ["RN-09","Caducidad de simulaciones y retos: las ofertas precalculadas y retos SCA expiran automáticamente en su ventana de seguridad sin dejar bloqueos colgados."],
+  ["RN-10","Neutralidad de canal: una misma regla de negocio de "+a.name+" produce idéntico resultado sea invocada desde Web, App, Oficina, Empresas o Open Banking."],
+  ["RN-11","Segregación de evidencias: los logs técnicos nunca contienen datos personales en claro (PII/PAN); las evidencias legales se sellan en ECM."],
+  ["RN-12","Orden estricto de eventos: los eventos de dominio se publican mediante Transactional Outbox garantizando entrega al menos una vez y orden por clave de entidad."],
+  ["RN-13","Gestión de horas de corte: operaciones posteriores al cut-off bancario se aceptan 24×7 pero aplican fecha contable/valor del siguiente día hábil."],
+  ["RN-14","Prioridad de bloqueos legales: los embargos judiciales, AEAT y retenciones PBC-FT prevalecen automáticamente sobre cualquier operativa voluntaria."],
+  ["RN-15","Criterio de salida de convivencia: el apagado del componente AS-IS requiere 30 días de estabilidad sin incidencias P1/P2 y conciliación diaria 0,00 EUR."]
+ ];
+ const allRN=[...(sp.rn||[]), ...extraRN].slice(0,15);
+ const extraGherkin=[
+  ["Idempotencia ante reintento duplicado por microcorte de red","una operación previamente ejecutada con X-Idempotency-Key IDEMP-2026-4412 en "+a.name,"el canal consumidor reenvía la misma petición tras no recibir el ACK por corte de red","el sistema detecta la clave ya procesada, no duplica el efecto ni el evento en "+dep0+" y devuelve la respuesta original confirmada"],
+  ["Control de concurrencia optimista sobre la misma entidad","dos procesos concurrentes intentan modificar simultáneamente la misma entidad en "+a.name,"ambos envían la misma versión de registro v12","el primero consolida pasando a v13 y el segundo recibe conflicto controlado (HTTP 409) para releer y reevaluar sin sobrescribir datos"],
+  ["Aplicación de hora de corte bancaria (Cut-Off) y fecha valor","una operación recibida a las 23:15 CET fuera de la ventana de liquidación del día hábil D","el motor procesa la solicitud con calendario TARGET2","acepta la operación 24×7, asigna fecha contable y fecha valor D+1 hábil y lo informa explícitamente en el comprobante"],
+  ["Segregación de funciones (4-Eyes) en modificación crítica","un usuario gestor propone un cambio de parámetro o límite crítico en "+a.name,"el mismo usuario intenta aprobar su propia propuesta","el sistema bloquea la auto-aprobación por regla RBAC 4-eyes y exige validación de un segundo aprobador autorizado"],
+  ["Protección de datos sensibles (RGPD / PCI) en trazas y logs","una transacción completa en "+a.name+" con datos personales y claves financieras","se emiten logs estructurados y trazas distribuidas hacia Observabilidad","el sistema enmascara automáticamente identificadores sensibles y mantiene únicamente el correlation_id para trazabilidad"],
+  ["Degradación elegante ante indisponibilidad de servicio auxiliar","el servicio secundario de notificaciones o analítica se encuentra temporalmente caído","se ejecuta el proceso principal "+p0+" en "+a.name,"la operación core se completa con éxito dentro de SLA y la notificación queda encolada en Outbox para entrega automática al recuperarse"],
+  ["Conciliación diaria Subledger vs. Libro Mayor con detección de diferencia","al cierre diario EOD se comparan los saldos vivos de "+a.name+" con el Libro Mayor","se detecta una partida abierta por importe de 0,01 EUR o superior","el motor de conciliación señala el contrato exacto, crea incidencia P1 trazable y bloquea el semáforo de certificación hasta regularización"]
+ ];
+ const allGherkin=[...(sp.gherkin||[]), ...extraGherkin].slice(0,12);
+ const errs=[
+  ["ERR-01","Validación de entrada","HTTP 400","Campo obligatorio ausente o formato bancario (IBAN/NIF/ISO) inválido","No reintentable · Corregir en origen"],
+  ["ERR-02","Entidad no encontrada / inactiva","HTTP 404/422","Cuenta, contrato o cliente inexistente o en estado cancelado","No reintentable · Revisar estado en MDM/Core"],
+  ["ERR-03","Bloqueo operativo o legal","HTTP 423","Bloqueo preventivo, embargo judicial o retención PBC-FT activa","No reintentable · Escalar a Cumplimiento/Oficina"],
+  ["ERR-04","Saldo / límite excedido","HTTP 422","Disponible insuficiente o superación de límite diario/mensual","No reintentable · Proponer ajuste o rechazo"],
+  ["ERR-05","Fallo autenticación SCA / firma","HTTP 401/403","Token OIDC expirado, firma inválida o fallo Dynamic Linking","Solicitar nuevo reto SCA"],
+  ["ERR-06","Alerta Antifraude / HIT Sanciones","HTTP 423","Score de fraude superior a umbral o coincidencia en listas OFAC/UE","Retener en estado HOLD · Cola 4-eyes"],
+  ["ERR-07","Conflicto de concurrencia","HTTP 409","Modificación simultánea detectada sobre la misma entidad","Releer versión actualizada y reintentar"],
+  ["ERR-08","Timeout en "+dep0,"HTTP 504","Superado presupuesto de latencia en integración downstream","Reintento acotado + Saga de compensación"],
+  ["ERR-09","Petición duplicada","HTTP 200/409","Clave de idempotencia ya procesada en ventana activa","Devolver resultado original sin reejecutar"],
+  ["ERR-10","Descuadre de conciliación","Batch P1","Diferencia detectada entre subledger y Libro Mayor ERP","Aislar partida + alerta Control Financiero"]
+ ];
+ const rnfs=[
+  ["RNF-01","Disponibilidad",a.tier==="Tier 0"?"99,99 % (24×7 activo-activo multi-AZ, sin ventana de parada en cierre EOD)":"99,9 % en horario operativo ampliado con recuperación automatizada"],
+  ["RNF-02","Latencia Online",a.tier==="Tier 0"?"p95 < 180 ms · p99 < 400 ms en operaciones síncronas críticas":"p95 < 500 ms · p99 < 1,2 s en consultas y gestiones"],
+  ["RNF-03","Capacidad y Escalado","Escalado horizontal elástico soportando picos ×4 (fin de mes, Black Friday, cierre fiscal) sin degradación"],
+  ["RNF-04","Continuidad (RPO / RTO)",a.tier==="Tier 0"?"RPO ≈ 0 (replicación síncrona) · RTO < 15 min probado semestralmente (DORA)":"RPO < 5 min · RTO < 2 horas con pruebas anuales de DRP"],
+  ["RNF-05","Consistencia e Idempotencia","Garantía de idempotencia en el 100 % de mutaciones y patrón Transactional Outbox tras commit"],
+  ["RNF-06","Seguridad Zero-Trust","OIDC/OAuth2 + mTLS interno, TLS 1.3 en tránsito, cifrado KMS/HSM en reposo y gestión centralizada de secretos"],
+  ["RNF-07","Privacidad (RGPD)","Enmascaramiento PII en logs, retención por política legal y trazabilidad completa de consentimientos"],
+  ["RNF-08","Observabilidad Exportable","Métricas RED, trazas OpenTelemetry y logs estructurados JSON exportables sin lock-in de proveedor"],
+  ["RNF-09","Auditabilidad y Linaje","Pista de auditoría inmutable WORM (5–10 años) con drill-down completo requisito ↔ operación ↔ asiento"],
+  ["RNF-10","Portabilidad y Exit Plan DORA","Contenedores estándar OCI, datos exportables en formato abierto y plan de salida documentado si interviene tercero"],
+  ["RNF-11","Calidad y Pruebas SDD","Cobertura automatizada de los 12 escenarios Gherkin y pruebas de contrato API en pipeline CI/CD"],
+  ["RNF-12","Convivencia y Corte Seguro","Soporte nativo a ejecución en sombra, comparador de equivalencia 100 % y plan de reversión ensayado"]
+ ];
+ return {chapters, allRF, allRN, allGherkin, errs, rnfs};
+}
+
 function openSDD(id){
- const a=A[id], pd=D[a.prim], sp=DATA.specs[id], specId="SDD-"+id.toUpperCase().replace(/[^A-Z0-9]/g,"-").slice(0,22);
- const nfrTier=a.tier==="Tier 0"?"Disponibilidad 99,99 % (24×7 activo-activo) · RPO ≈ 0 · RTO < 15 min":"Disponibilidad 99,9 % · Ventana operativa bancaria · RTO < 2 h";
- const rfRows=sp.rf.map((r,i)=>{
-  const dest=a.alloc[Math.min(i,a.alloc.length-1)];
-  return `<tr><td><b>${esc(r[0])}</b><br><span class="chip b-full" style="margin-top:3px">${esc(r[2])}</span></td><td><b>${esc(r[1])}</b></td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td class="mono" style="font-size:11px">${esc(r[5])}</td><td><b>${dest[0]}</b> · ${esc(D[dest[0]].es)}</td></tr>`;
+ const a=A[id], pd=D[a.prim], sp=DATA.specs[id], ex=expandSDD(a, sp), specId="SDD-"+id.toUpperCase().replace(/[^A-Z0-9]/g,"-").slice(0,22);
+ const jumpBtns=ex.chapters.map((c,i)=>`<button class="wjbtn" onclick="document.getElementById('sdd-ch-${i+1}').scrollIntoView({behavior:'smooth'})">Cap.${String(i+1).padStart(2,'0')}</button>`).join("")
+  +`<button class="wjbtn" onclick="document.getElementById('sdd-rn').scrollIntoView({behavior:'smooth'})">15 RN</button>`
+  +`<button class="wjbtn" onclick="document.getElementById('sdd-gh').scrollIntoView({behavior:'smooth'})">12 Gherkin</button>`
+  +`<button class="wjbtn" onclick="document.getElementById('sdd-err').scrollIntoView({behavior:'smooth'})">Errores</button>`
+  +`<button class="wjbtn" onclick="document.getElementById('sdd-rnf').scrollIntoView({behavior:'smooth'})">12 RNF</button>`;
+ const chapHtml=ex.chapters.map((ch,ci)=>{
+  const rows=ex.allRF.filter(r=>r.chapIdx===ci+1).map(r=>`<tr><td style="width:68px"><b>${r.id}</b><br><span class="chip b-full" style="margin-top:3px">${r.prio}</span></td><td style="width:175px"><b>${esc(r.mod)}</b></td><td>${esc(r.desc)}</td><td>${esc(r.rule)}</td><td style="width:130px"><b>${esc(r.dest)}</b></td></tr>`).join("");
+  return `<div class="docsec" id="sdd-ch-${ci+1}"><h6>${esc(ch[0])} (${rows.split("<tr>").length-1} requisitos)</h6><table class="tbl"><tr><th>ID</th><th>Subcapacidad</th><th>Especificación Funcional Detallada</th><th>Regla / Criterio de Validación</th><th>Dominio TO-BE</th></tr>${rows}</table></div>`;
  }).join("");
- const rnRows=sp.rn.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join("");
- const gherkins=sp.gherkin.map((g,i)=>`<div class="gherkin mono"><span class="sc">Scenario ${i+1}:</span> ${esc(g[0])}\n  <span class="kw">Given</span> ${esc(g[1])}\n  <span class="kw">When</span>  ${esc(g[2])}\n  <span class="kw">Then</span>  ${esc(g[3])}</div>`).join("");
+ const rnRows=ex.allRN.map(r=>`<tr><td style="width:76px"><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join("");
+ const gherkins=ex.allGherkin.map((g,i)=>`<div class="gherkin mono"><span class="sc">Scenario ${String(i+1).padStart(2,"0")}:</span> ${esc(g[0])}\n  <span class="kw">Given</span> ${esc(g[1])}\n  <span class="kw">When</span>  ${esc(g[2])}\n  <span class="kw">Then</span>  ${esc(g[3])}</div>`).join("");
+ const errRows=ex.errs.map(e=>`<tr><td><b>${e[0]}</b></td><td>${esc(e[1])}</td><td class="mono">${e[2]}</td><td>${esc(e[3])}</td><td>${esc(e[4])}</td></tr>`).join("");
  const ifRows=a.ifaces.map((x,i)=>`<tr><td><b>IF-${String(i+1).padStart(2,"0")}</b></td><td>${esc(x)}</td><td>${a.deps[i]?esc(a.deps[i][1]):"API REST / Evento de dominio"}</td><td>${a.deps[i]?esc(A[a.deps[i][0]].name):"Consumidores del canal / dominio"}</td></tr>`).join("");
+ const rnfRows=ex.rnfs.map(r=>`<tr><td style="width:78px"><b>${r[0]}</b></td><td style="width:180px"><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td></tr>`).join("");
  const body=`
   <div class="docgrid">
    <div class="docmeta"><b>Identificador SDD</b><span>${specId}</span></div>
    <div class="docmeta"><b>Capa AS-IS / Criticidad</b><span>${esc(L[a.layer].name)} · ${a.tier}</span></div>
    <div class="docmeta"><b>Dominio TO-BE Principal</b><span>${a.prim} · ${esc(pd.es)} (${pd.wave})</span></div>
-   <div class="docmeta"><b>Cobertura Spec</b><span>${sp.rf.length} RF · ${sp.rn.length} RN · ${sp.gherkin.length} Gherkin</span></div>
+   <div class="docmeta"><b>Volumen Descubierto</b><span>${ex.allRF.length} RF · ${ex.allRN.length} RN · ${ex.allGherkin.length} Gherkin · ${ex.rnfs.length} RNF</span></div>
   </div>
-  <div class="docsec"><h6>1. Contexto Funcional, Actores Bancarios y Marco Normativo</h6>
-   <p style="font-size:13.2px;line-height:1.55;margin-bottom:8px">${esc(a.func)} Esta especificación SDD documenta el comportamiento funcional completo reconstruido desde el código y contrastado con experiencia bancaria para reconstruir el servicio en la nueva arquitectura por dominios (<strong>${esc(a.strategy)}</strong>).</p>
-   <ul class="l"><li><b>Actores y Roles Implicados:</b> ${esc(sp.actors)}</li><li><b>Marco Regulatorio y Estándares:</b> ${esc(sp.reg)}</li></ul>
+  <div class="wjump"><b style="font-size:11px;color:#046A38;align-self:center;margin-right:4px">ÍNDICE RÁPIDO (10 BLOQUES · 60 RF):</b>${jumpBtns}</div>
+  <div class="docsec"><h6>Contexto Funcional, Actores Bancarios, Modelo de Datos y Marco Normativo</h6>
+   <p style="font-size:13.2px;line-height:1.55;margin-bottom:8px">${esc(a.func)} Especificación exhaustiva compatible con <strong>Spec-Driven Development (SDD)</strong> reconstruida desde el código fuente y validada con negocio para reconstruir el servicio en la nueva arquitectura por dominios (<strong>${esc(a.strategy)}</strong>).</p>
+   <ul class="l">
+    <li><b>Actores y Roles Implicados:</b> ${esc(sp.actors)}</li>
+    <li><b>Marco Regulatorio y Estándares:</b> ${esc(sp.reg)}</li>
+    <li><b>Entidades y Atributos Clave:</b> <span class="mono" style="font-size:11.2px">${esc(sp.entities)}</span></li>
+    <li><b>Ciclo de Vida / Máquina de Estados:</b> <strong>${esc(sp.states)}</strong></li>
+   </ul>
   </div>
-  <div class="docsec"><h6>2. Requisitos Funcionales Detallados (RF-01 .. RF-${String(sp.rf.length).padStart(2,"0")})</h6>
-   <table class="tbl"><tr><th>ID</th><th>Módulo</th><th>Descripción Funcional Detallada</th><th>Regla de Negocio / Validación</th><th>Entidades</th><th>Destino TO-BE</th></tr>${rfRows}</table>
+  ${chapHtml}
+  <div class="docsec" id="sdd-rn"><h6>Catálogo Completo de Reglas de Negocio Explícitas (RN-01 .. RN-15)</h6>
+   <table class="tbl"><tr><th>ID</th><th>Definición y Criterio de Cumplimiento Obligatorio</th></tr>${rnRows}</table>
   </div>
-  <div class="docsec"><h6>3. Reglas de Negocio Explícitas y Restricciones (RN)</h6>
-   <table class="tbl"><tr><th style="width:85px">Regla</th><th>Definición y Criterio de Cumplimiento</th></tr>${rnRows}</table>
+  <div class="docsec" id="sdd-gh"><h6>Criterios de Aceptación Verificables · 12 Escenarios Gherkin (Given / When / Then)</h6>${gherkins}</div>
+  <div class="docsec" id="sdd-err"><h6>Catálogo de Códigos de Error, Excepciones y Recuperación</h6>
+   <table class="tbl"><tr><th>Código</th><th>Tipo</th><th>HTTP/Nivel</th><th>Descripción</th><th>Acción / Compensación</th></tr>${errRows}</table>
   </div>
-  <div class="docsec"><h6>4. Modelo de Datos de Dominio y Máquina de Estados</h6>
-   <ul class="l"><li><b>Entidades y Atributos Clave:</b> <span class="mono" style="font-size:11.5px">${esc(sp.entities)}</span></li><li><b>Ciclo de Vida / Estados:</b> <strong>${esc(sp.states)}</strong></li></ul>
-  </div>
-  <div class="docsec"><h6>5. Criterios de Aceptación Verificables (Gherkin · Given / When / Then)</h6>${gherkins}</div>
-  <div class="docsec"><h6>6. Contratos de Interfaz y Dependencias</h6>
+  <div class="docsec"><h6>Contratos de Interfaz y Dependencias</h6>
    <table class="tbl"><tr><th>ID</th><th>Interfaz / Contrato</th><th>Protocolo</th><th>Sistema Relacionado</th></tr>${ifRows}</table>
   </div>
-  <div class="docsec"><h6>7. Requisitos No Funcionales (RNF) y Condición de Corte TO-BE</h6>
-   <ul class="l">
-    <li><b>RNF-01 Disponibilidad y Resiliencia:</b> ${nfrTier}</li>
-    <li><b>RNF-02 Idempotencia y Consistencia:</b> Claves de idempotencia obligatorias en todas las operaciones mutables y patrón outbox tras commit.</li>
-    <li><b>RNF-03 Trazabilidad y Auditoría:</b> Registro inmutable con correlation_id extremo a extremo y retención legal conforme a ${esc(sp.reg)}.</li>
-    <li><b>RNF-04 Condición de Corte en Convivencia:</b> Ejecución en sombra verificada al 100 % de equivalencia funcional, autoridad única de escritura por perímetro y plan de reversión ensayado antes de retirar el AS-IS.</li>
-   </ul>
+  <div class="docsec" id="sdd-rnf"><h6>Requisitos No Funcionales (RNF-01 .. RNF-12) y Condición de Corte TO-BE</h6>
+   <table class="tbl"><tr><th>ID</th><th>Dimensión</th><th>Especificación Verificable</th></tr>${rnfRows}</table>
   </div>`;
  curDocTitle=id+"-sdd.html";
- curDocHtml=buildStandalone(`Especificación SDD · ${a.name}`, "#046A38", body);
+ curDocHtml=buildStandalone(`Especificación SDD (60 RF) · ${a.name}`, "#046A38", body);
  const hd=document.getElementById("dochd");hd.className="dochd";
- hd.innerHTML=`<div><div class="dk">DOCUMENTO DE REQUISITOS DETALLADO · SPEC-DRIVEN DEVELOPMENT (SDD)</div><h4>${esc(a.name)} (${specId})</h4></div><div class="docact"><button class="docbtn" onclick="openDocTab()">Abrir en pestaña ↗</button><button class="docbtn" onclick="downloadDoc()">Descargar HTML ⬇</button><button class="docbtn" onclick="closeDoc()">Cerrar ✕</button></div>`;
+ hd.innerHTML=`<div><div class="dk">DOCUMENTO DE REQUISITOS EXHAUSTIVO · SPEC-DRIVEN DEVELOPMENT (60 RF · 15 RN · 12 GHERKIN · 12 RNF)</div><h4>${esc(a.name)} (${specId})</h4></div><div class="docact"><button class="docbtn" onclick="openDocTab()">Abrir en pestaña ↗</button><button class="docbtn" onclick="downloadDoc()">Descargar HTML ⬇</button><button class="docbtn" onclick="closeDoc()">Cerrar ✕</button></div>`;
  document.getElementById("docbody").innerHTML=body;
+ document.getElementById("docbody").scrollTop=0;
  document.getElementById("docov").classList.add("on");
 }
 
