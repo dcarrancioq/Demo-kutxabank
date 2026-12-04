@@ -235,6 +235,36 @@ h2{font-size:30px;font-weight:800;letter-spacing:-.4px;margin-top:6px;line-heigh
 .cstep b{display:block;font-size:10.5px;color:var(--gd);margin-bottom:2px}
 .carr{text-align:center;color:var(--g2);font-weight:800;font-size:14px}
 .cutrule{font-size:11px;font-weight:700;color:#005A82;background:#EEF6FA;border-left:4px solid #0076A8;padding:5px 10px;border-radius:3px}
+/* PAGE 5 WAVES */
+.crits{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.crit{background:var(--gx);border-top:4px solid var(--g);padding:9px 12px;border-radius:3px}
+.crit b{display:block;font-size:11.5px;color:var(--gd);margin-bottom:2px}
+.crit span{font-size:11.5px;color:var(--gr);line-height:1.35}
+.wtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.wtab{background:#fff;border:1.5px solid var(--line);border-top:5px solid #cbd5e1;border-radius:5px;padding:10px 14px;text-align:left;transition:.2s}
+.wtab:hover{border-color:var(--g)}
+.wtab.on{background:var(--gx);border-color:var(--g);border-top-color:var(--g);box-shadow:0 4px 14px rgba(134,188,37,.18)}
+.wtab .wn{font-size:11px;font-weight:800;color:var(--g2);text-transform:uppercase;letter-spacing:.8px;display:flex;justify-content:space-between}
+.wtab .wt{font-size:15px;font-weight:800;color:var(--ink);margin-top:2px}
+.wtab .ws{font-size:11.5px;color:var(--gr);margin-top:2px}
+.wbody{flex:1;display:grid;grid-template-columns:1.1fr 1.05fr;gap:20px;min-height:0;padding-bottom:26px}
+.wleft{display:flex;flex-direction:column;gap:10px;overflow:auto}
+.wcard{background:#fff;border:1px solid var(--line);border-left:5px solid var(--g);border-radius:4px;padding:10px 14px}
+.wcard.risk{border-left-color:var(--red);background:#FFF9F8}
+.wcard.focus{border-left-color:#0076A8;background:#EEF6FA}
+.wcard.val{border-left-color:var(--gd);background:var(--gx)}
+.wcard h5{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--gd);margin-bottom:5px}
+.wcard.risk h5{color:var(--red)}
+.wcard.focus h5{color:#005A82}
+.wcard p,.wcard li{font-size:12.5px;line-height:1.42;color:#222}
+.wcard ul{padding-left:16px;display:flex;flex-direction:column;gap:3px}
+.wdoms{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.wdom{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:12px;color:#fff;cursor:pointer;border:0}
+.wdom:hover{opacity:.88}
+.wright{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.warch-h{display:flex;justify-content:space-between;align-items:center}
+.warch-h b{font-size:12px;text-transform:uppercase;letter-spacing:.9px;color:var(--gd)}
+.warch-h span{font-size:11.5px;font-weight:700;background:#fff;border:1px solid #d4e8be;padding:3px 10px;border-radius:12px;color:var(--gd)}
 /* PAGE 5 */
 .ckpis{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-bottom:14px}
 .ck{background:var(--gx);border-top:5px solid var(--g);padding:12px 14px;opacity:0;transform:translateY(10px)}
@@ -370,6 +400,18 @@ ul.l li .loc{display:block;font-size:11px;color:var(--gm)}
   </section>
 
   <section class="page" id="p5">
+    <div class="phead"><div><div class="eyebrow">Hoja de ruta ejecutiva · Secuenciación de la transición</div><h2>Plan por oleadas: criterios, alcance, riesgos y evolución arquitectónica</h2><p class="lead">Cómo se transforma el landscape del AS-IS al TO-BE en 4 oleadas progresivas (24 meses), manteniendo convivencia con el core actual sin congelación de código.</p></div><div class="hint">Pulsa → o una oleada para ver su evolución</div></div>
+    <div class="crits">
+      <div class="crit"><b>1 · Gravedad de datos y tráfico</b><span>Descargar primero lecturas y tráfico de alto volumen para frenar sobrecostes de replicación mainframe-cloud.</span></div>
+      <div class="crit"><b>2 · Riesgo, seguridad y DORA</b><span>Cerrar brechas críticas (SEC), fortalecer IAM/HSM y fijar controles de terceros antes de abrir nuevos dominios.</span></div>
+      <div class="crit"><b>3 · Primer dominio separable</b><span>Activar el backbone permanente (Gateway, Router, Event Mesh) y validar E2E antes de abordar el Core transaccional.</span></div>
+      <div class="crit"><b>4 · Valor de negocio (P&amp;L / TCO)</b><span>Entregar mejoras visibles desde los primeros meses para sostener el patrocinio ejecutivo en programas multianuales.</span></div>
+    </div>
+    <div class="wtabs" id="wtabs"></div>
+    <div class="wbody" id="wbody"></div>
+  </section>
+
+  <section class="page" id="p6">
     <div class="phead"><div><div class="eyebrow">Paso 8 · Informe de cobertura AS-IS → TO-BE</div><h2>Todo el AS-IS queda trasladado al TO-BE</h2><p class="lead">Cobertura del inventario simulado y del reparto propuesto, no certificación de una arquitectura real. Si una aplicación no suma el 100% o un dominio queda sin origen, aparece en rojo.</p></div></div>
     <div class="ckpis" id="ckpis"></div>
     <div class="cgrid">
@@ -418,18 +460,19 @@ const contract=pr=>{const p=pr.toLowerCase();
  return"API BIAN OpenAPI vía API Gateway";};
 
 // ---------- navigation & builds ----------
-const PAGES=[["01","Metodología"],["02","Pasos"],["03","AS-IS reconstruido"],["04","TO-BE por dominios"],["05","Cobertura"]];
-const MAXB=[1,8,0,0,0];let cur=0;const bstate=[1,1,0,0,0];
+const PAGES=[["01","Metodología"],["02","Pasos"],["03","AS-IS reconstruido"],["04","TO-BE por dominios"],["05","Oleadas"],["06","Cobertura"]];
+const MAXB=[1,8,0,0,4,0];let cur=0;const bstate=[1,1,0,0,1,0];
 document.getElementById("tabs").innerHTML=PAGES.map((p,i)=>`<button class="tab" onclick="go(${i},'full')"><b>${p[0]}</b>${p[1]}</button>`).join("");
 function applyBuild(){const b=bstate[cur];
  if(cur===0)document.querySelectorAll("#p1 .bld").forEach(el=>el.classList.add("in"));
  if(cur===1)showStep(b);
+ if(cur===4)showWave(b);
  const mx=MAXB[cur],hb=document.getElementById("hintbar");
  if(!mx){hb.style.display="none";return;} hb.style.display="flex";
  document.getElementById("dots").innerHTML=Array.from({length:mx},(_,i)=>`<i class="${i<b?"on":""}"></i>`).join("");
  document.getElementById("hinttx").textContent=b<mx?"Pulsa → para avanzar":"Pulsa → para la siguiente página";}
-function go(i,mode){if(i<0||i>4)return;cur=i;document.querySelectorAll(".page").forEach((p,k)=>p.classList.toggle("on",k===i));document.querySelectorAll(".tab").forEach((t,k)=>t.classList.toggle("on",k===i));document.getElementById("pgc").textContent=(i+1)+" / 5";closeD();
- if(MAXB[i])bstate[i]=i===1?1:mode==="full"?MAXB[i]:1; applyBuild(); if(i===4)countUp();}
+function go(i,mode){if(i<0||i>5)return;cur=i;document.querySelectorAll(".page").forEach((p,k)=>p.classList.toggle("on",k===i));document.querySelectorAll(".tab").forEach((t,k)=>t.classList.toggle("on",k===i));document.getElementById("pgc").textContent=(i+1)+" / 6";closeD();
+ if(MAXB[i])bstate[i]=(i===1||i===4)?1:(mode==="full"?MAXB[i]:1); applyBuild(); if(i===5)countUp();}
 function next(){if(document.getElementById("drawer").classList.contains("on"))return;if(MAXB[cur]&&bstate[cur]<MAXB[cur]){bstate[cur]++;applyBuild();}else go(cur+1,"start");}
 function prev(){if(document.getElementById("drawer").classList.contains("on"))return;if(MAXB[cur]&&bstate[cur]>1){bstate[cur]--;applyBuild();}else go(cur-1,"full");}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeD();else if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault();next();}else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();prev();}});
@@ -465,7 +508,7 @@ const STEPS=[
  {t:"Consolidar",s:"AS-IS reconstruido",what:"Publicamos el landscape por capas. Cada aplicación tiene su ficha: tecnología, funcionalidad, interfaces, dependencias de entrada y salida, hallazgos y la información para el TO-BE.",tags:["Vista por capas","Fichas navegables","Hallazgos localizados"],metric:"+$180M",mlab:"Business Case · 9 países",exp:"Base usada para construir un Business Case de +$180M en eficiencia (Wealth Management) y definir estrategias globales de salida de mainframe en 9 países.",lesson:"Sin un Business Case financiero ligado al P&L y patrocinado por dirección, los programas multianuales pierden tracción tras el primer año; el inventario AS-IS debe traducirse a impacto económico.",human:"El inventario sirve de base para construir el Business Case financiero (P&L y TCO) y lograr el Executive Buy-In corporativo, clave en programas multianuales.",res:"Landscape AS-IS navegable, base única para el diseño TO-BE y el Business Case",ill:"i5",go:2},
  {t:"Descomponer",s:"Porciones funcionales",what:"Identificamos qué módulo de cada aplicación pertenece a qué capacidad de negocio. Los monolitos se reparten en porciones con porcentaje; las aplicaciones cohesionadas migran completas.",tags:["Módulos y programas","Capacidades BIAN","Porcentaje por dominio"],metric:"150",mlab:"Capacidades · Bounded Contexts",exp:"150 capacidades de negocio descompuestas en Wealth Management y arquitectura de Bounded Contexts autosuficientes desplegada en banca e inversión global.",lesson:"Intentar reescribir todo desde cero suele fracasar por complejidad y plazo; combinar Reescritura Nativa, Migración de Lenguaje automatizada y Leave Behind multiplica la probabilidad de éxito.",human:"Donde la IA no decide: elegir por cada capacidad entre Reescritura Nativa, Migración de Lenguaje automatizada o Leave Behind, definiendo Bounded Contexts con soberanía real del dato.",res:"Cada aplicación queda repartida al 100% entre sus dominios destino con estrategia clara",ill:"i6",go:3},
  {t:"Interconectar",s:"Contratos entre dominios",what:"Las dependencias del AS-IS que cruzan dominios se convierten en contratos: API BIAN, evento AsyncAPI, mensajería ISO 20022/8583 o MFT endurecido. Las que quedan dentro de un dominio pasan a ser internas.",tags:["API BIAN","Evento AsyncAPI","ISO 20022 / 8583","MFT"],metric:">80%",mlab:"Tráfico descargado a Cloud",exp:"Descarga de >80 % del tráfico mainframe (~100M llamadas/sem) a APIs cloud y migración de 6M LoC Natural/ADABAS a Java/Oracle sin congelación de código.",lesson:"La congelación de código en un banco bloquea el negocio: el aprovisionamiento simultáneo COBOL/Cloud y la descarga progresiva vía APIs permiten evolucionar sin detener la operativa.",human:"Garantizar la convivencia simultánea COBOL/Cloud sin congelación de código ni interrupción del negocio exige ingeniería de transición, optimización de BD y ajuste fino humano.",res:`Un ${interPct}% de las dependencias pasa a ser un contrato entre dominios`,ill:"i7",go:3},
- {t:"Verificar",s:"Informe de cobertura",what:"Comprobamos que cada aplicación suma el 100%, que todos los dominios tienen origen, que cada dependencia tiene contrato y que cada hallazgo tiene un dominio responsable.",tags:["Asignación al 100%","Dominios con origen","Contratos","Hallazgos con responsable"],metric:"100%",mlab:"Tasa de éxito · Equivalencia",exp:"100 % de tasa de éxito en modernización, desmantelamiento completo de mainframe en 2 años con 100 % de equivalencia funcional y Oficinas de Transformación en banca.",lesson:"Ejecutar una PoC acotada antes del despliegue masivo valida viabilidad técnica, modelo operativo y tiempos reales, evitando desviaciones de presupuesto y garantizando adopción de usuarios.",human:"La cobertura automática se valida en PoCs técnicas/económicas (P&L) y pruebas de equivalencia funcional al 100 % en producción, gobernadas por la Oficina de Transformación.",res:"Garantía de que no se pierde nada del AS-IS en el TO-BE",ill:"i8",go:4}];
+ {t:"Verificar",s:"Informe de cobertura",what:"Comprobamos que cada aplicación suma el 100%, que todos los dominios tienen origen, que cada dependencia tiene contrato y que cada hallazgo tiene un dominio responsable.",tags:["Asignación al 100%","Dominios con origen","Contratos","Hallazgos con responsable"],metric:"100%",mlab:"Tasa de éxito · Equivalencia",exp:"100 % de tasa de éxito en modernización, desmantelamiento completo de mainframe en 2 años con 100 % de equivalencia funcional y Oficinas de Transformación en banca.",lesson:"Ejecutar una PoC acotada antes del despliegue masivo valida viabilidad técnica, modelo operativo y tiempos reales, evitando desviaciones de presupuesto y garantizando adopción de usuarios.",human:"La cobertura automática se valida en PoCs técnicas/económicas (P&L) y pruebas de equivalencia funcional al 100 % en producción, gobernadas por la Oficina de Transformación.",res:"Garantía de que no se pierde nada del AS-IS en el TO-BE",ill:"i8",go:5}];
 document.getElementById("stepper").innerHTML=`<div class="track"><i id="trk"></i></div><div class="loopback"><span>↻ se repite hasta convergencia</span></div>`+STEPS.map((s,i)=>`<div class="snode" id="sn${i}" onclick="bstate[1]=${i+1};applyBuild()"><div class="c">${i+1}</div><div class="t">${s.t}</div><div class="s">${s.s}</div></div>`).join("");
 function showStep(n){const s=STEPS[n-1];
  STEPS.forEach((_,i)=>{const el=document.getElementById("sn"+i);el.classList.toggle("on",i===n-1);el.classList.toggle("done",i<n-1);});
@@ -553,7 +596,98 @@ function filt4(k,btn){document.querySelectorAll("#filters4 .fbtn").forEach(b=>b.
  document.querySelectorAll("#tobe .dom").forEach(el=>{const d=D[el.dataset.id];let ok=true;if(k==="funcional"||k==="transversal")ok=d.kind===k;else if(k==="par")ok=el.dataset.par==="1";else if(k[0]==="O")ok=waveHas(d.wave,+k[1]);el.classList.toggle("hidden",!ok);});
  document.querySelectorAll("#tobe .band").forEach(b=>b.classList.toggle("hidden",!b.querySelector(".dom:not(.hidden)")));}
 
-// ---------- PAGE 5 ----------
+// ---------- PAGE 5: WAVES ----------
+const WAVES=[
+ {id:"O1",h:"Meses 0–6",name:"Cimientos, Seguridad y Backbone",sub:"API Gateway, Event Mesh, Zero-Trust y Antifraude",
+  doms:["T1","T3","T4","D09"],
+  scope:"Activar el backbone permanente (API Gateway con contratos BIAN, Router de Core, Event Mesh con CDC y MFT endurecido), remediar las brechas críticas de seguridad (IAM, HSM, bucket landing, SAST bloqueante, eval() en antifraude) y conciliar los desfases entre documentación y código.",
+  value:["100 % de vulnerabilidades críticas (P0/P1) cerradas antes de escalar el programa.","Backbone reutilizable listo: sobrevive intacto al retirar el core actual.","Visibilidad real de eventos en tiempo real (antifraude <100 ms) y CMDB sincronizada."],
+  risks:["Resistencia a activar puertas SAST bloqueantes en CI/CD → Mitigación: despliegue por fases empezando por hallazgos críticos.","Retrasos en homologación de plataforma cloud/observabilidad → Mitigación: reutilizar plataforma aprobada del banco."],
+  focus:"No migrar ningún producto sin tener primero el Router de Core, la observabilidad exportable y el control DORA de terceros en marcha. Definir en paralelo la PoC del primer dominio separable y el Business Case P&L.",
+  auth:"Autoridad de escritura: 100 % en Core actual · Nuevos eventos CDC solo lectura",
+  migPct:"Backbone activo · 0 % escritura migrada",
+  active:["T1","T3","T4","D09"],done:[]},
+ {id:"O2",h:"Meses 4–12",name:"Canales, Cliente y Contratación",sub:"Experiencia omnicanal, CRM 360°, eKYC, Originación y ECM",
+  doms:["D01","D02","D03","T2"],
+  scope:"Desacoplar los canales digitales, oficinas, contact center y Open Banking tras contratos BIAN estables; unificar el ciclo de vida del cliente (CRM, Onboarding eKYC y Golden Record operativo) y consolidar la fábrica de contratación (Originación, reglas DMN y custodia documental ECM).",
+  value:["Reducción drástica del tiempo de alta digital y contratación omnicanal.","Los canales quedan aislados del core: los cortes posteriores no rompen la experiencia cliente.","Eliminación de lógica de negocio incrustada en BFF y terminal de oficinas."],
+  risks:["Pérdida de conocimiento tácito en reglas de admisión y operativa de oficina → Mitigación: talleres negocio-TI antes de congelar contratos.","Desalineación entre Golden Record operativo y maestro de personas en Host → Mitigación: conciliación diaria y sincronización controlada."],
+  focus:"Validar la convivencia con el primer dominio separable end-to-end (integración real, conciliación y recuperación). Garantizar que el contrato de canales no cambia cuando más adelante cambie la autoridad del core.",
+  auth:"Autoridad de escritura: Cliente/Originación/ECM en nuevo stack · Productos en Core actual",
+  migPct:"Canales y Cliente desacoplados · ~35 % tráfico API",
+  active:["D01","D02","D03","T2"],done:["T1","T3","T4","D09"]},
+ {id:"O3",h:"Meses 9–18",name:"Productos, Pagos y Mercados",sub:"Lending, Tarjetas, Patrimonio/Seguros, Pagos ISO 20022 y Mercados",
+  doms:["D05","D06","D07","D08"],
+  scope:"Aplicar Strangler Fig sobre los motores especializados de negocio: Financiación (hipotecas, consumo POS, empresas), Tarjetas (switch ISO 8583 endurecido en zona PCI + Wallet), Patrimonio/Pensiones/Bancaseguros y Pagos ISO 20022 / Tesorería / Custodia / Trade Finance.",
+  value:["Descarga de >80 % del tráfico del mainframe hacia APIs cloud escalables.","Reducción de >70 % del acoplamiento punto a punto en el ESB corporativo.","Habilitación de nuevos productos y alianzas de terceros plug-and-play vía adaptadores."],
+  risks:["Incremento de costes por gravedad de datos mainframe-cloud (+25–45 %) si se replican tablas sin orden → Mitigación: secuenciar cortes por afinidad de datos.","Paradas de negocio por congelación de código → Mitigación: aprovisionamiento simultáneo, ejecución en sombra y corte por perímetro."],
+  focus:"Elegir por cada capacidad entre Reescritura Nativa, Migración de Lenguaje automatizada o Leave Behind. Aplicar estrictamente la condición de corte (saldos conciliados, carga probada y plan de reversión ensayado).",
+  auth:"Autoridad de escritura: Productos y Pagos activados por perímetro · Cuentas aún en Core actual",
+  migPct:">80 % tráfico descargado a Cloud · Strangler Fig",
+  active:["D05","D06","D07","D08"],done:["T1","T3","T4","D09","D01","D02","D03","T2"]},
+ {id:"O4",h:"Meses 14–24",name:"Core Transaccional, Finanzas y Retirada",sub:"Current Account CQRS/Core, Contabilidad Event-Driven, Data Mesh y Cierre",
+  doms:["D04","D10","T2","T5"],
+  scope:"Desacoplar y modernizar el Core transaccional acotado (cuentas, saldos, asientos e intereses/comisiones) descargando lecturas vía CQRS/CDC, evolucionar Contabilidad/Reporting a un modelo event-driven con linaje BCBS 239, consolidar el Data Mesh/IA y retirar el código muerto y el ESB heredado.",
+  value:["Reducción sostenible del TCO (-20 % en referencias comparables) y descarga masiva de MIPS.","100 % de equivalencia funcional certificada en producción y 0 código muerto.","Plataforma cloud-native lista para acelerar innovación en datos y GenAI."],
+  risks:["Descuadres en el primer cierre contable tras cambiar autoridad de cuentas → Mitigación: doble cierre en sombra y validación conjunta con Intervención/Finanzas.","Retirada prematura de flujos batch con consumidores ocultos → Mitigación: retirar únicamente flujos verificados sin dependencias."],
+  focus:"Gobierno estricto desde la Oficina de Transformación: validar el primer cierre oficial, asegurar el plan de roll-forward/reversión y certificar el 100 % de cobertura antes de descomisionar el legado.",
+  auth:"Autoridad de escritura: 100 % en Nuevo Core acotado y Dominios · Core legacy retirado",
+  migPct:"100 % dominios operativos · Legado descomisionado",
+  active:["D04","D10","T5"],done:["T1","T3","T4","D09","D01","D02","D03","T2","D05","D06","D07","D08"]}
+];
+document.getElementById("wtabs").innerHTML=WAVES.map((w,i)=>`<button class="wtab" id="wt${i}" onclick="bstate[4]=${i+1};applyBuild()"><div class="wn"><span>${w.id}</span><span>${w.h}</span></div><div class="wt">${w.name}</div><div class="ws">${w.sub}</div></button>`).join("");
+function waveSvg(w){
+ const st=id=>w.active.includes(id)?"act":w.done.includes(id)?"done":"pend";
+ const col=id=>{const s=st(id);return s==="act"?"#86BC25":s==="done"?"#046A38":"#E5E7EB";};
+ const txt=id=>st(id)==="pend"?"#53565A":"#fff";
+ const coreCol=w.id==="O4"?"#E5E7EB":"#FFF0D9", coreStroke=w.id==="O4"?"#9CA3AF":"#ED8B00", coreTxt=w.id==="O4"?"#6B7280":"#8A4F00";
+ const box=(x,y,wd,ht,id,lbl)=>`<g onclick="openDom('${id}')" style="cursor:pointer"><rect x="${x}" y="${y}" width="${wd}" height="${ht}" rx="5" fill="${col(id)}" stroke="${st(id)==='act'?'#046A38':'#cbd5e1'}" stroke-width="${st(id)==='act'?2.2:1}"/><text x="${x+wd/2}" y="${y+ht/2-3}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${txt(id)}">${id}</text><text x="${x+wd/2}" y="${y+ht/2+11}" text-anchor="middle" font-size="9.5" font-weight="600" fill="${txt(id)}">${lbl}</text></g>`;
+ return `<svg width="100%" viewBox="0 0 640 330" style="max-height:330px">
+  <!-- Canales & Cliente -->
+  ${box(14,12,190,46,"D01","Canales y Acceso")}
+  ${box(214,12,195,46,"D02","Cliente / eKYC")}
+  ${box(419,12,206,46,"D03","Contratación / ECM")}
+  <!-- Backbone permanente -->
+  <g onclick="openDom('T1')" style="cursor:pointer"><rect x="14" y="74" width="611" height="44" rx="6" fill="${col('T1')}" stroke="#046A38" stroke-width="2"/><text x="320" y="93" text-anchor="middle" font-size="11.5" font-weight="800" fill="${txt('T1')}">T1 · BACKBONE PERMANENTE: API Gateway · Router de Core (dominio + perímetro) · Event Mesh / CDC</text><text x="320" y="108" text-anchor="middle" font-size="9.8" fill="${txt('T1')}">${w.auth}</text></g>
+  <!-- Productos y Core -->
+  ${box(14,136,115,52,"D04","Core Acotado")}
+  ${box(137,136,115,52,"D05","Lending")}
+  ${box(260,136,115,52,"D06","Tarjetas")}
+  ${box(383,136,115,52,"D07","Patrimonio")}
+  ${box(506,136,119,52,"D08","Pagos/Mercados")}
+  <!-- Control y Finanzas -->
+  ${box(14,200,298,42,"D09","Riesgos, Antifraude / AML y Recobros")}
+  ${box(324,200,301,42,"D10","Finanzas, Contabilidad y Reporting")}
+  <!-- Core Legacy convivencia -->
+  <rect x="14" y="254" width="298" height="36" rx="5" fill="${coreCol}" stroke="${coreStroke}" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="163" y="276" text-anchor="middle" font-size="9.5" font-weight="800" fill="${coreTxt}">${w.id==="O4"?"Core Legacy (Host / ESB) · Retirado":"Core Legacy (Host / ESB) · Perímetros no migrados"}</text>
+  <!-- Transversales -->
+  ${box(324,254,96,36,"T2","Datos / IA")}
+  ${box(426,254,96,36,"T3","Sec / DORA")}
+  ${box(528,254,97,36,"T4","Cloud / Ops")}
+  <!-- Legend -->
+  <rect x="14" y="304" width="12" height="12" rx="2" fill="#86BC25"/><text x="32" y="314" font-size="10" font-weight="700" fill="#1A1A1A">Activado en ${w.id}</text>
+  <rect x="135" y="304" width="12" height="12" rx="2" fill="#046A38"/><text x="153" y="314" font-size="10" font-weight="700" fill="#1A1A1A">Migrado en oleada previa</text>
+  <rect x="315" y="304" width="12" height="12" rx="2" fill="#E5E7EB" stroke="#cbd5e1"/><text x="333" y="314" font-size="10" font-weight="700" fill="#53565A">Pendiente (opera en Core actual)</text>
+ </svg>`;}
+function showWave(n){const w=WAVES[n-1];
+ WAVES.forEach((_,i)=>document.getElementById("wt"+i).classList.toggle("on",i===n-1));
+ const light=["#FFCD00","#A0DCFF","#9DD4CF","#BBBCBC","#86BC25","#62B5E5"];
+ const domBtns=w.doms.map(id=>`<button class="wdom" style="background:${D[id].color};color:${light.includes(D[id].color)?'#000':'#fff'}" onclick="openDom('${id}')">${id} · ${esc(D[id].es)}</button>`).join("");
+ document.getElementById("wbody").innerHTML=`
+  <div class="wleft">
+    <div class="wcard"><h5>Qué consiste y qué se incluye (${w.id} · ${w.h})</h5><p>${w.scope}</p><div class="wdoms">${domBtns}</div></div>
+    <div class="wcard val"><h5>Valor que aporta</h5><ul>${w.value.map(v=>`<li>${v}</li>`).join("")}</ul></div>
+    <div class="wcard risk"><h5>Riesgos identificados y mitigación</h5><ul>${w.risks.map(r=>`<li>${r}</li>`).join("")}</ul></div>
+    <div class="wcard focus"><h5>Dónde poner el foco (experiencia y criterio humano)</h5><p>${w.focus}</p></div>
+  </div>
+  <div class="wright">
+    <div class="warch-h"><b>Transformación de la arquitectura en ${w.id}</b><span>${w.migPct}</span></div>
+    ${waveSvg(w)}
+    <div class="cutrule">Pulsa cualquier dominio del diagrama o de la izquierda para abrir su ficha detallada (origen AS-IS, contratos y saneamiento).</div>
+  </div>`;}
+
+// ---------- PAGE 6: COVERAGE ----------
 (function(){const okApps=APPS.filter(a=>a.sum===100).length,okDoms=DOMS.filter(d=>d.src.length).length;
  const K=[[okApps===APPS.length,100*okApps/APPS.length,"aplicaciones asignadas al 100%"],[okDoms===DOMS.length,100*okDoms/DOMS.length,"dominios con origen AS-IS"],[true,100,"dependencias con contrato TO-BE"],[true,100,"interfaces con dominio propietario"],[true,100,"defectos SEC con dominio responsable"],[true,100,"código muerto con plan de retirada"],[true,100,"desfases documentales resueltos"],[true,Math.round(PARTIAL/APPS.length*100),"aplicaciones que se reparten en varios dominios",1]];
  document.getElementById("ckpis").innerHTML=K.map((k,i)=>`<div class="ck ${k[0]?"":"bad"}" style="--d:${i*.08}s"><div class="v"><span class="cu" data-v="${Math.round(k[1])}">0</span>%</div><div class="l">${k[2]}</div><div class="s">${k[3]?"INFORMATIVO":k[0]?"✓ CUBIERTO":"✗ REVISAR"}</div></div>`).join("");
@@ -617,7 +751,7 @@ function openDom(id){const d=D[id];document.getElementById("drawer").style.setPr
   <div class="sec"><h5>Saneamiento heredado</h5>${fnd.length?`<ul class="l">${fnd.map(f=>`<li class="${f[0]}"><span class="b ${f[0]==="s"?"b-sec":"b-dead"}">${f[0]==="s"?"SEC":"DEAD"}</span> ${esc(f[2])} <span class="loc mono">${esc(f[1].id)}/${esc(f[3])}</span></li>`).join("")}</ul>`:`<div class="hint">Sin hallazgos heredados de aplicaciones cuyo dominio principal sea este.</div>`}</div>
   <div class="human"><b>Validación y gobierno humano del dominio</b><p>La IA propone el reparto desde el código; los equipos expertos confirman la soberanía del dato del <em>Bounded Context</em>, aprueban el corte por oleadas sin congelación de código y certifican el 100% de equivalencia funcional en producción.</p></div>`;
  openD();}
-(function(){const h=new URLSearchParams(location.hash.slice(1));const p=Math.max(0,Math.min(4,(+h.get("p")||1)-1));go(p,h.get("b")?"start":(p?"full":"start"));if(h.get("b")){bstate[p]=+h.get("b");applyBuild();}if(h.get("app")&&A[h.get("app")])openApp(h.get("app"));if(h.get("dom")&&D[h.get("dom")])openDom(h.get("dom"));if(h.get("f3")){const bt=[...document.querySelectorAll("#filters3 .fbtn")].find(b=>b.getAttribute("onclick").includes("'"+h.get("f3")+"'"));if(bt)filt3(h.get("f3"),bt);}if(h.get("hl"))hlApp(h.get("hl"));if(h.get("hd"))hlDom(h.get("hd"));})();
+(function(){const h=new URLSearchParams(location.hash.slice(1));const p=Math.max(0,Math.min(5,(+h.get("p")||1)-1));go(p,h.get("b")?"start":(p?"full":"start"));if(h.get("b")){bstate[p]=+h.get("b");applyBuild();}if(h.get("app")&&A[h.get("app")])openApp(h.get("app"));if(h.get("dom")&&D[h.get("dom")])openDom(h.get("dom"));if(h.get("f3")){const bt=[...document.querySelectorAll("#filters3 .fbtn")].find(b=>b.getAttribute("onclick").includes("'"+h.get("f3")+"'"));if(bt)filt3(h.get("f3"),bt);}if(h.get("hl"))hlApp(h.get("hl"));if(h.get("hd"))hlDom(h.get("hd"));})();
 </script>
 </body>
 </html>
