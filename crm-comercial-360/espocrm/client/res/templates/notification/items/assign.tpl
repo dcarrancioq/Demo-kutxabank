@@ -1,0 +1,11 @@
+<div class="stream-head-container">
+    <div class="avatar-container">
+        {{{avatar}}}
+    </div>
+	<div class="stream-head-text-container message">
+		{{{message}}}
+	</div>
+</div>
+<div class="stream-date-container">
+    <span class="small">{{{createdAt}}}</span>
+</div>

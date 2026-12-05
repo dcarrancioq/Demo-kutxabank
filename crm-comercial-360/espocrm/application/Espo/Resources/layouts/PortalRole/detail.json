@@ -1,0 +1,21 @@
+[
+    {
+        "rows": [
+            [
+                {"name": "name"},
+                false,
+                false
+            ]
+        ]
+    },
+    {
+        "name": "permissions",
+        "rows": [
+            [
+                {"name": "exportPermission"},
+                {"name": "massUpdatePermission"},
+                false
+            ]
+        ]
+    }
+]

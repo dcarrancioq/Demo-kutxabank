@@ -1,0 +1,24 @@
+{
+    "massActions": {
+        "delete": {
+            "allowed": true
+        }
+    },
+    "forceSelectAllAttributes": true,
+    "duplicateWhereBuilderClassName": "Espo\\Classes\\DuplicateWhereBuilders\\General",
+    "beforeCreateHookClassNameList": [
+        "Espo\\Classes\\RecordHooks\\Role\\BeforeSaveValidate"
+    ],
+    "beforeUpdateHookClassNameList": [
+        "Espo\\Classes\\RecordHooks\\Role\\BeforeSaveValidate"
+    ],
+    "afterCreateHookClassNameList": [
+        "Espo\\Classes\\RecordHooks\\PortalRole\\AfterSave"
+    ],
+    "afterUpdateHookClassNameList": [
+        "Espo\\Classes\\RecordHooks\\PortalRole\\AfterSave"
+    ],
+    "beforeDeleteHookClassNameList": [
+        "Espo\\Classes\\RecordHooks\\PortalRole\\BeforeDelete"
+    ]
+}
