@@ -1,0 +1,335 @@
+plugins {
+   id "org.gradlex.extra-java-module-info" version "1.14.2"
+   id "org.owasp.dependencycheck" version "12.2.2"
+   id 'org.cyclonedx.bom' version '3.3.0'
+   // id 'checkstyle'
+}
+
+extraJavaModuleInfo {
+    failOnMissingModuleInfo.set(false)
+    automaticModule ('org.javatuples:javatuples', 'org.javatuples')
+    automaticModule ('org.hdrhistogram:HdrHistogram', 'org.hdrhistogram.HdrHistogram')
+    automaticModule ('org.apache-extras.beanshell:bsh', 'bsh')
+    automaticModule ('com.sleepycat:je', 'com.sleepycat.je')
+    automaticModule ('jdbm:jdbm', 'org.jdbm')
+}
+
+dependencies { 
+    api libs.jdom
+    api libs.javatuples
+    api libs.jline
+    api libs.jna
+    api libs.jansi
+    api libs.beanshell
+    api libs.bcpg
+    api libs.bcprov
+    api libs.commonscli
+    api libs.micrometercore
+    api libs.micrometerprometheus
+    api libs.jacksonCore
+    api libs.jacksonDataBind
+    api libs.jacksonDataTypeJSR310
+    api libs.jacksonDataFormatXML
+    
+    implementation libs.yaml;
+    implementation libs.jdbm
+    implementation libs.sleepycatje
+    implementation libs.hdrhistogram
+
+    testImplementation libs.commonslang3
+    testImplementation libs.hamcrest
+    testImplementation libs.xmlunit
+    testImplementation libs.junit
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    testImplementation (libs.mockito) {
+        exclude(module: 'hamcrest-core')
+    }
+    testImplementation libs.mockitojupiter
+
+    //  JSONPackager on hold
+    //    compile (libraries.jsonsimple) {
+    //        exclude(module: 'junit')
+    //        exclude(module: 'hamcrest-core')
+    //    }
+    // Integrated OSGI framework
+    // compile 'org.apache.felix:org.apache.felix.framework:5.0.0'
+}
+
+def q2ArchiveJarName="${project.name}-${project.version}-q2.jar"
+def jposCopySpec = copySpec {
+    def cfg = new Properties()
+    def target = project.hasProperty('target') ? target : 'devel'
+    cfg.put('jarname', q2ArchiveJarName.toString())
+    cfg.put('target', target.toString())
+    File cfgFile = file("${target}.properties")
+    if (cfgFile.exists()) {
+        cfgFile.withInputStream{
+            cfg.load(it);   
+        }
+    }
+    from(file("src/dist")) {
+        exclude 'cfg/*.lmk'
+        exclude 'cfg/*.jks'
+        exclude 'cfg/*.ks'
+        exclude 'cfg/*.ser'
+        exclude 'cfg/authorized_keys'
+        filter(
+            org.apache.tools.ant.filters.ReplaceTokens, 
+            tokens: cfg
+        )
+    }
+    from(file("src/dist")) {
+        include 'cfg/*.lmk'
+        include 'cfg/*.ks'
+        include 'cfg/*.jks'
+        include 'cfg/*.ser'
+        include 'cfg/authorized_keys'
+    }
+    from(file("${project.buildDir}/libs/${q2ArchiveJarName}"))
+    into("lib") {
+        from(configurations.runtimeClasspath)
+    }
+    /*
+    filePermissions {
+       user {
+         read = true
+         write = false
+         execute = false
+       }
+       group {
+         read = false
+         write = false
+         execute = false
+       }
+       other {
+         read = false
+         write = false
+         execute = false
+       }
+    }
+    */
+}
+
+task listJars {
+    doLast {
+        configurations.testRuntimeClasspath.each { File file -> println file.name }
+        println "    libsDir: ${base.libsDirectory.get().asFile}"
+        println "libsDirName: ${base.libsDirectory.get().asFile.name}"
+        println "libsDirName: ${base.libsDirectory.get().asFile.name}"
+        println "    project: ${project.buildDir}"
+    }
+}
+
+jar {
+    manifest {
+        attributes 'Implementation-Title': 'jPOS', 
+                   'Implementation-Version': project.version
+    }
+}
+
+java {
+   withSourcesJar()
+   withJavadocJar()
+}
+
+task q2jar (type: Jar) {
+    dependsOn jar
+    archiveClassifier.set('q2')
+    from sourceSets.main.output.classesDirs, sourceSets.main.output.resourcesDir
+    manifest {
+        def manifestClasspath = configurations.runtimeClasspath.collect { "lib/" + it.getName() }.join(' ') 
+        attributes 'Implementation-Title': 'jPOS', 
+                   'Implementation-Version': project.version,
+                   'Main-Class': 'org.jpos.q2.Q2',
+                   'Class-Path': manifestClasspath
+    }
+}
+
+//checkstyle {
+//    ignoreFailures = true
+//    configFile file("${rootProject.projectDir}/.github/linters/sun_checks.xml")
+//}
+
+task sourceJar( type: Jar ) {
+    archiveClassifier.set("sources")
+    from sourceSets.main.allSource
+}
+
+tasks.named("assemble") {
+    dependsOn(tasks.named("sourcesJar"), tasks.named("javadocJar"))
+}
+
+task dist (type: Tar) { 
+    dependsOn 'jar', 'assemble', 'sourceJar'
+    compression = Compression.GZIP
+    includeEmptyDirs=true
+    with jposCopySpec
+    into "jpos-$project.version"
+    archiveExtension="tar.gz"
+}
+
+task zip (type: Zip) { 
+    dependsOn 'q2jar', 'assemble', 'sourceJar'
+    includeEmptyDirs=true
+    includeEmptyDirs=true
+    with jposCopySpec
+    into "jpos-$project.version"
+}
+
+task version (type: JavaExec, dependsOn: classes) {
+    description = "Display jPOS Version"
+    mainClass = 'org.jpos.q2.Q2'
+    args = "--version".split().toList()
+    classpath sourceSets.main.runtimeClasspath
+}
+
+// just an alias to keep the old install task name
+task install(dependsOn: publishToMavenLocal) {}
+
+
+class GitRevisionTask extends DefaultTask
+{
+    @InputFile @Optional
+    File gitHead
+
+    @Input 
+    boolean gotHead
+
+    @InputFile @Optional
+    File commonDirFile
+
+    @InputFile @Optional
+    File getRefFile() {
+        if (gitHead == null)
+            return null
+
+        String head = gitHead.getText('UTF-8').trim()
+        if (!head.startsWith('ref: '))
+            return null
+
+        File gitDir = gitHead.parentFile
+        File commonDir = gitDir
+        if (commonDirFile != null) {
+            File pointedCommonDir = new File(commonDirFile.getText('UTF-8').trim())
+            commonDir = (pointedCommonDir.isAbsolute() ? pointedCommonDir :
+              new File(gitDir, pointedCommonDir.path)).canonicalFile
+        }
+        File rf = new File(commonDir, head.substring('ref: '.length()).trim())
+        return rf.isFile() ? rf : null
+    }
+
+    @OutputFile
+    File outputFile
+
+    @TaskAction
+    public void writeFile()
+    {
+        Properties props=new Properties()
+        if (gotHead) {
+            File ref=getRefFile()
+            if (ref != null) {
+                props.put("branch",ref.getName())
+                props.put("revision",ref.text.substring(0,7))
+            } else {
+                props.put("branch", "detached");
+                props.put("revision", gitHead.text.substring(0,7))
+            }
+        } else {
+            props.put("branch", "unknown");
+            props.put("revision", "unknown");
+        }
+        props.store(new FileOutputStream(outputFile),"Revision Properties")
+    }
+}
+
+class BuildTimestampTask extends DefaultTask {
+    @OutputFile
+    File outputFile
+
+    @Input
+    String version
+
+    @TaskAction
+    public void writeFile() {
+        new File(outputFile.parent).mkdirs()
+        Properties props=new Properties()
+        props.put("version", version);
+        props.put("buildTimestamp", new Date().format("yyyy-MM-dd HH:mm:ss z"));
+        props.store(new FileOutputStream(outputFile),"Revision Properties")
+    }
+}
+
+task createRevisionPropertyFile(type: GitRevisionTask) {
+    File dotGit = "$rootDir/.git" as File
+    File gitDir = dotGit.isDirectory() ? dotGit : null
+    if (gitDir == null && dotGit.isFile()) {
+        String pointer = dotGit.getText('UTF-8').trim()
+        if (pointer.startsWith('gitdir:')) {
+            File pointedGitDir = new File(pointer.substring('gitdir:'.length()).trim())
+            gitDir = (pointedGitDir.isAbsolute() ? pointedGitDir :
+              new File(dotGit.parentFile, pointedGitDir.path)).canonicalFile
+        }
+    }
+
+    File head = gitDir != null ? new File(gitDir, 'HEAD') : null
+    gitHead = head != null && head.isFile() ? head : null
+    gotHead = gitHead != null
+
+    File commonDir = gitDir != null ? new File(gitDir, 'commondir') : null
+    commonDirFile = commonDir != null && commonDir.isFile() ? commonDir : null
+    outputFile = "$sourceSets.main.output.resourcesDir/org/jpos/q2/revision.properties" as File
+}
+
+task createBuildTimestampPropertyFile(type: BuildTimestampTask) {
+    outputFile = "$sourceSets.main.output.resourcesDir/org/jpos/q2/buildinfo.properties" as File
+    version = project.version
+}
+
+processResources.dependsOn createBuildTimestampPropertyFile, createRevisionPropertyFile
+processResources.outputs.upToDateWhen{ false } // issue with Gradle 2.4 confused about UP-TO-DATE (works OK with 2.3)
+
+task installApp(type: Sync) {
+    dependsOn q2jar
+    def buildDir = project.buildDir
+    def projectName = project.name
+
+    delete "${buildDir}/install/${projectName}/cfg"
+    description = 'Installs jPOS based application'
+    into { file("${buildDir}/install/${projectName}") }
+    with jposCopySpec
+}
+
+
+abstract class OpenBrowserTask extends DefaultTask {
+    @InputFile
+    abstract RegularFileProperty getFile()
+
+    @TaskAction
+    void open() {
+        def f = file.get().asFile
+        if (!f.exists()) {
+            throw new GradleException("Target file not found: ${f}")
+        }
+        java.awt.Desktop.desktop.browse(f.toURI())
+    }
+}
+
+tasks.register('viewTests', OpenBrowserTask) {
+    description = 'Open Test Reports'
+    file.set(layout.buildDirectory.file('reports/tests/test/index.html'))
+}
+
+test {
+  minHeapSize = "512M"
+  maxHeapSize = "2G"
+  maxParallelForks = 4 // easy with the parallel execution as some time sensitive tests may fail on small hardware
+}
+
+tasks.withType(JavaCompile) {
+    options.deprecation = false
+}
+
+tasks.withType(Test) {
+  jvmArgs("-XX:+EnableDynamicAgentLoading")
+}

@@ -1,0 +1,196 @@
+plugins {
+  id "io.github.gradle-nexus.publish-plugin" version "2.0.0"
+}
+
+import org.gradle.internal.os.OperatingSystem
+
+evaluate(new File("${project.projectDir}/VERSION"))
+group = 'org.jpos'
+version = binding.variables.get("PROJECT_VERSION") ?: "0.0.1"
+
+def hasSonatypeCreds = project.hasProperty("sonatypeUsername") && project.hasProperty("sonatypePassword")
+
+nexusPublishing {
+  repositories {
+    if (hasSonatypeCreds) {
+      sonatype {
+        // Central Portal OSSRH Staging API compatibility service
+        nexusUrl.set(uri("https://ossrh-staging-api.central.sonatype.com/service/local/"))
+        snapshotRepositoryUrl.set(uri("https://central.sonatype.com/repository/maven-snapshots/"))
+        username.set(findProperty("sonatypeUsername") as String)
+        password.set(findProperty("sonatypePassword") as String)
+      }
+    }
+  }
+}
+
+allprojects {
+    apply plugin: 'idea'
+    apply plugin: 'eclipse'
+}
+
+subprojects {
+    apply plugin: 'java-library'
+    apply plugin: 'maven-publish'
+    apply plugin: 'signing'
+    apply plugin: 'project-report'
+
+    group = 'org.jpos'
+    version = binding.variables.get("PROJECT_VERSION") ?: "0.0.1"
+    [ compileJava, compileTestJava, javadoc ]*.options*.encoding = 'UTF-8'
+    def isSnapshot = version.contains("SNAPSHOT")
+    def mavenCentralRepo = isSnapshot ?
+        'https://oss.sonatype.org/content/repositories/snapshots/' :
+        'https://ossrh-staging-api.central.sonatype.com/service/local/staging/deploy/maven2/'
+    configurations.implementation.transitive = true
+    javadoc.failOnError = true
+
+    java {
+       sourceCompatibility = JavaVersion.VERSION_25
+       targetCompatibility = JavaVersion.VERSION_25
+    }
+
+    tasks.withType(JavaCompile) {
+        // options.compilerArgs += '--enable-preview'
+        options.release = JavaVersion.VERSION_25.ordinal()
+    }
+    //tasks.withType(Test) {
+    //    jvmArgs += '--enable-preview'
+    //}
+
+    repositories {
+        mavenCentral()
+        mavenLocal()
+    }
+    if (project.hasProperty("lint")) {
+      // gradle -Plint ...
+      tasks.withType(JavaCompile) {
+        options.compilerArgs << "-Xlint:preview" << "-Xlint:unchecked" << "-Xlint:deprecation"
+      } 
+    }
+    java {
+        withJavadocJar()
+        withSourcesJar()
+    }
+
+    publishing {
+        publications {
+            mavenJava(MavenPublication) {
+                pom {
+                    name = 'jPOS Project'
+                    description = """
+    jPOS is an ISO-8583 based financial transaction 
+    library/framework that can be customized and 
+    extended in order to implement financial interchanges.
+  """
+                    url = "http://jpos.org"
+                    organization {
+                        name = 'jPOS.org'
+                        url = 'http://jpos.org'
+                    }
+                    issueManagement {
+                        system = 'Github Issues'
+                        url = 'https://github.com/jpos/jPOS/issues'
+                    }
+                    scm {
+                        url = "http://github.com/jpos/jPOS"
+                        connection = "scm:git:https://github.com/jpos/jPOS.git"
+                        developerConnection = "scm:git:git@github.com:jpos/jPOS.git"
+                    }
+                    licenses {
+                        license {
+                            name = 'GNU AFFERO GENERAL PUBLIC LICENSE'
+                            url = 'http://www.gnu.org/licenses/agpl-v3.html'
+                            comments = 'See http://jpos.org/license for more details.'
+                            distribution = 'repo'
+                        }
+                    }
+                    developers {
+                        developer {
+                            id = 'jpos-team'
+                            name = 'jPOS Development Team'
+                            email = 'info@jpos.org'
+                        }
+                    }
+                }
+                groupId = 'org.jpos'
+                artifactId = 'jpos'
+                from components.java
+            }
+        }
+        repositories {
+	    // Local snapshots (keep your current behavior)
+	    maven {
+		name = "localSnapshots"
+		url = uri("file:///opt/local/maven")
+	    }
+        }
+    }
+
+    signing {
+        required = { !isSnapshot }
+        sign publishing.publications.mavenJava
+    }
+
+    javadoc {
+        configure(options) {
+            windowTitle = "jPOS ${project.version}"
+            header = "<b>jPOS ${project.version}</b>"
+            linkSource = true
+            addStringOption('Xmaxwarns', '10000')
+            links(
+                'https://docs.oracle.com/en/java/javase/17/docs/api'
+            )
+            tags(
+                'apiNote:a:API Note:',
+                'implSpec:a:Implementation Requirements:',
+                'implNote:a:Implementation Note:'
+            )
+        }
+    }
+
+    test {
+        useJUnitPlatform()
+        testLogging {
+            events "passed", "skipped", "failed"
+        }
+        systemProperty 'user.language', 'en'
+        if (!(System.getenv("GITHUB_ACTIONS") != null && System.getenv("GITHUB_ACTIONS") == "true" &&
+                (OperatingSystem.current().isMacOsX() || OperatingSystem.current().isWindows()))) {
+            maxParallelForks = Runtime.runtime.availableProcessors()
+        }
+    }
+}
+
+task aggregatedJavadoc (type: Javadoc, description: "Aggregated Javadocs") {
+    source subprojects.collect {project ->
+        project.sourceSets.main.allJava
+    }
+    destinationDir = new File(buildDir, 'docs/javadoc')
+    classpath = files(subprojects.collect {project ->
+        project.sourceSets.main.compileClasspath})
+    failOnError = true
+    configure(options) {
+        tags(
+            'apiNote:a:API Note:',
+            'implSpec:a:Implementation Requirements:',
+            'implNote:a:Implementation Note:'
+        )
+    }
+}
+
+
+tasks.matching { it.name == "initializeSonatypeStagingRepository" }.configureEach {
+  dependsOn ":jpos:check"
+}
+
+tasks.register("releaseJpos") {
+  group = "release"
+  description = "Check :jpos, initialize Sonatype staging, publish, then close+release."
+  dependsOn(
+    ":jpos:check",
+    "initializeSonatypeStagingRepository",
+    ":jpos:publishAllPublicationsToSonatypeRepository",
+    "closeAndReleaseSonatypeStagingRepository"
+  )
+}

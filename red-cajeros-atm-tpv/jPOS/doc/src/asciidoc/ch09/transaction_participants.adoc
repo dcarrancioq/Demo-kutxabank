@@ -1,0 +1,34 @@
+== Transaction Participants
+
+jPOS comes with some general purpose transaction participant implementations that
+can be used as-is or used as a reference to write your own.
+
+[TIP]
+=====
+The `<participant ...>` element supports an optional `enabled` attribute
+that can be used disable participants at runtime. The `enabled` value can
+either be 'yes/no/true/false` or a list of environment names (i.e.: `prod, staging`).
+
+In addition as of jPOS 3.0.0, it supports the `timeout` and `max-time` attributes and
+global 'max-time' property.
+
+Participants can also declare Context contracts with `requires`, `optional`,
+and `provides` child elements. Bare entries are treated as String keys. Enum
+keys can be declared explicitly with `enum:` followed by the fully qualified
+enum constant, for example:
+
+[source,xml]
+----
+<requires>enum:org.example.ContextKeys.REQUEST,TRACE_ID</requires>
+<optional>enum:org.example.ContextKeys.SESSION</optional>
+<provides>enum:org.example.ContextKeys.RESPONSE</provides>
+----
+=====
+
+include::participants/switch.adoc[]
+include::participants/check_fields.adoc[]
+include::participants/select_destination.adoc[]
+include::participants/query_host.adoc[]
+include::participants/send_response.adoc[]
+include::participants/jsparticipant.adoc[]
+include::participants/pause.adoc[]
