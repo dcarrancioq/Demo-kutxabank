@@ -1,0 +1,55 @@
+activemq-data/
+.idea/
+*.iml
+*.ipr
+*.iws
+.metadata/
+.recommenders/
+.classpath
+.factorypath
+.project
+.cache
+.settings/
+.checkstyle
+.gradle/
+.vscode/
+bin/
+build/
+deploy/
+target/
+mods/
+*.swp
+epom
+log
+npm-debug.log
+.DS_Store
+phantomjsdriver.log
+
+generated-sources/
+
+/state/
+
+oracle_instantclient/
+db2data/
+# Python virtual environment
+.venv/
+venv/
+env/
+# Python cache
+__pycache__/
+# Debezium offset files
+*.dat
+# Windows alternate data streams
+*.Zone.Identifier
+
+# Python example - Debezium JAR dependencies (downloaded via setup_jars.py)
+debezium-python/debezium/
+debezium-python/temp_libs/
+debezium-python/logs/
+debezium-python/*.log
+
+# Milvus example - connector plugin unpacked by the test
+milvus-to-pgvector/plugins/
+
+# Graph-RAG example - Ollama runtime data (models, cache, SSH keys)
+ollama/

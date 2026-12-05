@@ -1,0 +1,21 @@
+@import '@/style/_common';
+
+.dashboard__insider--accounts-chart {
+  min-height: 0;
+
+  .dashboard__page-content,
+  .dashboard__datatable {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  // Leave room for the empty-state message that follows the table.
+  .dashboard__datatable > .#{$ns}-table-container:not(:last-child) {
+    height: auto;
+  }
+
+  // Blueprint header labels ignore pointer events. The disclosure is interactive.
+  .accounts-expand-all {
+    pointer-events: auto;
+  }
+}

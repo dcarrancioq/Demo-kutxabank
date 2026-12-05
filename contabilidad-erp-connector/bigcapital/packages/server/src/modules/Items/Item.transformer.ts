@@ -1,0 +1,66 @@
+import { Transformer } from '../Transformer/Transformer';
+import { Item } from './models/Item';
+// import { GetItemWarehouseTransformer } from '@/services/Warehouses/Items/GettItemWarehouseTransformer';
+
+export class ItemTransformer extends Transformer {
+  /**
+   * Exclude internal attributes from the item response.
+   * @returns {string[]}
+   */
+  public excludeAttributes = (): string[] => {
+    return ['reorderPointNotified'];
+  };
+
+  /**
+   * Include these attributes to sale invoice object.
+   * @returns {Array}
+   */
+  public includeAttributes = (): string[] => {
+    return [
+      'typeFormatted',
+      'sellPriceFormatted',
+      'costPriceFormatted',
+      'itemWarehouses',
+    ];
+  };
+
+  /**
+   * Formatted item type.
+   * @param {IItem} item
+   * @returns {string}
+   */
+  public typeFormatted(item: Item): string {
+    return this.context.i18n.t(`item.field.type.${item.type}`);
+  }
+
+  /**
+   * Formatted sell price.
+   * @param item
+   * @returns {string}
+   */
+  public sellPriceFormatted(item: Item): string {
+    return this.formatMoney(item.sellPrice);
+  }
+
+  /**
+   * Formatted cost price.
+   * @param item
+   * @returns {string}
+   */
+  public costPriceFormatted(item: Item): string {
+    return this.formatMoney(item.costPrice);
+  }
+
+  /**
+   * Associate the item warehouses quantity.
+   * @param item
+   * @returns
+   */
+  // public itemWarehouses = (item) => {
+  //   return this.item(
+  //     item.itemWarehouses,
+  //     new GetItemWarehouseTransformer(),
+  //     {},
+  //   );
+  // };
+}

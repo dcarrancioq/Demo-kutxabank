@@ -1,0 +1,10 @@
+etcd:
+  endpoints: http://etcd:2379
+common:
+  storageType: local
+mq:
+  type: kafka
+kafka:
+  brokerList: kafka:9092
+rootCoord:
+  dmlChannelNum: 1
