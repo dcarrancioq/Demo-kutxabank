@@ -1,0 +1,12 @@
+{
+  "access": {
+    "accounts": [],
+    "balances": [],
+    "allPsd2": "allAccounts",
+    "transactions": []
+  },
+  "combinedServiceIndicator": false,
+  "frequencyPerDay": 10,
+  "recurringIndicator": true,
+  "validUntil": "2030-10-10"
+}

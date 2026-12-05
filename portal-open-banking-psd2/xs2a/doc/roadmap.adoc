@@ -1,0 +1,35 @@
+= Roadmap
+
+Starting the 12-th of October 2023 XS2A-core Team is providing development within two branches:
+
+*Stable branch 16.x*
+
+Stable branch will contain bugfixing and possibly necessary changes to support mandatory endpoints defined by Berlin Group NextGenPSD2 Spec 1.3.12 with all Errata files. Will be supported at least till 24.08.2024.
+
+*Development branch 17.x*
+
+Development branch is oriented on implementation of new features and optional endpoints.
+No backward compatibility with 16.x is guaranteed. Will be released as Stable version 18.x in the nearest future.
+
+[cols="1,3,3,2"]
+|====
+|release date|version 16.x (Stable)|version 17.x (Development)| XS2A extension (commercial)
+
+
+
+|12.10.2023|  *16.0*| *17.0*|
+
+| | All fixes and updates from v.15.x  | Moving project to Java 17, Spring Boot 3.x and Spring 6.x |
+
+|27.09.2024|  *18.0*| *19.0*|
+|*For future development*|  *20.x*| *21.x*| *XS2A extentions (commercial)*
+
+| | | |AIS - current & savings accounts plugin
+
+| | | |AIS - push notification services plugin
+
+| | | |Signing Basket plugin
+
+| | | |Multiple consents plugin
+
+|====

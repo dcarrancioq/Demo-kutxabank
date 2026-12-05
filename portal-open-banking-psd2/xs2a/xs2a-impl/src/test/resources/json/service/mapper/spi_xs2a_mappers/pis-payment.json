@@ -1,0 +1,50 @@
+{
+  "paymentId": "2Cixxv85Or_qoBBh_d7VTZC0M8PwzR5IGzsJuT-jYHNOMR1D7n69vIF46RgFd7Zn_=_bS6p6XvTWI",
+  "endToEndIdentification": "RI-123456789",
+  "instructionIdentification" : "ABC/4562/2020-01-10",
+  "debtorAccount": {
+    "aspspAccountId": "1234567890",
+    "resourceId": "3276159a-27ad-46db-8491-71e629d82baa",
+    "iban": "DE52500105173911841934",
+    "bban": "Test BBAN",
+    "pan": "1111",
+    "maskedPan": "23456xxxxxx1234",
+    "msisdn": "0172/1111111",
+    "currency": "EUR"
+  },
+  "currency": "EUR",
+  "amount": 1000.00,
+  "creditorAccount": {
+    "aspspAccountId": "1234567890",
+    "resourceId": "3276159a-27ad-46db-8491-71e629d82baa",
+    "iban": "DE52500105173911841934",
+    "bban": "Test BBAN",
+    "pan": "1111",
+    "maskedPan": "23456xxxxxx1234",
+    "msisdn": "0172/1111111",
+    "currency": "EUR"
+  },
+  "creditorAgent": "BCENECEQ",
+  "creditorName": "Telekom",
+  "creditorAddress": {
+    "addressLines": ["WBG Straße 56", "Additional Address Line"],
+    "department": "Finance Department",
+    "subDepartment": "Accounts Payable",
+    "streetName": "WBG Straße",
+    "buildingNumber": "56",
+    "buildingName": "Telekom Building",
+    "floor": "2nd Floor",
+    "postBox": "PO Box 456",
+    "room": "Room 205",
+    "postCode": "90543",
+    "townName": "Nürnberg",
+    "townLocationName": "Nürnberg Central",
+    "districtName": "Bavaria District",
+    "countrySubDivision": "Bavaria",
+    "country": {
+      "code": "DE"
+    }
+  },
+  "remittanceInformationUnstructured": "Ref. Number TELEKOM-1222",
+  "purposeCode": ""
+}

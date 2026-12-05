@@ -1,0 +1,40 @@
+{
+  "consentStatus": "received",
+  "consentId": "DfLtDOgo1tTK6WQlHlb-TMPL2pkxRlhZ4feMa5F4tOWwNN45XLNAVfWwoZUKlQwb_=_bS6p6XvTWI",
+  "scaMethods": [
+    {
+      "authenticationType": "Mocked Authentication type from SPI stub",
+      "authenticationVersion": "Mocked Authentication version from SPI stub",
+      "authenticationMethodId": "Mocked Authentication method ID from SPI stub",
+      "name": "Mocked name from SPI stub"
+    }
+  ],
+  "_links": {
+    "scaRedirect": {
+      "href": "http://localhost:4200/idp/"
+    },
+    "self": {
+      "href": "http://localhost/v1/consents/DfLtDOgo1tTK6WQlHlb-TMPL2pkxRlhZ4feMa5F4tOWwNN45XLNAVfWwoZUKlQwb_=_bS6p6XvTWI"
+    },
+    "status": {
+      "href": "http://localhost/v1/consents/DfLtDOgo1tTK6WQlHlb-TMPL2pkxRlhZ4feMa5F4tOWwNN45XLNAVfWwoZUKlQwb_=_bS6p6XvTWI/status"
+    },
+    "scaStatus": {
+      "href": "http://localhost/v1/consents/DfLtDOgo1tTK6WQlHlb-TMPL2pkxRlhZ4feMa5F4tOWwNN45XLNAVfWwoZUKlQwb_=_bS6p6XvTWI/authorisations/e8356ea7-8e3e-474f-b5ea-2b89346cb2dc"
+    }
+  },
+  "psuMessage": "Start authorisation mocked PSU message from SPI stub",
+  "tppMessages": [
+    {
+      "category": "WARNING",
+      "code": "FORMAT_ERROR",
+      "text": "Mocked TPP message from SPI stub"
+    },
+    {
+      "category": "WARNING",
+      "code": "FORMAT_ERROR",
+      "text": "Start authorisation Mocked TPP message from SPI stub"
+    }
+  ],
+  "scaStatus": "received"
+}

@@ -1,0 +1,44 @@
+{
+  "cardTransactionId": "ERbI5GiJQEAuTkb1SNE63A",
+  "terminalId": "terminalId",
+  "transactionDate": "2020-01-27",
+  "transactionAmount": {
+    "currency": "EUR",
+    "amount": "30000.0"
+  },
+  "originalAmount": {
+    "currency": "EUR",
+    "amount": "30000.0"
+  },
+  "markupFee": {
+    "currency": "EUR",
+    "amount": "30000.0"
+  },
+  "markupFeePercentage": "markupFeePercentage",
+  "cardAcceptorAddress": {
+    "addressLines": [
+      "Address Line 1",
+      "Address Line 2"
+    ],
+    "department": "IT Department",
+    "subDepartment": "Development",
+    "streetName": "street",
+    "buildingNumber": "buildNum",
+    "buildingName": "Building Name",
+    "floor": "3rd Floor",
+    "postBox": "PO Box 123",
+    "room": "Room 301",
+    "postCode": "post",
+    "townName": "town",
+    "townLocationName": "Town Location",
+    "districtName": "District Name",
+    "countrySubDivision": "Region",
+    "country": {
+      "code": "EU"
+    }
+  },
+  "merchantCategoryCode": "merchantCategoryCode",
+  "maskedPAN": "493702******0836",
+  "transactionDetails": "transactionDetails",
+  "invoiced": false
+}

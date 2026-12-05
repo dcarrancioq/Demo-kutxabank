@@ -1,0 +1,25 @@
+{
+  "endToEndIdentification": "WBG-123456789",
+  "debtorAccount": {
+    "currency": "EUR",
+    "iban": "{{iban_none}}"
+  },
+  "instructedAmount": {
+    "currency": "EUR",
+    "amount": "0.01"
+  },
+  "creditorAccount": {
+    "currency": "EUR",
+    "iban": "{{iban_none}}"
+  },
+  "creditorAgent" : "AAAADEBBXXX",
+  "creditorName": "WBG",
+  "creditorAddress": {
+    "buildingNumber": "56",
+    "townName": "Nuernberg",
+    "country": "DE",
+    "postCode": "90543",
+    "streetName": "WBG Strasse"
+  },
+  "remittanceInformationUnstructured": "Ref. Number WBG-1222"
+}

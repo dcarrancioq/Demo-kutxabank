@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+    If a copy of the MPL was not distributed with this file,
+    You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/mobile-mobile/blob/master/LICENSE.md
+-->
+<resources>
+    <string name="internet_not_connected">يرجى التأكد من اتصالك بالإنترنت</string>
+    <string name="client_charges">رسوم العميل</string>
+    <string name="loan_charges">رسوم القرض</string>
+    <string name="savings_charges">رسوم التوفير</string>
+    <string name="charges">الرسوم</string>
+    <string name="error_no_charge">لم يتم العثور على رسوم</string>
+    <string name="amount_due">المستحق:</string>
+    <string name="string_and_string">%1$s %2$s</string>
+    <string name="amount_outstanding">المستحق:</string>
+    <string name="amount_waived">تم التنازل عنها:</string>
+    <string name="amount_paid">مدفوع:</string>
+    <string name="feature_client_charge_share_charges">رسوم الأسهم</string>
+
+    <string name="charge_details">تفاصيل الرسوم</string>
+    <string name="paid_success_message">لقد دفعت هذه الرسوم بالكامل بنجاح</string>
+    <string name="status_icon_description">رمز الحالة</string>
+    <string name="ref_no">الرقم المرجعي %1$s</string>
+    <string name="paid_on">مدفوع في: %1$s</string>
+    <string name="partial_amount_paid_on">تم دفع مبلغ جزئي في: %1$s</string>
+    <string name="pay_outstanding">دفع المستحق</string>
+
+    <!-- Charge Details Map Labels -->
+    <string name="fee_title">عنوان الرسوم</string>
+    <string name="date">التاريخ</string>
+    <string name="due">المستحق</string>
+    <string name="paid">مدفوع</string>
+    <string name="waived">تم التنازل عنها</string>
+    <string name="outstanding">المستحق</string>
+
+    <string name="feature_generic_error_server">مشكلة في الخادم من جانبنا، لا يمكن المتابعة. يرجى المحاولة مرة أخرى بعد لحظات</string>
+
+</resources>

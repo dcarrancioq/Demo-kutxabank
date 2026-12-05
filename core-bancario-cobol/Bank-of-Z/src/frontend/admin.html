@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank of Z</title>
+    <link rel="stylesheet" href="css/carbon-styles.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/carbon-overrides.css">
+</head>
+<body>
+    <div id="header-container"></div>
+
+    <main class="page">
+        <section class="page-banner"><div class="page-inner" id="banner"></div></section>
+
+        <section class="page-content">
+            <div class="page-inner">
+                <div id="notification-container"></div>
+
+                <div class="grid-3">
+                    <!-- 1. Find a customer: the main path -->
+                    <div class="card home-card" id="find-customer">
+                        <span class="home-card__step">Start here</span>
+                        <h2 class="card__title">Find a customer</h2>
+                        <p class="card__intro">
+                            Open a customer to see their details and accounts. From there you can edit them,
+                            open or close accounts, credit or debit, transfer money and view transactions.
+                        </p>
+                        <div id="customer-lookup"></div>
+                    </div>
+
+                    <!-- 2. Create a customer -->
+                    <div class="card home-card" id="create-customer">
+                        <span class="home-card__step">New customer</span>
+                        <h2 class="card__title">Create a customer</h2>
+                        <p class="card__intro">
+                            Register a new customer. Once created you are taken straight to their page
+                            to open their first account.
+                        </p>
+                        <cds-button href="customer-create.html">Create customer</cds-button>
+                    </div>
+
+                    <!-- 3. Find an account by number -->
+                    <div class="card home-card" id="find-account">
+                        <span class="home-card__step">Shortcut</span>
+                        <h2 class="card__title">Find an account by number</h2>
+                        <p class="card__intro">
+                            Already have an account number, for example from a statement? Go straight to it.
+                            IMS accounts are reached through their customer.
+                        </p>
+                        <div class="lookup">
+                            <cds-text-input id="accountId" label="Account number" placeholder="e.g. 00000042"></cds-text-input>
+                            <cds-button id="account-lookup-btn">Find account</cds-button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card__title">How it fits together</h2>
+                    <ol class="flow-list" style="margin-top: 1.25rem;">
+                        <li><strong>1. Customer</strong><span>Every journey starts with a customer ID: C for CICS, I for IMS.</span></li>
+                        <li><strong>2. Accounts</strong><span>A customer page lists their accounts and balances, and opens new ones.</span></li>
+                        <li><strong>3. Account</strong><span>An account page shows details and offers credit / debit, transfer and transactions.</span></li>
+                        <li><strong>4. Money moves</strong><span>Transfers pick the destination by account number, or by customer then account.</span></li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="js/carbon.js"></script>
+    <script type="module">
+        import { mountPage, notify, clearNotification } from './js/components/layout.js';
+        import { customerLookupHtml, bindCustomerLookup, urls, pageUrl } from './js/components/lookup.js';
+
+        mountPage({
+            crumbs: [{ label: 'Home' }],
+            title: 'Bank of Z',
+            subtitle: 'Pick where to start. Most work begins with a customer.'
+        });
+
+        document.getElementById('customer-lookup').innerHTML = customerLookupHtml({
+            buttonLabel: 'Find customer'
+        });
+        bindCustomerLookup({ onFound: (ref) => { window.location.href = urls.customer(ref.ref); } });
+
+        const accountInput = document.getElementById('accountId');
+        const goToAccount = () => {
+            clearNotification();
+            const accountId = (accountInput.value || '').trim();
+            if (!/^\d+$/.test(accountId)) {
+                accountInput.setAttribute('invalid', '');
+                accountInput.setAttribute('invalid-text', 'Enter the account number (digits only)');
+                return;
+            }
+            accountInput.removeAttribute('invalid');
+            window.location.href = pageUrl('account-details.html', { accountId });
+        };
+        document.getElementById('account-lookup-btn').addEventListener('click', goToAccount);
+        accountInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); goToAccount(); }
+        });
+
+        // Confirmation after a customer or account was deleted
+        const query = new URLSearchParams(window.location.search);
+        if (query.get('deletedCustomer')) {
+            notify('success', 'Customer deleted', `Customer ${query.get('deletedCustomer')} has been deleted.`);
+        } else if (query.get('deletedAccount')) {
+            notify('success', 'Account deleted', `Account ${query.get('deletedAccount')} has been deleted.`);
+        }
+
+        // Header links such as admin.html#find-customer focus the matching card
+        const focusFromHash = () => {
+            const target = window.location.hash.slice(1);
+            const input = { 'find-customer': 'customerId', 'find-account': 'accountId' }[target];
+            if (input) setTimeout(() => document.getElementById(input)?.focus(), 300);
+        };
+        window.addEventListener('hashchange', focusFromHash);
+        focusFromHash();
+    </script>
+</body>
+</html>

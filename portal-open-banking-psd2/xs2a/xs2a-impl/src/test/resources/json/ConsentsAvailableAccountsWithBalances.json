@@ -1,0 +1,18 @@
+{
+  "access": {
+    "accounts": [
+      {
+        "iban": "DE62500105179972514662",
+        "bban": "89370400440532010000",
+        "pan": "5254120000003241",
+        "maskedPan": "525412******3241",
+        "msisdn": "Test MSISDN",
+        "currency": "EUR"
+      }
+    ],
+    "availableAccountsWithBalance": "allAccounts"
+  },
+  "frequencyPerDay": "1",
+  "recurringIndicator": "false",
+  "validUntil": "2017-08-06"
+}

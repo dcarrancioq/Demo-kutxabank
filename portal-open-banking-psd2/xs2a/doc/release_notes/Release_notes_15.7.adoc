@@ -1,0 +1,33 @@
+= Release notes v.15.7
+
+== Table of Contents
+
+* Changed type of column in `consent` SQL table
+
+* Postman tests were updated
+
+* Bumped dependency versions
+
+== Changed type of column in `consent` SQL table
+
+From now on, the type of `last_action_date` column in `consent` table is DATETIME (before it was DATE) and its name is changed to `last_action_date_time`.
+
+== Postman tests were updated
+
+Some Postman collections were updated due to incorrect date and expired QWAC certificate.
+
+== Bumped dependency versions
+
+Versions of dependencies were updated:
+
+- spring-test was bumped up to 5.3.26;
+- spring-web - to 5.3.26;
+- spring-context - to 5.3.26;
+- spring-jdbc - to 5.3.26;
+- spring-beans - to 5.3.26;
+- spring-aop - to 5.3.26;
+- spring-webmvc - to 5.3.26;
+- spring-core - to 5.3.26;
+- spring-data-jpa - to 2.7.10;
+- spring-boot - to 2.7.10;
+- spring-boot-starter-web - to 2.7.10;

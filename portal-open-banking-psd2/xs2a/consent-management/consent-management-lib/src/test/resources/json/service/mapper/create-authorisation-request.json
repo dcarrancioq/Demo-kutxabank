@@ -1,0 +1,15 @@
+{
+  "psuData": {
+    "psuId": "PSU ID",
+    "psuIdType": "PSU ID TYPE",
+    "psuCorporateId": "PSU CORPORATE ID",
+    "psuCorporateIdType": "PSU CORPORATE ID TYPE",
+    "psuIpAddress": "PSU IP ADDRESS"
+  },
+  "scaStatus": "PSUIDENTIFIED",
+  "scaApproach": "EMBEDDED",
+  "tppRedirectURIs": {
+    "uri": "ok.uri",
+    "nokUri": "nok.uri"
+  }
+}

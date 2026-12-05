@@ -1,0 +1,8 @@
+{
+  "id": "test consent id",
+  "recurringIndicator": false,
+  "consentStatus": "VALID",
+  "consentTppInformation": {
+    "tppRedirectPreferred": true
+  }
+}

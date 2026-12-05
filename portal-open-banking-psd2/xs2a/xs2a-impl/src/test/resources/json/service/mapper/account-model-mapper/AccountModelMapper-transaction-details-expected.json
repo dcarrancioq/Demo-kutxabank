@@ -1,0 +1,127 @@
+{
+  "transactionId": "1",
+  "entryReference": "2",
+  "endToEndId": "3",
+  "mandateId": "4",
+  "checkId": "5",
+  "creditorId": "6",
+  "bookingDate": "2017-01-01",
+  "valueDate": "2017-01-01",
+  "transactionAmount": {
+    "currency": "USD",
+    "amount": "100"
+  },
+  "currencyExchange": [
+    {
+      "sourceCurrency": "USD",
+      "exchangeRate": "27",
+      "unitCurrency": "UAH",
+      "targetCurrency": "UAH",
+      "quotationDate": "2018-02-02",
+      "contractIdentification": "identification"
+    }
+  ],
+  "creditorName": "Vasiliy",
+  "creditorAccount": {
+    "currency": "EUR",
+    "iban": "DE52500105173911841934",
+    "bban": "Test BBAN",
+    "maskedPan": "23456xxxxxx1234",
+    "msisdn": "0172/1111111",
+    "pan": "1111"
+  },
+  "ultimateCreditor": "Petro",
+  "debtorName": "Pavlo",
+  "debtorAccount": {
+    "currency": "USD",
+    "iban": "DE52500105173911841934",
+    "bban": "Test BBAN",
+    "maskedPan": "23456xxxxxx1234",
+    "msisdn": "0172/1111111",
+    "pan": "2222"
+  },
+  "ultimateDebtor": "Vasisualiy",
+  "remittanceInformationStructured": {
+    "reference": "Remittance structured array element reference",
+    "referenceType": "Remittance type",
+    "referenceIssuer": "Remittance issuer"
+  },
+  "remittanceInformationStructuredArray": [
+    {
+      "reference": "Remittance structured array element reference",
+      "referenceType": "Remittance type",
+      "referenceIssuer": "Remittance issuer"
+    }
+  ],
+  "additionalInformationStructured": {
+    "standingOrderDetails": {
+      "dayOfExecution": 12
+    }
+  },
+  "purposeCode": "BKDF",
+  "bankTransactionCode": "some bank code",
+  "proprietaryBankTransactionCode": "very secret code",
+  "batchIndicator": false,
+  "batchNumberOfTransactions": 14,
+  "entryDetails": [
+    {
+      "endToEndId": "endToEndId",
+      "mandateId": "mandateId",
+      "checkId": "checkId",
+      "creditorId": "creditorId",
+      "transactionAmount": {
+        "currency": "EUR",
+        "amount": 123
+      },
+      "currencyExchange": [
+        {
+          "sourceCurrency": "USD",
+          "exchangeRate": 23,
+          "unitCurrency": "EUR",
+          "targetCurrency": "EUR",
+          "quotationDate": "2018-02-02",
+          "contractIdentification": "contractIdentification"
+        }
+      ],
+      "creditorName": "creditorName",
+      "creditorAccount": {
+        "currency": "EUR",
+        "iban": "DE52500105173911841934",
+        "bban": "Test BBAN",
+        "maskedPan": "23456xxxxxx1234",
+        "msisdn": "0172/1111111",
+        "pan": "1111"
+      },
+      "creditorAgent": "creditorAgent",
+      "ultimateCreditor": "ultimateCreditor",
+      "debtorName": "debtorName",
+      "debtorAccount": {
+        "currency": "USD",
+        "iban": "DE52500105173911841934",
+        "bban": "Test BBAN",
+        "maskedPan": "23456xxxxxx1234",
+        "msisdn": "0172/1111111",
+        "pan": "2222"
+      },
+      "debtorAgent": "debtorAgent",
+      "ultimateDebtor": "ultimateDebtor",
+      "remittanceInformationUnstructured": "remittanceInformationUnstructured",
+      "remittanceInformationUnstructuredArray": [
+        "remittanceInformationUnstructuredArray"
+      ],
+      "remittanceInformationStructured": {
+        "reference": "Remittance structured array element reference",
+        "referenceType": "Remittance type",
+        "referenceIssuer": "Remittance issuer"
+      },
+      "remittanceInformationStructuredArray": [
+        {
+          "reference": "Remittance structured array element reference",
+          "referenceType": "Remittance type",
+          "referenceIssuer": "Remittance issuer"
+        }
+      ],
+      "purposeCode": "CDCB"
+    }
+  ]
+}

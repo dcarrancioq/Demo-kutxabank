@@ -1,0 +1,9 @@
+{
+  "psuId": "PSU ID",
+  "authorisationId": "123",
+  "scaStatus": "RECEIVED",
+  "type": "CONSENT",
+  "scaApproach": "EMBEDDED",
+  "tppOkRedirectUri": "OK redirect",
+  "tppNokRedirectUri": "Not OK redirect"
+}

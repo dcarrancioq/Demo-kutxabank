@@ -1,0 +1,11 @@
+{
+  "parentId": "paymentId",
+  "authorisationId": "authorizationId",
+  "psuIdData": {
+    "psuId": "psuId"
+  },
+  "authenticationMethodId": "authenticationMethodId",
+  "scaStatus": "RECEIVED"
+}
+
+

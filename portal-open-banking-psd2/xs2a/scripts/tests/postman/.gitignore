@@ -1,0 +1,2 @@
+*.postman_environment.json
+!Local_ENV.postman_environment.json

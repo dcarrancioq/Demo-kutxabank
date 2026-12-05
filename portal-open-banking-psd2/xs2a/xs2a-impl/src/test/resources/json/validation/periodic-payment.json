@@ -1,0 +1,69 @@
+{
+  "creditorAccount": {
+    "currency": "EUR",
+    "iban": "DE52500105173911841934",
+    "maskedPan": "23456xxxxxx1234",
+    "msisdn": "0172/1111111",
+    "pan": "1111"
+  },
+  "creditorAddress": {
+    "addressLines": [
+      "Herrnstraße 123-34",
+      "2nd Floor, Building B"
+    ],
+    "department": "mocked department",
+    "subDepartment": "mocked sub-department",
+    "streetName": "Herrnstraße",
+    "buildingNumber": "123-34",
+    "buildingName": "mocked building name",
+    "floor": "mocked floor",
+    "postBox": "mocked post box",
+    "room": "mocked room",
+    "postCode": "90431",
+    "townName": "Nürnberg",
+    "townLocationName": "mocked town location name",
+    "districtName": "mocked district name",
+    "countrySubDivision": "Bayern",
+    "country": {
+      "code": "DE"
+    }
+  },
+  "creditorAgent": "BCENECEQ",
+  "creditorName": "Telekom",
+  "dayOfExecution": "14",
+  "monthsOfExecution": ["1", "2", "3"],
+  "debtorAccount": {
+    "currency": "EUR",
+    "iban": "DE52500105173911841934",
+    "maskedPan": "23456xxxxxx1234",
+    "msisdn": "0172/1111111",
+    "pan": "1111"
+  },
+  "endDate": "2018-03-03",
+  "endToEndIdentification": "RI-123456789",
+  "instructionIdentification": "ABC/4562/2020-01-10",
+  "executionRule": "preceding",
+  "frequency": "ANNUAL",
+  "instructedAmount": {
+    "amount": "1000.00",
+    "currency": "EUR"
+  },
+  "purposeCode": "CDCS",
+  "remittanceInformationUnstructured": "Ref. Number TELEKOM-1222",
+  "remittanceInformationUnstructuredArray": ["Ref. Number TELEKOM-1222"],
+  "remittanceInformationStructured": {
+    "reference": "Remittance structured reference",
+    "referenceType": "reference type",
+    "referenceIssuer": "reference issuer"
+  },
+  "remittanceInformationStructuredArray": [
+    {
+      "reference": "Remittance structured reference",
+      "referenceType": "reference type",
+      "referenceIssuer": "reference issuer"
+    }
+  ],
+  "startDate": "2017-03-03",
+  "ultimateCreditor": "Telekom",
+  "ultimateDebtor": "Mueller"
+}

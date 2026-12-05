@@ -1,0 +1,1 @@
+fix: Prevent app crash when clicking Mifos Initiative License and Change icon colors (#2748)

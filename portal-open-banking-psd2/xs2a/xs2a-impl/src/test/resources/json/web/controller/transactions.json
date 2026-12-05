@@ -1,0 +1,28 @@
+{
+  "transactionId": "1234578",
+  "endToEndId": "EndToEndId",
+  "mandateId": "MandateId",
+  "creditorId": "CreditorId",
+  "bookingDate": "2018-03-09",
+  "amount": {
+    "amount": "3000.45",
+    "currency": "EUR"
+  },
+  "transactionInfo": {
+    "debtorAccount": {
+      "iban": "DE371234599997",
+      "currency": "EUR"
+    },
+    "remittanceInformationUnstructured": "Ref Number Merchant",
+    "remittanceInformationUnstructuredArray": ["Ref Number Merchant"],
+    "remittanceInformationStructured": {
+      "reference": "Ref Number Merchant",
+      "referenceType": "Ref type",
+      "referenceIssuer": "Ref issuer"
+    },
+    "purposeCode": "BKDF"
+  },
+  "bankTransactionCodeCode": {
+    "code": "BankTransactionCode"
+  }
+}

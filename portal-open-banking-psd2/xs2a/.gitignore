@@ -1,0 +1,57 @@
+### Maven ###
+target/
+!.mvn/wrapper/maven-wrapper.jar
+pom.xml.versionsBackup
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+!.idea
+.idea/*
+!.idea/copyright/
+
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+### PisMockWebApp ###
+node_modules/
+node
+.vscode
+
+### Other ###
+bin/
+*.log
+logs
+log
+
+.DS_Store
+
+cms-db-schema/liquibase.properties
+**/META-INF
+**/main/java/META-INF
+xs2a-server-api/.idea
+pages
+xs2a-server-api-v2/.idea/vcs.xml
+xs2a-server-api-v2/.idea/misc.xml
+xs2a-server-api-v2/.idea/jarRepositories.xml
+xs2a-server-api-v2/.idea/compiler.xml
+xs2a-server-api-v2/.idea/encodings.xml
+xs2a-server-api-v2/.idea/.gitignore
+doc/usecases/diagrams/test-grok.puml
+aspsp-profile/.idea/workspace.xml

@@ -1,0 +1,172 @@
+/*
+ * Copyright 2026 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * See https://github.com/openMF/mobile-mobile/blob/master/LICENSE.md
+ */
+package org.mifos.mobile.feature.settings.componenets
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import mifos_mobile.feature.settings.generated.resources.Res
+import mifos_mobile.feature.settings.generated.resources.feature_settings_action_logout
+import mifos_mobile.feature.settings.generated.resources.feature_settings_action_logout_tip
+import mifos_mobile.feature.settings.generated.resources.feature_settings_logout_action
+import mifos_mobile.feature.settings.generated.resources.feature_settings_logout_description
+import mifos_mobile.feature.settings.generated.resources.feature_settings_logout_message
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.ui.tooling.preview.Preview
+import org.mifos.mobile.core.designsystem.component.MifosButton
+import org.mifos.mobile.core.designsystem.theme.DesignToken
+import org.mifos.mobile.core.designsystem.theme.MifosTypography
+import template.core.base.designsystem.theme.KptTheme
+
+/**
+ * A composable function that displays a confirmation dialog for logging out.
+ * The dialog's visibility and content are controlled by the [LogoutDialogState].
+ *
+ * @param visibilityState The state that determines whether the dialog is shown or hidden,
+ * and provides the necessary content and actions.
+ */
+@Composable
+fun MifosLogoutDialog(
+    visibilityState: LogoutDialogState,
+): Unit = when (visibilityState) {
+    LogoutDialogState.Hidden -> Unit
+    is LogoutDialogState.Shown -> {
+        AlertDialog(
+            onDismissRequest = visibilityState.onDismiss,
+            confirmButton = {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(
+                        space = DesignToken.spacing.medium,
+                        alignment = Alignment.CenterVertically,
+                    ),
+                ) {
+                    MifosButton(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(DesignToken.sizes.buttonHeight),
+                        shape = KptTheme.shapes.medium,
+                        onClick = visibilityState.onLogout,
+                    ) {
+                        Text(
+                            text = stringResource(Res.string.feature_settings_action_logout),
+                            style = MifosTypography.titleMedium,
+                        )
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(
+                            space = KptTheme.spacing.xs,
+                            alignment = Alignment.CenterHorizontally,
+                        ),
+                    ) {
+                        Text(
+                            text = stringResource(visibilityState.message),
+                            style = MifosTypography.bodySmallEmphasized,
+                            color = KptTheme.colorScheme.secondary,
+                        )
+
+                        Text(
+                            text = stringResource(visibilityState.messageActionText),
+                            style = MifosTypography.bodySmallEmphasized,
+                            color = KptTheme.colorScheme.primary,
+                            modifier = Modifier.clickable {
+                                visibilityState.onNavigateToHome.invoke()
+                            },
+                        )
+                    }
+                }
+            },
+            title = {
+                Text(
+                    text = stringResource(visibilityState.title),
+                    style = MifosTypography.headlineSmallEmphasized,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("AlertTitleText"),
+                )
+            },
+            text = {
+                Text(
+                    text = stringResource(visibilityState.description),
+                    style = MifosTypography.labelMediumEmphasized,
+                    color = KptTheme.colorScheme.secondary,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("AlertContentText"),
+                )
+            },
+            shape = KptTheme.shapes.medium,
+        )
+    }
+}
+
+/**
+ * Represents the state of the [MifosLogoutDialog].
+ */
+sealed interface LogoutDialogState {
+
+    /**
+     * The dialog is hidden.
+     */
+    data object Hidden : LogoutDialogState
+
+    /**
+     * The dialog is visible.
+     *
+     * @param description The main descriptive text of the dialog.
+     * @param title The title of the dialog.
+     * @param message A message typically shown below the main action button.
+     * @param messageActionText Clickable text accompanying the message.
+     * @param onLogout Lambda to be executed when the logout button is clicked.
+     * @param onNavigateToHome Lambda to be executed when the message action text is clicked.
+     * @param onDismiss Lambda to be executed when the dialog is dismissed.
+     */
+    data class Shown(
+        val description: StringResource,
+        val title: StringResource,
+        val message: StringResource,
+        val messageActionText: StringResource,
+        val onLogout: () -> Unit,
+        val onNavigateToHome: () -> Unit,
+        val onDismiss: () -> Unit,
+    ) : LogoutDialogState
+}
+
+/**
+ * A Jetpack Compose preview for the [MifosLogoutDialog].
+ */
+@Preview
+@Composable
+fun MifosLogoutDialogPreview() {
+    MifosLogoutDialog(
+        visibilityState = LogoutDialogState.Shown(
+            description = Res.string.feature_settings_logout_description,
+            title = Res.string.feature_settings_action_logout_tip,
+            message = Res.string.feature_settings_logout_message,
+            messageActionText = Res.string.feature_settings_logout_action,
+            onLogout = { },
+            onNavigateToHome = { },
+            onDismiss = { },
+        ),
+    )
+}

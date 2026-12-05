@@ -1,0 +1,40 @@
+{
+  "access": {
+    "accounts": [
+      {
+        "currency": "EUR",
+        "iban": "DE80760700240271232400"
+      }
+    ],
+    "balances": [
+      {
+        "currency": "EUR",
+        "iban": "DE80760700240271232400"
+      }
+    ],
+    "transactions": [
+      {
+        "currency": "EUR",
+        "iban": "DE80760700240271232400"
+      }
+    ],
+    "additionalInformation": {
+      "ownerName": [
+        {
+          "iban": "DE80760700240271232400",
+          "currency": "EUR"
+        }
+      ],
+      "trustedBeneficiaries": [
+        {
+          "iban": "DE80760700240271232400",
+          "currency": "EUR"
+        }
+      ]
+    }
+  },
+  "combinedServiceIndicator": false,
+  "frequencyPerDay": 100,
+  "recurringIndicator": true,
+  "validUntil": "2030-10-10"
+}

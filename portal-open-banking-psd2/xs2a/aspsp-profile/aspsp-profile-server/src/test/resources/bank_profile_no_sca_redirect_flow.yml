@@ -1,0 +1,53 @@
+---
+setting:
+  ais:
+    consentTypes:
+      bankOfferedConsentSupported: FALSE
+      globalConsentSupported: FALSE
+      availableAccountsConsentSupported: TRUE
+      accountAccessFrequencyPerDay: 4
+      notConfirmedConsentExpirationTimeMs: 86400000
+      maxConsentValidityDays: 0
+    redirectLinkToOnlineBanking:
+      aisRedirectUrlToAspsp: http://localhost:4200/ais/{redirect-id}/{encrypted-consent-id}
+    transactionParameters:
+      availableBookingStatuses:
+      - BOOKED
+      - PENDING
+      transactionsWithoutBalancesSupported: FALSE
+      supportedTransactionApplicationType: JSON
+    deltaReportSettings:
+      entryReferenceFromSupported: FALSE
+      deltaListSupported: FALSE
+    scaRequirementsForOneTimeConsents:
+      scaByOneTimeAvailableAccountsConsentRequired: TRUE
+  pis:
+    supportedPaymentTypeAndProductMatrix:
+      SINGLE:
+      - sepa-credit-transfers
+      - instant-sepa-credit-transfers
+    maxTransactionValidityDays: 0
+    notConfirmedPaymentExpirationTimeMs: 86400000
+    paymentCancellationAuthorisationMandated: FALSE
+    redirectLinkToOnlineBanking:
+      pisRedirectUrlToAspsp: http://localhost:4200/pis/{redirect-id}/{encrypted-payment-id}
+      pisPaymentCancellationRedirectUrlToAspsp: http://localhost:4200/pis/cancellation/{redirect-id}/{encrypted-payment-id}
+      paymentCancellationRedirectUrlExpirationTimeMs: 600000
+  piis:
+    piisConsentSupported: NOT_SUPPORTED
+  sb:
+    signingBasketSupported: FALSE
+  common:
+    scaApproachesSupported:
+    - REDIRECT
+    startAuthorisationMode: auto
+    tppSignatureRequired: FALSE
+    psuInInitialRequestMandated: FALSE
+    redirectUrlExpirationTimeMs: 600000
+    authorisationExpirationTimeMs: 86400000
+    forceXs2aBaseLinksUrl: FALSE
+    xs2aBaseLinksUrl: http://myhost.com/
+    supportedAccountReferenceFields:
+    - IBAN
+    multicurrencyAccountLevelSupported: SUBACCOUNT
+    aisPisSessionsSupported: FALSE

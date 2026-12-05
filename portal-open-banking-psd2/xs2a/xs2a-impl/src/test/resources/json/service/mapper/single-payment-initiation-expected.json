@@ -1,0 +1,59 @@
+{
+  "paymentType": "payments",
+  "endToEndIdentification": "WBG-123456789",
+  "debtorAccount": {
+    "iban": "DE52500105173911841934",
+    "pan": "1111",
+    "maskedPan": "23456xxxxxx1234",
+    "msisdn": "0172/1111111",
+    "currency": "EUR"
+  },
+  "ultimateDebtor": "ultimateDebtor",
+  "instructedAmount": {
+    "currency": "EUR",
+    "amount": "20.00"
+  },
+  "creditorAccount": {
+    "iban": "DE15500105172295759744",
+    "pan": "1111",
+    "maskedPan": "23456xxxxxx1234",
+    "msisdn": "0172/1111111",
+    "currency": "EUR"
+  },
+  "creditorAgent": "AAAADEBBXXX",
+  "creditorName": "WBG",
+  "creditorAddress": {
+    "addressLines": ["Address Line 1", "Address Line 2"],
+    "department": "Department A",
+    "subDepartment": "Sub Department B",
+    "streetName": "WBG Straße",
+    "buildingNumber": "56",
+    "buildingName": "Building Name",
+    "floor": "3",
+    "postBox": "PO Box 123",
+    "room": "Room 101",
+    "postCode": "90543",
+    "townName": "Nürnberg",
+    "townLocationName": "Town Location",
+    "districtName": "District Name",
+    "countrySubDivision": "Bavaria",
+    "country": {
+      "code": "DE"
+    }
+  },
+  "ultimateCreditor": "ultimateCreditor",
+  "purposeCode": "CDQC",
+  "remittanceInformationUnstructured": "Ref. Number WBG-1222",
+  "remittanceInformationStructured": {
+    "reference": "Remittance structured reference",
+    "referenceType": "reference type",
+    "referenceIssuer": "reference issuer"
+  },
+  "remittanceInformationStructuredArray": [
+    {
+      "reference": "Remittance structured array element reference",
+      "referenceType": "reference type",
+      "referenceIssuer": "reference issuer"
+    }
+  ]
+}

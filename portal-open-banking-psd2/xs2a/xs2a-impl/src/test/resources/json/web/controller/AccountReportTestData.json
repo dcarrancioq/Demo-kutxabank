@@ -1,0 +1,37 @@
+{
+  "booked": [
+    {
+      "transactionId": "1234578",
+      "endToEndId": "EndToEndId",
+      "mandateId": "MandateId",
+      "creditorId": "CreditorId",
+      "bookingDate": "2018-03-09",
+      "transactionAmount": {
+        "currency": "EUR",
+        "amount": "3000.45"
+      },
+      "creditorName": "",
+      "debtorName": "AccountMockData.getAccounts().get(2)",
+      "debtorAccount": {
+        "iban": "DE371234599997",
+        "currency": "EUR"
+      },
+      "ultimateDebtor": "",
+      "remittanceInformationUnstructured": "Ref Number Merchant",
+      "remittanceInformationUnstructuredArray": ["Ref Number Merchant"],
+      "remittanceInformationStructured": {
+        "reference": "Ref Number Merchant",
+        "referenceType": "Ref type",
+        "referenceIssuer": "Ref issuer"
+      },
+      "purposeCode": "BKDF",
+      "bankTransactionCode": "BankTransactionCode"
+    }
+  ],
+  "pending": [],
+  "_links": {
+    "viewAccount": {
+      "href": "http://localhost/api/v1/accounts/33333-999999999"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+= Release notes v.11.4
+
+== Table of Contents
+
+* Increased test coverage
+* Added new optional Header TPP-Decoupled-Preferred
+* Refactored FieldLengthValidator
+
+== Increased test coverage
+
+Increased test coverage for mapper classes
+
+==  Added new optional Header TPP-Decoupled-Preferred
+
+From now on, Header TPP-Decoupled-Preferred could be sent in requests:
+
+- Payment Initiation Request
+- Payment Cancellation  Request
+- Establish Consent Request
+- Start authorization Request
+- Establish Signing Basket Request.
+
+== Refactored FieldLengthValidator
+
+From now on, FieldLengthValidator is refactored to be more readable.

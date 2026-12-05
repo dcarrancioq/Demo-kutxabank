@@ -1,0 +1,28 @@
+= XS2A. Details of realisation
+:toc-title: XS2A. Details of realisation
+:imagesdir: ../usecases/diagrams
+:toc: left
+
+toc::[]
+
+include::Strong customer authentication.adoc[Strong customer authentication]
+
+include::Payment Initiation Service.adoc[Payment Initiation Service]
+
+include::Account Information Service.adoc[Account Information Service]
+
+include::Read Account Data Requests.adoc[Read Account Data Requests]
+
+include::Read Card Account Data Request.adoc[Card Account]
+
+include::Multicurrency Accounts.adoc[Multicurrency Accounts]
+
+include::Funds Confirmation Service.adoc[Funds Confirmation Service]
+
+include::Resource Status Notification Service.adoc[Resource Status Notification Service]
+
+include::Common features.adoc[Common features]
+
+include::Signing messages at application layer.adoc[Signing messages at application layer (Digest + Signature)]
+
+include::Migration features.adoc[Migration feature]

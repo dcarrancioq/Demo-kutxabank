@@ -1,0 +1,18 @@
+//DB2BIND JOB 'DB2',NOTIFY=&SYSUID,CLASS=A,MSGCLASS=H,
+//          MSGLEVEL=(1,1),REGION=4M
+//BIND    EXEC PGM=IKJEFT01
+//STEPLIB  DD  DISP=SHR,DSN={{ db2.db2_hlq }}.SDSNEXIT
+//         DD  DISP=SHR,DSN={{ db2.db2_hlq }}.SDSNLOAD
+//SYSPRINT DD  SYSOUT=*
+//SYSTSPRT DD  SYSOUT=*
+//SYSUDUMP DD  SYSOUT=*
+//SYSTSIN DD *
+ DSN SYSTEM({{ db2.ssid }})
+ BIND PLAN({{ db2.plan }}) -
+ OWNER({{ db2.sqlid }}) -
+ ISOLATION(UR) -
+ PKLIST( -
+ NULLID.*,{{ db2.package }}.* )
+
+ END
+/*

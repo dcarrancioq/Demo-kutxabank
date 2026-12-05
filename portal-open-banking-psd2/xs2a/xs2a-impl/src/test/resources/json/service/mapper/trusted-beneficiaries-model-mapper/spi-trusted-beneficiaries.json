@@ -1,0 +1,33 @@
+{
+  "trustedBeneficiaryId": "mocked trusted beneficiaries id",
+  "debtorAccount": {
+    "iban": "mocked debtor iban"
+  },
+  "creditorAccount": {
+    "iban": "mocked creditor iban"
+  },
+  "creditorAgent": "mocked creditor agent",
+  "creditorName": "mocked creditor name",
+  "creditorAlias": "mocked creditor alias",
+  "creditorId": "mocked creditor id",
+  "creditorAddress": {
+    "addressLines": [
+      "mocked address line 1",
+      "mocked address line 2"
+    ],
+    "department": "mocked department",
+    "subDepartment": "mocked sub-department",
+    "streetName": "mocked street name",
+    "buildingNumber": "mocked building number",
+    "buildingName": "mocked building name",
+    "floor": "mocked floor",
+    "postBox": "mocked post box",
+    "room": "mocked room",
+    "postCode": "mocked post code",
+    "townName": "mocked town name",
+    "townLocationName": "mocked town location name",
+    "districtName": "mocked district name",
+    "countrySubDivision": "mocked country subdivision",
+    "country":  "mocked country code"
+  }
+}

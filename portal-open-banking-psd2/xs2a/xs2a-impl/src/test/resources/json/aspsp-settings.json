@@ -1,0 +1,9 @@
+{
+  "ais": {
+    "transactionParameters": {
+      "supportedTransactionApplicationTypes": [
+        "application/json"
+      ]
+    }
+  }
+}

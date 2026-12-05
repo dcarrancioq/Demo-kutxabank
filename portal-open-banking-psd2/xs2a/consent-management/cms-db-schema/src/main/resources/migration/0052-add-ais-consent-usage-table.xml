@@ -1,0 +1,99 @@
+<!--
+  ~ Copyright 2018-2025 adorsys GmbH & Co KG
+  ~
+  ~ This program is free software: you can redistribute it and/or modify it
+  ~ under the terms of the GNU Affero General Public License as published
+  ~ by the Free Software Foundation, either version 3 of the License, or (at
+  ~ your option) any later version. This program is distributed in the hope that
+  ~ it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+  ~ warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+  ~ See the GNU Affero General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU Affero General Public License
+  ~ along with this program. If not, see https://www.gnu.org/licenses/.
+  ~
+  ~ This project is also available under a separate commercial license. You can
+  ~ contact us at sales@adorsys.com.
+  -->
+
+<databaseChangeLog logicalFilePath="db.changelog-1.0.xml" xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet id="2019-02-22-1" author="iku@adorsys.com.ua">
+        <validCheckSum>8:f730d8823cd8ea19ac82e7257ed283ea</validCheckSum>
+        <comment>Create sequence for pis address id.</comment>
+        <createSequence sequenceName="ais_consent_usage_id_seq"/>
+    </changeSet>
+
+    <changeSet id="2019-02-22-2" author="iku@adorsys.com.ua">
+        <comment>Create table ais_consent_usage</comment>
+
+        <createTable tableName="ais_consent_usage">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="consent_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="usage_date" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="usage_amount" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="version" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2019-02-22-4" author="iku@adorsys.com.ua">
+        <comment>Add foreign keys to ais_consent_usage</comment>
+
+        <addForeignKeyConstraint baseColumnNames="consent_id" baseTableName="ais_consent_usage"
+                                 constraintName="fk_ais_consent" deferrable="false"
+                                 initiallyDeferred="false"
+                                 referencedColumnNames="id" referencedTableName="ais_consent"/>
+    </changeSet>
+
+    <changeSet id="2019-02-22-5" author="iku@adorsys.com.ua">
+        <comment>Copy existing usage_counter from ais_consent into ais_consent_usage table</comment>
+
+        <sql dbms="oracle">
+            INSERT INTO ais_consent_usage (id, consent_id, usage_date, usage_amount, version)
+            SELECT
+            ais_consent_usage_id_seq.nextval,
+            id,
+            CURRENT_DATE,
+            expected_frequency_per_day - usage_counter,
+            0
+            FROM ais_consent consent
+            WHERE expected_frequency_per_day > usage_counter
+        </sql>
+
+        <sql dbms="postgresql">
+            INSERT INTO ais_consent_usage (id, consent_id, usage_date, usage_amount, version)
+            SELECT
+            nextval('ais_consent_usage_id_seq'),
+            id,
+            CURRENT_DATE,
+            expected_frequency_per_day - usage_counter,
+            0
+            FROM ais_consent consent
+            WHERE expected_frequency_per_day > usage_counter
+        </sql>
+
+        <sql dbms="mariadb">
+            INSERT INTO ais_consent_usage (id, consent_id, usage_date, usage_amount, version)
+            SELECT
+            NEXTVAL(ais_consent_usage_id_seq),
+            id,
+            CURRENT_DATE,
+            expected_frequency_per_day - usage_counter,
+            0
+            FROM ais_consent consent
+            WHERE expected_frequency_per_day > usage_counter
+        </sql>
+    </changeSet>
+</databaseChangeLog>

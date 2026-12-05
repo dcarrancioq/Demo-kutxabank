@@ -1,0 +1,10 @@
+{
+  "authorisationId": "authorisation ID",
+  "scaStatus": "received",
+  "paymentType": "payments",
+  "links": {
+    "self": {
+      "href": "http://localhost"
+    }
+  }
+}

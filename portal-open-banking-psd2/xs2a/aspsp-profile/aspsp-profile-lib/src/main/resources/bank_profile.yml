@@ -1,0 +1,90 @@
+---
+setting:
+  ais:
+    consentTypes:
+      bankOfferedConsentSupported: FALSE
+      globalConsentSupported: FALSE
+      availableAccountsConsentSupported: TRUE
+      accountAccessFrequencyPerDay: 4
+      notConfirmedConsentExpirationTimeMs: 86400000
+      maxConsentValidityDays: 0
+      accountOwnerInformationSupported: false
+      trustedBeneficiariesSupported: false
+    redirectLinkToOnlineBanking:
+      aisRedirectUrlToAspsp: http://localhost:4400/account-information/login?encryptedConsentId={encrypted-consent-id}&redirectId={redirect-id}
+    transactionParameters:
+      availableBookingStatuses:
+        - BOOKED
+        - PENDING
+      transactionsWithoutBalancesSupported: FALSE
+      supportedTransactionApplicationTypes:
+        - application/json
+    deltaReportSettings:
+      entryReferenceFromSupported: FALSE
+      deltaListSupported: FALSE
+    scaRequirementsForOneTimeConsents:
+      scaByOneTimeAvailableAccountsConsentRequired: TRUE
+      scaByOneTimeGlobalConsentRequired: TRUE
+  pis:
+    supportedPaymentTypeAndProductMatrix:
+      SINGLE:
+        - sepa-credit-transfers
+        - instant-sepa-credit-transfers
+    maxTransactionValidityDays: 0
+    notConfirmedPaymentExpirationTimeMs: 86400000
+    paymentCancellationAuthorisationMandated: FALSE
+    redirectLinkToOnlineBanking:
+      pisRedirectUrlToAspsp: http://localhost:4400/payment-initiation/login?paymentId={encrypted-payment-id}&redirectId={redirect-id}
+      pisPaymentCancellationRedirectUrlToAspsp: http://localhost:4400/payment-cancellation/login?paymentId={encrypted-payment-id}&redirectId={redirect-id}
+      paymentCancellationRedirectUrlExpirationTimeMs: 600000
+    countryValidationSupported: DE
+    supportedTransactionStatusFormats:
+      - application/json
+    debtorAccountOptionalInInitialRequest: FALSE
+  piis:
+    piisConsentSupported: NOT_SUPPORTED
+    redirectLinkToOnlineBanking:
+      piisRedirectUrlToAspsp: http://localhost:4400/account-information/login?encryptedConsentId={encrypted-consent-id}&redirectId={redirect-id}
+  vop:
+    vopxReference:
+      apiName: NextGenPSD2
+      apiDocument: https://www.berlin-group.org/nextgenpsd2-downloads
+      apiVersion: 1.3.15
+    variantSupported:
+      - DEDICATED
+      - INTEGRATED
+    bulkBatchProcessingSupported:
+      - synchronous-mode
+      - asynchronous-mode
+  security:
+    SigningHttpMessageSupported: FALSE
+    SecuringBodyMessageSupported: FALSE
+  sb:
+    signingBasketSupported: FALSE
+    signingBasketMaxEntries: 10
+    notConfirmedSigningBasketExpirationTimeMs: 86400000
+  common:
+    scaApproachesSupported:
+      - REDIRECT
+    scaRedirectFlow: REDIRECT
+    oauthConfigurationUrl: http://localhost:4200/idp/
+    startAuthorisationMode: auto
+    tppSignatureRequired: FALSE
+    psuInInitialRequestMandated: FALSE
+    redirectUrlExpirationTimeMs: 600000
+    authorisationExpirationTimeMs: 86400000
+    forceXs2aBaseLinksUrl: FALSE
+    xs2aBaseLinksUrl: http://myhost.com/
+    supportedAccountReferenceFields:
+      - IBAN
+    multicurrencyAccountLevelSupported: SUBACCOUNT
+    aisPisSessionsSupported: FALSE
+    checkTppRolesFromCertificateSupported: TRUE
+    aspspNotificationsSupported:
+      - NONE
+    authorisationConfirmationRequestMandated: FALSE
+    authorisationConfirmationCheckByXs2a: FALSE
+    checkUriComplianceToDomainSupported: FALSE
+    tppUriComplianceResponse: WARNING
+    psuInInitialRequestIgnored: FALSE
+    ibanValidationDisabled: FALSE

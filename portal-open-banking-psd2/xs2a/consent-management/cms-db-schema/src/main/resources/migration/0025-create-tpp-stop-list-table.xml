@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+  ~ Copyright 2018-2025 adorsys GmbH & Co KG
+  ~
+  ~ This program is free software: you can redistribute it and/or modify it
+  ~ under the terms of the GNU Affero General Public License as published
+  ~ by the Free Software Foundation, either version 3 of the License, or (at
+  ~ your option) any later version. This program is distributed in the hope that
+  ~ it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+  ~ warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+  ~ See the GNU Affero General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU Affero General Public License
+  ~ along with this program. If not, see https://www.gnu.org/licenses/.
+  ~
+  ~ This project is also available under a separate commercial license. You can
+  ~ contact us at sales@adorsys.com.
+  -->
+
+<databaseChangeLog logicalFilePath="db.changelog-1.0.xml" xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet author="msh@adorsys.com.ua" id="2018-12-10-3">
+        <validCheckSum>8:1fb375c87cfe59bad255281eec8ba50e</validCheckSum>
+        <comment>Create sequence for tpp_stop_list id.</comment>
+        <createSequence sequenceName="tpp_stop_list_id_seq"/>
+    </changeSet>
+
+    <changeSet author="msh@adorsys.com.ua" id="2018-12-10-4">
+        <comment>Create tpp_stop_list table</comment>
+
+        <createTable tableName="tpp_stop_list">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="tpp_authorisation_number" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="authority_id" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="expiration_timestamp" type="DATETIME"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="msh@adorsys.com.ua" id="2018-12-10-5">
+        <comment>Add composite unique constraint for tpp_authorisation_number and authority_id columns for tpp_stop_list table</comment>
+
+        <addUniqueConstraint columnNames="tpp_authorisation_number, authority_id"
+                             constraintName="uniq_auth_num_and_auth_id"
+                             deferrable="false" initiallyDeferred="false"
+                             tableName="tpp_stop_list"/>
+    </changeSet>
+
+</databaseChangeLog>

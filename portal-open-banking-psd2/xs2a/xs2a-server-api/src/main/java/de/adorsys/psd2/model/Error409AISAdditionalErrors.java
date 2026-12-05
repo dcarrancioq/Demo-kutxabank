@@ -1,0 +1,150 @@
+/*
+ * Copyright 2018-2025 adorsys GmbH & Co KG
+ *
+ * This program is free software: you can redistribute it and/or modify it
+ * under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, either version 3 of the License, or (at
+ * your option) any later version. This program is distributed in the hope that
+ * it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see https://www.gnu.org/licenses/.
+ *
+ * This project is also available under a separate commercial license. You can
+ * contact us at sales@adorsys.com.
+ */
+
+package de.adorsys.psd2.model;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import org.springframework.validation.annotation.Validated;
+
+import java.util.Objects;
+
+/**
+ * This is a data element to support the declaration of additional errors in the context of [RFC7807].
+ */
+@Schema(description = "This is a data element to support the declaration of additional errors in the context of [RFC7807].")
+@Validated
+@jakarta.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.SpringCodegen", date = "2022-10-25T13:15:56.196839+03:00[Europe/Kiev]")
+
+
+public class Error409AISAdditionalErrors   {
+  @JsonProperty("title")
+  private String title = null;
+
+  @JsonProperty("detail")
+  private String detail = null;
+
+  @JsonProperty("code")
+  private String code = null;
+
+  public Error409AISAdditionalErrors title(String title) {
+    this.title = title;
+    return this;
+  }
+
+  /**
+   * Short human readable description of error type.  Could be in local language.  To be provided by ASPSPs.
+   * @return title
+   **/
+  @Schema(description = "Short human readable description of error type.  Could be in local language.  To be provided by ASPSPs. ")
+  @JsonProperty("title")
+
+@Size(max=70)   public String getTitle() {
+    return title;
+  }
+
+  public void setTitle(String title) {
+    this.title = title;
+  }
+
+  public Error409AISAdditionalErrors detail(String detail) {
+    this.detail = detail;
+    return this;
+  }
+
+  /**
+   * Detailed human readable text specific to this instance of the error.  XPath might be used to point to the issue generating the error in addition. Remark for Future: In future, a dedicated field might be introduced for the XPath.
+   * @return detail
+   **/
+  @Schema(description = "Detailed human readable text specific to this instance of the error.  XPath might be used to point to the issue generating the error in addition. Remark for Future: In future, a dedicated field might be introduced for the XPath. ")
+  @JsonProperty("detail")
+
+@Size(max=500)   public String getDetail() {
+    return detail;
+  }
+
+  public void setDetail(String detail) {
+    this.detail = detail;
+  }
+
+  public Error409AISAdditionalErrors code(String code) {
+    this.code = code;
+    return this;
+  }
+
+  /**
+   * Message codes defined for AIS for HTTP Error code 409 (CONFLICT).
+   * @return code
+   **/
+  @Schema(required = true, description = "Message codes defined for AIS for HTTP Error code 409 (CONFLICT).")
+  @JsonProperty("code")
+    @NotNull
+
+  public String getCode() {
+    return code;
+  }
+
+  public void setCode(String code) {
+    this.code = code;
+  }
+
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Error409AISAdditionalErrors error409AISAdditionalErrors = (Error409AISAdditionalErrors) o;
+    return Objects.equals(this.title, error409AISAdditionalErrors.title) &&
+        Objects.equals(this.detail, error409AISAdditionalErrors.detail) &&
+        Objects.equals(this.code, error409AISAdditionalErrors.code);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(title, detail, code);
+  }
+
+  @Override
+  public String toString() {
+    StringBuilder sb = new StringBuilder();
+    sb.append("class Error409AISAdditionalErrors {\n");
+
+    sb.append("    title: ").append(toIndentedString(title)).append("\n");
+    sb.append("    detail: ").append(toIndentedString(detail)).append("\n");
+    sb.append("    code: ").append(toIndentedString(code)).append("\n");
+    sb.append("}");
+    return sb.toString();
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return "null";
+    }
+    return o.toString().replace("\n", "\n    ");
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "data": [
+    {
+      "paymentProduct": "paymentProduct",
+      "endToEndIdentification": "RI-1234567890",
+      "instructedAmount": {
+        "currency": "EUR",
+        "amount": 1000
+      },
+      "creditorAgent": "agent",
+      "creditorName": "name",
+      "remittanceInformationUnstructuredArray": [ "remittanceInformationUnstructured" ],
+      "remittanceInformationStructuredArray": [
+        {
+          "reference":"reference",
+          "referenceType": "referenceType",
+          "referenceIssuer": "referenceIssuer"
+        }
+      ],
+      "paymentType": "payments"
+    }
+  ],
+  "pageInfo": {
+    "pageIndex": 0,
+    "itemsPerPage": 20,
+    "total": 1
+  }
+}

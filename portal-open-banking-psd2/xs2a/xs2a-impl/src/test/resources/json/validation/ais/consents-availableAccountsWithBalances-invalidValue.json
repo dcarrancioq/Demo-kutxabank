@@ -1,0 +1,9 @@
+{
+  "access": {
+    "availableAccountsWithBalance": "Accounts"
+  },
+  "combinedServiceIndicator": false,
+  "frequencyPerDay": 100,
+  "recurringIndicator": true,
+  "validUntil": "2030-10-10"
+}

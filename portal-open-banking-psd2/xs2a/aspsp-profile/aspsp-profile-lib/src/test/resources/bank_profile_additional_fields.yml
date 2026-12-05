@@ -1,0 +1,74 @@
+---
+setting:
+  ais:
+    consentTypes:
+      bankOfferedConsentSupported: FALSE
+      globalConsentSupported: FALSE
+      availableAccountsConsentSupported: TRUE
+      accountAccessFrequencyPerDay: 4
+      notConfirmedConsentExpirationTimeMs: 86400000
+      maxConsentValidityDays: 0
+    redirectLinkToOnlineBanking:
+      aisRedirectUrlToAspsp: http://localhost:4400/account-information/login?encryptedConsentId={encrypted-consent-id}&redirectId={redirect-id}
+    transactionParameters:
+      availableBookingStatuses:
+      - BOOKED
+      - PENDING
+      transactionsWithoutBalancesSupported: FALSE
+      supportedTransactionApplicationTypes:
+      - application/json
+    deltaReportSettings:
+      entryReferenceFromSupported: FALSE
+      deltaListSupported: FALSE
+    scaRequirementsForOneTimeConsents:
+      scaByOneTimeAvailableAccountsConsentRequired: TRUE
+      scaByOneTimeGlobalConsentRequired: TRUE
+  pis:
+    supportedPaymentTypeAndProductMatrix:
+      SINGLE:
+      - sepa-credit-transfers
+      - instant-sepa-credit-transfers
+    maxTransactionValidityDays: 0
+    notConfirmedPaymentExpirationTimeMs: 86400000
+    paymentCancellationAuthorisationMandated: FALSE
+    redirectLinkToOnlineBanking:
+      pisRedirectUrlToAspsp: http://localhost:4400/payment-initiation/login?paymentId={encrypted-payment-id}&redirectId={redirect-id}
+      pisPaymentCancellationRedirectUrlToAspsp: http://localhost:4400/payment-cancellation/login?paymentId={encrypted-payment-id}&redirectId={redirect-id}
+      paymentCancellationRedirectUrlExpirationTimeMs: 600000
+    countryValidationSupported: DE
+    supportedTransactionStatusFormats:
+      - application/json
+  piis:
+    piisConsentSupported: NOT_SUPPORTED
+    redirectLinkToOnlineBanking:
+      piisRedirectUrlToAspsp: http://localhost:4400/account-information/login?encryptedConsentId={encrypted-consent-id}&redirectId={redirect-id}
+  vop:
+    xReferenceApiName: VOP API
+    xReferenceApiDocument: VOP Documentation
+    xReferenceApiVersion: 1.0
+  sb:
+    signingBasketSupported: FALSE
+    signingBasketMaxEntries: 10
+    notConfirmedSigningBasketExpirationTimeMs: 86400000
+  common:
+    scaApproachesSupported:
+    - REDIRECT
+    oauthConfigurationUrl: http://localhost:4200/idp/
+    scaRedirectFlow: REDIRECT
+    startAuthorisationMode: auto
+    tppSignatureRequired: FALSE
+    psuInInitialRequestMandated: FALSE
+    redirectUrlExpirationTimeMs: 600000
+    authorisationExpirationTimeMs: 86400000
+    forceXs2aBaseLinksUrl: FALSE
+    xs2aBaseLinksUrl: http://myhost.com/
+    supportedAccountReferenceFields:
+    - IBAN
+    multicurrencyAccountLevelSupported: SUBACCOUNT
+    aisPisSessionsSupported: FALSE
+    additionalField: 1
+    checkTppRolesFromCertificateSupported: TRUE
+    aspspNotificationsSupported:
+      - NONE
+    tppUriComplianceResponse: WARNING
+

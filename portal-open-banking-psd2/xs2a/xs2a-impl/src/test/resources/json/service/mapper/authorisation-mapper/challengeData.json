@@ -1,0 +1,8 @@
+{
+  "data": [
+    "some data"
+  ],
+  "imageLink": "some link",
+  "otpMaxLength": 1,
+  "additionalInformation": "some info"
+}

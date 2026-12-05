@@ -1,0 +1,12 @@
+{
+  "tppAuthorisationNumber": "PSDDE-FAKENCA-87B2AC",
+  "account": {
+    "currency": "EUR",
+    "iban": "DE15500105172295759744"
+  },
+  "validUntil": "2018-07-13",
+  "cardNumber": "1234567891234",
+  "cardExpiryDate": "2020-12-31",
+  "cardInformation": "MyMerchant Loyalty Card",
+  "registrationInformation": "Your contract Number 1234 with MyMerchant is completed with the registration with your bank."
+}

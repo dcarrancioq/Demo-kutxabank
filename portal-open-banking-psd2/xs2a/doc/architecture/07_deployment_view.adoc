@@ -1,0 +1,58 @@
+:imagesdir: images
+[[section-deployment-view]]
+
+
+== Deployment View
+
+
+One of the main goals is to make this project adaptable to environment of customer.
+Therefore we provide a set of Java libraries dependent on Spring framework.
+The decision of the ways to include these libraries and how to deploy is on the integration project (SPI Development).
+
+Nevertheless we highlight some major scenarios how we see the possible deployment of the application.
+
+
+=== Infrastructure Level 1 - Multiservice deployment
+
+image::07_multiservice_deployment.png[Multiservice deployment, title="Multiservice deployment", align="center"]
+
+//Motivation::
+//
+//_<explanation in text form>_
+//
+//Quality and/or Performance Features::
+//
+//_<explanation in text form>_
+//
+//Mapping of Building Blocks to Infrastructure::
+//_<description of the mapping>_
+
+=== Infrastructure Level 2 - Multiservice deployment
+
+==== XS2A Service Deployment
+
+image::07_multiservice_xs2a.png[Multiservice deployment XS2A, title="Multiservice deployment XS2A", align="center"]
+
+==== CMS Service Deployment
+
+image::07_multiservice_cms.png[Multiservice deployment CMS, title="Multiservice deployment CMS", align="center"]
+
+==== ASPSP Profile Service Deployment
+
+image::07_multiservice_profile.png[Multiservice deployment CMS, title="Multiservice deployment CMS", align="center"]
+
+=== Infrastructure Level 1 - Single service deployment
+
+image::07_allinone_deployment.png[Single service deployment, title="Single service deployment", align="center"]
+
+=== Infrastructure Level 1 - Multiple instances deployment with one database
+
+NOTE: The number of instances is extendable, system supports horizontal scaling.
+
+image::07_multiinstance_embedded_deployment.png[Multiple embedded instances deployment, title="Multiple embedded instances deployment", align="center"]
+
+image::07_multiinstance_single_aspsp_deployment.png[Multiple instances deployment with single ASPSP profile, title="Multiple instances deployment, single ASPSP profile", align="center"]
+
+image::07_multiinstance_single_aspsp_and_multi_cms_deployment.png[Multiple instances deployment with single ASPSP profile and CMS, title="Multiple instances deployment, single ASPSP profile and CMS", align="center"]
+
+
