@@ -1,0 +1,5 @@
+app_id,job,kind,schedule,path,line
+APP-046,MFT-CORE-TO-GL,MFT,0 2 * * *,transferencia-ficheros-mft/jobs/mft-routes.yaml,3
+APP-046,MFT-CORE-TO-LAKEHOUSE,MFT,30 2 * * *,transferencia-ficheros-mft/jobs/mft-routes.yaml,7
+APP-046,MFT-WEALTH-TO-LAKEHOUSE,MFT,0 4 * * *,transferencia-ficheros-mft/jobs/mft-routes.yaml,11
+APP-046,MFT-REG-TO-SUPERVISOR,MFT,UNKNOWN,transferencia-ficheros-mft/jobs/mft-routes.yaml,15

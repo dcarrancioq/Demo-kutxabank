@@ -1,0 +1,4 @@
+component,type,language,lines
+originacion-hipotecas-bpm/README.md,custom,Markdown,4
+originacion-hipotecas-bpm/bpmn/hipoteca-originacion.bpmn,custom,BPMN 2.0,12
+originacion-hipotecas-bpm/src/main/java/es/banco/bpm/OriginacionService.java,custom,Java,13

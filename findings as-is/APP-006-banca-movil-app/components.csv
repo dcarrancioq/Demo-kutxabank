@@ -1,0 +1,10 @@
+component,type,language,lines,version,analysis_status
+banca-movil-app/README.md,custom,Markdown,4,,
+banca-movil-app/package.json,custom,JSON,9,,
+banca-movil-app/src/screens/BiometricLoginScreen.tsx,custom,TypeScript/React,8,,
+banca-movil-app/src/screens/PagosMovilesP2PScreen.tsx,custom,TypeScript/React,8,,
+banca-movil-app/src/screens/RecibosDomiciliadosScreen.tsx,custom,TypeScript/React,8,,
+banca-movil-app/src/screens/ResumenHomeScreen.tsx,custom,TypeScript/React,8,,
+banca-movil-app/src/screens/TarjetasWalletScreen.tsx,custom,TypeScript/React,8,,
+banca-movil-app/src/services/mobileApi.ts,custom,TypeScript,12,,
+banca-movil-app/mifos-mobile,upstream,Kotlin; XML; Markdown; .svg; Shell,211172,,PARTIALLY_ANALYZED

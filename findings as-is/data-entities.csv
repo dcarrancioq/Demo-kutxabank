@@ -1,0 +1,17 @@
+app_id,entity,attribute,type,path,line
+APP-014,ERP_GL_ASIENTOS_DIARIOS,,INSERT INTO,contabilidad-erp-connector/sql/eod_gl_reconciliation.sql,3
+APP-014,STG_MFT_EOD_MOVIMIENTOS,,FROM,contabilidad-erp-connector/sql/eod_gl_reconciliation.sql,5
+APP-016,WS-CUENTA-REG (CPYCUENT),WS-IBAN,X(24),core-bancario-cobol/copybooks/CPYCUENT.cpy,5
+APP-016,WS-CUENTA-REG (CPYCUENT),WS-COD-CLIENTE,X(12),core-bancario-cobol/copybooks/CPYCUENT.cpy,6
+APP-016,WS-CUENTA-REG (CPYCUENT),WS-SALDO-CONTABLE,S9(13)V99 COMP-3,core-bancario-cobol/copybooks/CPYCUENT.cpy,7
+APP-016,WS-CUENTA-REG (CPYCUENT),WS-SALDO-DISPONIBLE,S9(13)V99 COMP-3,core-bancario-cobol/copybooks/CPYCUENT.cpy,8
+APP-016,WS-CUENTA-REG (CPYCUENT),WS-DIVISA,X(03),core-bancario-cobol/copybooks/CPYCUENT.cpy,9
+APP-016,WS-CUENTA-REG (CPYCUENT),WS-ESTADO-CUENTA,X(01),core-bancario-cobol/copybooks/CPYCUENT.cpy,10
+APP-016,WS-CUENTA-REG (CPYCUENT),WS-FECHA-ULT-MOV,9(08),core-bancario-cobol/copybooks/CPYCUENT.cpy,11
+APP-016,CORE.CUENTAS_SALDOS,,FROM,core-bancario-cobol/src/CUENTAS01.cbl,25
+APP-021,DWH.FACT_BALANCES_DAILY,,CREATE TABLE IF NOT EXISTS,data-warehouse-corporativo/sql/fact_balances_daily.sql,2
+APP-021,LAKEHOUSE.GOLD_POSICIONES_CONSOLIDADAS,,FROM,data-warehouse-corporativo/sql/fact_balances_daily.sql,4
+APP-023,CORE.CUENTAS_SALDOS,,CDC capture,event-streaming-platform/connectors/debezium-core-db2.json,8
+APP-023,CORE.MOVIMIENTOS_DIA,,CDC capture,event-streaming-platform/connectors/debezium-core-db2.json,8
+APP-023,CORE.HIPOTECAS_MAESTRO,,CDC capture,event-streaming-platform/connectors/debezium-core-db2.json,8
+APP-033,OFICINA_CLIENTES_CACHE,,FROM,oficinas-terminal-financiero/src/main/java/es/banco/oficinas/OficinaSoapClient.java,12

@@ -1,0 +1,163 @@
+{
+  "generated": "2026-12-06",
+  "commit": "6c431b05d7c438a0add851e3ea241a9b5b464fd1",
+  "applications": {
+    "total": 46,
+    "accessible": 46,
+    "analyzed_full": 24,
+    "partially_analyzed": 22,
+    "not_accessible_references": 5
+  },
+  "sources": {
+    "custom_files": 127,
+    "custom_files_with_requirements": 127,
+    "documentation_files": 114,
+    "upstream_files_inventoried": 160281,
+    "upstream_files_functionally_analyzed": 0
+  },
+  "requirements": {
+    "total": 1018,
+    "by_type": {
+      "FR": 505,
+      "SEC": 37,
+      "CFG": 78,
+      "BR": 217,
+      "INT": 99,
+      "UI": 35,
+      "FLD": 13,
+      "DATA": 11,
+      "BAT": 8,
+      "NFR": 15
+    },
+    "by_source": {
+      "DOCUMENTATION_README": 46,
+      "CODE": 357,
+      "DOCUMENTATION_SDD": 615
+    },
+    "obsolete_candidates": 14
+  },
+  "findings": {
+    "total": 130,
+    "by_severity": {
+      "MEDIUM": 63,
+      "HIGH": 21,
+      "LOW": 15,
+      "INFO": 23,
+      "CRITICAL": 8
+    },
+    "by_category": {
+      "INT": 4,
+      "SEC": 29,
+      "COD": 81,
+      "ARQ": 15,
+      "DEP": 1
+    }
+  },
+  "integrations": {
+    "total": 280,
+    "by_status": {
+      "CONFIRMED": 172,
+      "CONFIRMED_DISABLED": 2,
+      "INFERRED": 106
+    }
+  },
+  "dependencies": 172,
+  "checklist": {
+    "points_per_app": 341,
+    "total_evaluations": 15686,
+    "by_status": {
+      "CONFIRMED": 1972,
+      "UNKNOWN": 13474,
+      "INFERRED": 240
+    }
+  },
+  "capabilities": {
+    "IDENTIFIED": 49,
+    "NOT_FOUND": 1
+  },
+  "iterations": [
+    {
+      "iteration": 1,
+      "objective": "Descubrimiento inicial desde semillas, documentación y dependencias directas",
+      "processed": [
+        "api-gateway-config",
+        "esb-orquestacion-soa",
+        "infra-observabilidad-iac",
+        "docs-arquitectura-funcional"
+      ],
+      "new_applications": [
+        "antifraude-aml-engine",
+        "banca-empresas-instituciones",
+        "banca-movil-app",
+        "banca-online-web",
+        "banca-privada-patrimonios",
+        "bancaseguros-vida-novida",
+        "bff-canales-digitales",
+        "bi-cuadros-mando-analitica",
+        "ciberseguridad-siem-soc",
+        "comercio-exterior-avales",
+        "contabilidad-erp-connector",
+        "contact-center-ivr-bots",
+        "core-bancario-cobol",
+        "corporativo-rrhh-compras-legal",
+        "criptografia-hsm-claves",
+        "crm-comercial-360",
+        "custodia-valores-broker",
+        "data-warehouse-corporativo",
+        "devsecops-entrega-continua",
+        "event-streaming-platform",
+        "financiacion-consumo-pos",
+        "gestion-activos-pensiones-seguros",
+        "gestion-documental-ecm",
+        "gestion-hipotecaria-core",
+        "gobierno-seguridad-resiliencia",
+        "hub-pagos-iso20022",
+        "iam-autenticacion-sca",
+        "mdm-dato-maestro-cliente",
+        "motor-riesgos-scoring",
+        "oficinas-terminal-financiero",
+        "onboarding-digital-kyc",
+        "originacion-hipotecas-bpm",
+        "orquestacion-bpm-reglas",
+        "planes-pensiones-prevision",
+        "plataforma-datos-lakehouse",
+        "plataforma-ml-genai-gobierno",
+        "portal-open-banking-psd2",
+        "recobros-morosidad-adjudicados",
+        "red-cajeros-atm-tpv",
+        "reporting-regulatorio-batch",
+        "tarjetas-medios-pago",
+        "tesoreria-mercados-adapter",
+        "transferencia-ficheros-mft"
+      ],
+      "new_count": 43
+    },
+    {
+      "iteration": 2,
+      "objective": "Expansión transitiva, referencias inversas e integraciones",
+      "rounds": 1,
+      "new_applications": [],
+      "new_count": 0
+    },
+    {
+      "iteration": 3,
+      "objective": "Análisis de huecos frente a estructura del repositorio, CMDB y arquitectura de referencia",
+      "new_applications": [],
+      "new_count": 0,
+      "cmdb_without_folder": [],
+      "folder_without_cmdb": []
+    },
+    {
+      "iteration": 4,
+      "objective": "Verificación de convergencia (re-ejecución completa de búsquedas)",
+      "new_applications": [],
+      "new_count": 0
+    },
+    {
+      "iteration": 5,
+      "objective": "Verificación de convergencia (re-ejecución completa de búsquedas)",
+      "new_applications": [],
+      "new_count": 0
+    }
+  ]
+}

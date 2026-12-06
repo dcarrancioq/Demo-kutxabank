@@ -1,0 +1,223 @@
+[
+  {
+    "id": "EVD-000532",
+    "app_folder": "contact-center-ivr-bots",
+    "path": "contact-center-ivr-bots/README.md",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "# contact-center-ivr-bots",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/contact-center-ivr-bots/README.md#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "contact-center-ivr-bots"
+    ],
+    "app_id": "APP-015"
+  },
+  {
+    "id": "EVD-000533",
+    "app_folder": "contact-center-ivr-bots",
+    "path": "contact-center-ivr-bots/README.md",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "Consume `api-gateway-config`, consulta ficha cliente en `crm-comercial-360` y operativa en `bff-canales-digitales`; usa modelos conversacionales de `plataforma-ml-genai-gobierno`.",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/contact-center-ivr-bots/README.md#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "api-gateway-config",
+      "bff-canales-digitales",
+      "crm-comercial-360",
+      "plataforma-ml-genai-gobierno"
+    ],
+    "app_id": "APP-015"
+  },
+  {
+    "id": "EVD-000534",
+    "app_folder": "contact-center-ivr-bots",
+    "path": "contact-center-ivr-bots/src/ivr_router.py",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "CODE_LINE",
+    "snippet": "\"\"\"Enrutador IVR / CTI y asistente virtual bancario.\"\"\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/contact-center-ivr-bots/src/ivr_router.py#L1",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-015"
+  },
+  {
+    "id": "EVD-000535",
+    "app_folder": "contact-center-ivr-bots",
+    "path": "contact-center-ivr-bots/src/ivr_router.py",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "CODE_LINE",
+    "snippet": "UPSTREAMS = {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/contact-center-ivr-bots/src/ivr_router.py#L3",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-015"
+  },
+  {
+    "id": "EVD-000536",
+    "app_folder": "contact-center-ivr-bots",
+    "path": "contact-center-ivr-bots/src/ivr_router.py",
+    "line_start": 4,
+    "line_end": 4,
+    "type": "URL|FILE_ROUTE|REPO_REFERENCE",
+    "snippet": "\"crm\": \"http://crm-comercial-360.internal:8082/api/v1/crm\",",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/contact-center-ivr-bots/src/ivr_router.py#L4",
+    "status": "CONFIRMED",
+    "refs": [
+      "crm-comercial-360"
+    ],
+    "app_id": "APP-015"
+  },
+  {
+    "id": "EVD-000537",
+    "app_folder": "contact-center-ivr-bots",
+    "path": "contact-center-ivr-bots/src/ivr_router.py",
+    "line_start": 5,
+    "line_end": 5,
+    "type": "URL|FILE_ROUTE|REPO_REFERENCE",
+    "snippet": "\"bff\": \"http://bff-canales-digitales.internal:8080/api/v2/web\",",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/contact-center-ivr-bots/src/ivr_router.py#L5",
+    "status": "CONFIRMED",
+    "refs": [
+      "bff-canales-digitales"
+    ],
+    "app_id": "APP-015"
+  },
+  {
+    "id": "EVD-000538",
+    "app_folder": "contact-center-ivr-bots",
+    "path": "contact-center-ivr-bots/src/ivr_router.py",
+    "line_start": 6,
+    "line_end": 6,
+    "type": "URL|FILE_ROUTE|REPO_REFERENCE",
+    "snippet": "\"genai\": \"http://plataforma-ml-genai-gobierno.internal:8520/api/rag/assist\",",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/contact-center-ivr-bots/src/ivr_router.py#L6",
+    "status": "CONFIRMED",
+    "refs": [
+      "plataforma-ml-genai-gobierno"
+    ],
+    "app_id": "APP-015"
+  },
+  {
+    "id": "EVD-000539",
+    "app_folder": "contact-center-ivr-bots",
+    "path": "contact-center-ivr-bots/src/ivr_router.py",
+    "line_start": 7,
+    "line_end": 7,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/contact-center-ivr-bots/src/ivr_router.py#L7",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-015"
+  },
+  {
+    "id": "EVD-000540",
+    "app_folder": "contact-center-ivr-bots",
+    "path": "contact-center-ivr-bots/src/ivr_router.py",
+    "line_start": 9,
+    "line_end": 9,
+    "type": "FUNCTION",
+    "snippet": "def route_call(intent: str, customer_id: str) -> dict:",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/contact-center-ivr-bots/src/ivr_router.py#L9",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-015"
+  },
+  {
+    "id": "EVD-000541",
+    "app_folder": "contact-center-ivr-bots",
+    "path": "contact-center-ivr-bots/src/ivr_router.py",
+    "line_start": 10,
+    "line_end": 10,
+    "type": "MARKER_SECURITY",
+    "snippet": "# IMPERFECCION DE SEGURIDAD: log de transcripción completa con posible PII/OTP",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/contact-center-ivr-bots/src/ivr_router.py#L10",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-015"
+  },
+  {
+    "id": "EVD-000542",
+    "app_folder": "contact-center-ivr-bots",
+    "path": "contact-center-ivr-bots/src/ivr_router.py",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "CODE_LINE",
+    "snippet": "print(f\"IVR_CALL intent={intent} customer={customer_id}\")",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/contact-center-ivr-bots/src/ivr_router.py#L11",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-015"
+  },
+  {
+    "id": "EVD-000543",
+    "app_folder": "contact-center-ivr-bots",
+    "path": "contact-center-ivr-bots/src/ivr_router.py",
+    "line_start": 12,
+    "line_end": 12,
+    "type": "BUSINESS_RULE",
+    "snippet": "return {\"queue\": \"GESTOR_HIPOTECAS\" if intent == \"hipoteca\" else \"ATENCION_GENERAL\", \"upstreams\": UPSTREAMS}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/contact-center-ivr-bots/src/ivr_router.py#L12",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-015"
+  },
+  {
+    "id": "EVD-000544",
+    "app_folder": "contact-center-ivr-bots",
+    "path": "contact-center-ivr-bots/src/ivr_router.py",
+    "line_start": 14,
+    "line_end": 14,
+    "type": "MARKER_DEAD_CODE",
+    "snippet": "# CODIGO MUERTO: menú DTMF antiguo de consulta de saldo por fax",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/contact-center-ivr-bots/src/ivr_router.py#L14",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-015"
+  },
+  {
+    "id": "EVD-000545",
+    "app_folder": "contact-center-ivr-bots",
+    "path": "contact-center-ivr-bots/src/ivr_router.py",
+    "line_start": 15,
+    "line_end": 15,
+    "type": "FUNCTION",
+    "snippet": "def legacy_fax_statement_menu():",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/contact-center-ivr-bots/src/ivr_router.py#L15",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-015"
+  },
+  {
+    "id": "EVD-000546",
+    "app_folder": "contact-center-ivr-bots",
+    "path": "contact-center-ivr-bots/src/ivr_router.py",
+    "line_start": 16,
+    "line_end": 16,
+    "type": "MARKER_DRIFT",
+    "snippet": "return \"DEPRECATED_FAX_MENU\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/contact-center-ivr-bots/src/ivr_router.py#L16",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-015"
+  },
+  {
+    "id": "EVD-001336",
+    "app_folder": "contact-center-ivr-bots",
+    "app_id": "APP-015",
+    "path": "docs-arquitectura-funcional/sdd/contact-center-ivr-bots-sdd.html",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "DOCUMENTATION_SDD",
+    "snippet": "Autenticación reforzada SCA y gestión de sesiones omnicanal. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla/validación documen",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/contact-center-ivr-bots-sdd.html#L11",
+    "status": "CONFIRMED",
+    "refs": []
+  }
+]

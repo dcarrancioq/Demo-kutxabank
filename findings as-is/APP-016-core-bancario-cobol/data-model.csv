@@ -1,0 +1,9 @@
+app_id,entity,attribute,type,path,line
+APP-016,WS-CUENTA-REG (CPYCUENT),WS-IBAN,X(24),core-bancario-cobol/copybooks/CPYCUENT.cpy,5
+APP-016,WS-CUENTA-REG (CPYCUENT),WS-COD-CLIENTE,X(12),core-bancario-cobol/copybooks/CPYCUENT.cpy,6
+APP-016,WS-CUENTA-REG (CPYCUENT),WS-SALDO-CONTABLE,S9(13)V99 COMP-3,core-bancario-cobol/copybooks/CPYCUENT.cpy,7
+APP-016,WS-CUENTA-REG (CPYCUENT),WS-SALDO-DISPONIBLE,S9(13)V99 COMP-3,core-bancario-cobol/copybooks/CPYCUENT.cpy,8
+APP-016,WS-CUENTA-REG (CPYCUENT),WS-DIVISA,X(03),core-bancario-cobol/copybooks/CPYCUENT.cpy,9
+APP-016,WS-CUENTA-REG (CPYCUENT),WS-ESTADO-CUENTA,X(01),core-bancario-cobol/copybooks/CPYCUENT.cpy,10
+APP-016,WS-CUENTA-REG (CPYCUENT),WS-FECHA-ULT-MOV,9(08),core-bancario-cobol/copybooks/CPYCUENT.cpy,11
+APP-016,CORE.CUENTAS_SALDOS,,FROM,core-bancario-cobol/src/CUENTAS01.cbl,25

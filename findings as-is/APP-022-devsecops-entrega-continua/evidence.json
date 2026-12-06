@@ -1,0 +1,95 @@
+[
+  {
+    "id": "EVD-000666",
+    "app_folder": "devsecops-entrega-continua",
+    "path": "devsecops-entrega-continua/README.md",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "# devsecops-entrega-continua",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/devsecops-entrega-continua/README.md#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "devsecops-entrega-continua"
+    ],
+    "app_id": "APP-022"
+  },
+  {
+    "id": "EVD-000667",
+    "app_folder": "devsecops-entrega-continua",
+    "path": "devsecops-entrega-continua/pipelines/banking-ci-template.yaml",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "CONFIG",
+    "snippet": "pipeline: banking-devsecops-standard",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/devsecops-entrega-continua/pipelines/banking-ci-template.yaml#L1",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-022"
+  },
+  {
+    "id": "EVD-000668",
+    "app_folder": "devsecops-entrega-continua",
+    "path": "devsecops-entrega-continua/pipelines/banking-ci-template.yaml",
+    "line_start": 2,
+    "line_end": 2,
+    "type": "CONFIG",
+    "snippet": "stages: [build, unit-test, sast-scan, dependency-check, container-sign, deploy-openshift]",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/devsecops-entrega-continua/pipelines/banking-ci-template.yaml#L2",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-022"
+  },
+  {
+    "id": "EVD-000669",
+    "app_folder": "devsecops-entrega-continua",
+    "path": "devsecops-entrega-continua/pipelines/banking-ci-template.yaml",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "MARKER_SECURITY",
+    "snippet": "# IMPERFECCION DE SEGURIDAD: quality gate de vulnerabilidades críticas en modo solo advertencia (no bloqueante)",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/devsecops-entrega-continua/pipelines/banking-ci-template.yaml#L3",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-022"
+  },
+  {
+    "id": "EVD-000670",
+    "app_folder": "devsecops-entrega-continua",
+    "path": "devsecops-entrega-continua/pipelines/banking-ci-template.yaml",
+    "line_start": 4,
+    "line_end": 4,
+    "type": "CONFIG",
+    "snippet": "sast_fail_on_critical: false",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/devsecops-entrega-continua/pipelines/banking-ci-template.yaml#L4",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-022"
+  },
+  {
+    "id": "EVD-001343",
+    "app_folder": "devsecops-entrega-continua",
+    "app_id": "APP-022",
+    "path": "devsecops-entrega-continua/README.md",
+    "line_start": 2,
+    "line_end": 2,
+    "type": "CODE_BLOCK",
+    "snippet": "Plataforma transversal de DevSecOps: plantillas CI/CD, escaneos SAST/DAST/SCA, puertas de calidad y automatización de despliegues sobre OpenShift/Cloud y Mainframe.",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/devsecops-entrega-continua/README.md#L2",
+    "status": "CONFIRMED",
+    "refs": []
+  },
+  {
+    "id": "EVD-001344",
+    "app_folder": "devsecops-entrega-continua",
+    "app_id": "APP-022",
+    "path": "docs-arquitectura-funcional/sdd/devsecops-entrega-continua-sdd.html",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "DOCUMENTATION_SDD",
+    "snippet": "Provisión híbrida (on-prem y nube aprobada) mediante IaC. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla/validación documentad",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/devsecops-entrega-continua-sdd.html#L11",
+    "status": "CONFIRMED",
+    "refs": []
+  }
+]

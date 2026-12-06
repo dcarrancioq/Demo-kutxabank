@@ -1,0 +1,20 @@
+flowchart LR
+  A["APP-040 portal-open-banking-psd2"]
+  n0["esb-orquestacion-soa"]
+  A -->|CICS-CTG| n0
+  n1["api-gateway-config"]
+  n1 -->|HTTP| A
+  n2["esb-orquestacion-soa"]
+  A -->|ISO20022-MQ| n2
+  n3["iam-autenticacion-sca"]
+  n3 -->|UNKNOWN| A
+  n4["esb-orquestacion-soa"]
+  A -->|HTTP| n4
+  n5["criptografia-hsm-claves"]
+  n5 -->|UNKNOWN| A
+  n6["hub-pagos-iso20022"]
+  A -->|HTTP| n6
+  n7["iam-autenticacion-sca"]
+  A -->|HTTP| n7
+  n8["api-gateway-config"]
+  n8 -->|UNKNOWN| A

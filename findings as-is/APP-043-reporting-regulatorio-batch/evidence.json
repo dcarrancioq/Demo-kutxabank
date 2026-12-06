@@ -1,0 +1,173 @@
+[
+  {
+    "id": "EVD-001251",
+    "app_folder": "reporting-regulatorio-batch",
+    "path": "reporting-regulatorio-batch/README.md",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "# reporting-regulatorio-batch",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/reporting-regulatorio-batch/README.md#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "reporting-regulatorio-batch"
+    ],
+    "app_id": "APP-043"
+  },
+  {
+    "id": "EVD-001252",
+    "app_folder": "reporting-regulatorio-batch",
+    "path": "reporting-regulatorio-batch/README.md",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "Lee de `plataforma-datos-lakehouse`, `motor-riesgos-scoring`, `contabilidad-erp-connector` y `antifraude-aml-engine`.",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/reporting-regulatorio-batch/README.md#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "antifraude-aml-engine",
+      "contabilidad-erp-connector",
+      "motor-riesgos-scoring",
+      "plataforma-datos-lakehouse"
+    ],
+    "app_id": "APP-043"
+  },
+  {
+    "id": "EVD-001253",
+    "app_folder": "reporting-regulatorio-batch",
+    "path": "reporting-regulatorio-batch/src/regulatory_packager.py",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "CODE_LINE",
+    "snippet": "\"\"\"Empaquetador de estados regulatorios y cartera de recobros / morosidad.\"\"\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/reporting-regulatorio-batch/src/regulatory_packager.py#L1",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-043"
+  },
+  {
+    "id": "EVD-001254",
+    "app_folder": "reporting-regulatorio-batch",
+    "path": "reporting-regulatorio-batch/src/regulatory_packager.py",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "CODE_LINE",
+    "snippet": "UPSTREAM_SOURCES = [",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/reporting-regulatorio-batch/src/regulatory_packager.py#L3",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-043"
+  },
+  {
+    "id": "EVD-001255",
+    "app_folder": "reporting-regulatorio-batch",
+    "path": "reporting-regulatorio-batch/src/regulatory_packager.py",
+    "line_start": 4,
+    "line_end": 4,
+    "type": "REPO_REFERENCE",
+    "snippet": "\"plataforma-datos-lakehouse/dwh/fact_balances\",",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/reporting-regulatorio-batch/src/regulatory_packager.py#L4",
+    "status": "CONFIRMED",
+    "refs": [
+      "plataforma-datos-lakehouse"
+    ],
+    "app_id": "APP-043"
+  },
+  {
+    "id": "EVD-001256",
+    "app_folder": "reporting-regulatorio-batch",
+    "path": "reporting-regulatorio-batch/src/regulatory_packager.py",
+    "line_start": 5,
+    "line_end": 5,
+    "type": "REPO_REFERENCE",
+    "snippet": "\"contabilidad-erp-connector/ERP_GL_ASIENTOS_DIARIOS\",",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/reporting-regulatorio-batch/src/regulatory_packager.py#L5",
+    "status": "CONFIRMED",
+    "refs": [
+      "contabilidad-erp-connector"
+    ],
+    "app_id": "APP-043"
+  },
+  {
+    "id": "EVD-001257",
+    "app_folder": "reporting-regulatorio-batch",
+    "path": "reporting-regulatorio-batch/src/regulatory_packager.py",
+    "line_start": 6,
+    "line_end": 6,
+    "type": "REPO_REFERENCE",
+    "snippet": "\"motor-riesgos-scoring/inbound/irb-rwa\",",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/reporting-regulatorio-batch/src/regulatory_packager.py#L6",
+    "status": "CONFIRMED",
+    "refs": [
+      "motor-riesgos-scoring"
+    ],
+    "app_id": "APP-043"
+  },
+  {
+    "id": "EVD-001258",
+    "app_folder": "reporting-regulatorio-batch",
+    "path": "reporting-regulatorio-batch/src/regulatory_packager.py",
+    "line_start": 7,
+    "line_end": 7,
+    "type": "TOPIC|REPO_REFERENCE",
+    "snippet": "\"antifraude-aml-engine/bank.risk.alerts.aml.v1\",",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/reporting-regulatorio-batch/src/regulatory_packager.py#L7",
+    "status": "CONFIRMED",
+    "refs": [
+      "antifraude-aml-engine"
+    ],
+    "app_id": "APP-043"
+  },
+  {
+    "id": "EVD-001259",
+    "app_folder": "reporting-regulatorio-batch",
+    "path": "reporting-regulatorio-batch/src/regulatory_packager.py",
+    "line_start": 8,
+    "line_end": 8,
+    "type": "CODE_LINE",
+    "snippet": "]",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/reporting-regulatorio-batch/src/regulatory_packager.py#L8",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-043"
+  },
+  {
+    "id": "EVD-001260",
+    "app_folder": "reporting-regulatorio-batch",
+    "path": "reporting-regulatorio-batch/src/regulatory_packager.py",
+    "line_start": 10,
+    "line_end": 10,
+    "type": "FUNCTION",
+    "snippet": "def build_supervisor_report(period: str) -> dict:",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/reporting-regulatorio-batch/src/regulatory_packager.py#L10",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-043"
+  },
+  {
+    "id": "EVD-001261",
+    "app_folder": "reporting-regulatorio-batch",
+    "path": "reporting-regulatorio-batch/src/regulatory_packager.py",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "CODE_LINE",
+    "snippet": "return {\"period\": period, \"reports\": [\"SOLVENCIA\", \"LIQUIDEZ\", \"CREDITO_MOROSIDAD\"], \"sources\": UPSTREAM_SOURCES}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/reporting-regulatorio-batch/src/regulatory_packager.py#L11",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-043"
+  },
+  {
+    "id": "EVD-001381",
+    "app_folder": "reporting-regulatorio-batch",
+    "app_id": "APP-043",
+    "path": "docs-arquitectura-funcional/sdd/reporting-regulatorio-batch-sdd.html",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "DOCUMENTATION_SDD",
+    "snippet": "Cálculo de scoring, modelos regulatorios y alertas en tiempo real. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla/validación d",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/reporting-regulatorio-batch-sdd.html#L11",
+    "status": "CONFIRMED",
+    "refs": []
+  }
+]

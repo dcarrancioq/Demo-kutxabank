@@ -1,0 +1,4 @@
+component,type,language,lines,version,analysis_status
+orquestacion-bpm-reglas/README.md,custom,Markdown,4,,
+orquestacion-bpm-reglas/rules/politica-credito.drl,custom,Drools DRL,19,,
+orquestacion-bpm-reglas/flowable-engine,upstream,Java; XML; HTML; .cmmn; JavaScript,1744252,8.1.0-SNAPSHOT,PARTIALLY_ANALYZED

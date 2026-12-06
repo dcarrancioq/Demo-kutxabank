@@ -1,0 +1,8 @@
+app_id,job,kind,path,line,schedule
+APP-016,JCLEOD01,JCL,core-bancario-cobol/jcl/JCLEOD01.jcl,1,UNKNOWN
+APP-016,EODCIER03,JCL,core-bancario-cobol/jcl/JCLEOD01.jcl,3,UNKNOWN
+APP-016,MFTXFER,JCL,core-bancario-cobol/jcl/JCLEOD01.jcl,7,UNKNOWN
+APP-046,MFT-CORE-TO-GL,MFT,transferencia-ficheros-mft/jobs/mft-routes.yaml,3,0 2 * * *
+APP-046,MFT-CORE-TO-LAKEHOUSE,MFT,transferencia-ficheros-mft/jobs/mft-routes.yaml,7,30 2 * * *
+APP-046,MFT-WEALTH-TO-LAKEHOUSE,MFT,transferencia-ficheros-mft/jobs/mft-routes.yaml,11,0 4 * * *
+APP-046,MFT-REG-TO-SUPERVISOR,MFT,transferencia-ficheros-mft/jobs/mft-routes.yaml,15,UNKNOWN

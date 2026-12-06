@@ -1,0 +1,6 @@
+component,type,language,lines,version,analysis_status
+bff-canales-digitales/README.md,custom,Markdown,4,,
+bff-canales-digitales/pom.xml,custom,XML,18,,
+bff-canales-digitales/src/main/java/es/banco/bff/PosicionGlobalController.java,custom,Java,58,,
+bff-canales-digitales/src/main/resources/application.yml,custom,YAML,23,,
+bff-canales-digitales/bank-of-anthos,upstream,YAML; Java; .lock; Markdown; Python,35298,1.0,PARTIALLY_ANALYZED

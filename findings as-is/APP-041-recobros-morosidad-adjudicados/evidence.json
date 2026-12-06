@@ -1,0 +1,174 @@
+[
+  {
+    "id": "EVD-001229",
+    "app_folder": "recobros-morosidad-adjudicados",
+    "path": "recobros-morosidad-adjudicados/README.md",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "# recobros-morosidad-adjudicados",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/recobros-morosidad-adjudicados/README.md#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "recobros-morosidad-adjudicados"
+    ],
+    "app_id": "APP-041"
+  },
+  {
+    "id": "EVD-001230",
+    "app_folder": "recobros-morosidad-adjudicados",
+    "path": "recobros-morosidad-adjudicados/README.md",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "Recibe posiciones impagadas desde `gestion-hipotecaria-core` y `financiacion-consumo-pos`; alimenta `motor-riesgos-scoring`, `contabilidad-erp-connector` y `reporting-regulatorio-batch`.",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/recobros-morosidad-adjudicados/README.md#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "contabilidad-erp-connector",
+      "financiacion-consumo-pos",
+      "gestion-hipotecaria-core",
+      "motor-riesgos-scoring",
+      "reporting-regulatorio-batch"
+    ],
+    "app_id": "APP-041"
+  },
+  {
+    "id": "EVD-001231",
+    "app_folder": "recobros-morosidad-adjudicados",
+    "path": "recobros-morosidad-adjudicados/src/recovery_engine.py",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "CODE_LINE",
+    "snippet": "\"\"\"Motor de gestión de impagos (DPD > 90), recobro judicial y activos adjudicados.\"\"\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/recobros-morosidad-adjudicados/src/recovery_engine.py#L1",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-041"
+  },
+  {
+    "id": "EVD-001232",
+    "app_folder": "recobros-morosidad-adjudicados",
+    "path": "recobros-morosidad-adjudicados/src/recovery_engine.py",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "UPSTREAMS = [\"gestion-hipotecaria-core\", \"financiacion-consumo-pos\", \"banca-empresas-instituciones\"]",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/recobros-morosidad-adjudicados/src/recovery_engine.py#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "banca-empresas-instituciones",
+      "financiacion-consumo-pos",
+      "gestion-hipotecaria-core"
+    ],
+    "app_id": "APP-041"
+  },
+  {
+    "id": "EVD-001233",
+    "app_folder": "recobros-morosidad-adjudicados",
+    "path": "recobros-morosidad-adjudicados/src/recovery_engine.py",
+    "line_start": 4,
+    "line_end": 4,
+    "type": "REPO_REFERENCE",
+    "snippet": "DOWNSTREAMS = [\"motor-riesgos-scoring\", \"contabilidad-erp-connector\", \"reporting-regulatorio-batch\"]",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/recobros-morosidad-adjudicados/src/recovery_engine.py#L4",
+    "status": "CONFIRMED",
+    "refs": [
+      "contabilidad-erp-connector",
+      "motor-riesgos-scoring",
+      "reporting-regulatorio-batch"
+    ],
+    "app_id": "APP-041"
+  },
+  {
+    "id": "EVD-001234",
+    "app_folder": "recobros-morosidad-adjudicados",
+    "path": "recobros-morosidad-adjudicados/src/recovery_engine.py",
+    "line_start": 6,
+    "line_end": 6,
+    "type": "FUNCTION",
+    "snippet": "def classify_delinquency(days_past_due: int) -> str:",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/recobros-morosidad-adjudicados/src/recovery_engine.py#L6",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-041"
+  },
+  {
+    "id": "EVD-001235",
+    "app_folder": "recobros-morosidad-adjudicados",
+    "path": "recobros-morosidad-adjudicados/src/recovery_engine.py",
+    "line_start": 7,
+    "line_end": 7,
+    "type": "BUSINESS_RULE",
+    "snippet": "if days_past_due >= 90:",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/recobros-morosidad-adjudicados/src/recovery_engine.py#L7",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-041"
+  },
+  {
+    "id": "EVD-001236",
+    "app_folder": "recobros-morosidad-adjudicados",
+    "path": "recobros-morosidad-adjudicados/src/recovery_engine.py",
+    "line_start": 8,
+    "line_end": 8,
+    "type": "BUSINESS_RULE",
+    "snippet": "return \"STAGE_3_NPL\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/recobros-morosidad-adjudicados/src/recovery_engine.py#L8",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-041"
+  },
+  {
+    "id": "EVD-001237",
+    "app_folder": "recobros-morosidad-adjudicados",
+    "path": "recobros-morosidad-adjudicados/src/recovery_engine.py",
+    "line_start": 9,
+    "line_end": 9,
+    "type": "BUSINESS_RULE",
+    "snippet": "if days_past_due >= 30:",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/recobros-morosidad-adjudicados/src/recovery_engine.py#L9",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-041"
+  },
+  {
+    "id": "EVD-001238",
+    "app_folder": "recobros-morosidad-adjudicados",
+    "path": "recobros-morosidad-adjudicados/src/recovery_engine.py",
+    "line_start": 10,
+    "line_end": 10,
+    "type": "BUSINESS_RULE",
+    "snippet": "return \"STAGE_2_WATCHLIST\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/recobros-morosidad-adjudicados/src/recovery_engine.py#L10",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-041"
+  },
+  {
+    "id": "EVD-001239",
+    "app_folder": "recobros-morosidad-adjudicados",
+    "path": "recobros-morosidad-adjudicados/src/recovery_engine.py",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "BUSINESS_RULE",
+    "snippet": "return \"STAGE_1_PERFORMING\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/recobros-morosidad-adjudicados/src/recovery_engine.py#L11",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-041"
+  },
+  {
+    "id": "EVD-001379",
+    "app_folder": "recobros-morosidad-adjudicados",
+    "app_id": "APP-041",
+    "path": "docs-arquitectura-funcional/sdd/recobros-morosidad-adjudicados-sdd.html",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "DOCUMENTATION_SDD",
+    "snippet": "Cálculo de scoring, modelos regulatorios y alertas en tiempo real. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla/validación d",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/recobros-morosidad-adjudicados-sdd.html#L11",
+    "status": "CONFIRMED",
+    "refs": []
+  }
+]

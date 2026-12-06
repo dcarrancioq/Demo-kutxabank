@@ -1,0 +1,12 @@
+flowchart LR
+  A["APP-017 corporativo-rrhh-compras-legal"]
+  n0["contabilidad-erp-connector"]
+  A -->|MFT/fichero| n0
+  n1["esb-orquestacion-soa"]
+  A -->|MFT-BATCH| n1
+  n2["gestion-documental-ecm"]
+  A -->|MFT/fichero| n2
+  n3["esb-orquestacion-soa"]
+  A -->|CMIS+REST| n3
+  n4["iam-autenticacion-sca"]
+  A -->|MFT/fichero| n4

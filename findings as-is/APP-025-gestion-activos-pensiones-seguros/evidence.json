@@ -1,0 +1,157 @@
+[
+  {
+    "id": "EVD-000848",
+    "app_folder": "gestion-activos-pensiones-seguros",
+    "path": "gestion-activos-pensiones-seguros/README.md",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "# gestion-activos-pensiones-seguros",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/gestion-activos-pensiones-seguros/README.md#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "gestion-activos-pensiones-seguros"
+    ],
+    "app_id": "APP-025"
+  },
+  {
+    "id": "EVD-000849",
+    "app_folder": "gestion-activos-pensiones-seguros",
+    "path": "gestion-activos-pensiones-seguros/README.md",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "Integrada con `bff-canales-digitales`, `esb-orquestacion-soa` y `crm-comercial-360`; envía posiciones diarias a `plataforma-datos-lakehouse` y `contabilidad-erp-connector`.",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/gestion-activos-pensiones-seguros/README.md#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "bff-canales-digitales",
+      "contabilidad-erp-connector",
+      "crm-comercial-360",
+      "esb-orquestacion-soa",
+      "plataforma-datos-lakehouse"
+    ],
+    "app_id": "APP-025"
+  },
+  {
+    "id": "EVD-000850",
+    "app_folder": "gestion-activos-pensiones-seguros",
+    "path": "gestion-activos-pensiones-seguros/src/portfolio_valuation.py",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "CODE_LINE",
+    "snippet": "\"\"\"Valoración diaria de fondos de inversión, planes de pensiones/previsión y pólizas de bancaseguros.\"\"\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/gestion-activos-pensiones-seguros/src/portfolio_valuation.py#L1",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-025"
+  },
+  {
+    "id": "EVD-000851",
+    "app_folder": "gestion-activos-pensiones-seguros",
+    "path": "gestion-activos-pensiones-seguros/src/portfolio_valuation.py",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "DOWNSTREAM_LAKEHOUSE = \"plataforma-datos-lakehouse/landing/wealth\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/gestion-activos-pensiones-seguros/src/portfolio_valuation.py#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "plataforma-datos-lakehouse"
+    ],
+    "app_id": "APP-025"
+  },
+  {
+    "id": "EVD-000852",
+    "app_folder": "gestion-activos-pensiones-seguros",
+    "path": "gestion-activos-pensiones-seguros/src/portfolio_valuation.py",
+    "line_start": 4,
+    "line_end": 4,
+    "type": "REPO_REFERENCE",
+    "snippet": "DOWNSTREAM_CONTABILIDAD = \"contabilidad-erp-connector/mft/wealth-gl\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/gestion-activos-pensiones-seguros/src/portfolio_valuation.py#L4",
+    "status": "CONFIRMED",
+    "refs": [
+      "contabilidad-erp-connector"
+    ],
+    "app_id": "APP-025"
+  },
+  {
+    "id": "EVD-000853",
+    "app_folder": "gestion-activos-pensiones-seguros",
+    "path": "gestion-activos-pensiones-seguros/src/portfolio_valuation.py",
+    "line_start": 6,
+    "line_end": 6,
+    "type": "FUNCTION",
+    "snippet": "def calculate_nav(positions: list[dict]) -> float:",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/gestion-activos-pensiones-seguros/src/portfolio_valuation.py#L6",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-025"
+  },
+  {
+    "id": "EVD-000854",
+    "app_folder": "gestion-activos-pensiones-seguros",
+    "path": "gestion-activos-pensiones-seguros/src/portfolio_valuation.py",
+    "line_start": 7,
+    "line_end": 7,
+    "type": "BUSINESS_RULE",
+    "snippet": "return sum(p[\"units\"] * p[\"price\"] for p in positions)",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/gestion-activos-pensiones-seguros/src/portfolio_valuation.py#L7",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-025"
+  },
+  {
+    "id": "EVD-000855",
+    "app_folder": "gestion-activos-pensiones-seguros",
+    "path": "gestion-activos-pensiones-seguros/src/portfolio_valuation.py",
+    "line_start": 9,
+    "line_end": 9,
+    "type": "MARKER_DEAD_CODE",
+    "snippet": "# CODIGO MUERTO: exportador XML antiguo para distribuidora retirada",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/gestion-activos-pensiones-seguros/src/portfolio_valuation.py#L9",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-025"
+  },
+  {
+    "id": "EVD-000856",
+    "app_folder": "gestion-activos-pensiones-seguros",
+    "path": "gestion-activos-pensiones-seguros/src/portfolio_valuation.py",
+    "line_start": 10,
+    "line_end": 10,
+    "type": "FUNCTION",
+    "snippet": "def export_legacy_xml_v1(positions):",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/gestion-activos-pensiones-seguros/src/portfolio_valuation.py#L10",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-025"
+  },
+  {
+    "id": "EVD-000857",
+    "app_folder": "gestion-activos-pensiones-seguros",
+    "path": "gestion-activos-pensiones-seguros/src/portfolio_valuation.py",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "CODE_LINE",
+    "snippet": "return \"<legacy-nav/>\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/gestion-activos-pensiones-seguros/src/portfolio_valuation.py#L11",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-025"
+  },
+  {
+    "id": "EVD-001347",
+    "app_folder": "gestion-activos-pensiones-seguros",
+    "app_id": "APP-025",
+    "path": "docs-arquitectura-funcional/sdd/gestion-activos-pensiones-seguros-sdd.html",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "DOCUMENTATION_SDD",
+    "snippet": "Cálculo de condiciones, liquidación de cuotas/intereses y comisiones. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla/validació",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/gestion-activos-pensiones-seguros-sdd.html#L11",
+    "status": "CONFIRMED",
+    "refs": []
+  }
+]

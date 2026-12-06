@@ -1,0 +1,262 @@
+[
+  {
+    "id": "EVD-001211",
+    "app_folder": "portal-open-banking-psd2",
+    "path": "portal-open-banking-psd2/README.md",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "# portal-open-banking-psd2",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/portal-open-banking-psd2/README.md#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "portal-open-banking-psd2"
+    ],
+    "app_id": "APP-040"
+  },
+  {
+    "id": "EVD-001212",
+    "app_folder": "portal-open-banking-psd2",
+    "path": "portal-open-banking-psd2/README.md",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "Recibe tráfico mTLS desde `api-gateway-config`, valida consentimientos con `iam-autenticacion-sca` y enruta consultas/pagos hacia `esb-orquestacion-soa` y `hub-pagos-iso20022`.",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/portal-open-banking-psd2/README.md#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "api-gateway-config",
+      "esb-orquestacion-soa",
+      "hub-pagos-iso20022",
+      "iam-autenticacion-sca"
+    ],
+    "app_id": "APP-040"
+  },
+  {
+    "id": "EVD-001213",
+    "app_folder": "portal-open-banking-psd2",
+    "path": "portal-open-banking-psd2/src/server.js",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "CONFIG",
+    "snippet": "const express = require(\"express\");",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/portal-open-banking-psd2/src/server.js#L1",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-040"
+  },
+  {
+    "id": "EVD-001214",
+    "app_folder": "portal-open-banking-psd2",
+    "path": "portal-open-banking-psd2/src/server.js",
+    "line_start": 2,
+    "line_end": 2,
+    "type": "CONFIG",
+    "snippet": "const app = express();",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/portal-open-banking-psd2/src/server.js#L2",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-040"
+  },
+  {
+    "id": "EVD-001215",
+    "app_folder": "portal-open-banking-psd2",
+    "path": "portal-open-banking-psd2/src/server.js",
+    "line_start": 4,
+    "line_end": 4,
+    "type": "URL|FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "const ESB_URL = \"http://esb-orquestacion-soa.internal:8100/soap\";",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/portal-open-banking-psd2/src/server.js#L4",
+    "status": "CONFIRMED",
+    "refs": [
+      "esb-orquestacion-soa"
+    ],
+    "app_id": "APP-040"
+  },
+  {
+    "id": "EVD-001216",
+    "app_folder": "portal-open-banking-psd2",
+    "path": "portal-open-banking-psd2/src/server.js",
+    "line_start": 5,
+    "line_end": 5,
+    "type": "URL|FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "const PAYMENTS_URL = \"http://hub-pagos-iso20022.internal:8200/api/payments\";",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/portal-open-banking-psd2/src/server.js#L5",
+    "status": "CONFIRMED",
+    "refs": [
+      "hub-pagos-iso20022"
+    ],
+    "app_id": "APP-040"
+  },
+  {
+    "id": "EVD-001217",
+    "app_folder": "portal-open-banking-psd2",
+    "path": "portal-open-banking-psd2/src/server.js",
+    "line_start": 6,
+    "line_end": 6,
+    "type": "URL|FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "const IAM_URL = \"http://iam-autenticacion-sca.internal:8443/auth/oidc\";",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/portal-open-banking-psd2/src/server.js#L6",
+    "status": "CONFIRMED",
+    "refs": [
+      "iam-autenticacion-sca"
+    ],
+    "app_id": "APP-040"
+  },
+  {
+    "id": "EVD-001218",
+    "app_folder": "portal-open-banking-psd2",
+    "path": "portal-open-banking-psd2/src/server.js",
+    "line_start": 8,
+    "line_end": 8,
+    "type": "CODE_LINE",
+    "snippet": "// AISP: información de cuentas",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/portal-open-banking-psd2/src/server.js#L8",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-040"
+  },
+  {
+    "id": "EVD-001219",
+    "app_folder": "portal-open-banking-psd2",
+    "path": "portal-open-banking-psd2/src/server.js",
+    "line_start": 9,
+    "line_end": 9,
+    "type": "ENDPOINT",
+    "snippet": "app.get(\"/openbanking/v1/aisp/accounts\", async (req, res) => {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/portal-open-banking-psd2/src/server.js#L9",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-040"
+  },
+  {
+    "id": "EVD-001220",
+    "app_folder": "portal-open-banking-psd2",
+    "path": "portal-open-banking-psd2/src/server.js",
+    "line_start": 10,
+    "line_end": 10,
+    "type": "CODE_LINE",
+    "snippet": "res.json({ upstream: ESB_URL, iam: IAM_URL, accounts: [] });",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/portal-open-banking-psd2/src/server.js#L10",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-040"
+  },
+  {
+    "id": "EVD-001221",
+    "app_folder": "portal-open-banking-psd2",
+    "path": "portal-open-banking-psd2/src/server.js",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "CODE_LINE",
+    "snippet": "});",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/portal-open-banking-psd2/src/server.js#L11",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-040"
+  },
+  {
+    "id": "EVD-001222",
+    "app_folder": "portal-open-banking-psd2",
+    "path": "portal-open-banking-psd2/src/server.js",
+    "line_start": 13,
+    "line_end": 13,
+    "type": "CODE_LINE",
+    "snippet": "// PISP: iniciación de pagos SEPA",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/portal-open-banking-psd2/src/server.js#L13",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-040"
+  },
+  {
+    "id": "EVD-001223",
+    "app_folder": "portal-open-banking-psd2",
+    "path": "portal-open-banking-psd2/src/server.js",
+    "line_start": 14,
+    "line_end": 14,
+    "type": "ENDPOINT",
+    "snippet": "app.post(\"/openbanking/v1/pisp/payments\", async (req, res) => {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/portal-open-banking-psd2/src/server.js#L14",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-040"
+  },
+  {
+    "id": "EVD-001224",
+    "app_folder": "portal-open-banking-psd2",
+    "path": "portal-open-banking-psd2/src/server.js",
+    "line_start": 15,
+    "line_end": 15,
+    "type": "CODE_LINE",
+    "snippet": "res.status(202).json({ upstream: PAYMENTS_URL, status: \"RCVD\" });",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/portal-open-banking-psd2/src/server.js#L15",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-040"
+  },
+  {
+    "id": "EVD-001225",
+    "app_folder": "portal-open-banking-psd2",
+    "path": "portal-open-banking-psd2/src/server.js",
+    "line_start": 16,
+    "line_end": 16,
+    "type": "CODE_LINE",
+    "snippet": "});",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/portal-open-banking-psd2/src/server.js#L16",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-040"
+  },
+  {
+    "id": "EVD-001226",
+    "app_folder": "portal-open-banking-psd2",
+    "path": "portal-open-banking-psd2/src/server.js",
+    "line_start": 18,
+    "line_end": 18,
+    "type": "MARKER_SECURITY",
+    "snippet": "// IMPERFECCION: validación de certificado eIDAS omitida en entorno de pruebas y dejada activa por defecto",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/portal-open-banking-psd2/src/server.js#L18",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-040"
+  },
+  {
+    "id": "EVD-001227",
+    "app_folder": "portal-open-banking-psd2",
+    "path": "portal-open-banking-psd2/src/server.js",
+    "line_start": 19,
+    "line_end": 19,
+    "type": "CONFIG",
+    "snippet": "const SKIP_EIDAS_VALIDATION = true;",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/portal-open-banking-psd2/src/server.js#L19",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-040"
+  },
+  {
+    "id": "EVD-001228",
+    "app_folder": "portal-open-banking-psd2",
+    "path": "portal-open-banking-psd2/src/server.js",
+    "line_start": 21,
+    "line_end": 21,
+    "type": "CODE_LINE",
+    "snippet": "module.exports = { app, SKIP_EIDAS_VALIDATION };",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/portal-open-banking-psd2/src/server.js#L21",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-040"
+  },
+  {
+    "id": "EVD-001378",
+    "app_folder": "portal-open-banking-psd2",
+    "app_id": "APP-040",
+    "path": "docs-arquitectura-funcional/sdd/portal-open-banking-psd2-sdd.html",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "DOCUMENTATION_SDD",
+    "snippet": "Autenticación reforzada SCA y gestión de sesiones omnicanal. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla/validación documen",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/portal-open-banking-psd2-sdd.html#L11",
+    "status": "CONFIRMED",
+    "refs": []
+  }
+]

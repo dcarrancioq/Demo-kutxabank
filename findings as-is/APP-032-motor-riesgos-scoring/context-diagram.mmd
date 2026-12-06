@@ -1,0 +1,22 @@
+flowchart LR
+  A["APP-032 motor-riesgos-scoring"]
+  n0["banca-empresas-instituciones"]
+  n0 -->|HTTP| A
+  n1["reporting-regulatorio-batch"]
+  n1 -->|UNKNOWN| A
+  n2["plataforma-datos-lakehouse"]
+  n2 -->|UNKNOWN| A
+  n3["originacion-hipotecas-bpm"]
+  n3 -->|HTTP| A
+  n4["mdm-dato-maestro-cliente"]
+  n4 -->|UNKNOWN| A
+  n5["reporting-regulatorio-batch"]
+  A -->|UNKNOWN| n5
+  n6["financiacion-consumo-pos"]
+  n6 -->|HTTP| A
+  n7["tesoreria-mercados-adapter"]
+  n7 -->|MFT/fichero| A
+  n8["originacion-hipotecas-bpm"]
+  n8 -->|UNKNOWN| A
+  n9["recobros-morosidad-adjudicados"]
+  n9 -->|UNKNOWN| A

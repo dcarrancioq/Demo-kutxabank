@@ -1,0 +1,5 @@
+app_id,route,component,path,line
+APP-008,,CarteraConsolidada,banca-privada-patrimonios/src/WealthAdvisoryApp.tsx,7
+APP-008,,PropuestaInversionMiFID,banca-privada-patrimonios/src/WealthAdvisoryApp.tsx,7
+APP-008,,CarteraDiscrecional,banca-privada-patrimonios/src/WealthAdvisoryApp.tsx,7
+APP-008,,InformeFiscal,banca-privada-patrimonios/src/WealthAdvisoryApp.tsx,7

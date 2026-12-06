@@ -1,0 +1,156 @@
+[
+  {
+    "id": "EVD-000650",
+    "app_folder": "custodia-valores-broker",
+    "path": "custodia-valores-broker/README.md",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "# custodia-valores-broker",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/custodia-valores-broker/README.md#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "custodia-valores-broker"
+    ],
+    "app_id": "APP-020"
+  },
+  {
+    "id": "EVD-000651",
+    "app_folder": "custodia-valores-broker",
+    "path": "custodia-valores-broker/README.md",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "Conectada con `tesoreria-mercados-adapter`, `banca-privada-patrimonios`, `esb-orquestacion-soa` y `contabilidad-erp-connector`.",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/custodia-valores-broker/README.md#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "banca-privada-patrimonios",
+      "contabilidad-erp-connector",
+      "esb-orquestacion-soa",
+      "tesoreria-mercados-adapter"
+    ],
+    "app_id": "APP-020"
+  },
+  {
+    "id": "EVD-000652",
+    "app_folder": "custodia-valores-broker",
+    "path": "custodia-valores-broker/src/main/java/es/banco/valores/CustodySettlementService.java",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "CODE_LINE",
+    "snippet": "package es.banco.valores;",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/custodia-valores-broker/src/main/java/es/banco/valores/CustodySettlementService.java#L1",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-020"
+  },
+  {
+    "id": "EVD-000653",
+    "app_folder": "custodia-valores-broker",
+    "path": "custodia-valores-broker/src/main/java/es/banco/valores/CustodySettlementService.java",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "CODE_LINE",
+    "snippet": "public class CustodySettlementService {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/custodia-valores-broker/src/main/java/es/banco/valores/CustodySettlementService.java#L3",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-020"
+  },
+  {
+    "id": "EVD-000654",
+    "app_folder": "custodia-valores-broker",
+    "path": "custodia-valores-broker/src/main/java/es/banco/valores/CustodySettlementService.java",
+    "line_start": 4,
+    "line_end": 4,
+    "type": "URL|FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "public static final String MARKETS_BRIDGE = \"http://tesoreria-mercados-adapter.internal:8310\";",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/custodia-valores-broker/src/main/java/es/banco/valores/CustodySettlementService.java#L4",
+    "status": "CONFIRMED",
+    "refs": [
+      "tesoreria-mercados-adapter"
+    ],
+    "app_id": "APP-020"
+  },
+  {
+    "id": "EVD-000655",
+    "app_folder": "custodia-valores-broker",
+    "path": "custodia-valores-broker/src/main/java/es/banco/valores/CustodySettlementService.java",
+    "line_start": 5,
+    "line_end": 5,
+    "type": "FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "public static final String ACCOUNTING_GL = \"contabilidad-erp-connector:/mft/inbound/custody-gl\";",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/custodia-valores-broker/src/main/java/es/banco/valores/CustodySettlementService.java#L5",
+    "status": "CONFIRMED",
+    "refs": [
+      "contabilidad-erp-connector"
+    ],
+    "app_id": "APP-020"
+  },
+  {
+    "id": "EVD-000656",
+    "app_folder": "custodia-valores-broker",
+    "path": "custodia-valores-broker/src/main/java/es/banco/valores/CustodySettlementService.java",
+    "line_start": 7,
+    "line_end": 7,
+    "type": "FUNCTION",
+    "snippet": "public String settleEquityOrder(String isin, int shares) {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/custodia-valores-broker/src/main/java/es/banco/valores/CustodySettlementService.java#L7",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-020"
+  },
+  {
+    "id": "EVD-000657",
+    "app_folder": "custodia-valores-broker",
+    "path": "custodia-valores-broker/src/main/java/es/banco/valores/CustodySettlementService.java",
+    "line_start": 8,
+    "line_end": 8,
+    "type": "CODE_LINE",
+    "snippet": "return \"SWIFT-MT541:\" + isin + \":\" + shares;",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/custodia-valores-broker/src/main/java/es/banco/valores/CustodySettlementService.java#L8",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-020"
+  },
+  {
+    "id": "EVD-000658",
+    "app_folder": "custodia-valores-broker",
+    "path": "custodia-valores-broker/src/main/java/es/banco/valores/CustodySettlementService.java",
+    "line_start": 9,
+    "line_end": 9,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/custodia-valores-broker/src/main/java/es/banco/valores/CustodySettlementService.java#L9",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-020"
+  },
+  {
+    "id": "EVD-000659",
+    "app_folder": "custodia-valores-broker",
+    "path": "custodia-valores-broker/src/main/java/es/banco/valores/CustodySettlementService.java",
+    "line_start": 10,
+    "line_end": 10,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/custodia-valores-broker/src/main/java/es/banco/valores/CustodySettlementService.java#L10",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-020"
+  },
+  {
+    "id": "EVD-001341",
+    "app_folder": "custodia-valores-broker",
+    "app_id": "APP-020",
+    "path": "docs-arquitectura-funcional/sdd/custodia-valores-broker-sdd.html",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "DOCUMENTATION_SDD",
+    "snippet": "Validación, enrutamiento y liquidación bajo estándares ISO 20022 / SWIFT / FIX. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/custodia-valores-broker-sdd.html#L11",
+    "status": "CONFIRMED",
+    "refs": []
+  }
+]

@@ -1,0 +1,16 @@
+flowchart LR
+  A["APP-018 criptografia-hsm-claves"]
+  n0["red-cajeros-atm-tpv"]
+  n0 -->|TCP| A
+  n1["red-cajeros-atm-tpv"]
+  A -->|UNKNOWN| n1
+  n2["iam-autenticacion-sca"]
+  A -->|UNKNOWN| n2
+  n3["red-cajeros-atm-tpv"]
+  n3 -->|UNKNOWN| A
+  n4["gobierno-seguridad-resiliencia"]
+  n4 -->|UNKNOWN| A
+  n5["portal-open-banking-psd2"]
+  A -->|UNKNOWN| n5
+  n6["tarjetas-medios-pago"]
+  A -->|UNKNOWN| n6

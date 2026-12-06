@@ -1,0 +1,3 @@
+component,type,language,lines
+devsecops-entrega-continua/README.md,custom,Markdown,3
+devsecops-entrega-continua/pipelines/banking-ci-template.yaml,custom,YAML,5

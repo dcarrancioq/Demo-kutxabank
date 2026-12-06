@@ -1,0 +1,13 @@
+requirement_id,evidence_id,source,line,integrations,findings
+APP-022-FR-000001,EVD-001343,devsecops-entrega-continua/README.md,2,,
+APP-022-SEC-000001,EVD-000670,devsecops-entrega-continua/pipelines/banking-ci-template.yaml,4,,APP-022-FND-SEC-001
+APP-022-FR-000002,EVD-001344,docs-arquitectura-funcional/sdd/devsecops-entrega-continua-sdd.html,11,,
+APP-022-FR-000003,EVD-001344,docs-arquitectura-funcional/sdd/devsecops-entrega-continua-sdd.html,11,,
+APP-022-FR-000004,EVD-001344,docs-arquitectura-funcional/sdd/devsecops-entrega-continua-sdd.html,11,,
+APP-022-FR-000005,EVD-001344,docs-arquitectura-funcional/sdd/devsecops-entrega-continua-sdd.html,11,,
+APP-022-FR-000006,EVD-001344,docs-arquitectura-funcional/sdd/devsecops-entrega-continua-sdd.html,11,,
+APP-022-FR-000007,EVD-001344,docs-arquitectura-funcional/sdd/devsecops-entrega-continua-sdd.html,11,,
+APP-022-BR-000001,EVD-001344,docs-arquitectura-funcional/sdd/devsecops-entrega-continua-sdd.html,11,,
+APP-022-BR-000002,EVD-001344,docs-arquitectura-funcional/sdd/devsecops-entrega-continua-sdd.html,11,,
+APP-022-BR-000003,EVD-001344,docs-arquitectura-funcional/sdd/devsecops-entrega-continua-sdd.html,11,,
+APP-022-BR-000004,EVD-001344,docs-arquitectura-funcional/sdd/devsecops-entrega-continua-sdd.html,11,,

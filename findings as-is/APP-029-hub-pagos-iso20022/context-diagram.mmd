@@ -1,0 +1,36 @@
+flowchart LR
+  A["APP-029 hub-pagos-iso20022"]
+  n0["event-streaming-platform"]
+  A -->|Kafka| n0
+  n1["gobierno-seguridad-resiliencia"]
+  n1 -->|UNKNOWN| A
+  n2["core-bancario-cobol"]
+  A -->|UNKNOWN| n2
+  n3["antifraude-aml-engine"]
+  A -->|UNKNOWN| n3
+  n4["esb-orquestacion-soa"]
+  n4 -->|ISO20022-MQ| A
+  n5["esb-orquestacion-soa"]
+  A -->|MFT-BATCH| n5
+  n6["event-streaming-platform"]
+  n6 -->|Kafka| A
+  n7["banca-movil-app"]
+  n7 -->|UNKNOWN| A
+  n8["event-streaming-platform"]
+  A -->|UNKNOWN| n8
+  n9["bff-canales-digitales"]
+  n9 -->|HTTP| A
+  n10["antifraude-aml-engine"]
+  A -->|REST tiempo real| n10
+  n11["portal-open-banking-psd2"]
+  n11 -->|HTTP| A
+  n12["contabilidad-erp-connector"]
+  A -->|UNKNOWN| n12
+  n13["comercio-exterior-avales"]
+  n13 -->|HTTP| A
+  n14["core-bancario-cobol"]
+  n14 -->|UNKNOWN| A
+  n15["bff-canales-digitales"]
+  n15 -->|UNKNOWN| A
+  n16["antifraude-aml-engine"]
+  A -->|HTTP| n16

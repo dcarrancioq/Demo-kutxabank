@@ -1,0 +1,3 @@
+component,type,language,lines
+comercio-exterior-avales/README.md,custom,Markdown,4
+comercio-exterior-avales/src/main/java/es/banco/trade/TradeFinanceService.java,custom,Java,11

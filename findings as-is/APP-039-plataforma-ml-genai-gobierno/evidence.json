@@ -1,0 +1,120 @@
+[
+  {
+    "id": "EVD-001204",
+    "app_folder": "plataforma-ml-genai-gobierno",
+    "path": "plataforma-ml-genai-gobierno/README.md",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "# plataforma-ml-genai-gobierno",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-ml-genai-gobierno/README.md#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "plataforma-ml-genai-gobierno"
+    ],
+    "app_id": "APP-039"
+  },
+  {
+    "id": "EVD-001205",
+    "app_folder": "plataforma-ml-genai-gobierno",
+    "path": "plataforma-ml-genai-gobierno/README.md",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "Consume `plataforma-datos-lakehouse` y `data-warehouse-corporativo`; expone inferencia a `contact-center-ivr-bots`, `crm-comercial-360` y `antifraude-aml-engine`.",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-ml-genai-gobierno/README.md#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "antifraude-aml-engine",
+      "contact-center-ivr-bots",
+      "crm-comercial-360",
+      "data-warehouse-corporativo",
+      "plataforma-datos-lakehouse"
+    ],
+    "app_id": "APP-039"
+  },
+  {
+    "id": "EVD-001206",
+    "app_folder": "plataforma-ml-genai-gobierno",
+    "path": "plataforma-ml-genai-gobierno/src/genai_rag_service.py",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "CODE_LINE",
+    "snippet": "\"\"\"Servicio de inferencia ML y asistentes RAG internos con catálogo de linaje.\"\"\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-ml-genai-gobierno/src/genai_rag_service.py#L1",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-039"
+  },
+  {
+    "id": "EVD-001207",
+    "app_folder": "plataforma-ml-genai-gobierno",
+    "path": "plataforma-ml-genai-gobierno/src/genai_rag_service.py",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "FEATURE_SOURCE = \"plataforma-datos-lakehouse/gold/features\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-ml-genai-gobierno/src/genai_rag_service.py#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "plataforma-datos-lakehouse"
+    ],
+    "app_id": "APP-039"
+  },
+  {
+    "id": "EVD-001208",
+    "app_folder": "plataforma-ml-genai-gobierno",
+    "path": "plataforma-ml-genai-gobierno/src/genai_rag_service.py",
+    "line_start": 4,
+    "line_end": 4,
+    "type": "REPO_REFERENCE",
+    "snippet": "CONSUMERS = [\"contact-center-ivr-bots\", \"crm-comercial-360\", \"antifraude-aml-engine\"]",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-ml-genai-gobierno/src/genai_rag_service.py#L4",
+    "status": "CONFIRMED",
+    "refs": [
+      "antifraude-aml-engine",
+      "contact-center-ivr-bots",
+      "crm-comercial-360"
+    ],
+    "app_id": "APP-039"
+  },
+  {
+    "id": "EVD-001209",
+    "app_folder": "plataforma-ml-genai-gobierno",
+    "path": "plataforma-ml-genai-gobierno/src/genai_rag_service.py",
+    "line_start": 6,
+    "line_end": 6,
+    "type": "FUNCTION",
+    "snippet": "def answer_policy_question(question: str) -> dict:",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-ml-genai-gobierno/src/genai_rag_service.py#L6",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-039"
+  },
+  {
+    "id": "EVD-001210",
+    "app_folder": "plataforma-ml-genai-gobierno",
+    "path": "plataforma-ml-genai-gobierno/src/genai_rag_service.py",
+    "line_start": 7,
+    "line_end": 7,
+    "type": "CODE_LINE",
+    "snippet": "return {\"answer\": \"Respuesta basada en normativa interna\", \"source\": FEATURE_SOURCE}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-ml-genai-gobierno/src/genai_rag_service.py#L7",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-039"
+  },
+  {
+    "id": "EVD-001377",
+    "app_folder": "plataforma-ml-genai-gobierno",
+    "app_id": "APP-039",
+    "path": "docs-arquitectura-funcional/sdd/plataforma-ml-genai-gobierno-sdd.html",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "DOCUMENTATION_SDD",
+    "snippet": "Ingesta batch y en tiempo real con calidad y linaje del dato. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla/validación docume",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/plataforma-ml-genai-gobierno-sdd.html#L11",
+    "status": "CONFIRMED",
+    "refs": []
+  }
+]

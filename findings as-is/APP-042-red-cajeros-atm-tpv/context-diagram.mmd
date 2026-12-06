@@ -1,0 +1,18 @@
+flowchart LR
+  A["APP-042 red-cajeros-atm-tpv"]
+  n0["criptografia-hsm-claves"]
+  A -->|TCP| n0
+  n1["tarjetas-medios-pago"]
+  A -->|TCP| n1
+  n2["esb-orquestacion-soa"]
+  A -->|CICS-CTG| n2
+  n3["criptografia-hsm-claves"]
+  n3 -->|UNKNOWN| A
+  n4["gobierno-seguridad-resiliencia"]
+  n4 -->|UNKNOWN| A
+  n5["criptografia-hsm-claves"]
+  A -->|UNKNOWN| n5
+  n6["tarjetas-medios-pago"]
+  A -->|UNKNOWN| n6
+  n7["esb-orquestacion-soa"]
+  A -->|ISO8583-BRIDGE| n7

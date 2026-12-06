@@ -1,0 +1,3 @@
+component,type,language,lines
+recobros-morosidad-adjudicados/README.md,custom,Markdown,4
+recobros-morosidad-adjudicados/src/recovery_engine.py,custom,Python,12

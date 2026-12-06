@@ -1,0 +1,41 @@
+{
+  "repository": "https://github.com/dcarrancioq/Demo-kutxabank",
+  "commit": "6c431b05d7c438a0add851e3ea241a9b5b464fd1",
+  "generated": "2026-12-06",
+  "phase": "AS-IS completado; TO-BE generado",
+  "iterations_done": 5,
+  "converged": true,
+  "quality_gate": "FAIL",
+  "pending_batches": [
+    {
+      "batch": "U",
+      "scope": "Análisis funcional de componentes upstream embebidos",
+      "components": [
+        "antifraude-aml-engine/watchman",
+        "banca-movil-app/mifos-mobile",
+        "banca-online-web/web-app",
+        "banca-privada-patrimonios/ghostfolio",
+        "bff-canales-digitales/bank-of-anthos",
+        "contabilidad-erp-connector/bigcapital",
+        "core-bancario-cobol/Bank-of-Z",
+        "crm-comercial-360/espocrm",
+        "esb-orquestacion-soa/camel-examples",
+        "event-streaming-platform/debezium-examples",
+        "gestion-documental-ecm/paperless-ngx",
+        "gestion-hipotecaria-core/fineract",
+        "hub-pagos-iso20022/hyperswitch",
+        "hub-pagos-iso20022/prowide-iso20022",
+        "iam-autenticacion-sca/keycloak",
+        "mdm-dato-maestro-cliente/OpenMetadata",
+        "motor-riesgos-scoring/Strata",
+        "onboarding-digital-kyc/ballerine",
+        "orquestacion-bpm-reglas/flowable-engine",
+        "portal-open-banking-psd2/xs2a",
+        "red-cajeros-atm-tpv/jPOS",
+        "tarjetas-medios-pago/aws-mainframe-modernization-carddemo",
+        "tesoreria-mercados-adapter/quickfixj"
+      ]
+    }
+  ],
+  "regenerate": "cd 'findings as-is/_generator' && python3 discover.py && python3 integrations.py && python3 requirements.py && python3 build_asis.py && python3 render_asis.py && python3 landscape_asis.py && python3 docs_asis.py && python3 tobe.py && python3 tobe_docs.py && python3 tobe_landscape.py"
+}

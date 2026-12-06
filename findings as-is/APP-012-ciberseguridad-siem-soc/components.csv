@@ -1,0 +1,3 @@
+component,type,language,lines
+ciberseguridad-siem-soc/README.md,custom,Markdown,4
+ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml,custom,YAML,14

@@ -1,0 +1,7 @@
+# PROPOSED — derivado de evidencia: event-streaming-platform/topics/topics-registry.yaml bank.risk.alerts.aml.v1 (productor antifraude-aml-engine)
+asyncapi: 2.6.0
+info: {title: Alertas de riesgo AML (PROPOSED), version: 0.1.0}
+channels:
+  risk.alerts.aml:
+    description: 'Equivalente funcional de bank.risk.alerts.aml.v1. Esquema de payload UNKNOWN en el AS-IS (solo screen_sanctions devuelve match).'
+    publish: {message: {payload: {type: object, properties: {match: {type: boolean}}}}}

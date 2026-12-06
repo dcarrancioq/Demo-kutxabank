@@ -1,0 +1,6 @@
+component,type,language,lines,version,analysis_status
+hub-pagos-iso20022/README.md,custom,Markdown,4,,
+hub-pagos-iso20022/src/main/java/es/banco/payments/PaymentHubService.java,custom,Java,15,,
+hub-pagos-iso20022/templates/pacs008-sepa-inst.xml,custom,XML,10,,
+hub-pagos-iso20022/hyperswitch,upstream,Rust; JavaScript; JSON; .toml; Markdown,1582569,,PARTIALLY_ANALYZED
+hub-pagos-iso20022/prowide-iso20022,upstream,Java; XML; Gradle; Markdown; .txt,7274144,,PARTIALLY_ANALYZED

@@ -1,0 +1,28 @@
+flowchart LR
+  A["APP-035 originacion-hipotecas-bpm"]
+  n0["esb-orquestacion-soa"]
+  A -->|CICS-CTG+REST| n0
+  n1["esb-orquestacion-soa"]
+  A -->|HTTP| n1
+  n2["crm-comercial-360"]
+  n2 -->|HTTP| A
+  n3["gestion-hipotecaria-core"]
+  A -->|UNKNOWN| n3
+  n4["orquestacion-bpm-reglas"]
+  n4 -->|UNKNOWN| A
+  n5["esb-orquestacion-soa"]
+  A -->|UNKNOWN| n5
+  n6["motor-riesgos-scoring"]
+  A -->|HTTP| n6
+  n7["gestion-hipotecaria-core"]
+  A -->|HTTP| n7
+  n8["esb-orquestacion-soa"]
+  A -->|REST+SOAP| n8
+  n9["gestion-hipotecaria-core"]
+  A -->|SOAP / REST| n9
+  n10["esb-orquestacion-soa"]
+  A -->|CMIS+REST| n10
+  n11["motor-riesgos-scoring"]
+  A -->|UNKNOWN| n11
+  n12["oficinas-terminal-financiero"]
+  n12 -->|UNKNOWN| A

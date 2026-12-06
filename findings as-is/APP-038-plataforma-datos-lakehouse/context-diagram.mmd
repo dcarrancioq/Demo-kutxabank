@@ -1,0 +1,42 @@
+flowchart LR
+  A["APP-038 plataforma-datos-lakehouse"]
+  n0["core-bancario-cobol"]
+  n0 -->|UNKNOWN| A
+  n1["motor-riesgos-scoring"]
+  A -->|UNKNOWN| n1
+  n2["core-bancario-cobol"]
+  n2 -->|MFT Batch nocturno| A
+  n3["reporting-regulatorio-batch"]
+  n3 -->|UNKNOWN| A
+  n4["reporting-regulatorio-batch"]
+  A -->|UNKNOWN| n4
+  n5["event-streaming-platform"]
+  n5 -->|Kafka| A
+  n6["crm-comercial-360"]
+  A -->|UNKNOWN| n6
+  n7["data-warehouse-corporativo"]
+  A -->|UNKNOWN| n7
+  n8["gestion-activos-pensiones-seguros"]
+  A -->|MFT/fichero| n8
+  n9["tesoreria-mercados-adapter"]
+  A -->|MFT/fichero| n9
+  n10["tesoreria-mercados-adapter"]
+  n10 -->|MFT/fichero| A
+  n11["planes-pensiones-prevision"]
+  n11 -->|UNKNOWN| A
+  n12["event-streaming-platform"]
+  A -->|Kafka| n12
+  n13["gestion-activos-pensiones-seguros"]
+  n13 -->|MFT| A
+  n14["mdm-dato-maestro-cliente"]
+  A -->|UNKNOWN| n14
+  n15["gobierno-seguridad-resiliencia"]
+  n15 -->|UNKNOWN| A
+  n16["core-bancario-cobol"]
+  n16 -->|MFT/fichero| A
+  n17["plataforma-ml-genai-gobierno"]
+  A -->|UNKNOWN| n17
+  n18["gestion-activos-pensiones-seguros"]
+  n18 -->|UNKNOWN| A
+  n19["core-bancario-cobol"]
+  n19 -->|MFT| A

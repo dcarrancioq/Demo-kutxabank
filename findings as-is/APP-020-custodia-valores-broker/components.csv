@@ -1,0 +1,3 @@
+component,type,language,lines
+custodia-valores-broker/README.md,custom,Markdown,4
+custodia-valores-broker/src/main/java/es/banco/valores/CustodySettlementService.java,custom,Java,11

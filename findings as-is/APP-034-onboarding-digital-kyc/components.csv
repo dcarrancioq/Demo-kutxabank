@@ -1,0 +1,4 @@
+component,type,language,lines,version,analysis_status
+onboarding-digital-kyc/README.md,custom,Markdown,4,,
+onboarding-digital-kyc/src/onboardingFlow.ts,custom,TypeScript,16,,
+onboarding-digital-kyc/ballerine,upstream,TypeScript; TypeScript/React; YAML; Markdown; JSON,396714,0.4.0,PARTIALLY_ANALYZED

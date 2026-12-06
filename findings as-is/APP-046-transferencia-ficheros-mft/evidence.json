@@ -1,0 +1,324 @@
+[
+  {
+    "id": "EVD-001299",
+    "app_folder": "transferencia-ficheros-mft",
+    "path": "transferencia-ficheros-mft/README.md",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "# transferencia-ficheros-mft",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/transferencia-ficheros-mft/README.md#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "transferencia-ficheros-mft"
+    ],
+    "app_id": "APP-046"
+  },
+  {
+    "id": "EVD-001300",
+    "app_folder": "transferencia-ficheros-mft",
+    "path": "transferencia-ficheros-mft/README.md",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "Orquesta flujos batch entre `core-bancario-cobol`, `contabilidad-erp-connector`, `plataforma-datos-lakehouse`, `reporting-regulatorio-batch`, `gestion-activos-pensiones-seguros` y `tesoreria-mercados-adapter`.",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/transferencia-ficheros-mft/README.md#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "contabilidad-erp-connector",
+      "core-bancario-cobol",
+      "gestion-activos-pensiones-seguros",
+      "plataforma-datos-lakehouse",
+      "reporting-regulatorio-batch",
+      "tesoreria-mercados-adapter"
+    ],
+    "app_id": "APP-046"
+  },
+  {
+    "id": "EVD-001301",
+    "app_folder": "transferencia-ficheros-mft",
+    "path": "transferencia-ficheros-mft/jobs/mft-routes.yaml",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "CONFIG",
+    "snippet": "mft_engine: corporate-mft-v3",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/transferencia-ficheros-mft/jobs/mft-routes.yaml#L1",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-046"
+  },
+  {
+    "id": "EVD-001302",
+    "app_folder": "transferencia-ficheros-mft",
+    "path": "transferencia-ficheros-mft/jobs/mft-routes.yaml",
+    "line_start": 2,
+    "line_end": 2,
+    "type": "CODE_LINE",
+    "snippet": "transfers:",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/transferencia-ficheros-mft/jobs/mft-routes.yaml#L2",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-046"
+  },
+  {
+    "id": "EVD-001303",
+    "app_folder": "transferencia-ficheros-mft",
+    "path": "transferencia-ficheros-mft/jobs/mft-routes.yaml",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "CODE_LINE",
+    "snippet": "- id: MFT-CORE-TO-GL",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/transferencia-ficheros-mft/jobs/mft-routes.yaml#L3",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-046"
+  },
+  {
+    "id": "EVD-001304",
+    "app_folder": "transferencia-ficheros-mft",
+    "path": "transferencia-ficheros-mft/jobs/mft-routes.yaml",
+    "line_start": 4,
+    "line_end": 4,
+    "type": "FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "source: core-bancario-cobol:/mft/outbound/eod-gl",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/transferencia-ficheros-mft/jobs/mft-routes.yaml#L4",
+    "status": "CONFIRMED",
+    "refs": [
+      "core-bancario-cobol"
+    ],
+    "app_id": "APP-046"
+  },
+  {
+    "id": "EVD-001305",
+    "app_folder": "transferencia-ficheros-mft",
+    "path": "transferencia-ficheros-mft/jobs/mft-routes.yaml",
+    "line_start": 5,
+    "line_end": 5,
+    "type": "FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "target: contabilidad-erp-connector:/mft/inbound/eod-gl",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/transferencia-ficheros-mft/jobs/mft-routes.yaml#L5",
+    "status": "CONFIRMED",
+    "refs": [
+      "contabilidad-erp-connector"
+    ],
+    "app_id": "APP-046"
+  },
+  {
+    "id": "EVD-001306",
+    "app_folder": "transferencia-ficheros-mft",
+    "path": "transferencia-ficheros-mft/jobs/mft-routes.yaml",
+    "line_start": 6,
+    "line_end": 6,
+    "type": "SCHEDULE|CONFIG",
+    "snippet": "schedule: \"0 2 * * *\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/transferencia-ficheros-mft/jobs/mft-routes.yaml#L6",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-046"
+  },
+  {
+    "id": "EVD-001307",
+    "app_folder": "transferencia-ficheros-mft",
+    "path": "transferencia-ficheros-mft/jobs/mft-routes.yaml",
+    "line_start": 7,
+    "line_end": 7,
+    "type": "CODE_LINE",
+    "snippet": "- id: MFT-CORE-TO-LAKEHOUSE",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/transferencia-ficheros-mft/jobs/mft-routes.yaml#L7",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-046"
+  },
+  {
+    "id": "EVD-001308",
+    "app_folder": "transferencia-ficheros-mft",
+    "path": "transferencia-ficheros-mft/jobs/mft-routes.yaml",
+    "line_start": 8,
+    "line_end": 8,
+    "type": "FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "source: core-bancario-cobol:/mft/outbound/cuentas-eod",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/transferencia-ficheros-mft/jobs/mft-routes.yaml#L8",
+    "status": "CONFIRMED",
+    "refs": [
+      "core-bancario-cobol"
+    ],
+    "app_id": "APP-046"
+  },
+  {
+    "id": "EVD-001309",
+    "app_folder": "transferencia-ficheros-mft",
+    "path": "transferencia-ficheros-mft/jobs/mft-routes.yaml",
+    "line_start": 9,
+    "line_end": 9,
+    "type": "FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "target: plataforma-datos-lakehouse:/landing/core",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/transferencia-ficheros-mft/jobs/mft-routes.yaml#L9",
+    "status": "CONFIRMED",
+    "refs": [
+      "plataforma-datos-lakehouse"
+    ],
+    "app_id": "APP-046"
+  },
+  {
+    "id": "EVD-001310",
+    "app_folder": "transferencia-ficheros-mft",
+    "path": "transferencia-ficheros-mft/jobs/mft-routes.yaml",
+    "line_start": 10,
+    "line_end": 10,
+    "type": "SCHEDULE|CONFIG",
+    "snippet": "schedule: \"30 2 * * *\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/transferencia-ficheros-mft/jobs/mft-routes.yaml#L10",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-046"
+  },
+  {
+    "id": "EVD-001311",
+    "app_folder": "transferencia-ficheros-mft",
+    "path": "transferencia-ficheros-mft/jobs/mft-routes.yaml",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "CODE_LINE",
+    "snippet": "- id: MFT-WEALTH-TO-LAKEHOUSE",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/transferencia-ficheros-mft/jobs/mft-routes.yaml#L11",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-046"
+  },
+  {
+    "id": "EVD-001312",
+    "app_folder": "transferencia-ficheros-mft",
+    "path": "transferencia-ficheros-mft/jobs/mft-routes.yaml",
+    "line_start": 12,
+    "line_end": 12,
+    "type": "FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "source: gestion-activos-pensiones-seguros:/outbound/nav",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/transferencia-ficheros-mft/jobs/mft-routes.yaml#L12",
+    "status": "CONFIRMED",
+    "refs": [
+      "gestion-activos-pensiones-seguros"
+    ],
+    "app_id": "APP-046"
+  },
+  {
+    "id": "EVD-001313",
+    "app_folder": "transferencia-ficheros-mft",
+    "path": "transferencia-ficheros-mft/jobs/mft-routes.yaml",
+    "line_start": 13,
+    "line_end": 13,
+    "type": "FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "target: plataforma-datos-lakehouse:/landing/wealth",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/transferencia-ficheros-mft/jobs/mft-routes.yaml#L13",
+    "status": "CONFIRMED",
+    "refs": [
+      "plataforma-datos-lakehouse"
+    ],
+    "app_id": "APP-046"
+  },
+  {
+    "id": "EVD-001314",
+    "app_folder": "transferencia-ficheros-mft",
+    "path": "transferencia-ficheros-mft/jobs/mft-routes.yaml",
+    "line_start": 14,
+    "line_end": 14,
+    "type": "SCHEDULE|CONFIG",
+    "snippet": "schedule: \"0 4 * * *\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/transferencia-ficheros-mft/jobs/mft-routes.yaml#L14",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-046"
+  },
+  {
+    "id": "EVD-001315",
+    "app_folder": "transferencia-ficheros-mft",
+    "path": "transferencia-ficheros-mft/jobs/mft-routes.yaml",
+    "line_start": 15,
+    "line_end": 15,
+    "type": "CODE_LINE",
+    "snippet": "- id: MFT-REG-TO-SUPERVISOR",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/transferencia-ficheros-mft/jobs/mft-routes.yaml#L15",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-046"
+  },
+  {
+    "id": "EVD-001316",
+    "app_folder": "transferencia-ficheros-mft",
+    "path": "transferencia-ficheros-mft/jobs/mft-routes.yaml",
+    "line_start": 16,
+    "line_end": 16,
+    "type": "FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "source: reporting-regulatorio-batch:/outbound/estados",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/transferencia-ficheros-mft/jobs/mft-routes.yaml#L16",
+    "status": "CONFIRMED",
+    "refs": [
+      "reporting-regulatorio-batch"
+    ],
+    "app_id": "APP-046"
+  },
+  {
+    "id": "EVD-001317",
+    "app_folder": "transferencia-ficheros-mft",
+    "path": "transferencia-ficheros-mft/jobs/mft-routes.yaml",
+    "line_start": 17,
+    "line_end": 17,
+    "type": "FILE_ROUTE|CONFIG",
+    "snippet": "target: external-supervisor-sftp:/inbound",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/transferencia-ficheros-mft/jobs/mft-routes.yaml#L17",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-046"
+  },
+  {
+    "id": "EVD-001318",
+    "app_folder": "transferencia-ficheros-mft",
+    "path": "transferencia-ficheros-mft/jobs/mft-routes.yaml",
+    "line_start": 18,
+    "line_end": 18,
+    "type": "CONFIG",
+    "snippet": "protocol: SFTP-KEY",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/transferencia-ficheros-mft/jobs/mft-routes.yaml#L18",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-046"
+  },
+  {
+    "id": "EVD-001319",
+    "app_folder": "transferencia-ficheros-mft",
+    "path": "transferencia-ficheros-mft/jobs/mft-routes.yaml",
+    "line_start": 19,
+    "line_end": 19,
+    "type": "MARKER_SECURITY",
+    "snippet": "# IMPERFECCION DE SEGURIDAD: verificación de host key deshabilitada en SFTP externo",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/transferencia-ficheros-mft/jobs/mft-routes.yaml#L19",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-046"
+  },
+  {
+    "id": "EVD-001320",
+    "app_folder": "transferencia-ficheros-mft",
+    "path": "transferencia-ficheros-mft/jobs/mft-routes.yaml",
+    "line_start": 20,
+    "line_end": 20,
+    "type": "CONFIG",
+    "snippet": "strict_host_key_checking: false",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/transferencia-ficheros-mft/jobs/mft-routes.yaml#L20",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-046"
+  },
+  {
+    "id": "EVD-001384",
+    "app_folder": "transferencia-ficheros-mft",
+    "app_id": "APP-046",
+    "path": "docs-arquitectura-funcional/sdd/transferencia-ficheros-mft-sdd.html",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "DOCUMENTATION_SDD",
+    "snippet": "Exposición de contratos versionados y control de tráfico. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla/validación documentad",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/transferencia-ficheros-mft-sdd.html#L11",
+    "status": "CONFIRMED",
+    "refs": []
+  }
+]

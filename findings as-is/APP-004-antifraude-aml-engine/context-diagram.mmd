@@ -1,0 +1,22 @@
+flowchart LR
+  A["APP-004 antifraude-aml-engine"]
+  n0["onboarding-digital-kyc"]
+  n0 -->|UNKNOWN| A
+  n1["event-streaming-platform"]
+  A -->|Kafka| n1
+  n2["hub-pagos-iso20022"]
+  n2 -->|UNKNOWN| A
+  n3["plataforma-ml-genai-gobierno"]
+  n3 -->|UNKNOWN| A
+  n4["reporting-regulatorio-batch"]
+  n4 -->|Kafka| A
+  n5["comercio-exterior-avales"]
+  n5 -->|HTTP| A
+  n6["hub-pagos-iso20022"]
+  n6 -->|REST tiempo real| A
+  n7["onboarding-digital-kyc"]
+  n7 -->|HTTP| A
+  n8["event-streaming-platform"]
+  n8 -->|Kafka| A
+  n9["hub-pagos-iso20022"]
+  n9 -->|HTTP| A

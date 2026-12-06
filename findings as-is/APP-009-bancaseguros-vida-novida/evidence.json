@@ -1,0 +1,157 @@
+[
+  {
+    "id": "EVD-000392",
+    "app_folder": "bancaseguros-vida-novida",
+    "path": "bancaseguros-vida-novida/README.md",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "# bancaseguros-vida-novida",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/bancaseguros-vida-novida/README.md#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "bancaseguros-vida-novida"
+    ],
+    "app_id": "APP-009"
+  },
+  {
+    "id": "EVD-000393",
+    "app_folder": "bancaseguros-vida-novida",
+    "path": "bancaseguros-vida-novida/README.md",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "Integrada con `originacion-hipotecas-bpm`, `oficinas-terminal-financiero`, `bff-canales-digitales` vía `esb-orquestacion-soa`, y liquidación de primas en `core-bancario-cobol`.",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/bancaseguros-vida-novida/README.md#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "bff-canales-digitales",
+      "core-bancario-cobol",
+      "esb-orquestacion-soa",
+      "oficinas-terminal-financiero",
+      "originacion-hipotecas-bpm"
+    ],
+    "app_id": "APP-009"
+  },
+  {
+    "id": "EVD-000394",
+    "app_folder": "bancaseguros-vida-novida",
+    "path": "bancaseguros-vida-novida/src/main/java/es/banco/seguros/BancasegurosService.java",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "CODE_LINE",
+    "snippet": "package es.banco.seguros;",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/bancaseguros-vida-novida/src/main/java/es/banco/seguros/BancasegurosService.java#L1",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-009"
+  },
+  {
+    "id": "EVD-000395",
+    "app_folder": "bancaseguros-vida-novida",
+    "path": "bancaseguros-vida-novida/src/main/java/es/banco/seguros/BancasegurosService.java",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "CODE_LINE",
+    "snippet": "public class BancasegurosService {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/bancaseguros-vida-novida/src/main/java/es/banco/seguros/BancasegurosService.java#L3",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-009"
+  },
+  {
+    "id": "EVD-000396",
+    "app_folder": "bancaseguros-vida-novida",
+    "path": "bancaseguros-vida-novida/src/main/java/es/banco/seguros/BancasegurosService.java",
+    "line_start": 4,
+    "line_end": 4,
+    "type": "URL|FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "public static final String ESB_ENDPOINT = \"http://esb-orquestacion-soa.internal:8100/soap\";",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/bancaseguros-vida-novida/src/main/java/es/banco/seguros/BancasegurosService.java#L4",
+    "status": "CONFIRMED",
+    "refs": [
+      "esb-orquestacion-soa"
+    ],
+    "app_id": "APP-009"
+  },
+  {
+    "id": "EVD-000397",
+    "app_folder": "bancaseguros-vida-novida",
+    "path": "bancaseguros-vida-novida/src/main/java/es/banco/seguros/BancasegurosService.java",
+    "line_start": 5,
+    "line_end": 5,
+    "type": "URL|FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "public static final String ECM_POLIZAS = \"http://gestion-documental-ecm.internal:8160/api/ecm/polizas\";",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/bancaseguros-vida-novida/src/main/java/es/banco/seguros/BancasegurosService.java#L5",
+    "status": "CONFIRMED",
+    "refs": [
+      "gestion-documental-ecm"
+    ],
+    "app_id": "APP-009"
+  },
+  {
+    "id": "EVD-000398",
+    "app_folder": "bancaseguros-vida-novida",
+    "path": "bancaseguros-vida-novida/src/main/java/es/banco/seguros/BancasegurosService.java",
+    "line_start": 7,
+    "line_end": 7,
+    "type": "FUNCTION",
+    "snippet": "public String issueHomeMortgageInsurance(String mortgageId, double insuredCapital) {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/bancaseguros-vida-novida/src/main/java/es/banco/seguros/BancasegurosService.java#L7",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-009"
+  },
+  {
+    "id": "EVD-000399",
+    "app_folder": "bancaseguros-vida-novida",
+    "path": "bancaseguros-vida-novida/src/main/java/es/banco/seguros/BancasegurosService.java",
+    "line_start": 8,
+    "line_end": 8,
+    "type": "CODE_LINE",
+    "snippet": "return \"POLIZA-HOGAR:\" + mortgageId + \":\" + insuredCapital;",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/bancaseguros-vida-novida/src/main/java/es/banco/seguros/BancasegurosService.java#L8",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-009"
+  },
+  {
+    "id": "EVD-000400",
+    "app_folder": "bancaseguros-vida-novida",
+    "path": "bancaseguros-vida-novida/src/main/java/es/banco/seguros/BancasegurosService.java",
+    "line_start": 9,
+    "line_end": 9,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/bancaseguros-vida-novida/src/main/java/es/banco/seguros/BancasegurosService.java#L9",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-009"
+  },
+  {
+    "id": "EVD-000401",
+    "app_folder": "bancaseguros-vida-novida",
+    "path": "bancaseguros-vida-novida/src/main/java/es/banco/seguros/BancasegurosService.java",
+    "line_start": 10,
+    "line_end": 10,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/bancaseguros-vida-novida/src/main/java/es/banco/seguros/BancasegurosService.java#L10",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-009"
+  },
+  {
+    "id": "EVD-001330",
+    "app_folder": "bancaseguros-vida-novida",
+    "app_id": "APP-009",
+    "path": "docs-arquitectura-funcional/sdd/bancaseguros-vida-novida-sdd.html",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "DOCUMENTATION_SDD",
+    "snippet": "Cálculo de condiciones, liquidación de cuotas/intereses y comisiones. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla/validació",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/bancaseguros-vida-novida-sdd.html#L11",
+    "status": "CONFIRMED",
+    "refs": []
+  }
+]

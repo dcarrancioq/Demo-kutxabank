@@ -1,0 +1,44 @@
+flowchart LR
+  A["APP-001 api-gateway-config"]
+  n0["banca-movil-app"]
+  n0 -->|HTTPS / OAuth2| A
+  n1["banca-privada-patrimonios"]
+  A -->|HTTP| n1
+  n2["bancaseguros-vida-novida"]
+  A -->|HTTP| n2
+  n3["crm-comercial-360"]
+  A -->|HTTP| n3
+  n4["portal-open-banking-psd2"]
+  A -->|HTTP| n4
+  n5["portal-open-banking-psd2"]
+  A -->|UNKNOWN| n5
+  n6["iam-autenticacion-sca"]
+  A -->|HTTP| n6
+  n7["banca-online-web"]
+  A -->|UNKNOWN| n7
+  n8["ciberseguridad-siem-soc"]
+  n8 -->|UNKNOWN| A
+  n9["onboarding-digital-kyc"]
+  A -->|HTTP| n9
+  n10["onboarding-digital-kyc"]
+  A -->|UNKNOWN| n10
+  n11["bff-canales-digitales"]
+  A -->|HTTP| n11
+  n12["bff-canales-digitales"]
+  A -->|REST / OpenAPI| n12
+  n13["banca-online-web"]
+  n13 -->|UNKNOWN| A
+  n14["bff-canales-digitales"]
+  A -->|UNKNOWN| n14
+  n15["financiacion-consumo-pos"]
+  A -->|HTTP| n15
+  n16["banca-online-web"]
+  n16 -->|HTTPS / OAuth2| A
+  n17["financiacion-consumo-pos"]
+  A -->|UNKNOWN| n17
+  n18["contact-center-ivr-bots"]
+  A -->|HTTP| n18
+  n19["banca-movil-app"]
+  A -->|UNKNOWN| n19
+  n20["banca-empresas-instituciones"]
+  A -->|HTTP| n20

@@ -1,0 +1,4 @@
+app_id,entity,attribute,type,path,line
+APP-023,CORE.CUENTAS_SALDOS,,CDC capture,event-streaming-platform/connectors/debezium-core-db2.json,8
+APP-023,CORE.MOVIMIENTOS_DIA,,CDC capture,event-streaming-platform/connectors/debezium-core-db2.json,8
+APP-023,CORE.HIPOTECAS_MAESTRO,,CDC capture,event-streaming-platform/connectors/debezium-core-db2.json,8

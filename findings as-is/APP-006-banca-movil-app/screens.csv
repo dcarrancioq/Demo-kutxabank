@@ -1,0 +1,6 @@
+app_id,route,component,path,line
+APP-006,,BiometricLoginScreen,banca-movil-app/src/screens/BiometricLoginScreen.tsx,4
+APP-006,,PagosMovilesP2PScreen,banca-movil-app/src/screens/PagosMovilesP2PScreen.tsx,4
+APP-006,,RecibosDomiciliadosScreen,banca-movil-app/src/screens/RecibosDomiciliadosScreen.tsx,4
+APP-006,,ResumenHomeScreen,banca-movil-app/src/screens/ResumenHomeScreen.tsx,4
+APP-006,,TarjetasWalletScreen,banca-movil-app/src/screens/TarjetasWalletScreen.tsx,4

@@ -1,0 +1,159 @@
+[
+  {
+    "id": "EVD-000522",
+    "app_folder": "contabilidad-erp-connector",
+    "path": "contabilidad-erp-connector/README.md",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "# contabilidad-erp-connector",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/contabilidad-erp-connector/README.md#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "contabilidad-erp-connector"
+    ],
+    "app_id": "APP-014"
+  },
+  {
+    "id": "EVD-000523",
+    "app_folder": "contabilidad-erp-connector",
+    "path": "contabilidad-erp-connector/README.md",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "Ingiere ficheros EOD MFT desde `core-bancario-cobol`, `gestion-hipotecaria-core`, `hub-pagos-iso20022`, `tesoreria-mercados-adapter` y `gestion-activos-pensiones-seguros`; alimenta `reporting-regulatorio-batch` y `plataf",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/contabilidad-erp-connector/README.md#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "core-bancario-cobol",
+      "gestion-activos-pensiones-seguros",
+      "gestion-hipotecaria-core",
+      "hub-pagos-iso20022",
+      "plataforma-datos-lakehouse",
+      "reporting-regulatorio-batch",
+      "tesoreria-mercados-adapter"
+    ],
+    "app_id": "APP-014"
+  },
+  {
+    "id": "EVD-000524",
+    "app_folder": "contabilidad-erp-connector",
+    "path": "contabilidad-erp-connector/sql/eod_gl_reconciliation.sql",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "CODE_LINE",
+    "snippet": "-- Conciliación diaria Subledger Bancario -> Libro Mayor ERP",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/contabilidad-erp-connector/sql/eod_gl_reconciliation.sql#L1",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-014"
+  },
+  {
+    "id": "EVD-000525",
+    "app_folder": "contabilidad-erp-connector",
+    "path": "contabilidad-erp-connector/sql/eod_gl_reconciliation.sql",
+    "line_start": 2,
+    "line_end": 2,
+    "type": "REPO_REFERENCE",
+    "snippet": "-- Fuentes: core-bancario-cobol (EODCIER03), hub-pagos-iso20022, tesoreria-mercados-adapter",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/contabilidad-erp-connector/sql/eod_gl_reconciliation.sql#L2",
+    "status": "CONFIRMED",
+    "refs": [
+      "core-bancario-cobol",
+      "hub-pagos-iso20022",
+      "tesoreria-mercados-adapter"
+    ],
+    "app_id": "APP-014"
+  },
+  {
+    "id": "EVD-000526",
+    "app_folder": "contabilidad-erp-connector",
+    "path": "contabilidad-erp-connector/sql/eod_gl_reconciliation.sql",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "DATA_STRUCTURE",
+    "snippet": "INSERT INTO ERP_GL_ASIENTOS_DIARIOS (fecha_contable, cuenta_pgc, importe_debe, importe_haber, origen_sistema)",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/contabilidad-erp-connector/sql/eod_gl_reconciliation.sql#L3",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-014"
+  },
+  {
+    "id": "EVD-000527",
+    "app_folder": "contabilidad-erp-connector",
+    "path": "contabilidad-erp-connector/sql/eod_gl_reconciliation.sql",
+    "line_start": 4,
+    "line_end": 4,
+    "type": "CODE_LINE",
+    "snippet": "SELECT fecha, cuenta_contable, debe, haber, sistema_origen",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/contabilidad-erp-connector/sql/eod_gl_reconciliation.sql#L4",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-014"
+  },
+  {
+    "id": "EVD-000528",
+    "app_folder": "contabilidad-erp-connector",
+    "path": "contabilidad-erp-connector/sql/eod_gl_reconciliation.sql",
+    "line_start": 5,
+    "line_end": 5,
+    "type": "CODE_LINE",
+    "snippet": "FROM STG_MFT_EOD_MOVIMIENTOS",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/contabilidad-erp-connector/sql/eod_gl_reconciliation.sql#L5",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-014"
+  },
+  {
+    "id": "EVD-000529",
+    "app_folder": "contabilidad-erp-connector",
+    "path": "contabilidad-erp-connector/sql/eod_gl_reconciliation.sql",
+    "line_start": 6,
+    "line_end": 6,
+    "type": "CODE_LINE",
+    "snippet": "WHERE estado_validacion = 'OK';",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/contabilidad-erp-connector/sql/eod_gl_reconciliation.sql#L6",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-014"
+  },
+  {
+    "id": "EVD-000530",
+    "app_folder": "contabilidad-erp-connector",
+    "path": "contabilidad-erp-connector/sql/eod_gl_reconciliation.sql",
+    "line_start": 8,
+    "line_end": 8,
+    "type": "MARKER_DEAD_CODE",
+    "snippet": "-- CODIGO MUERTO: vista de conciliación de cartera antigua sin uso desde 2020",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/contabilidad-erp-connector/sql/eod_gl_reconciliation.sql#L8",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-014"
+  },
+  {
+    "id": "EVD-000531",
+    "app_folder": "contabilidad-erp-connector",
+    "path": "contabilidad-erp-connector/sql/eod_gl_reconciliation.sql",
+    "line_start": 9,
+    "line_end": 9,
+    "type": "DATA_STRUCTURE",
+    "snippet": "-- CREATE VIEW VW_LEGACY_GL_CAJA_2018 AS SELECT * FROM STG_MFT_EOD_MOVIMIENTOS;",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/contabilidad-erp-connector/sql/eod_gl_reconciliation.sql#L9",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-014"
+  },
+  {
+    "id": "EVD-001335",
+    "app_folder": "contabilidad-erp-connector",
+    "app_id": "APP-014",
+    "path": "docs-arquitectura-funcional/sdd/contabilidad-erp-connector-sdd.html",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "DOCUMENTATION_SDD",
+    "snippet": "Transformación parametrizable de eventos operativos de negocio (desembolsos, comisiones, devengos, impagos, pagos) en apuntes del Plan Contable Bancario (Circular 4/2017 BdE) sin codificar reglas en el Core. Regla/valida",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/contabilidad-erp-connector-sdd.html#L11",
+    "status": "CONFIRMED",
+    "refs": []
+  }
+]

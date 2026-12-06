@@ -1,0 +1,144 @@
+[
+  {
+    "id": "EVD-000383",
+    "app_folder": "banca-privada-patrimonios",
+    "path": "banca-privada-patrimonios/README.md",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "# banca-privada-patrimonios",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/banca-privada-patrimonios/README.md#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "banca-privada-patrimonios"
+    ],
+    "app_id": "APP-008"
+  },
+  {
+    "id": "EVD-000384",
+    "app_folder": "banca-privada-patrimonios",
+    "path": "banca-privada-patrimonios/README.md",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "Incluye 4 pantallas clave de gestor/cliente y consume `custodia-valores-broker`, `gestion-activos-pensiones-seguros` y `crm-comercial-360`.",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/banca-privada-patrimonios/README.md#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "crm-comercial-360",
+      "custodia-valores-broker",
+      "gestion-activos-pensiones-seguros"
+    ],
+    "app_id": "APP-008"
+  },
+  {
+    "id": "EVD-000385",
+    "app_folder": "banca-privada-patrimonios",
+    "path": "banca-privada-patrimonios/src/WealthAdvisoryApp.tsx",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "CODE_LINE",
+    "snippet": "// 4 pantallas de Banca Privada: CarteraConsolidada, PropuestaInversionMiFID, CarteraDiscrecional, InformeFiscal",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/banca-privada-patrimonios/src/WealthAdvisoryApp.tsx#L1",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-008"
+  },
+  {
+    "id": "EVD-000386",
+    "app_folder": "banca-privada-patrimonios",
+    "path": "banca-privada-patrimonios/src/WealthAdvisoryApp.tsx",
+    "line_start": 2,
+    "line_end": 2,
+    "type": "CONFIG",
+    "snippet": "export const WEALTH_UPSTREAMS = {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/banca-privada-patrimonios/src/WealthAdvisoryApp.tsx#L2",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-008"
+  },
+  {
+    "id": "EVD-000387",
+    "app_folder": "banca-privada-patrimonios",
+    "path": "banca-privada-patrimonios/src/WealthAdvisoryApp.tsx",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "URL|FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "custody: \"http://custodia-valores-broker.internal:8320/api/positions\",",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/banca-privada-patrimonios/src/WealthAdvisoryApp.tsx#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "custodia-valores-broker"
+    ],
+    "app_id": "APP-008"
+  },
+  {
+    "id": "EVD-000388",
+    "app_folder": "banca-privada-patrimonios",
+    "path": "banca-privada-patrimonios/src/WealthAdvisoryApp.tsx",
+    "line_start": 4,
+    "line_end": 4,
+    "type": "URL|FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "funds: \"http://gestion-activos-pensiones-seguros.internal:8230/api/wealth\",",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/banca-privada-patrimonios/src/WealthAdvisoryApp.tsx#L4",
+    "status": "CONFIRMED",
+    "refs": [
+      "gestion-activos-pensiones-seguros"
+    ],
+    "app_id": "APP-008"
+  },
+  {
+    "id": "EVD-000389",
+    "app_folder": "banca-privada-patrimonios",
+    "path": "banca-privada-patrimonios/src/WealthAdvisoryApp.tsx",
+    "line_start": 5,
+    "line_end": 5,
+    "type": "URL|FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "crm: \"http://crm-comercial-360.internal:8082/api/v1/crm\",",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/banca-privada-patrimonios/src/WealthAdvisoryApp.tsx#L5",
+    "status": "CONFIRMED",
+    "refs": [
+      "crm-comercial-360"
+    ],
+    "app_id": "APP-008"
+  },
+  {
+    "id": "EVD-000390",
+    "app_folder": "banca-privada-patrimonios",
+    "path": "banca-privada-patrimonios/src/WealthAdvisoryApp.tsx",
+    "line_start": 6,
+    "line_end": 6,
+    "type": "CODE_LINE",
+    "snippet": "};",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/banca-privada-patrimonios/src/WealthAdvisoryApp.tsx#L6",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-008"
+  },
+  {
+    "id": "EVD-000391",
+    "app_folder": "banca-privada-patrimonios",
+    "path": "banca-privada-patrimonios/src/WealthAdvisoryApp.tsx",
+    "line_start": 7,
+    "line_end": 7,
+    "type": "CONFIG",
+    "snippet": "export const SCREENS = [\"CarteraConsolidada\", \"PropuestaInversionMiFID\", \"CarteraDiscrecional\", \"InformeFiscal\"];",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/banca-privada-patrimonios/src/WealthAdvisoryApp.tsx#L7",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-008"
+  },
+  {
+    "id": "EVD-001329",
+    "app_folder": "banca-privada-patrimonios",
+    "app_id": "APP-008",
+    "path": "docs-arquitectura-funcional/sdd/banca-privada-patrimonios-sdd.html",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "DOCUMENTATION_SDD",
+    "snippet": "Validación, enrutamiento y liquidación bajo estándares ISO 20022 / SWIFT / FIX. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/banca-privada-patrimonios-sdd.html#L11",
+    "status": "CONFIRMED",
+    "refs": []
+  }
+]

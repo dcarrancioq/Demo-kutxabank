@@ -1,0 +1,70 @@
+[
+  {
+    "id": "TIF-0040",
+    "provider": "DOM-005",
+    "consumer": "DOM-008",
+    "source_domain": "DOM-008",
+    "target_domain": "DOM-005",
+    "interaction_style": "SYNC_REQUEST",
+    "asis_protocols": [
+      "HTTP"
+    ],
+    "asis_integrations": [
+      "IF-0152"
+    ],
+    "asis_dependency_count": 1,
+    "status": "PROPOSED",
+    "note": "Estilo de interacción derivado del AS-IS; la tecnología concreta queda abierta (no especificada por el usuario)."
+  },
+  {
+    "id": "TIF-0041",
+    "provider": "DOM-009",
+    "consumer": "DOM-008",
+    "source_domain": "DOM-008",
+    "target_domain": "DOM-009",
+    "interaction_style": "SYNC_REQUEST",
+    "asis_protocols": [
+      "HTTP"
+    ],
+    "asis_integrations": [
+      "IF-0151"
+    ],
+    "asis_dependency_count": 1,
+    "status": "PROPOSED",
+    "note": "Estilo de interacción derivado del AS-IS; la tecnología concreta queda abierta (no especificada por el usuario)."
+  },
+  {
+    "id": "TIF-0042",
+    "provider": "DOM-013",
+    "consumer": "DOM-008",
+    "source_domain": "DOM-008",
+    "target_domain": "DOM-013",
+    "interaction_style": "SYNC_REQUEST",
+    "asis_protocols": [
+      "ISO20022-MQ"
+    ],
+    "asis_integrations": [
+      "IF-0054"
+    ],
+    "asis_dependency_count": 1,
+    "status": "PROPOSED",
+    "note": "Estilo de interacción derivado del AS-IS; la tecnología concreta queda abierta (no especificada por el usuario)."
+  },
+  {
+    "id": "TIF-0066",
+    "provider": "DOM-008",
+    "consumer": "DOM-013",
+    "source_domain": "DOM-013",
+    "target_domain": "DOM-008",
+    "interaction_style": "SYNC_REQUEST",
+    "asis_protocols": [
+      "SWIFT-MT700+SOAP"
+    ],
+    "asis_integrations": [
+      "IF-0064"
+    ],
+    "asis_dependency_count": 1,
+    "status": "PROPOSED",
+    "note": "Estilo de interacción derivado del AS-IS; la tecnología concreta queda abierta (no especificada por el usuario)."
+  }
+]

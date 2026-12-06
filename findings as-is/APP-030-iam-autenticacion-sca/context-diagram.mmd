@@ -1,0 +1,28 @@
+flowchart LR
+  A["APP-030 iam-autenticacion-sca"]
+  n0["banca-online-web"]
+  A -->|HTTPS| n0
+  n1["banca-movil-app"]
+  A -->|UNKNOWN| n1
+  n2["oficinas-terminal-financiero"]
+  A -->|UNKNOWN| n2
+  n3["onboarding-digital-kyc"]
+  n3 -->|HTTP| A
+  n4["banca-movil-app"]
+  n4 -->|UNKNOWN| A
+  n5["portal-open-banking-psd2"]
+  A -->|UNKNOWN| n5
+  n6["criptografia-hsm-claves"]
+  n6 -->|UNKNOWN| A
+  n7["corporativo-rrhh-compras-legal"]
+  n7 -->|MFT/fichero| A
+  n8["onboarding-digital-kyc"]
+  n8 -->|UNKNOWN| A
+  n9["bff-canales-digitales"]
+  n9 -->|HTTP| A
+  n10["portal-open-banking-psd2"]
+  n10 -->|HTTP| A
+  n11["banca-online-web"]
+  n11 -->|UNKNOWN| A
+  n12["api-gateway-config"]
+  n12 -->|HTTP| A

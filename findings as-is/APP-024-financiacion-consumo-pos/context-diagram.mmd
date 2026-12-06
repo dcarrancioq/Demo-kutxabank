@@ -1,0 +1,18 @@
+flowchart LR
+  A["APP-024 financiacion-consumo-pos"]
+  n0["recobros-morosidad-adjudicados"]
+  A -->|UNKNOWN| n0
+  n1["api-gateway-config"]
+  n1 -->|HTTP| A
+  n2["esb-orquestacion-soa"]
+  A -->|MQ+BATCH| n2
+  n3["esb-orquestacion-soa"]
+  A -->|HTTP| n3
+  n4["esb-orquestacion-soa"]
+  n4 -->|REST| A
+  n5["api-gateway-config"]
+  n5 -->|UNKNOWN| A
+  n6["orquestacion-bpm-reglas"]
+  n6 -->|UNKNOWN| A
+  n7["motor-riesgos-scoring"]
+  A -->|HTTP| n7

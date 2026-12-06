@@ -1,0 +1,34 @@
+flowchart LR
+  A["APP-023 event-streaming-platform"]
+  n0["antifraude-aml-engine"]
+  n0 -->|Kafka| A
+  n1["hub-pagos-iso20022"]
+  n1 -->|Kafka| A
+  n2["banca-movil-app"]
+  A -->|Kafka| n2
+  n3["core-bancario-cobol"]
+  n3 -->|Kafka| A
+  n4["reporting-regulatorio-batch"]
+  A -->|Kafka| n4
+  n5["bff-canales-digitales"]
+  n5 -->|Kafka| A
+  n6["tarjetas-medios-pago"]
+  n6 -->|Kafka| A
+  n7["hub-pagos-iso20022"]
+  n7 -->|UNKNOWN| A
+  n8["hub-pagos-iso20022"]
+  A -->|Kafka| n8
+  n9["plataforma-datos-lakehouse"]
+  n9 -->|Kafka| A
+  n10["core-bancario-cobol"]
+  n10 -->|CDC (Debezium DB2)| A
+  n11["onboarding-digital-kyc"]
+  A -->|Kafka| n11
+  n12["bff-canales-digitales"]
+  A -->|Kafka| n12
+  n13["plataforma-datos-lakehouse"]
+  A -->|Kafka| n13
+  n14["crm-comercial-360"]
+  A -->|Kafka| n14
+  n15["antifraude-aml-engine"]
+  A -->|Kafka| n15

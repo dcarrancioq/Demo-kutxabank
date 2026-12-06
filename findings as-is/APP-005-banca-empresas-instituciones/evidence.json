@@ -1,0 +1,173 @@
+[
+  {
+    "id": "EVD-000139",
+    "app_folder": "banca-empresas-instituciones",
+    "path": "banca-empresas-instituciones/README.md",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "# banca-empresas-instituciones",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/banca-empresas-instituciones/README.md#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "banca-empresas-instituciones"
+    ],
+    "app_id": "APP-005"
+  },
+  {
+    "id": "EVD-000140",
+    "app_folder": "banca-empresas-instituciones",
+    "path": "banca-empresas-instituciones/README.md",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "Invocado desde `banca-online-web` (vía `bff-canales-digitales`) y `oficinas-terminal-financiero` (vía `esb-orquestacion-soa`); contabiliza en `core-bancario-cobol` y `contabilidad-erp-connector`.",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/banca-empresas-instituciones/README.md#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "banca-online-web",
+      "bff-canales-digitales",
+      "contabilidad-erp-connector",
+      "core-bancario-cobol",
+      "esb-orquestacion-soa",
+      "oficinas-terminal-financiero"
+    ],
+    "app_id": "APP-005"
+  },
+  {
+    "id": "EVD-000141",
+    "app_folder": "banca-empresas-instituciones",
+    "path": "banca-empresas-instituciones/src/main/java/es/banco/empresas/EmpresasCreditoService.java",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "CODE_LINE",
+    "snippet": "package es.banco.empresas;",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/banca-empresas-instituciones/src/main/java/es/banco/empresas/EmpresasCreditoService.java#L1",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-005"
+  },
+  {
+    "id": "EVD-000142",
+    "app_folder": "banca-empresas-instituciones",
+    "path": "banca-empresas-instituciones/src/main/java/es/banco/empresas/EmpresasCreditoService.java",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "CODE_LINE",
+    "snippet": "public class EmpresasCreditoService {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/banca-empresas-instituciones/src/main/java/es/banco/empresas/EmpresasCreditoService.java#L3",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-005"
+  },
+  {
+    "id": "EVD-000143",
+    "app_folder": "banca-empresas-instituciones",
+    "path": "banca-empresas-instituciones/src/main/java/es/banco/empresas/EmpresasCreditoService.java",
+    "line_start": 4,
+    "line_end": 4,
+    "type": "URL|FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "public static final String ESB_CORE = \"http://esb-orquestacion-soa.internal:8100/soap\";",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/banca-empresas-instituciones/src/main/java/es/banco/empresas/EmpresasCreditoService.java#L4",
+    "status": "CONFIRMED",
+    "refs": [
+      "esb-orquestacion-soa"
+    ],
+    "app_id": "APP-005"
+  },
+  {
+    "id": "EVD-000144",
+    "app_folder": "banca-empresas-instituciones",
+    "path": "banca-empresas-instituciones/src/main/java/es/banco/empresas/EmpresasCreditoService.java",
+    "line_start": 5,
+    "line_end": 5,
+    "type": "URL|FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "public static final String RISK_SCORING = \"http://motor-riesgos-scoring.internal:8400/api/corporate-rating\";",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/banca-empresas-instituciones/src/main/java/es/banco/empresas/EmpresasCreditoService.java#L5",
+    "status": "CONFIRMED",
+    "refs": [
+      "motor-riesgos-scoring"
+    ],
+    "app_id": "APP-005"
+  },
+  {
+    "id": "EVD-000145",
+    "app_folder": "banca-empresas-instituciones",
+    "path": "banca-empresas-instituciones/src/main/java/es/banco/empresas/EmpresasCreditoService.java",
+    "line_start": 6,
+    "line_end": 6,
+    "type": "URL|FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "public static final String ECM_URL = \"http://gestion-documental-ecm.internal:8160/api/ecm\";",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/banca-empresas-instituciones/src/main/java/es/banco/empresas/EmpresasCreditoService.java#L6",
+    "status": "CONFIRMED",
+    "refs": [
+      "gestion-documental-ecm"
+    ],
+    "app_id": "APP-005"
+  },
+  {
+    "id": "EVD-000146",
+    "app_folder": "banca-empresas-instituciones",
+    "path": "banca-empresas-instituciones/src/main/java/es/banco/empresas/EmpresasCreditoService.java",
+    "line_start": 8,
+    "line_end": 8,
+    "type": "FUNCTION",
+    "snippet": "public String createConfirmingLine(String cif, double limitEur) {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/banca-empresas-instituciones/src/main/java/es/banco/empresas/EmpresasCreditoService.java#L8",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-005"
+  },
+  {
+    "id": "EVD-000147",
+    "app_folder": "banca-empresas-instituciones",
+    "path": "banca-empresas-instituciones/src/main/java/es/banco/empresas/EmpresasCreditoService.java",
+    "line_start": 9,
+    "line_end": 9,
+    "type": "BUSINESS_RULE",
+    "snippet": "return \"CONFIRMING:\" + cif + \":\" + limitEur;",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/banca-empresas-instituciones/src/main/java/es/banco/empresas/EmpresasCreditoService.java#L9",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-005"
+  },
+  {
+    "id": "EVD-000148",
+    "app_folder": "banca-empresas-instituciones",
+    "path": "banca-empresas-instituciones/src/main/java/es/banco/empresas/EmpresasCreditoService.java",
+    "line_start": 10,
+    "line_end": 10,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/banca-empresas-instituciones/src/main/java/es/banco/empresas/EmpresasCreditoService.java#L10",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-005"
+  },
+  {
+    "id": "EVD-000149",
+    "app_folder": "banca-empresas-instituciones",
+    "path": "banca-empresas-instituciones/src/main/java/es/banco/empresas/EmpresasCreditoService.java",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/banca-empresas-instituciones/src/main/java/es/banco/empresas/EmpresasCreditoService.java#L11",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-005"
+  },
+  {
+    "id": "EVD-001326",
+    "app_folder": "banca-empresas-instituciones",
+    "app_id": "APP-005",
+    "path": "docs-arquitectura-funcional/sdd/banca-empresas-instituciones-sdd.html",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "DOCUMENTATION_SDD",
+    "snippet": "Cálculo de condiciones, liquidación de cuotas/intereses y comisiones. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla/validació",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/banca-empresas-instituciones-sdd.html#L11",
+    "status": "CONFIRMED",
+    "refs": []
+  }
+]

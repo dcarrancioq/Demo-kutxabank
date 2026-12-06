@@ -1,0 +1,28 @@
+flowchart LR
+  A["APP-034 onboarding-digital-kyc"]
+  n0["antifraude-aml-engine"]
+  A -->|UNKNOWN| n0
+  n1["api-gateway-config"]
+  n1 -->|UNKNOWN| A
+  n2["esb-orquestacion-soa"]
+  A -->|HTTP| n2
+  n3["iam-autenticacion-sca"]
+  A -->|HTTP| n3
+  n4["core-bancario-cobol"]
+  A -->|UNKNOWN| n4
+  n5["esb-orquestacion-soa"]
+  A -->|UNKNOWN| n5
+  n6["iam-autenticacion-sca"]
+  A -->|UNKNOWN| n6
+  n7["esb-orquestacion-soa"]
+  A -->|CMIS+REST| n7
+  n8["event-streaming-platform"]
+  n8 -->|Kafka| A
+  n9["antifraude-aml-engine"]
+  A -->|HTTP| n9
+  n10["api-gateway-config"]
+  n10 -->|HTTP| A
+  n11["esb-orquestacion-soa"]
+  A -->|MQ| n11
+  n12["mdm-dato-maestro-cliente"]
+  A -->|UNKNOWN| n12

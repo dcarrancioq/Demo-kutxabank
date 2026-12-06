@@ -1,0 +1,3 @@
+app_id,entity,attribute,type,path,line
+APP-014,ERP_GL_ASIENTOS_DIARIOS,,INSERT INTO,contabilidad-erp-connector/sql/eod_gl_reconciliation.sql,3
+APP-014,STG_MFT_EOD_MOVIMIENTOS,,FROM,contabilidad-erp-connector/sql/eod_gl_reconciliation.sql,5

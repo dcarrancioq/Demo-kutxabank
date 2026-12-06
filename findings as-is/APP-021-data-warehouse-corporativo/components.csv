@@ -1,0 +1,3 @@
+component,type,language,lines
+data-warehouse-corporativo/README.md,custom,Markdown,4
+data-warehouse-corporativo/sql/fact_balances_daily.sql,custom,SQL,5

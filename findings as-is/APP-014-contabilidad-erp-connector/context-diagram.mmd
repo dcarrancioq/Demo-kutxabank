@@ -1,0 +1,28 @@
+flowchart LR
+  A["APP-014 contabilidad-erp-connector"]
+  n0["tesoreria-mercados-adapter"]
+  n0 -->|MFT/fichero| A
+  n1["core-bancario-cobol"]
+  n1 -->|MFT| A
+  n2["corporativo-rrhh-compras-legal"]
+  n2 -->|MFT/fichero| A
+  n3["custodia-valores-broker"]
+  n3 -->|MFT/fichero| A
+  n4["gestion-hipotecaria-core"]
+  n4 -->|UNKNOWN| A
+  n5["recobros-morosidad-adjudicados"]
+  n5 -->|UNKNOWN| A
+  n6["reporting-regulatorio-batch"]
+  n6 -->|UNKNOWN| A
+  n7["gestion-activos-pensiones-seguros"]
+  n7 -->|UNKNOWN| A
+  n8["core-bancario-cobol"]
+  n8 -->|UNKNOWN| A
+  n9["hub-pagos-iso20022"]
+  n9 -->|UNKNOWN| A
+  n10["planes-pensiones-prevision"]
+  n10 -->|UNKNOWN| A
+  n11["core-bancario-cobol"]
+  n11 -->|MFT Batch EOD| A
+  n12["tesoreria-mercados-adapter"]
+  n12 -->|UNKNOWN| A
