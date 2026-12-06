@@ -1,4 +1,4 @@
-"""Genera SDD AS-IS (.docx real), informe HTML tecnológico y de seguridad por aplicación, landscape AS-IS y dashboard."""
+"""Genera el SDD AS-IS (.docx real) por aplicación. El informe HTML tecnológico y de seguridad lo genera tech_report.py."""
 import collections
 from docx import Document
 from docx.shared import Pt, RGBColor
@@ -66,27 +66,6 @@ def sdd_docx(a, R, F, I, E, chk, comps, ents, jobs, scr, path):
     for g in sorted({g for r in R for g in r["gaps"]}): d.add_paragraph(g, style="List Bullet")
     d.save(path)
 
-def report_html(a, R, F, I, chk, comps):
-    sev = collections.Counter(f["severity"] for f in F); cs = collections.Counter(x["status"] for x in chk)
-    rows = "".join(f"<tr><td>{esc(f['id'])}</td><td><span class=s style='background:{SEVCOL.get(f['severity'],'#999')}'>{f['severity']}</span></td><td>{esc(f['category'])}</td><td>{esc(f['title'])}</td><td>{esc(f['impact'])}</td><td>{esc(f['recommendation'])}</td><td><a href='{f['permalink']}'>{esc(f['path'])}:{f['line'] or ''}</a></td></tr>" for f in sorted(F, key=lambda f: list(SEVCOL).index(f["severity"])))
-    chkrows = "".join(f"<tr data-s='{x['status']}'><td>{x['check_id']}</td><td>{esc(x['check'])}</td><td>{x['status']}</td><td>{esc(x['evidence'])}</td><td>{esc(x['observation'])}</td></tr>" for x in chk)
-    irows = "".join(f"<tr><td>{i['id']}</td><td>{esc(i['source'])}</td><td>{esc(i['target'])}</td><td>{esc(i['protocol'])}</td><td>{esc(i['mechanism'])}</td><td>{i['status']}</td></tr>" for i in I)
-    crow = "".join(f"<tr><td>{esc(c['component'])}</td><td>{c['type']}</td><td>{esc(c['language'])}</td><td>{c['lines']}</td><td>{esc(c.get('version',''))}</td></tr>" for c in comps)
-    bars = "".join(f"<div class=bar><span>{k}</span><i style='width:{min(100,v*8)}%;background:{SEVCOL[k]}'></i><b>{v}</b></div>" for k, v in sev.items())
-    return f"""<!doctype html><html lang=es><meta charset=utf-8><title>{a['id']} {esc(a['name'])} — Informe tecnológico y de seguridad</title>
-<style>body{{font:14px system-ui,Segoe UI,Arial;margin:0;background:#f5f7fa;color:#1f2937}}header{{background:#0b3d91;color:#fff;padding:18px 28px}}main{{padding:20px 28px}}
-.k{{display:inline-block;background:#fff;border-radius:8px;padding:10px 16px;margin:4px;box-shadow:0 1px 3px #0002}}table{{border-collapse:collapse;width:100%;background:#fff;margin:8px 0 20px}}
-td,th{{border:1px solid #e5e7eb;padding:5px 7px;vertical-align:top;font-size:12.5px}}th{{background:#eef2f7;text-align:left}}.s{{color:#fff;border-radius:4px;padding:1px 6px;font-size:11px}}
-.bar{{display:flex;align-items:center;gap:8px;margin:3px 0}}.bar span{{width:80px}}.bar i{{height:12px;display:block;border-radius:3px}}input,select{{padding:5px;margin:4px}}</style>
-<header><h1>{a['id']} · {esc(a['name'])}</h1><div>Informe tecnológico y de seguridad · capa {esc(a['layer'])} · {esc(a['cmdb_tech'])} · {esc(a['tier'])} · commit {COMMIT[:10]}</div></header><main>
-<div class=k>Requisitos <b>{len(R)}</b></div><div class=k>Findings <b>{len(F)}</b></div><div class=k>Integraciones <b>{len(I)}</b></div><div class=k>Checklist: {', '.join(f'{k} {v}' for k,v in cs.items())}</div>
-<div class=k>Estado <b>{a['analysis_status']}</b></div><p><a href='SDD-AS-IS-{a['id']}.docx'>SDD AS-IS (.docx)</a> · <a href='requirements.csv'>requisitos.csv</a> · <a href='technology-checklist.csv'>checklist.csv</a> · <a href='../as-is-landscape.html'>Landscape</a></p>
-<h2>Findings por severidad</h2>{bars}<h2>Findings</h2><table><tr><th>ID</th><th>Sev.</th><th>Cat.</th><th>Título</th><th>Impacto</th><th>Recomendación</th><th>Evidencia</th></tr>{rows}</table>
-<h2>Componentes</h2><table><tr><th>Componente</th><th>Tipo</th><th>Lenguajes</th><th>Líneas</th><th>Versión</th></tr>{crow}</table>
-<h2>Integraciones</h2><table><tr><th>ID</th><th>Origen</th><th>Destino</th><th>Protocolo</th><th>Mecanismo</th><th>Estado</th></tr>{irows}</table>
-<h2>Checklist Anexo A (341 puntos)</h2><select onchange="for(const r of document.querySelectorAll('tr[data-s]'))r.style.display=(!this.value||r.dataset.s==this.value)?'':'none'"><option value=''>Todos</option><option>CONFIRMED</option><option>INFERRED</option><option>UNKNOWN</option></select>
-<table><tr><th>Punto</th><th>Descripción</th><th>Estado</th><th>Evidencia</th><th>Observación</th></tr>{chkrows}</table></main></html>"""
-
 def main():
     apps = rjson(GEN / "_work/apps.json"); reqs = rjsonl(ASIS / "requirements-master.jsonl"); fnd = rjson(GEN / "_work/findings.json"); ints = rjson(GEN / "_work/integrations.json")
     evid = rjson(GEN / "_work/evidence.json"); ents = rjson(GEN / "_work/entities.json"); jobs = rjson(GEN / "_work/jobs.json"); scr = rjson(GEN / "_work/screens.json")
@@ -97,7 +76,6 @@ def main():
         E = [e for e in evid if e.get("app_id") == aid]; chk = list(csv.DictReader(open(d / "technology-checklist.csv", encoding="utf-8")))
         comps = list(csv.DictReader(open(d / "components.csv", encoding="utf-8")))
         sdd_docx(a, R, F, I, E, chk, comps, [x for x in ents if x["app_id"] == aid], [x for x in jobs if x["app_id"] == aid], [x for x in scr if x["app_id"] == aid], d / f"SDD-AS-IS-{aid}.docx")
-        (d / "tech-security-report.html").write_text(report_html(a, R, F, I, chk, comps), encoding="utf-8")
     print("rendered", len(apps))
 
 if __name__ == "__main__":

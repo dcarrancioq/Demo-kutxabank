@@ -37,5 +37,5 @@
       ]
     }
   ],
-  "regenerate": "cd 'findings as-is/_generator' && python3 discover.py && python3 integrations.py && python3 requirements.py && python3 build_asis.py && python3 render_asis.py && python3 landscape_asis.py && python3 docs_asis.py && python3 tobe.py && python3 tobe_docs.py && python3 tobe_landscape.py"
+  "regenerate": "cd 'findings as-is/_generator' && python3 discover.py && python3 integrations.py && python3 requirements.py && python3 build_asis.py && python3 render_asis.py && python3 landscape_asis.py && python3 tobe.py && python3 tobe_docs.py && python3 tobe_landscape.py && python3 tech_report.py && python3 docs_asis.py"
 }
