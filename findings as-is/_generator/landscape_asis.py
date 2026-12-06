@@ -2,7 +2,7 @@
 import collections, csv
 from common import *
 
-LAYERS = ["canales", "comercial-procesos", "middleware", "backend-productos", "pagos-mercados", "control-backoffice", "datos-inteligencia", "seguridad-transversal", "infraestructura-operacion", "UNKNOWN", "EXTERNAL"]
+LAYERS = ["canales", "comercial-procesos", "middleware", "backend-productos", "pagos-mercados", "control-backoffice", "datos-inteligencia", "transversal-seguridad", "transversal-infra", "UNKNOWN", "EXTERNAL"]
 
 def main():
     apps = rjson(GEN / "_work/apps.json"); deps = rjson(GEN / "_work/dependencies.json"); fnd = rjson(GEN / "_work/findings.json")
@@ -21,7 +21,15 @@ def main():
         for x in (d["source"], d["target"]):
             if x not in names:
                 names.add(x); nodes.append({"id": x, "aid": "EXT", "layer": "EXTERNAL", "tech": "UNKNOWN", "tier": "UNKNOWN", "runtime": "UNKNOWN", "status": "NOT_ACCESSIBLE", "sev": "NONE", "nf": 0, "nr": 0, "langs": [], "ups": [], "dbs": [], "folder": None, "obs": False})
+    for u in unres:
+        if u["reference"] not in names:
+            names.add(u["reference"]); nodes.append({"id": u["reference"], "aid": "EXT", "layer": "EXTERNAL", "tech": "UNKNOWN", "tier": "UNKNOWN", "runtime": "UNKNOWN", "status": u["status"], "sev": "NONE", "nf": 0, "nr": 0, "langs": [], "ups": [], "dbs": [], "folder": None, "obs": False, "ref": f"{u['path']}:{u['line']}"})
     edges = [{"s": d["source"], "t": d["target"], "p": d["protocols"], "st": d["status"], "ids": d["integration_ids"][:8]} for d in deps if d["source"] != d["target"]]
+    for u in unres:
+        src = u["path"].split("/")[0]
+        if src in names and not any(e["s"] == src and e["t"] == u["reference"] for e in edges):
+            edges.append({"s": src, "t": u["reference"], "p": ["referencia no resuelta"], "st": u["status"], "ids": [u["evidence_id"]]})
+    LAYERS.extend(sorted({n["layer"] for n in nodes} - set(LAYERS)))
     data = json.dumps({"nodes": nodes, "edges": edges, "layers": LAYERS, "commit": COMMIT}, ensure_ascii=False)
     html = """<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Landscape AS-IS — Demo-kutxabank</title>
 <style>body{margin:0;font:13px system-ui,Segoe UI,Arial;display:flex;height:100vh;color:#1f2937}#side{width:290px;padding:10px;background:#f3f5f9;overflow:auto;border-right:1px solid #ddd}
