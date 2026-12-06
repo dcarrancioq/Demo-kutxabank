@@ -1,0 +1,84 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Landscape AS-IS — Demo-kutxabank</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:12px Inter,system-ui,Segoe UI,Arial;color:#0f172a;background:#f8fafc}
+header{padding:14px 22px 8px;border-bottom:3px solid #0f172a;background:#fff}header small{color:#0f766e;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+header h1{margin:2px 0;font-size:22px}header p{margin:0;color:#475569}.lgd{float:right;display:flex;gap:14px;align-items:center;border:1px solid #cbd5e1;border-radius:6px;padding:6px 10px;margin-top:-34px;background:#fff}
+.lgd i{display:inline-block;width:12px;height:12px;border:1.5px solid #334155;border-radius:2px;vertical-align:middle;margin-right:4px}.lgd .d{border-style:dashed}.lgd .r{background:#dc2626;border:0;border-radius:50%;width:8px;height:8px}
+#bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 22px;background:#f1f5f9;border-bottom:1px solid #e2e8f0}#bar select,#bar input{padding:3px;font-size:12px;max-width:170px}#bar button{padding:3px 9px}
+#vp{overflow:hidden;position:relative;height:calc(100vh - 150px);cursor:grab;touch-action:none}#cv{position:absolute;left:0;top:0;width:1560px;transform-origin:0 0;padding:14px}
+#grid{display:grid;grid-template-columns:200px 1fr 200px;gap:14px}.side{background:#1e293b;border-radius:8px;padding:10px;color:#fff}.side h3{margin:0 0 10px;font-size:14px}.side h3 small{display:block;color:#5eead4;font-size:10px;letter-spacing:.1em}
+.side .app{background:#273449;border:1.5px dashed #475569;color:#fff;border-left:3px solid #38bdf8;margin-bottom:10px;min-height:90px}.side .app .t{color:#cbd5e1}
+.band{border:1.5px solid var(--c);background:var(--b);border-radius:8px;padding:8px 10px;margin-bottom:26px;position:relative}.band.dash{border-style:dashed}
+.band .hd{display:flex;align-items:center;gap:8px;margin-bottom:6px}.band .tag{background:var(--c);color:#fff;font-weight:700;font-size:10px;padding:2px 7px;border-radius:3px;text-transform:uppercase}.band .hd b{font-size:13px}.band .hd .rt{margin-left:auto;color:#64748b;font-size:11px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.sub{flex:1;border:1px solid #cbd5e1;border-radius:6px;padding:6px;background:#fff8}.sub h4{margin:0 0 6px;font-size:10px;color:#475569;text-transform:uppercase;letter-spacing:.05em}
+.app{flex:1 1 150px;min-width:140px;background:#fff;border:1.5px solid #cbd5e1;border-radius:5px;padding:6px 8px;position:relative;cursor:pointer;transition:opacity .15s}.app.plat{border-style:dashed;background:#f0fdfa}
+.app .n{font-weight:700;font-size:11.5px;padding-right:12px}.app .t{color:#64748b;font-size:10.5px;margin-top:2px}.app .dot{position:absolute;right:6px;top:6px;width:7px;height:7px;border-radius:50%;background:#dc2626}
+.app .sv{display:inline-block;margin-top:4px;font-size:9.5px;color:#fff;border-radius:3px;padding:0 5px}.app.ext{background:#f1f5f9;border-style:dashed;color:#475569}
+.app.hl{outline:3px solid #0f172a}.app.dim{opacity:.18}.app.hid{opacity:.12}.app.out{outline:2px solid #d84315}.app.in{outline:2px solid #1565c0}
+#ed{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}#ed path{fill:none;stroke:#94a3b8;stroke-width:1;opacity:0}#ed.all path{opacity:.25}#ed path.o{stroke:#d84315;opacity:.95;stroke-width:2}#ed path.i{stroke:#1565c0;opacity:.95;stroke-width:2}
+#tip{position:fixed;pointer-events:none;background:#0f172ae6;color:#fff;padding:6px 8px;border-radius:4px;display:none;max-width:320px;z-index:5}
+#panel{position:fixed;right:0;top:0;width:360px;height:100%;background:#fff;border-left:1px solid #cbd5e1;overflow:auto;padding:12px;display:none;box-shadow:-2px 0 8px #0003;z-index:6}
+footer{padding:6px 22px;color:#64748b;font-size:11px}</style>
+<header><small>Arquitectura empresarial · Landscape AS-IS basado en evidencias</small><h1>Landscape Tecnológico de Aplicaciones — Demo-kutxabank</h1>
+<p>Capas según la CMDB (<code>infra-observabilidad-iac/cmdb/service-catalog.yaml</code>) · commit <code id=cm></code> · <span id=cnt></span></p>
+<div class=lgd><span><i></i>Aplicación funcional</span><span><i class=d></i>Plataforma técnica / Integración / Datos / Externa</span><span><i class=r></i>Tier 0 (CMDB)</span><span style="color:#d84315">━ Saliente</span><span style="color:#1565c0">━ Entrante</span></div></header>
+<div id=bar><input id=q placeholder="Buscar aplicación, tecnología, BD…"><select id=fl></select><select id=ft></select><select id=fs></select><select id=fv></select><select id=fp></select><select id=fd></select>
+<label><input type=checkbox id=fo> Obsolescencia/dep. vulnerables</label><label>Profundidad <select id=dp><option>1</option><option>2</option><option>3</option><option value=99>Todas</option></select></label>
+<label><input type=checkbox id=fa> Mostrar todas las dependencias</label><button id=zi>+</button><button id=zo>−</button><button id=rs>Reset</button>
+<a href="discovery-progress.html">Dashboard</a> · <a href="../dominios to-be/to-be-landscape.html">Landscape TO-BE</a></div>
+<div id=vp><div id=cv><svg id=ed></svg><div id=grid><div class=side id=Lsec><h3><small>Transversal</small>Seguridad, Identidad y Control</h3></div><div id=mid></div><div class=side id=Linf><h3><small>Transversal</small>Infraestructura y Operación TI</h3></div></div></div></div>
+<div id=tip></div><div id=panel></div><footer>Generado desde los registros JSON/CSV del assessment. Severidad = finding de mayor severidad de la aplicación. Las referencias externas proceden de unresolved-references.csv.</footer>
+<script>
+const D=__DATA__;document.getElementById('cm').textContent=D.commit.slice(0,10);
+const SEV={CRITICAL:'#b00020',HIGH:'#e65100',MEDIUM:'#f9a825',LOW:'#2e7d32',INFO:'#607d8b'};
+const BANDS=[["canales","Capa 1 · Canales","Canales Digitales, Red Presencial y Open Banking","Front-office y relación omnicanal","#2563eb","#eff6ff"],
+["comercial-procesos","Capa 2 · Comercial y procesos","CRM, Onboarding Digital, Originación y Soporte Documental","Compromiso cliente y contratación","#4f46e5","#eef2ff"],
+["middleware","Capa 3 · Middleware","Integración, APIs, Mensajería y Desacoplo Digital","Capa técnica habilitadora","#0f766e","#ecfdf5",1],
+["backend-productos","Capa 4 · Backend y productos","Core Bancario y Motores Especializados de Producto","Sistemas de registro","#1e293b","#f8fafc"],
+["pagos-mercados","Capa 5 · Pagos y mercados","Compensación de Pagos, Tesorería, Banca Privada y Valores","Liquidación interbancaria y mercados","#b45309","#fffbeb"],
+["control-backoffice","Capa 6 · Control y back-office","Riesgos, Cumplimiento Normativo, Finanzas y Recuperaciones","Control interno y supervisión","#be123c","#fff1f2"],
+["datos-inteligencia","Capa 7 · Datos e inteligencia","Plataforma de Datos, Lago de Datos, Gobierno y Analítica Avanzada","Batch + streaming","#15803d","#f0fdf4",1]];
+const known=new Set([...BANDS.map(b=>b[0]),"transversal-seguridad","transversal-infra","EXTERNAL"]);
+D.nodes.filter(n=>!known.has(n.layer)).forEach(n=>{if(!BANDS.some(b=>b[0]==n.layer))BANDS.push([n.layer,"Capa "+n.layer,n.layer,"Capa no declarada","#64748b","#f8fafc",1])});
+BANDS.push(["EXTERNAL","Externas","Referencias externas / no accesibles","Sin código en el repositorio","#64748b","#f1f5f9",1]);
+const M={};D.nodes.forEach(n=>M[n.id]=n);
+function box(n){const e=document.createElement('div');e.className='app'+(n.platform?' plat':'')+(n.aid=='EXT'?' ext':'');
+e.innerHTML=`<div class=n>${n.aid!='EXT'?n.aid+' · ':''}${n.id}</div><div class=t>${n.tech}${n.tier!='UNKNOWN'?' · '+n.tier:''}</div>`+(n.tier=='Tier 0'?'<span class=dot title="Tier 0"></span>':'')+(n.nf?`<span class=sv style="background:${SEV[n.sev]}">${n.nf} findings · ${n.sev}</span>`:'')+(n.aid=='EXT'?`<span class=sv style="background:#64748b">${n.status}</span>`:'');
+n.el=e;e.onmouseenter=ev=>{if(!sel)hl(n);tip(ev,n)};e.onmousemove=ev=>tip(ev,n);e.onmouseleave=()=>{if(!sel)clr();document.getElementById('tip').style.display='none'};
+e.onclick=ev=>{ev.stopPropagation();sel=n;hl(n);panel(n)};e.addEventListener('touchend',ev=>{ev.preventDefault();ev.stopPropagation();sel=n;hl(n);panel(n)});return e}
+D.nodes.filter(n=>n.layer=='transversal-seguridad').forEach(n=>document.getElementById('Lsec').appendChild(box(n)));
+D.nodes.filter(n=>n.layer=='transversal-infra').forEach(n=>document.getElementById('Linf').appendChild(box(n)));
+const mid=document.getElementById('mid');
+BANDS.forEach(([l,tag,title,right,c,b,dash])=>{const ns=D.nodes.filter(n=>n.layer==l);if(!ns.length)return;const d=document.createElement('div');d.className='band'+(dash?' dash':'');d.style.setProperty('--c',c);d.style.setProperty('--b',b);
+d.innerHTML=`<div class=hd><span class=tag>${tag}</span><b>${title}</b><span class=rt>${right} · ${ns.length} aplicaciones</span></div>`;const row=document.createElement('div');row.className='row';
+const subs=[...new Set(ns.map(n=>n.sub))];if(subs.length>1||subs[0]){subs.forEach(s=>{const g=document.createElement('div');g.className='sub';g.innerHTML=`<h4>${s}</h4>`;const r=document.createElement('div');r.className='row';ns.filter(n=>n.sub==s).forEach(n=>r.appendChild(box(n)));g.appendChild(r);row.appendChild(g)})}
+else ns.forEach(n=>row.appendChild(box(n)));d.appendChild(row);mid.appendChild(d)});
+const cv=document.getElementById('cv'),vp=document.getElementById('vp'),ed=document.getElementById('ed'),NS='http://www.w3.org/2000/svg';let k=1,tx=0,ty=0;
+function geo(n){const r=n.el.getBoundingClientRect(),c=cv.getBoundingClientRect();return{x:(r.left-c.left)/k,y:(r.top-c.top)/k,w:r.width/k,h:r.height/k}}
+function draw(){ed.innerHTML='';ed.setAttribute('width',cv.offsetWidth);ed.setAttribute('height',cv.offsetHeight);D.edges.forEach(e=>{const a=geo(M[e.s]),b=geo(M[e.t]);let x1=a.x+a.w/2,x2=b.x+b.w/2,y1,y2;
+if(b.y>a.y+a.h){y1=a.y+a.h;y2=b.y}else if(a.y>b.y+b.h){y1=a.y;y2=b.y+b.h}else{y1=a.y+a.h/2;y2=b.y+b.h/2;x1=a.x+(b.x>a.x?a.w:0);x2=b.x+(b.x>a.x?0:b.w)}
+const p=document.createElementNS(NS,'path');const my=(y1+y2)/2;p.setAttribute('d',Math.abs(y1-y2)<5?`M${x1},${y1} C${x1},${y1-40} ${x2},${y2-40} ${x2},${y2}`:`M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`);e.el=p;ed.appendChild(p)});apply()}
+let sel=null;function reach(n,dir,depth){const s=new Set([n.id]);let fr=[n.id];for(let d=0;d<depth;d++){const nx=[];D.edges.forEach(e=>{const a=dir=='out'?e.s:e.t,b=dir=='out'?e.t:e.s;if(fr.includes(a)&&!s.has(b)){s.add(b);nx.push(b)}});fr=nx}return s}
+function hl(n){const dp=+document.getElementById('dp').value,o=reach(n,'out',dp),i=reach(n,'in',dp);D.nodes.forEach(m=>{m.el.classList.toggle('dim',!(o.has(m.id)||i.has(m.id)));m.el.classList.toggle('hl',m===n);m.el.classList.toggle('out',m!==n&&o.has(m.id));m.el.classList.toggle('in',m!==n&&i.has(m.id)&&!o.has(m.id))});
+D.edges.forEach(e=>{e.el.classList.remove('o','i');if(o.has(e.s)&&o.has(e.t)&&(e.s==n.id||dp>1))e.el.classList.add('o');else if(i.has(e.s)&&i.has(e.t)&&(e.t==n.id||dp>1))e.el.classList.add('i')})}
+function clr(){D.nodes.forEach(m=>m.el.classList.remove('dim','hl','in','out'));D.edges.forEach(e=>e.el.classList.remove('o','i'))}
+function tip(ev,n){const t=document.getElementById('tip'),o=D.edges.filter(e=>e.s==n.id).length,i=D.edges.filter(e=>e.t==n.id).length;
+t.innerHTML=`<b>${n.aid} ${n.id}</b><br>${n.layer} · ${n.tech}<br>${n.tier} · ${n.runtime}<br>Estado: ${n.status}<br>Salientes ${o} · Entrantes ${i}<br>Findings ${n.nf} (máx ${n.sev}) · Requisitos ${n.nr}`;t.style.display='block';t.style.left=(ev.clientX+14)+'px';t.style.top=(ev.clientY+14)+'px'}
+function panel(n){const p=document.getElementById('panel');p.style.display='block';const o=D.edges.filter(e=>e.s==n.id),i=D.edges.filter(e=>e.t==n.id);
+const li=a=>a.map(e=>`<li>${e.s==n.id?'→ '+e.t:'← '+e.s} <small>${e.p.join(', ')} · ${e.st} · ${e.ids.join(', ')}</small></li>`).join('');
+p.innerHTML=`<button id=pc>Cerrar</button><h3>${n.aid} ${n.id}</h3><p>${n.layer} · ${n.tech} · ${n.tier} · ${n.runtime}</p><p>Estado: <b>${n.status}</b></p><p>Lenguajes propios: ${n.langs.join(', ')||'—'}<br>Upstream embebido: ${n.ups.join(', ')||'—'}<br>Datos: ${n.dbs.join(', ')||'—'}</p>`+
+(n.folder?`<p><a href="${n.folder}/tech-security-report.html">Informe tecnológico y seguridad (HTML)</a><br><a href="${n.folder}/SDD-AS-IS-${n.aid}.docx">SDD AS-IS (DOCX)</a><br><a href="${n.folder}/evidence.json">Evidencias</a> · <a href="${n.folder}/requirements.csv">Requisitos</a> · <a href="${n.folder}/findings.csv">Findings</a></p>`:`<p>Referencia externa/no accesible${n.ref?' — '+n.ref:''} (ver <a href="unresolved-references.csv">unresolved-references.csv</a>)</p>`)+
+`<h4>Salientes (${o.length})</h4><ul>${li(o)}</ul><h4>Entrantes (${i.length})</h4><ul>${li(i)}</ul>`;document.getElementById('pc').onclick=()=>{p.style.display='none';sel=null;clr()}}
+function opts(id,lbl,vals){const s=document.getElementById(id);s.innerHTML=`<option value="">${lbl}</option>`+[...new Set(vals)].sort().map(v=>`<option>${v}</option>`).join('');s.onchange=filt}
+opts('fl','Capa',D.nodes.map(n=>n.layer));opts('ft','Tecnología',D.nodes.map(n=>n.tech));opts('fs','Estado',D.nodes.map(n=>n.status));opts('fv','Severidad máx.',D.nodes.map(n=>n.sev));opts('fp','Protocolo',D.edges.flatMap(e=>e.p));opts('fd','Base de datos',D.nodes.flatMap(n=>n.dbs));
+const $=id=>document.getElementById(id);$('q').oninput=filt;$('fo').onchange=filt;$('dp').onchange=()=>sel&&hl(sel);$('fa').onchange=()=>ed.classList.toggle('all',$('fa').checked);
+function filt(){const q=$('q').value.toLowerCase(),v=id=>$(id).value;let c=0;D.nodes.forEach(n=>{const ok=(!q||JSON.stringify({...n,el:0}).toLowerCase().includes(q))&&(!v('fl')||n.layer==v('fl'))&&(!v('ft')||n.tech==v('ft'))&&(!v('fs')||n.status==v('fs'))&&(!v('fv')||n.sev==v('fv'))&&(!v('fd')||n.dbs.includes(v('fd')))&&(!$('fo').checked||n.obs)&&(!v('fp')||D.edges.some(e=>(e.s==n.id||e.t==n.id)&&e.p.includes(v('fp'))));
+n.vis=ok;n.el.classList.toggle('hid',!ok);if(ok)c++});D.edges.forEach(e=>e.el.style.display=(M[e.s].vis&&M[e.t].vis&&(!v('fp')||e.p.includes(v('fp'))))?'':'none');$('cnt').textContent=c+' de '+D.nodes.length+' nodos visibles · '+D.edges.length+' dependencias'}
+function apply(){cv.style.transform=`translate(${tx}px,${ty}px) scale(${k})`}
+vp.addEventListener('wheel',e=>{e.preventDefault();k*=e.deltaY<0?1.1:.9;apply()},{passive:false});let drag=null,moved=false;
+vp.addEventListener('pointerdown',e=>{if(e.target.closest('.app'))return;drag=[e.clientX-tx,e.clientY-ty];moved=false});vp.addEventListener('pointermove',e=>{if(drag){tx=e.clientX-drag[0];ty=e.clientY-drag[1];moved=true;apply()}});
+window.addEventListener('pointerup',()=>drag=null);vp.addEventListener('click',e=>{if(!moved&&sel&&!e.target.closest('.app')){sel=null;clr();$('panel').style.display='none'}});
+$('zi').onclick=()=>{k*=1.2;apply()};$('zo').onclick=()=>{k/=1.2;apply()};
+$('rs').onclick=()=>{k=Math.min(1,vp.clientWidth/cv.offsetWidth);tx=0;ty=0;apply();sel=null;document.querySelectorAll('#bar select').forEach(s=>s.value=s.id=='dp'?'1':'');$('q').value='';$('fo').checked=false;$('fa').checked=false;ed.classList.remove('all');$('panel').style.display='none';clr();filt()};
+window.addEventListener('load',()=>{k=Math.min(1,vp.clientWidth/cv.offsetWidth);apply();draw();filt()});
+</script></html>
