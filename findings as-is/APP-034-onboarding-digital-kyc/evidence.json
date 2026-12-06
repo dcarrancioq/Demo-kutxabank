@@ -1,0 +1,243 @@
+[
+  {
+    "id": "EVD-001113",
+    "app_folder": "onboarding-digital-kyc",
+    "path": "onboarding-digital-kyc/README.md",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "# onboarding-digital-kyc",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/onboarding-digital-kyc/README.md#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "onboarding-digital-kyc"
+    ],
+    "app_id": "APP-034"
+  },
+  {
+    "id": "EVD-001114",
+    "app_folder": "onboarding-digital-kyc",
+    "path": "onboarding-digital-kyc/README.md",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "Valida listas PEP/sanciones contra `antifraude-aml-engine`, gestiona identidad con `iam-autenticacion-sca` y crea el cliente en `core-bancario-cobol` a través de `esb-orquestacion-soa`.",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/onboarding-digital-kyc/README.md#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "antifraude-aml-engine",
+      "core-bancario-cobol",
+      "esb-orquestacion-soa",
+      "iam-autenticacion-sca"
+    ],
+    "app_id": "APP-034"
+  },
+  {
+    "id": "EVD-001115",
+    "app_folder": "onboarding-digital-kyc",
+    "path": "onboarding-digital-kyc/src/onboardingFlow.ts",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "CONFIG",
+    "snippet": "export const UPSTREAMS = {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/onboarding-digital-kyc/src/onboardingFlow.ts#L1",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-034"
+  },
+  {
+    "id": "EVD-001116",
+    "app_folder": "onboarding-digital-kyc",
+    "path": "onboarding-digital-kyc/src/onboardingFlow.ts",
+    "line_start": 2,
+    "line_end": 2,
+    "type": "URL|FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "amlScreening: \"http://antifraude-aml-engine.internal:8410/api/aml/screen\",",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/onboarding-digital-kyc/src/onboardingFlow.ts#L2",
+    "status": "CONFIRMED",
+    "refs": [
+      "antifraude-aml-engine"
+    ],
+    "app_id": "APP-034"
+  },
+  {
+    "id": "EVD-001117",
+    "app_folder": "onboarding-digital-kyc",
+    "path": "onboarding-digital-kyc/src/onboardingFlow.ts",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "URL|FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "iamSca: \"http://iam-autenticacion-sca.internal:8443/auth/sca\",",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/onboarding-digital-kyc/src/onboardingFlow.ts#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "iam-autenticacion-sca"
+    ],
+    "app_id": "APP-034"
+  },
+  {
+    "id": "EVD-001118",
+    "app_folder": "onboarding-digital-kyc",
+    "path": "onboarding-digital-kyc/src/onboardingFlow.ts",
+    "line_start": 4,
+    "line_end": 4,
+    "type": "URL|FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "esbCustomerCreate: \"http://esb-orquestacion-soa.internal:8100/mq/customer-create\",",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/onboarding-digital-kyc/src/onboardingFlow.ts#L4",
+    "status": "CONFIRMED",
+    "refs": [
+      "esb-orquestacion-soa"
+    ],
+    "app_id": "APP-034"
+  },
+  {
+    "id": "EVD-001119",
+    "app_folder": "onboarding-digital-kyc",
+    "path": "onboarding-digital-kyc/src/onboardingFlow.ts",
+    "line_start": 5,
+    "line_end": 5,
+    "type": "CODE_LINE",
+    "snippet": "};",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/onboarding-digital-kyc/src/onboardingFlow.ts#L5",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-034"
+  },
+  {
+    "id": "EVD-001120",
+    "app_folder": "onboarding-digital-kyc",
+    "path": "onboarding-digital-kyc/src/onboardingFlow.ts",
+    "line_start": 7,
+    "line_end": 7,
+    "type": "FUNCTION",
+    "snippet": "export async function runOnboarding(dni: string, fullName: string) {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/onboarding-digital-kyc/src/onboardingFlow.ts#L7",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-034"
+  },
+  {
+    "id": "EVD-001121",
+    "app_folder": "onboarding-digital-kyc",
+    "path": "onboarding-digital-kyc/src/onboardingFlow.ts",
+    "line_start": 8,
+    "line_end": 8,
+    "type": "CODE_LINE",
+    "snippet": "// 1. OCR y biometría",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/onboarding-digital-kyc/src/onboardingFlow.ts#L8",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-034"
+  },
+  {
+    "id": "EVD-001122",
+    "app_folder": "onboarding-digital-kyc",
+    "path": "onboarding-digital-kyc/src/onboardingFlow.ts",
+    "line_start": 9,
+    "line_end": 9,
+    "type": "REPO_REFERENCE",
+    "snippet": "// 2. Screening PBC-FT/sanciones en antifraude-aml-engine",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/onboarding-digital-kyc/src/onboardingFlow.ts#L9",
+    "status": "CONFIRMED",
+    "refs": [
+      "antifraude-aml-engine"
+    ],
+    "app_id": "APP-034"
+  },
+  {
+    "id": "EVD-001123",
+    "app_folder": "onboarding-digital-kyc",
+    "path": "onboarding-digital-kyc/src/onboardingFlow.ts",
+    "line_start": 10,
+    "line_end": 10,
+    "type": "REPO_REFERENCE",
+    "snippet": "// 3. Firma electrónica en iam-autenticacion-sca",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/onboarding-digital-kyc/src/onboardingFlow.ts#L10",
+    "status": "CONFIRMED",
+    "refs": [
+      "iam-autenticacion-sca"
+    ],
+    "app_id": "APP-034"
+  },
+  {
+    "id": "EVD-001124",
+    "app_folder": "onboarding-digital-kyc",
+    "path": "onboarding-digital-kyc/src/onboardingFlow.ts",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "REPO_REFERENCE",
+    "snippet": "// 4. Alta de cliente en core-bancario-cobol vía esb-orquestacion-soa",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/onboarding-digital-kyc/src/onboardingFlow.ts#L11",
+    "status": "CONFIRMED",
+    "refs": [
+      "core-bancario-cobol",
+      "esb-orquestacion-soa"
+    ],
+    "app_id": "APP-034"
+  },
+  {
+    "id": "EVD-001125",
+    "app_folder": "onboarding-digital-kyc",
+    "path": "onboarding-digital-kyc/src/onboardingFlow.ts",
+    "line_start": 12,
+    "line_end": 12,
+    "type": "MARKER_SECURITY",
+    "snippet": "// IMPERFECCION DE SEGURIDAD: logueo de PII sensible (DNI completo) en texto plano",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/onboarding-digital-kyc/src/onboardingFlow.ts#L12",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-034"
+  },
+  {
+    "id": "EVD-001126",
+    "app_folder": "onboarding-digital-kyc",
+    "path": "onboarding-digital-kyc/src/onboardingFlow.ts",
+    "line_start": 13,
+    "line_end": 13,
+    "type": "CODE_LINE",
+    "snippet": "console.log(\"Onboarding iniciado para DNI:\", dni, fullName);",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/onboarding-digital-kyc/src/onboardingFlow.ts#L13",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-034"
+  },
+  {
+    "id": "EVD-001127",
+    "app_folder": "onboarding-digital-kyc",
+    "path": "onboarding-digital-kyc/src/onboardingFlow.ts",
+    "line_start": 14,
+    "line_end": 14,
+    "type": "CODE_LINE",
+    "snippet": "return { status: \"CREATED\", upstreams: UPSTREAMS };",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/onboarding-digital-kyc/src/onboardingFlow.ts#L14",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-034"
+  },
+  {
+    "id": "EVD-001128",
+    "app_folder": "onboarding-digital-kyc",
+    "path": "onboarding-digital-kyc/src/onboardingFlow.ts",
+    "line_start": 15,
+    "line_end": 15,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/onboarding-digital-kyc/src/onboardingFlow.ts#L15",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-034"
+  },
+  {
+    "id": "EVD-001372",
+    "app_folder": "onboarding-digital-kyc",
+    "app_id": "APP-034",
+    "path": "docs-arquitectura-funcional/sdd/onboarding-digital-kyc-sdd.html",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "DOCUMENTATION_SDD",
+    "snippet": "Registro guiado de prospecto con validación OTP de correo/móvil, captura granular de consentimientos RGPD/comerciales y reanudación de expediente abandonado hasta 15 días. Regla/validación documentada: Ningún dato person",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/onboarding-digital-kyc-sdd.html#L11",
+    "status": "CONFIRMED",
+    "refs": []
+  }
+]

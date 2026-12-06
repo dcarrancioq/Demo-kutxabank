@@ -1,0 +1,173 @@
+source,source_id,target,target_id,protocols,integration_ids,status
+api-gateway-config,APP-001,bff-canales-digitales,APP-010,HTTP; REST / OpenAPI; UNKNOWN,IF-0001; IF-0002; IF-0003; IF-0013; IF-0113; IF-0114; IF-0274,CONFIRMED
+api-gateway-config,APP-001,contact-center-ivr-bots,APP-015,HTTP,IF-0004,CONFIRMED
+api-gateway-config,APP-001,portal-open-banking-psd2,APP-040,HTTP; UNKNOWN,IF-0005; IF-0112; IF-0115,CONFIRMED
+api-gateway-config,APP-001,onboarding-digital-kyc,APP-034,HTTP; UNKNOWN,IF-0006; IF-0116,CONFIRMED
+api-gateway-config,APP-001,crm-comercial-360,APP-019,HTTP,IF-0007,CONFIRMED
+api-gateway-config,APP-001,financiacion-consumo-pos,APP-024,HTTP; UNKNOWN,IF-0008; IF-0117,CONFIRMED
+api-gateway-config,APP-001,banca-empresas-instituciones,APP-005,HTTP,IF-0009,CONFIRMED
+api-gateway-config,APP-001,banca-privada-patrimonios,APP-008,HTTP,IF-0010,CONFIRMED
+api-gateway-config,APP-001,bancaseguros-vida-novida,APP-009,HTTP,IF-0011,CONFIRMED
+api-gateway-config,APP-001,iam-autenticacion-sca,APP-030,HTTP,IF-0012,CONFIRMED
+bff-canales-digitales,APP-010,esb-orquestacion-soa,APP-002,CICS-CTG; CICS-CTG+REST; HTTP; ISO20022-MQ; ISO8583-BRIDGE; REST+SOAP; SOAP+MFT; SOAP+MQ; SOAP+REST; UNKNOWN,IF-0014; IF-0025; IF-0032; IF-0037; IF-0039; IF-0043; IF-0049; IF-0051; IF-0133; IF-0139,CONFIRMED
+oficinas-terminal-financiero,APP-033,esb-orquestacion-soa,APP-002,CICS-CTG; CICS-CTG+REST; CMIS+REST; FIX+SOAP; HTTP; IBM-MQ; ISO20022-MQ; ISO8583-BRIDGE; REST; REST+SOAP; SOAP / IBM MQ; SOAP+MFT; SOAP+MQ; SOAP+REST; SWIFT-MT+SOAP; SWIFT-MT700+SOAP; UNKNOWN,IF-0015; IF-0019; IF-0024; IF-0027; IF-0031; IF-0036; IF-0040; IF-0044; IF-0048; IF-0052; IF-0056; IF-0060; IF-0063; IF-0067; IF-0211; IF-0214; IF-0275,CONFIRMED
+portal-open-banking-psd2,APP-040,esb-orquestacion-soa,APP-002,CICS-CTG; HTTP; ISO20022-MQ,IF-0016; IF-0053; IF-0250,CONFIRMED
+red-cajeros-atm-tpv,APP-042,esb-orquestacion-soa,APP-002,CICS-CTG; ISO8583-BRIDGE,IF-0017; IF-0035,CONFIRMED
+esb-orquestacion-soa,APP-002,core-bancario-cobol,APP-016,CICS TG / MQ; CICS-CTG; IBM-MQ; MQ; UNKNOWN,IF-0018; IF-0021; IF-0084; IF-0179; IF-0276,CONFIRMED
+crm-comercial-360,APP-019,esb-orquestacion-soa,APP-002,HTTP; IBM-MQ; REST; SOAP+MQ; SOAP+REST,IF-0020; IF-0028; IF-0033; IF-0045; IF-0174,CONFIRMED
+originacion-hipotecas-bpm,APP-035,esb-orquestacion-soa,APP-002,CICS-CTG+REST; CMIS+REST; HTTP; REST+SOAP; UNKNOWN,IF-0022; IF-0047; IF-0065; IF-0225; IF-0229,CONFIRMED
+orquestacion-bpm-reglas,APP-036,esb-orquestacion-soa,APP-002,CICS-CTG+REST; MQ; REST,IF-0023; IF-0029; IF-0083,CONFIRMED
+esb-orquestacion-soa,APP-002,gestion-hipotecaria-core,APP-027,CICS-CTG+REST,IF-0026,CONFIRMED
+esb-orquestacion-soa,APP-002,financiacion-consumo-pos,APP-024,REST,IF-0030,CONFIRMED
+esb-orquestacion-soa,APP-002,banca-empresas-instituciones,APP-005,SOAP+REST,IF-0034,CONFIRMED
+esb-orquestacion-soa,APP-002,tarjetas-medios-pago,APP-044,ISO8583-BRIDGE,IF-0038,CONFIRMED
+banca-privada-patrimonios,APP-008,esb-orquestacion-soa,APP-002,SOAP+MFT; SWIFT-MT+SOAP,IF-0041; IF-0059,CONFIRMED
+esb-orquestacion-soa,APP-002,gestion-activos-pensiones-seguros,APP-025,SOAP+MFT,IF-0042,CONFIRMED
+esb-orquestacion-soa,APP-002,planes-pensiones-prevision,APP-037,SOAP+MQ,IF-0046,CONFIRMED
+esb-orquestacion-soa,APP-002,bancaseguros-vida-novida,APP-009,REST+SOAP,IF-0050,CONFIRMED
+comercio-exterior-avales,APP-013,esb-orquestacion-soa,APP-002,ISO20022-MQ,IF-0054,CONFIRMED
+esb-orquestacion-soa,APP-002,hub-pagos-iso20022,APP-029,ISO20022-MQ,IF-0055,CONFIRMED
+custodia-valores-broker,APP-020,esb-orquestacion-soa,APP-002,FIX+SOAP; MFT-BATCH,IF-0057; IF-0079,CONFIRMED
+esb-orquestacion-soa,APP-002,tesoreria-mercados-adapter,APP-045,FIX+SOAP,IF-0058,CONFIRMED
+esb-orquestacion-soa,APP-002,custodia-valores-broker,APP-020,SWIFT-MT+SOAP,IF-0061,CONFIRMED
+banca-empresas-instituciones,APP-005,esb-orquestacion-soa,APP-002,HTTP; MQ+BATCH; SWIFT-MT700+SOAP,IF-0062; IF-0073; IF-0118,CONFIRMED
+esb-orquestacion-soa,APP-002,comercio-exterior-avales,APP-013,SWIFT-MT700+SOAP,IF-0064,CONFIRMED
+onboarding-digital-kyc,APP-034,esb-orquestacion-soa,APP-002,CMIS+REST; HTTP; MQ; UNKNOWN,IF-0066; IF-0082; IF-0219; IF-0223,CONFIRMED
+bancaseguros-vida-novida,APP-009,esb-orquestacion-soa,APP-002,CMIS+REST; HTTP,IF-0068; IF-0131,CONFIRMED
+corporativo-rrhh-compras-legal,APP-017,esb-orquestacion-soa,APP-002,CMIS+REST; MFT-BATCH,IF-0069; IF-0080,CONFIRMED
+esb-orquestacion-soa,APP-002,gestion-documental-ecm,APP-026,CMIS+REST,IF-0070,CONFIRMED
+gestion-hipotecaria-core,APP-027,esb-orquestacion-soa,APP-002,MQ+BATCH,IF-0071,CONFIRMED
+financiacion-consumo-pos,APP-024,esb-orquestacion-soa,APP-002,HTTP; MQ+BATCH,IF-0072; IF-0181,CONFIRMED
+esb-orquestacion-soa,APP-002,recobros-morosidad-adjudicados,APP-041,MQ+BATCH,IF-0074,CONFIRMED
+core-bancario-cobol,APP-016,esb-orquestacion-soa,APP-002,MFT-BATCH; MQ,IF-0075; IF-0159,CONFIRMED
+hub-pagos-iso20022,APP-029,esb-orquestacion-soa,APP-002,MFT-BATCH,IF-0076,CONFIRMED
+tesoreria-mercados-adapter,APP-045,esb-orquestacion-soa,APP-002,MFT-BATCH,IF-0077,CONFIRMED
+planes-pensiones-prevision,APP-037,esb-orquestacion-soa,APP-002,MFT-BATCH; MQ,IF-0078; IF-0232,CONFIRMED
+esb-orquestacion-soa,APP-002,transferencia-ficheros-mft,APP-046,MFT-BATCH,IF-0081,CONFIRMED
+core-bancario-cobol,APP-016,event-streaming-platform,APP-023,CDC (Debezium DB2); Kafka,IF-0087; IF-0109,CONFIRMED
+event-streaming-platform,APP-023,bff-canales-digitales,APP-010,Kafka,IF-0088,CONFIRMED
+event-streaming-platform,APP-023,plataforma-datos-lakehouse,APP-038,Kafka,IF-0089; IF-0093; IF-0096; IF-0235,CONFIRMED
+event-streaming-platform,APP-023,crm-comercial-360,APP-019,Kafka,IF-0090,CONFIRMED
+hub-pagos-iso20022,APP-029,event-streaming-platform,APP-023,Kafka; UNKNOWN,IF-0091; IF-0197,CONFIRMED
+event-streaming-platform,APP-023,antifraude-aml-engine,APP-004,Kafka,IF-0092; IF-0095,CONFIRMED
+tarjetas-medios-pago,APP-044,event-streaming-platform,APP-023,Kafka,IF-0094; IF-0267,CONFIRMED
+antifraude-aml-engine,APP-004,event-streaming-platform,APP-023,Kafka,IF-0097,CONFIRMED
+event-streaming-platform,APP-023,hub-pagos-iso20022,APP-029,Kafka,IF-0098,CONFIRMED
+event-streaming-platform,APP-023,onboarding-digital-kyc,APP-034,Kafka,IF-0099,CONFIRMED
+event-streaming-platform,APP-023,reporting-regulatorio-batch,APP-043,Kafka,IF-0100,CONFIRMED
+bff-canales-digitales,APP-010,event-streaming-platform,APP-023,Kafka,IF-0101,CONFIRMED
+event-streaming-platform,APP-023,banca-movil-app,APP-006,Kafka,IF-0102,CONFIRMED
+core-bancario-cobol,APP-016,contabilidad-erp-connector,APP-014,MFT; MFT Batch EOD; UNKNOWN,IF-0103; IF-0107; IF-0153; IF-0162; IF-0164; IF-0279,CONFIRMED
+core-bancario-cobol,APP-016,plataforma-datos-lakehouse,APP-038,MFT; MFT Batch nocturno; MFT/fichero; UNKNOWN,IF-0104; IF-0108; IF-0163; IF-0165; IF-0238; IF-0280,CONFIRMED
+gestion-activos-pensiones-seguros,APP-025,plataforma-datos-lakehouse,APP-038,MFT; UNKNOWN,IF-0105; IF-0182,CONFIRMED
+reporting-regulatorio-batch,APP-043,external-supervisor-sftp,EXTERNAL/NOT_ACCESSIBLE,SFTP-KEY,IF-0106,CONFIRMED
+api-gateway-config,APP-001,banca-movil-app,APP-006,UNKNOWN,IF-0110,INFERRED
+api-gateway-config,APP-001,banca-online-web,APP-007,UNKNOWN,IF-0111,INFERRED
+banca-empresas-instituciones,APP-005,motor-riesgos-scoring,APP-032,HTTP,IF-0119,CONFIRMED
+banca-empresas-instituciones,APP-005,gestion-documental-ecm,APP-026,HTTP,IF-0120,CONFIRMED
+banca-movil-app,APP-006,iam-autenticacion-sca,APP-030,UNKNOWN,IF-0121,INFERRED
+banca-movil-app,APP-006,hub-pagos-iso20022,APP-029,UNKNOWN,IF-0122,INFERRED
+banca-online-web,APP-007,api-gateway-config,APP-001,HTTPS / OAuth2; UNKNOWN,IF-0123; IF-0125; IF-0272,CONFIRMED
+banca-online-web,APP-007,iam-autenticacion-sca,APP-030,UNKNOWN,IF-0124; IF-0127,INFERRED
+banca-online-web,APP-007,bff-canales-digitales,APP-010,UNKNOWN,IF-0126,INFERRED
+banca-privada-patrimonios,APP-008,custodia-valores-broker,APP-020,HTTP,IF-0128,CONFIRMED
+banca-privada-patrimonios,APP-008,gestion-activos-pensiones-seguros,APP-025,HTTP,IF-0129,CONFIRMED
+banca-privada-patrimonios,APP-008,crm-comercial-360,APP-019,HTTP,IF-0130,CONFIRMED
+bancaseguros-vida-novida,APP-009,gestion-documental-ecm,APP-026,HTTP,IF-0132,CONFIRMED
+bff-canales-digitales,APP-010,hub-pagos-iso20022,APP-029,HTTP; UNKNOWN,IF-0134; IF-0138; IF-0140,CONFIRMED
+bff-canales-digitales,APP-010,tarjetas-medios-pago,APP-044,HTTP; UNKNOWN,IF-0135; IF-0141,CONFIRMED
+bff-canales-digitales,APP-010,gestion-hipotecaria-core,APP-027,HTTP; UNKNOWN,IF-0136; IF-0142,CONFIRMED
+bff-canales-digitales,APP-010,gestion-activos-pensiones-seguros,APP-025,HTTP; UNKNOWN,IF-0137; IF-0143,CONFIRMED
+bff-canales-digitales,APP-010,crm-comercial-360,APP-019,HTTP,IF-0144,CONFIRMED
+bff-canales-digitales,APP-010,iam-autenticacion-sca,APP-030,HTTP,IF-0145,CONFIRMED
+bi-cuadros-mando-analitica,APP-011,data-warehouse-corporativo,APP-021,UNKNOWN,IF-0146,INFERRED
+bi-cuadros-mando-analitica,APP-011,mdm-dato-maestro-cliente,APP-031,UNKNOWN,IF-0147,INFERRED
+ciberseguridad-siem-soc,APP-012,oficinas-terminal-financiero,APP-033,UNKNOWN,IF-0148,INFERRED
+ciberseguridad-siem-soc,APP-012,api-gateway-config,APP-001,UNKNOWN,IF-0149,INFERRED
+ciberseguridad-siem-soc,APP-012,infra-observabilidad-iac,APP-003,UNKNOWN,IF-0150,INFERRED
+comercio-exterior-avales,APP-013,antifraude-aml-engine,APP-004,HTTP,IF-0151,CONFIRMED
+comercio-exterior-avales,APP-013,hub-pagos-iso20022,APP-029,HTTP,IF-0152,CONFIRMED
+hub-pagos-iso20022,APP-029,contabilidad-erp-connector,APP-014,UNKNOWN,IF-0154,INFERRED
+tesoreria-mercados-adapter,APP-045,contabilidad-erp-connector,APP-014,MFT/fichero; UNKNOWN,IF-0155; IF-0269,CONFIRMED
+contact-center-ivr-bots,APP-015,crm-comercial-360,APP-019,HTTP,IF-0156,CONFIRMED
+contact-center-ivr-bots,APP-015,bff-canales-digitales,APP-010,HTTP,IF-0157,CONFIRMED
+contact-center-ivr-bots,APP-015,plataforma-ml-genai-gobierno,APP-039,HTTP,IF-0158,CONFIRMED
+core-bancario-cobol,APP-016,hub-pagos-iso20022,APP-029,UNKNOWN,IF-0160,INFERRED
+core-bancario-cobol,APP-016,tarjetas-medios-pago,APP-044,UNKNOWN,IF-0161,INFERRED
+corporativo-rrhh-compras-legal,APP-017,iam-autenticacion-sca,APP-030,MFT/fichero,IF-0166,CONFIRMED
+corporativo-rrhh-compras-legal,APP-017,contabilidad-erp-connector,APP-014,MFT/fichero,IF-0167,CONFIRMED
+corporativo-rrhh-compras-legal,APP-017,gestion-documental-ecm,APP-026,MFT/fichero,IF-0168,CONFIRMED
+criptografia-hsm-claves,APP-018,iam-autenticacion-sca,APP-030,UNKNOWN,IF-0169,INFERRED
+criptografia-hsm-claves,APP-018,portal-open-banking-psd2,APP-040,UNKNOWN,IF-0170,INFERRED
+criptografia-hsm-claves,APP-018,red-cajeros-atm-tpv,APP-042,UNKNOWN,IF-0171,INFERRED
+criptografia-hsm-claves,APP-018,tarjetas-medios-pago,APP-044,UNKNOWN,IF-0172,INFERRED
+plataforma-datos-lakehouse,APP-038,crm-comercial-360,APP-019,UNKNOWN,IF-0173; IF-0241; IF-0244,INFERRED
+crm-comercial-360,APP-019,originacion-hipotecas-bpm,APP-035,HTTP,IF-0175,CONFIRMED
+custodia-valores-broker,APP-020,tesoreria-mercados-adapter,APP-045,HTTP,IF-0176,CONFIRMED
+custodia-valores-broker,APP-020,contabilidad-erp-connector,APP-014,MFT/fichero,IF-0177,CONFIRMED
+plataforma-datos-lakehouse,APP-038,data-warehouse-corporativo,APP-021,UNKNOWN,IF-0178,INFERRED
+financiacion-consumo-pos,APP-024,motor-riesgos-scoring,APP-032,HTTP,IF-0180,CONFIRMED
+gestion-activos-pensiones-seguros,APP-025,contabilidad-erp-connector,APP-014,UNKNOWN,IF-0183,INFERRED
+gestion-hipotecaria-core,APP-027,core-bancario-cobol,APP-016,UNKNOWN,IF-0184,INFERRED
+gestion-hipotecaria-core,APP-027,contabilidad-erp-connector,APP-014,UNKNOWN,IF-0185,INFERRED
+gobierno-seguridad-resiliencia,APP-028,criptografia-hsm-claves,APP-018,UNKNOWN,IF-0186,INFERRED
+gobierno-seguridad-resiliencia,APP-028,red-cajeros-atm-tpv,APP-042,UNKNOWN,IF-0187,INFERRED
+gobierno-seguridad-resiliencia,APP-028,tarjetas-medios-pago,APP-044,UNKNOWN,IF-0188,INFERRED
+gobierno-seguridad-resiliencia,APP-028,core-bancario-cobol,APP-016,UNKNOWN,IF-0189,INFERRED
+gobierno-seguridad-resiliencia,APP-028,esb-orquestacion-soa,APP-002,UNKNOWN,IF-0190,INFERRED
+gobierno-seguridad-resiliencia,APP-028,hub-pagos-iso20022,APP-029,UNKNOWN,IF-0191,INFERRED
+gobierno-seguridad-resiliencia,APP-028,infra-observabilidad-iac,APP-003,UNKNOWN,IF-0192,INFERRED
+gobierno-seguridad-resiliencia,APP-028,plataforma-datos-lakehouse,APP-038,UNKNOWN,IF-0193,INFERRED
+hub-pagos-iso20022,APP-029,antifraude-aml-engine,APP-004,HTTP; REST tiempo real; UNKNOWN,IF-0194; IF-0195; IF-0278,CONFIRMED
+hub-pagos-iso20022,APP-029,core-bancario-cobol,APP-016,UNKNOWN,IF-0196,INFERRED
+iam-autenticacion-sca,APP-030,banca-online-web,APP-007,HTTPS,IF-0198,CONFIRMED
+iam-autenticacion-sca,APP-030,banca-movil-app,APP-006,UNKNOWN,IF-0199,INFERRED
+iam-autenticacion-sca,APP-030,portal-open-banking-psd2,APP-040,UNKNOWN,IF-0200,INFERRED
+iam-autenticacion-sca,APP-030,oficinas-terminal-financiero,APP-033,UNKNOWN,IF-0201,INFERRED
+infra-observabilidad-iac,APP-003,core-bancario-cobol,APP-016,UNKNOWN,IF-0202,INFERRED
+core-bancario-cobol,APP-016,mdm-dato-maestro-cliente,APP-031,UNKNOWN,IF-0203,INFERRED
+onboarding-digital-kyc,APP-034,mdm-dato-maestro-cliente,APP-031,UNKNOWN,IF-0204,INFERRED
+plataforma-datos-lakehouse,APP-038,mdm-dato-maestro-cliente,APP-031,UNKNOWN,IF-0205,INFERRED
+mdm-dato-maestro-cliente,APP-031,banca-privada-patrimonios,APP-008,UNKNOWN,IF-0206,INFERRED
+mdm-dato-maestro-cliente,APP-031,crm-comercial-360,APP-019,UNKNOWN,IF-0207,INFERRED
+mdm-dato-maestro-cliente,APP-031,motor-riesgos-scoring,APP-032,UNKNOWN,IF-0208,INFERRED
+plataforma-datos-lakehouse,APP-038,motor-riesgos-scoring,APP-032,UNKNOWN,IF-0209; IF-0242; IF-0245,INFERRED
+motor-riesgos-scoring,APP-032,reporting-regulatorio-batch,APP-043,UNKNOWN,IF-0210,INFERRED
+oficinas-terminal-financiero,APP-033,crm-comercial-360,APP-019,HTTP; UNKNOWN,IF-0212; IF-0213,CONFIRMED
+oficinas-terminal-financiero,APP-033,core-bancario-cobol,APP-016,UNKNOWN,IF-0215,INFERRED
+oficinas-terminal-financiero,APP-033,originacion-hipotecas-bpm,APP-035,UNKNOWN,IF-0216,INFERRED
+onboarding-digital-kyc,APP-034,antifraude-aml-engine,APP-004,HTTP; UNKNOWN,IF-0217; IF-0220,CONFIRMED
+onboarding-digital-kyc,APP-034,iam-autenticacion-sca,APP-030,HTTP; UNKNOWN,IF-0218; IF-0221,CONFIRMED
+onboarding-digital-kyc,APP-034,core-bancario-cobol,APP-016,UNKNOWN,IF-0222,INFERRED
+originacion-hipotecas-bpm,APP-035,motor-riesgos-scoring,APP-032,HTTP; UNKNOWN,IF-0224; IF-0227,CONFIRMED
+originacion-hipotecas-bpm,APP-035,gestion-hipotecaria-core,APP-027,HTTP; SOAP / REST; UNKNOWN,IF-0226; IF-0228; IF-0277,CONFIRMED
+orquestacion-bpm-reglas,APP-036,financiacion-consumo-pos,APP-024,UNKNOWN,IF-0230,INFERRED
+orquestacion-bpm-reglas,APP-036,originacion-hipotecas-bpm,APP-035,UNKNOWN,IF-0231,INFERRED
+planes-pensiones-prevision,APP-037,plataforma-datos-lakehouse,APP-038,UNKNOWN,IF-0233,INFERRED
+planes-pensiones-prevision,APP-037,contabilidad-erp-connector,APP-014,UNKNOWN,IF-0234,INFERRED
+plataforma-datos-lakehouse,APP-038,event-streaming-platform,APP-023,Kafka,IF-0236; IF-0237,CONFIRMED
+plataforma-datos-lakehouse,APP-038,gestion-activos-pensiones-seguros,APP-025,MFT/fichero,IF-0239,CONFIRMED
+plataforma-datos-lakehouse,APP-038,tesoreria-mercados-adapter,APP-045,MFT/fichero,IF-0240,CONFIRMED
+plataforma-datos-lakehouse,APP-038,reporting-regulatorio-batch,APP-043,UNKNOWN,IF-0243,INFERRED
+plataforma-datos-lakehouse,APP-038,plataforma-ml-genai-gobierno,APP-039,UNKNOWN,IF-0246,INFERRED
+plataforma-ml-genai-gobierno,APP-039,antifraude-aml-engine,APP-004,UNKNOWN,IF-0247,INFERRED
+plataforma-ml-genai-gobierno,APP-039,contact-center-ivr-bots,APP-015,UNKNOWN,IF-0248,INFERRED
+plataforma-ml-genai-gobierno,APP-039,crm-comercial-360,APP-019,UNKNOWN,IF-0249,INFERRED
+portal-open-banking-psd2,APP-040,hub-pagos-iso20022,APP-029,HTTP,IF-0251,CONFIRMED
+portal-open-banking-psd2,APP-040,iam-autenticacion-sca,APP-030,HTTP,IF-0252,CONFIRMED
+banca-empresas-instituciones,APP-005,recobros-morosidad-adjudicados,APP-041,UNKNOWN,IF-0253,INFERRED
+financiacion-consumo-pos,APP-024,recobros-morosidad-adjudicados,APP-041,UNKNOWN,IF-0254,INFERRED
+gestion-hipotecaria-core,APP-027,recobros-morosidad-adjudicados,APP-041,UNKNOWN,IF-0255,INFERRED
+recobros-morosidad-adjudicados,APP-041,contabilidad-erp-connector,APP-014,UNKNOWN,IF-0256,INFERRED
+recobros-morosidad-adjudicados,APP-041,motor-riesgos-scoring,APP-032,UNKNOWN,IF-0257,INFERRED
+recobros-morosidad-adjudicados,APP-041,reporting-regulatorio-batch,APP-043,UNKNOWN,IF-0258,INFERRED
+red-cajeros-atm-tpv,APP-042,criptografia-hsm-claves,APP-018,TCP; UNKNOWN,IF-0259; IF-0262,CONFIRMED
+red-cajeros-atm-tpv,APP-042,tarjetas-medios-pago,APP-044,TCP; UNKNOWN,IF-0260; IF-0261,CONFIRMED
+reporting-regulatorio-batch,APP-043,plataforma-datos-lakehouse,APP-038,UNKNOWN,IF-0263,INFERRED
+reporting-regulatorio-batch,APP-043,contabilidad-erp-connector,APP-014,UNKNOWN,IF-0264,INFERRED
+reporting-regulatorio-batch,APP-043,motor-riesgos-scoring,APP-032,UNKNOWN,IF-0265,INFERRED
+reporting-regulatorio-batch,APP-043,antifraude-aml-engine,APP-004,Kafka,IF-0266,CONFIRMED
+tarjetas-medios-pago,APP-044,core-bancario-cobol,APP-016,UNKNOWN,IF-0268,INFERRED
+tesoreria-mercados-adapter,APP-045,motor-riesgos-scoring,APP-032,MFT/fichero,IF-0270,CONFIRMED
+tesoreria-mercados-adapter,APP-045,plataforma-datos-lakehouse,APP-038,MFT/fichero,IF-0271,CONFIRMED
+banca-movil-app,APP-006,api-gateway-config,APP-001,HTTPS / OAuth2,IF-0273,INFERRED

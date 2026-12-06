@@ -1,0 +1,195 @@
+[
+  {
+    "id": "EVD-001038",
+    "app_folder": "motor-riesgos-scoring",
+    "path": "motor-riesgos-scoring/README.md",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "# motor-riesgos-scoring",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/motor-riesgos-scoring/README.md#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "motor-riesgos-scoring"
+    ],
+    "app_id": "APP-032"
+  },
+  {
+    "id": "EVD-001039",
+    "app_folder": "motor-riesgos-scoring",
+    "path": "motor-riesgos-scoring/README.md",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "SCHEDULE|REPO_REFERENCE",
+    "snippet": "Consumido síncronamente por `originacion-hipotecas-bpm` y `financiacion-consumo-pos`; lee históricos de `plataforma-datos-lakehouse` y alimenta `reporting-regulatorio-batch`.",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/motor-riesgos-scoring/README.md#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "financiacion-consumo-pos",
+      "originacion-hipotecas-bpm",
+      "plataforma-datos-lakehouse",
+      "reporting-regulatorio-batch"
+    ],
+    "app_id": "APP-032"
+  },
+  {
+    "id": "EVD-001040",
+    "app_folder": "motor-riesgos-scoring",
+    "path": "motor-riesgos-scoring/src/scoring_engine.py",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "CODE_LINE",
+    "snippet": "\"\"\"Motor de scoring crediticio online + cálculo batch IRB / IFRS 9 / ALM.\"\"\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/motor-riesgos-scoring/src/scoring_engine.py#L1",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-032"
+  },
+  {
+    "id": "EVD-001041",
+    "app_folder": "motor-riesgos-scoring",
+    "path": "motor-riesgos-scoring/src/scoring_engine.py",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "DATA_SOURCE = \"plataforma-datos-lakehouse/gold/customer_risk_features\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/motor-riesgos-scoring/src/scoring_engine.py#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "plataforma-datos-lakehouse"
+    ],
+    "app_id": "APP-032"
+  },
+  {
+    "id": "EVD-001042",
+    "app_folder": "motor-riesgos-scoring",
+    "path": "motor-riesgos-scoring/src/scoring_engine.py",
+    "line_start": 4,
+    "line_end": 4,
+    "type": "REPO_REFERENCE",
+    "snippet": "REGULATORY_SINK = \"reporting-regulatorio-batch/inbound/irb-rwa\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/motor-riesgos-scoring/src/scoring_engine.py#L4",
+    "status": "CONFIRMED",
+    "refs": [
+      "reporting-regulatorio-batch"
+    ],
+    "app_id": "APP-032"
+  },
+  {
+    "id": "EVD-001043",
+    "app_folder": "motor-riesgos-scoring",
+    "path": "motor-riesgos-scoring/src/scoring_engine.py",
+    "line_start": 6,
+    "line_end": 6,
+    "type": "FUNCTION|BUSINESS_RULE",
+    "snippet": "def score_credit_application(income: float, debt_ratio: float, ltv: float) -> dict:",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/motor-riesgos-scoring/src/scoring_engine.py#L6",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-032"
+  },
+  {
+    "id": "EVD-001044",
+    "app_folder": "motor-riesgos-scoring",
+    "path": "motor-riesgos-scoring/src/scoring_engine.py",
+    "line_start": 7,
+    "line_end": 7,
+    "type": "CODE_LINE",
+    "snippet": "# Scoring simplificado para hipotecas y financiación al consumo",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/motor-riesgos-scoring/src/scoring_engine.py#L7",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-032"
+  },
+  {
+    "id": "EVD-001045",
+    "app_folder": "motor-riesgos-scoring",
+    "path": "motor-riesgos-scoring/src/scoring_engine.py",
+    "line_start": 8,
+    "line_end": 8,
+    "type": "BUSINESS_RULE",
+    "snippet": "score = 800 - int(debt_ratio * 350) - int(max(0.0, ltv - 0.8) * 500)",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/motor-riesgos-scoring/src/scoring_engine.py#L8",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-032"
+  },
+  {
+    "id": "EVD-001046",
+    "app_folder": "motor-riesgos-scoring",
+    "path": "motor-riesgos-scoring/src/scoring_engine.py",
+    "line_start": 9,
+    "line_end": 9,
+    "type": "BUSINESS_RULE",
+    "snippet": "decision = \"APPROVE\" if score >= 580 else \"MANUAL_REVIEW\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/motor-riesgos-scoring/src/scoring_engine.py#L9",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-032"
+  },
+  {
+    "id": "EVD-001047",
+    "app_folder": "motor-riesgos-scoring",
+    "path": "motor-riesgos-scoring/src/scoring_engine.py",
+    "line_start": 10,
+    "line_end": 10,
+    "type": "BUSINESS_RULE",
+    "snippet": "return {\"score\": score, \"decision\": decision, \"source\": DATA_SOURCE}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/motor-riesgos-scoring/src/scoring_engine.py#L10",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-032"
+  },
+  {
+    "id": "EVD-001048",
+    "app_folder": "motor-riesgos-scoring",
+    "path": "motor-riesgos-scoring/src/scoring_engine.py",
+    "line_start": 12,
+    "line_end": 12,
+    "type": "MARKER_DEAD_CODE",
+    "snippet": "# CODIGO MUERTO: ponderación manual antigua de 2016 previa a IFRS 9",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/motor-riesgos-scoring/src/scoring_engine.py#L12",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-032"
+  },
+  {
+    "id": "EVD-001049",
+    "app_folder": "motor-riesgos-scoring",
+    "path": "motor-riesgos-scoring/src/scoring_engine.py",
+    "line_start": 13,
+    "line_end": 13,
+    "type": "FUNCTION",
+    "snippet": "def legacy_ias39_provision(exposure: float) -> float:",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/motor-riesgos-scoring/src/scoring_engine.py#L13",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-032"
+  },
+  {
+    "id": "EVD-001050",
+    "app_folder": "motor-riesgos-scoring",
+    "path": "motor-riesgos-scoring/src/scoring_engine.py",
+    "line_start": 14,
+    "line_end": 14,
+    "type": "CODE_LINE",
+    "snippet": "return exposure * 0.015",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/motor-riesgos-scoring/src/scoring_engine.py#L14",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-032"
+  },
+  {
+    "id": "EVD-001370",
+    "app_folder": "motor-riesgos-scoring",
+    "app_id": "APP-032",
+    "path": "docs-arquitectura-funcional/sdd/motor-riesgos-scoring-sdd.html",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "DOCUMENTATION_SDD",
+    "snippet": "Cálculo de scoring, modelos regulatorios y alertas en tiempo real. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla/validación d",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/motor-riesgos-scoring-sdd.html#L11",
+    "status": "CONFIRMED",
+    "refs": []
+  }
+]

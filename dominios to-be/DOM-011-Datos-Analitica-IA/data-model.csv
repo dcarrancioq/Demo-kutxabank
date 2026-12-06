@@ -1,0 +1,3 @@
+entity,asis_application,owner_domain,status,rule
+DWH.FACT_BALANCES_DAILY,data-warehouse-corporativo,DOM-011,PROPOSED,Autoridad única de escritura en el dominio propietario; el resto consume por interfaz o evento.
+LAKEHOUSE.GOLD_POSICIONES_CONSOLIDADAS,data-warehouse-corporativo,DOM-011,PROPOSED,Autoridad única de escritura en el dominio propietario; el resto consume por interfaz o evento.

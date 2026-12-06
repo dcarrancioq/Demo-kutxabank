@@ -1,0 +1,54 @@
+flowchart LR
+  A["APP-016 core-bancario-cobol"]
+  n0["gestion-hipotecaria-core"]
+  n0 -->|UNKNOWN| A
+  n1["esb-orquestacion-soa"]
+  A -->|MQ| n1
+  n2["plataforma-datos-lakehouse"]
+  A -->|UNKNOWN| n2
+  n3["plataforma-datos-lakehouse"]
+  A -->|MFT Batch nocturno| n3
+  n4["tarjetas-medios-pago"]
+  A -->|UNKNOWN| n4
+  n5["gobierno-seguridad-resiliencia"]
+  n5 -->|UNKNOWN| A
+  n6["esb-orquestacion-soa"]
+  A -->|MFT-BATCH| n6
+  n7["contabilidad-erp-connector"]
+  A -->|MFT Batch EOD| n7
+  n8["event-streaming-platform"]
+  A -->|CDC (Debezium DB2)| n8
+  n9["esb-orquestacion-soa"]
+  n9 -->|CICS TG / MQ| A
+  n10["contabilidad-erp-connector"]
+  A -->|MFT| n10
+  n11["mdm-dato-maestro-cliente"]
+  A -->|UNKNOWN| n11
+  n12["hub-pagos-iso20022"]
+  n12 -->|UNKNOWN| A
+  n13["event-streaming-platform"]
+  A -->|Kafka| n13
+  n14["infra-observabilidad-iac"]
+  n14 -->|UNKNOWN| A
+  n15["oficinas-terminal-financiero"]
+  n15 -->|UNKNOWN| A
+  n16["contabilidad-erp-connector"]
+  A -->|UNKNOWN| n16
+  n17["esb-orquestacion-soa"]
+  n17 -->|UNKNOWN| A
+  n18["hub-pagos-iso20022"]
+  A -->|UNKNOWN| n18
+  n19["esb-orquestacion-soa"]
+  n19 -->|IBM-MQ| A
+  n20["onboarding-digital-kyc"]
+  n20 -->|UNKNOWN| A
+  n21["esb-orquestacion-soa"]
+  n21 -->|MQ| A
+  n22["plataforma-datos-lakehouse"]
+  A -->|MFT/fichero| n22
+  n23["plataforma-datos-lakehouse"]
+  A -->|MFT| n23
+  n24["esb-orquestacion-soa"]
+  n24 -->|CICS-CTG| A
+  n25["tarjetas-medios-pago"]
+  n25 -->|UNKNOWN| A

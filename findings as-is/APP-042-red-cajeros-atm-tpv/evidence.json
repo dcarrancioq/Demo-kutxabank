@@ -1,0 +1,172 @@
+[
+  {
+    "id": "EVD-001240",
+    "app_folder": "red-cajeros-atm-tpv",
+    "path": "red-cajeros-atm-tpv/README.md",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "# red-cajeros-atm-tpv",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/red-cajeros-atm-tpv/README.md#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "red-cajeros-atm-tpv"
+    ],
+    "app_id": "APP-042"
+  },
+  {
+    "id": "EVD-001241",
+    "app_folder": "red-cajeros-atm-tpv",
+    "path": "red-cajeros-atm-tpv/README.md",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "Se conecta en tiempo real 24x7 (Tier 0) con `tarjetas-medios-pago` (ISO 8583), `criptografia-hsm-claves` (validación PIN) y `core-bancario-cobol` vía `esb-orquestacion-soa`.",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/red-cajeros-atm-tpv/README.md#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "core-bancario-cobol",
+      "criptografia-hsm-claves",
+      "esb-orquestacion-soa",
+      "tarjetas-medios-pago"
+    ],
+    "app_id": "APP-042"
+  },
+  {
+    "id": "EVD-001242",
+    "app_folder": "red-cajeros-atm-tpv",
+    "path": "red-cajeros-atm-tpv/src/atm_ndc_controller.c",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "CODE_LINE",
+    "snippet": "#include <stdio.h>",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/red-cajeros-atm-tpv/src/atm_ndc_controller.c#L1",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-042"
+  },
+  {
+    "id": "EVD-001243",
+    "app_folder": "red-cajeros-atm-tpv",
+    "path": "red-cajeros-atm-tpv/src/atm_ndc_controller.c",
+    "line_start": 2,
+    "line_end": 2,
+    "type": "REPO_REFERENCE",
+    "snippet": "/* Controlador ATM (NDC/DDC) y pasarela TPV/POS -> tarjetas-medios-pago (ISO 8583) + criptografia-hsm-claves */",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/red-cajeros-atm-tpv/src/atm_ndc_controller.c#L2",
+    "status": "CONFIRMED",
+    "refs": [
+      "criptografia-hsm-claves",
+      "tarjetas-medios-pago"
+    ],
+    "app_id": "APP-042"
+  },
+  {
+    "id": "EVD-001244",
+    "app_folder": "red-cajeros-atm-tpv",
+    "path": "red-cajeros-atm-tpv/src/atm_ndc_controller.c",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "URL|FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "#define SWITCH_ENDPOINT \"tcp://tarjetas-medios-pago.internal:9583\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/red-cajeros-atm-tpv/src/atm_ndc_controller.c#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "tarjetas-medios-pago"
+    ],
+    "app_id": "APP-042"
+  },
+  {
+    "id": "EVD-001245",
+    "app_folder": "red-cajeros-atm-tpv",
+    "path": "red-cajeros-atm-tpv/src/atm_ndc_controller.c",
+    "line_start": 4,
+    "line_end": 4,
+    "type": "URL|FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "#define HSM_PIN_VERIFY  \"tcp://criptografia-hsm-claves.internal:9990\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/red-cajeros-atm-tpv/src/atm_ndc_controller.c#L4",
+    "status": "CONFIRMED",
+    "refs": [
+      "criptografia-hsm-claves"
+    ],
+    "app_id": "APP-042"
+  },
+  {
+    "id": "EVD-001246",
+    "app_folder": "red-cajeros-atm-tpv",
+    "path": "red-cajeros-atm-tpv/src/atm_ndc_controller.c",
+    "line_start": 6,
+    "line_end": 6,
+    "type": "FUNCTION",
+    "snippet": "void handle_atm_withdrawal(const char *terminal_id, double amount) {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/red-cajeros-atm-tpv/src/atm_ndc_controller.c#L6",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-042"
+  },
+  {
+    "id": "EVD-001247",
+    "app_folder": "red-cajeros-atm-tpv",
+    "path": "red-cajeros-atm-tpv/src/atm_ndc_controller.c",
+    "line_start": 7,
+    "line_end": 7,
+    "type": "CODE_LINE",
+    "snippet": "printf(\"ATM=%s AMOUNT=%.2f -> %s (PIN via %s)\\n\", terminal_id, amount, SWITCH_ENDPOINT, HSM_PIN_VERIFY);",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/red-cajeros-atm-tpv/src/atm_ndc_controller.c#L7",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-042"
+  },
+  {
+    "id": "EVD-001248",
+    "app_folder": "red-cajeros-atm-tpv",
+    "path": "red-cajeros-atm-tpv/src/atm_ndc_controller.c",
+    "line_start": 8,
+    "line_end": 8,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/red-cajeros-atm-tpv/src/atm_ndc_controller.c#L8",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-042"
+  },
+  {
+    "id": "EVD-001249",
+    "app_folder": "red-cajeros-atm-tpv",
+    "path": "red-cajeros-atm-tpv/src/atm_ndc_controller.c",
+    "line_start": 10,
+    "line_end": 10,
+    "type": "MARKER_DEAD_CODE",
+    "snippet": "/* CODIGO MUERTO: dispensador antiguo de billetes en pesetas */",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/red-cajeros-atm-tpv/src/atm_ndc_controller.c#L10",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-042"
+  },
+  {
+    "id": "EVD-001250",
+    "app_folder": "red-cajeros-atm-tpv",
+    "path": "red-cajeros-atm-tpv/src/atm_ndc_controller.c",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "FUNCTION",
+    "snippet": "void legacy_pts_dispenser_calibration(void) {}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/red-cajeros-atm-tpv/src/atm_ndc_controller.c#L11",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-042"
+  },
+  {
+    "id": "EVD-001380",
+    "app_folder": "red-cajeros-atm-tpv",
+    "app_id": "APP-042",
+    "path": "docs-arquitectura-funcional/sdd/red-cajeros-atm-tpv-sdd.html",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "DOCUMENTATION_SDD",
+    "snippet": "Autenticación reforzada SCA y gestión de sesiones omnicanal. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla/validación documen",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/red-cajeros-atm-tpv-sdd.html#L11",
+    "status": "CONFIRMED",
+    "refs": []
+  }
+]

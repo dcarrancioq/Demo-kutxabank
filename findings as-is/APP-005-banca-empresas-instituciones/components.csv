@@ -1,0 +1,3 @@
+component,type,language,lines
+banca-empresas-instituciones/README.md,custom,Markdown,4
+banca-empresas-instituciones/src/main/java/es/banco/empresas/EmpresasCreditoService.java,custom,Java,12

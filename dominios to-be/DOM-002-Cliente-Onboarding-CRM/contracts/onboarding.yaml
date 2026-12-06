@@ -1,0 +1,9 @@
+# PROPOSED — derivado de evidencia: api-gateway-config/openapi/gateway-catalog.yaml + onboarding-digital-kyc runOnboarding(dni, fullName)
+openapi: 3.0.3
+info: {title: Onboarding (PROPOSED), version: 0.1.0}
+paths:
+  /onboarding/start:
+    post:
+      operationId: startOnboarding
+      requestBody: {required: true, content: {application/json: {schema: {type: object, required: [dni, fullName], properties: {dni: {type: string}, fullName: {type: string}}}}}}
+      responses: {'200': {description: 'status CREATED'}}

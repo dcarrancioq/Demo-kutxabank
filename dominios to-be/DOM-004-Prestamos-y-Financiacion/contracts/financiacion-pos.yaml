@@ -1,0 +1,9 @@
+# PROPOSED — derivado de evidencia: ConsumoPosController.simulatePosLoan(merchantId, amount, months)
+openapi: 3.0.3
+info: {title: Financiación al consumo (PROPOSED), version: 0.1.0}
+paths:
+  /pos-financing/simulate:
+    post:
+      operationId: simulatePosLoan
+      requestBody: {required: true, content: {application/json: {schema: {type: object, required: [merchantId, amount, months], properties: {merchantId: {type: string}, amount: {type: number}, months: {type: integer}}}}}}
+      responses: {'200': {description: Simulación}}

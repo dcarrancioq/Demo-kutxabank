@@ -1,0 +1,710 @@
+[
+  {
+    "id": "EVD-000788",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/README.md",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "# event-streaming-platform",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/README.md#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "event-streaming-platform"
+    ],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000789",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/README.md",
+    "line_start": 2,
+    "line_end": 2,
+    "type": "SCHEDULE",
+    "snippet": "Plataforma de mensajería asíncrona (Apache Kafka + Debezium CDC + IBM MQ bridge).",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/README.md#L2",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000790",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/README.md",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "Desacopla el `core-bancario-cobol` mediante eventos CDC hacia `bff-canales-digitales`, `antifraude-aml-engine`, `crm-comercial-360` y `plataforma-datos-lakehouse`.",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/README.md#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "antifraude-aml-engine",
+      "bff-canales-digitales",
+      "core-bancario-cobol",
+      "crm-comercial-360",
+      "plataforma-datos-lakehouse"
+    ],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000791",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/connectors/debezium-core-db2.json",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "CODE_LINE",
+    "snippet": "{",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/connectors/debezium-core-db2.json#L1",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000792",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/connectors/debezium-core-db2.json",
+    "line_start": 2,
+    "line_end": 2,
+    "type": "CODE_LINE",
+    "snippet": "\"name\": \"debezium-core-bancario-db2-cdc\",",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/connectors/debezium-core-db2.json#L2",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000793",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/connectors/debezium-core-db2.json",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "CODE_LINE",
+    "snippet": "\"config\": {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/connectors/debezium-core-db2.json#L3",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000794",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/connectors/debezium-core-db2.json",
+    "line_start": 4,
+    "line_end": 4,
+    "type": "CODE_LINE",
+    "snippet": "\"connector.class\": \"io.debezium.connector.db2.Db2Connector\",",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/connectors/debezium-core-db2.json#L4",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000795",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/connectors/debezium-core-db2.json",
+    "line_start": 5,
+    "line_end": 5,
+    "type": "CODE_LINE",
+    "snippet": "\"database.hostname\": \"mainframe-db2.internal\",",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/connectors/debezium-core-db2.json#L5",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000796",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/connectors/debezium-core-db2.json",
+    "line_start": 6,
+    "line_end": 6,
+    "type": "CODE_LINE",
+    "snippet": "\"database.port\": \"50000\",",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/connectors/debezium-core-db2.json#L6",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000797",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/connectors/debezium-core-db2.json",
+    "line_start": 7,
+    "line_end": 7,
+    "type": "CODE_LINE",
+    "snippet": "\"database.dbname\": \"COREBANK\",",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/connectors/debezium-core-db2.json#L7",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000798",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/connectors/debezium-core-db2.json",
+    "line_start": 8,
+    "line_end": 8,
+    "type": "DATA_STRUCTURE",
+    "snippet": "\"table.include.list\": \"CORE.CUENTAS_SALDOS,CORE.MOVIMIENTOS_DIA,CORE.HIPOTECAS_MAESTRO\",",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/connectors/debezium-core-db2.json#L8",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000799",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/connectors/debezium-core-db2.json",
+    "line_start": 9,
+    "line_end": 9,
+    "type": "CODE_LINE",
+    "snippet": "\"topic.prefix\": \"bank.core\",",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/connectors/debezium-core-db2.json#L9",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000800",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/connectors/debezium-core-db2.json",
+    "line_start": 10,
+    "line_end": 10,
+    "type": "REPO_REFERENCE",
+    "snippet": "\"source.repo\": \"core-bancario-cobol\",",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/connectors/debezium-core-db2.json#L10",
+    "status": "CONFIRMED",
+    "refs": [
+      "core-bancario-cobol"
+    ],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000801",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/connectors/debezium-core-db2.json",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "REPO_REFERENCE",
+    "snippet": "\"target.repos\": \"plataforma-datos-lakehouse,bff-canales-digitales\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/connectors/debezium-core-db2.json#L11",
+    "status": "CONFIRMED",
+    "refs": [
+      "bff-canales-digitales",
+      "plataforma-datos-lakehouse"
+    ],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000802",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/connectors/debezium-core-db2.json",
+    "line_start": 12,
+    "line_end": 12,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/connectors/debezium-core-db2.json#L12",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000803",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/connectors/debezium-core-db2.json",
+    "line_start": 13,
+    "line_end": 13,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/connectors/debezium-core-db2.json#L13",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000804",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "CONFIG",
+    "snippet": "cluster: kafka-prod-banking",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L1",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000805",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 2,
+    "line_end": 2,
+    "type": "CODE_LINE",
+    "snippet": "topics:",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L2",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000806",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "TOPIC",
+    "snippet": "- name: bank.core.account-balances.cdc.v1",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L3",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000807",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 4,
+    "line_end": 4,
+    "type": "CONFIG",
+    "snippet": "partitions: 12",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L4",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000808",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 5,
+    "line_end": 5,
+    "type": "CONFIG|REPO_REFERENCE",
+    "snippet": "producer: core-bancario-cobol (via debezium-db2-cdc)",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L5",
+    "status": "CONFIRMED",
+    "refs": [
+      "core-bancario-cobol"
+    ],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000809",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 6,
+    "line_end": 6,
+    "type": "CODE_LINE",
+    "snippet": "consumers:",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L6",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000810",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 7,
+    "line_end": 7,
+    "type": "REPO_REFERENCE",
+    "snippet": "- bff-canales-digitales",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L7",
+    "status": "CONFIRMED",
+    "refs": [
+      "bff-canales-digitales"
+    ],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000811",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 8,
+    "line_end": 8,
+    "type": "REPO_REFERENCE",
+    "snippet": "- plataforma-datos-lakehouse",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L8",
+    "status": "CONFIRMED",
+    "refs": [
+      "plataforma-datos-lakehouse"
+    ],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000812",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 9,
+    "line_end": 9,
+    "type": "REPO_REFERENCE",
+    "snippet": "- crm-comercial-360",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L9",
+    "status": "CONFIRMED",
+    "refs": [
+      "crm-comercial-360"
+    ],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000813",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "TOPIC",
+    "snippet": "- name: bank.payments.initiated.v1",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L11",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000814",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 12,
+    "line_end": 12,
+    "type": "CONFIG",
+    "snippet": "partitions: 12",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L12",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000815",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 13,
+    "line_end": 13,
+    "type": "CONFIG|REPO_REFERENCE",
+    "snippet": "producer: hub-pagos-iso20022",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L13",
+    "status": "CONFIRMED",
+    "refs": [
+      "hub-pagos-iso20022"
+    ],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000816",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 14,
+    "line_end": 14,
+    "type": "CODE_LINE",
+    "snippet": "consumers:",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L14",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000817",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 15,
+    "line_end": 15,
+    "type": "REPO_REFERENCE",
+    "snippet": "- antifraude-aml-engine",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L15",
+    "status": "CONFIRMED",
+    "refs": [
+      "antifraude-aml-engine"
+    ],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000818",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 16,
+    "line_end": 16,
+    "type": "REPO_REFERENCE",
+    "snippet": "- plataforma-datos-lakehouse",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L16",
+    "status": "CONFIRMED",
+    "refs": [
+      "plataforma-datos-lakehouse"
+    ],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000819",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 18,
+    "line_end": 18,
+    "type": "TOPIC",
+    "snippet": "- name: bank.cards.authorizations.v1",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L18",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000820",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 19,
+    "line_end": 19,
+    "type": "CONFIG",
+    "snippet": "partitions: 16",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L19",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000821",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 20,
+    "line_end": 20,
+    "type": "CONFIG|REPO_REFERENCE",
+    "snippet": "producer: tarjetas-medios-pago",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L20",
+    "status": "CONFIRMED",
+    "refs": [
+      "tarjetas-medios-pago"
+    ],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000822",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 21,
+    "line_end": 21,
+    "type": "CODE_LINE",
+    "snippet": "consumers:",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L21",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000823",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 22,
+    "line_end": 22,
+    "type": "REPO_REFERENCE",
+    "snippet": "- antifraude-aml-engine",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L22",
+    "status": "CONFIRMED",
+    "refs": [
+      "antifraude-aml-engine"
+    ],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000824",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 23,
+    "line_end": 23,
+    "type": "REPO_REFERENCE",
+    "snippet": "- plataforma-datos-lakehouse",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L23",
+    "status": "CONFIRMED",
+    "refs": [
+      "plataforma-datos-lakehouse"
+    ],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000825",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 25,
+    "line_end": 25,
+    "type": "TOPIC",
+    "snippet": "- name: bank.risk.alerts.aml.v1",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L25",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000826",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 26,
+    "line_end": 26,
+    "type": "CONFIG",
+    "snippet": "partitions: 6",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L26",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000827",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 27,
+    "line_end": 27,
+    "type": "CONFIG|REPO_REFERENCE",
+    "snippet": "producer: antifraude-aml-engine",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L27",
+    "status": "CONFIRMED",
+    "refs": [
+      "antifraude-aml-engine"
+    ],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000828",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 28,
+    "line_end": 28,
+    "type": "CODE_LINE",
+    "snippet": "consumers:",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L28",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000829",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 29,
+    "line_end": 29,
+    "type": "REPO_REFERENCE",
+    "snippet": "- hub-pagos-iso20022",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L29",
+    "status": "CONFIRMED",
+    "refs": [
+      "hub-pagos-iso20022"
+    ],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000830",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 30,
+    "line_end": 30,
+    "type": "REPO_REFERENCE",
+    "snippet": "- onboarding-digital-kyc",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L30",
+    "status": "CONFIRMED",
+    "refs": [
+      "onboarding-digital-kyc"
+    ],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000831",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 31,
+    "line_end": 31,
+    "type": "REPO_REFERENCE",
+    "snippet": "- reporting-regulatorio-batch",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L31",
+    "status": "CONFIRMED",
+    "refs": [
+      "reporting-regulatorio-batch"
+    ],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000832",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 33,
+    "line_end": 33,
+    "type": "MARKER_DRIFT",
+    "snippet": "# NOTA DE DESFASE: tópico activo en producción no documentado en docs-arquitectura-funcional",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L33",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000833",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 34,
+    "line_end": 34,
+    "type": "TOPIC",
+    "snippet": "- name: bank.channels.push-alerts.v1",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L34",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000834",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 35,
+    "line_end": 35,
+    "type": "CONFIG",
+    "snippet": "partitions: 6",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L35",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000835",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 36,
+    "line_end": 36,
+    "type": "CONFIG|REPO_REFERENCE",
+    "snippet": "producer: bff-canales-digitales",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L36",
+    "status": "CONFIRMED",
+    "refs": [
+      "bff-canales-digitales"
+    ],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000836",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 37,
+    "line_end": 37,
+    "type": "CODE_LINE",
+    "snippet": "consumers:",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L37",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-000837",
+    "app_folder": "event-streaming-platform",
+    "path": "event-streaming-platform/topics/topics-registry.yaml",
+    "line_start": 38,
+    "line_end": 38,
+    "type": "REPO_REFERENCE",
+    "snippet": "- banca-movil-app",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/event-streaming-platform/topics/topics-registry.yaml#L38",
+    "status": "CONFIRMED",
+    "refs": [
+      "banca-movil-app"
+    ],
+    "app_id": "APP-023"
+  },
+  {
+    "id": "EVD-001345",
+    "app_folder": "event-streaming-platform",
+    "app_id": "APP-023",
+    "path": "docs-arquitectura-funcional/sdd/event-streaming-platform-sdd.html",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "DOCUMENTATION_SDD",
+    "snippet": "Exposición de contratos versionados y control de tráfico. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla/validación documentad",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/event-streaming-platform-sdd.html#L11",
+    "status": "CONFIRMED",
+    "refs": []
+  }
+]

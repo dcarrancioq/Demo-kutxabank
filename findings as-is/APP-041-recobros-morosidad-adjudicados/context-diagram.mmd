@@ -1,0 +1,16 @@
+flowchart LR
+  A["APP-041 recobros-morosidad-adjudicados"]
+  n0["banca-empresas-instituciones"]
+  n0 -->|UNKNOWN| A
+  n1["financiacion-consumo-pos"]
+  n1 -->|UNKNOWN| A
+  n2["esb-orquestacion-soa"]
+  n2 -->|MQ+BATCH| A
+  n3["contabilidad-erp-connector"]
+  A -->|UNKNOWN| n3
+  n4["motor-riesgos-scoring"]
+  A -->|UNKNOWN| n4
+  n5["reporting-regulatorio-batch"]
+  A -->|UNKNOWN| n5
+  n6["gestion-hipotecaria-core"]
+  n6 -->|UNKNOWN| A

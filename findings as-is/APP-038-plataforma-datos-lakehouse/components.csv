@@ -1,0 +1,4 @@
+component,type,language,lines
+plataforma-datos-lakehouse/README.md,custom,Markdown,4
+plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py,custom,Python,14
+plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql,custom,SQL,11

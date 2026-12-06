@@ -1,0 +1,5 @@
+component,type,language,lines,version,analysis_status
+event-streaming-platform/README.md,custom,Markdown,4,,
+event-streaming-platform/connectors/debezium-core-db2.json,custom,JSON,14,,
+event-streaming-platform/topics/topics-registry.yaml,custom,YAML,39,,
+event-streaming-platform/debezium-examples,upstream,JavaScript; .excalidraw; JSON; Java; YAML,214933,1.0-SNAPSHOT,PARTIALLY_ANALYZED

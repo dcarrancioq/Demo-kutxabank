@@ -1,0 +1,2222 @@
+{
+  "repository": "https://github.com/dcarrancioq/Demo-kutxabank",
+  "branch": "main",
+  "commit": "6c431b05d7c438a0add851e3ea241a9b5b464fd1",
+  "generated": "2026-12-06",
+  "totals": {
+    "files": 160523,
+    "custom_files": 127,
+    "custom_lines": 1643,
+    "upstream_files": 160281,
+    "upstream_lines": 27365656,
+    "documentation_files": 114
+  },
+  "per_folder": {
+    "README.md": {
+      "root": 1
+    },
+    "antifraude-aml-engine": {
+      "custom": 2,
+      "upstream": 571
+    },
+    "api-gateway-config": {
+      "custom": 3
+    },
+    "banca-empresas-instituciones": {
+      "custom": 2
+    },
+    "banca-movil-app": {
+      "custom": 8,
+      "upstream": 2168
+    },
+    "banca-online-web": {
+      "custom": 12,
+      "upstream": 4365
+    },
+    "banca-privada-patrimonios": {
+      "custom": 2,
+      "upstream": 1783
+    },
+    "bancaseguros-vida-novida": {
+      "custom": 2
+    },
+    "bff-canales-digitales": {
+      "custom": 4,
+      "upstream": 436
+    },
+    "bi-cuadros-mando-analitica": {
+      "custom": 2
+    },
+    "ciberseguridad-siem-soc": {
+      "custom": 2
+    },
+    "comercio-exterior-avales": {
+      "custom": 2
+    },
+    "contabilidad-erp-connector": {
+      "custom": 2,
+      "upstream": 14624
+    },
+    "contact-center-ivr-bots": {
+      "custom": 2
+    },
+    "core-bancario-cobol": {
+      "upstream": 719,
+      "custom": 5
+    },
+    "corporativo-rrhh-compras-legal": {
+      "custom": 2
+    },
+    "criptografia-hsm-claves": {
+      "custom": 2
+    },
+    "crm-comercial-360": {
+      "custom": 2,
+      "upstream": 10176
+    },
+    "custodia-valores-broker": {
+      "custom": 2
+    },
+    "data-warehouse-corporativo": {
+      "custom": 2
+    },
+    "devsecops-entrega-continua": {
+      "custom": 2
+    },
+    "docs-arquitectura-funcional": {
+      "documentation": 114
+    },
+    "esb-orquestacion-soa": {
+      "custom": 3,
+      "upstream": 765
+    },
+    "event-streaming-platform": {
+      "custom": 3,
+      "upstream": 1227
+    },
+    "financiacion-consumo-pos": {
+      "custom": 2
+    },
+    "gestion-activos-pensiones-seguros": {
+      "custom": 2
+    },
+    "gestion-documental-ecm": {
+      "custom": 2,
+      "upstream": 1623
+    },
+    "gestion-hipotecaria-core": {
+      "custom": 3,
+      "upstream": 9418
+    },
+    "gobierno-seguridad-resiliencia": {
+      "custom": 2
+    },
+    "hub-pagos-iso20022": {
+      "custom": 3,
+      "upstream": 37506
+    },
+    "iam-autenticacion-sca": {
+      "custom": 2,
+      "upstream": 13666
+    },
+    "infra-observabilidad-iac": {
+      "custom": 3
+    },
+    "mdm-dato-maestro-cliente": {
+      "upstream": 28841,
+      "custom": 2
+    },
+    "motor-riesgos-scoring": {
+      "custom": 2,
+      "upstream": 3690
+    },
+    "oficinas-terminal-financiero": {
+      "custom": 7
+    },
+    "onboarding-digital-kyc": {
+      "custom": 2,
+      "upstream": 4987
+    },
+    "originacion-hipotecas-bpm": {
+      "custom": 3
+    },
+    "orquestacion-bpm-reglas": {
+      "custom": 2,
+      "upstream": 16205
+    },
+    "planes-pensiones-prevision": {
+      "custom": 2
+    },
+    "plataforma-datos-lakehouse": {
+      "custom": 3
+    },
+    "plataforma-ml-genai-gobierno": {
+      "custom": 2
+    },
+    "portal-open-banking-psd2": {
+      "custom": 2,
+      "upstream": 4546
+    },
+    "recobros-morosidad-adjudicados": {
+      "custom": 2
+    },
+    "red-cajeros-atm-tpv": {
+      "custom": 2,
+      "upstream": 1585
+    },
+    "reporting-regulatorio-batch": {
+      "custom": 2
+    },
+    "tarjetas-medios-pago": {
+      "custom": 3,
+      "upstream": 329
+    },
+    "tesoreria-mercados-adapter": {
+      "custom": 2,
+      "upstream": 1051
+    },
+    "transferencia-ficheros-mft": {
+      "custom": 2
+    }
+  },
+  "custom_files": [
+    {
+      "path": "antifraude-aml-engine/README.md",
+      "top": "antifraude-aml-engine",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 337
+    },
+    {
+      "path": "antifraude-aml-engine/src/realtime_fraud_consumer.py",
+      "top": "antifraude-aml-engine",
+      "language": "Python",
+      "lines": 16,
+      "bytes": 600
+    },
+    {
+      "path": "api-gateway-config/README.md",
+      "top": "api-gateway-config",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 310
+    },
+    {
+      "path": "api-gateway-config/kong-declarative.yaml",
+      "top": "api-gateway-config",
+      "language": "YAML",
+      "lines": 97,
+      "bytes": 2996
+    },
+    {
+      "path": "api-gateway-config/openapi/gateway-catalog.yaml",
+      "top": "api-gateway-config",
+      "language": "YAML",
+      "lines": 39,
+      "bytes": 1278
+    },
+    {
+      "path": "banca-empresas-instituciones/README.md",
+      "top": "banca-empresas-instituciones",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 390
+    },
+    {
+      "path": "banca-empresas-instituciones/src/main/java/es/banco/empresas/EmpresasCreditoService.java",
+      "top": "banca-empresas-instituciones",
+      "language": "Java",
+      "lines": 12,
+      "bytes": 499
+    },
+    {
+      "path": "banca-movil-app/README.md",
+      "top": "banca-movil-app",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 289
+    },
+    {
+      "path": "banca-movil-app/package.json",
+      "top": "banca-movil-app",
+      "language": "JSON",
+      "lines": 9,
+      "bytes": 131
+    },
+    {
+      "path": "banca-movil-app/src/screens/BiometricLoginScreen.tsx",
+      "top": "banca-movil-app",
+      "language": "TypeScript/React",
+      "lines": 8,
+      "bytes": 274
+    },
+    {
+      "path": "banca-movil-app/src/screens/PagosMovilesP2PScreen.tsx",
+      "top": "banca-movil-app",
+      "language": "TypeScript/React",
+      "lines": 8,
+      "bytes": 289
+    },
+    {
+      "path": "banca-movil-app/src/screens/RecibosDomiciliadosScreen.tsx",
+      "top": "banca-movil-app",
+      "language": "TypeScript/React",
+      "lines": 8,
+      "bytes": 277
+    },
+    {
+      "path": "banca-movil-app/src/screens/ResumenHomeScreen.tsx",
+      "top": "banca-movil-app",
+      "language": "TypeScript/React",
+      "lines": 8,
+      "bytes": 262
+    },
+    {
+      "path": "banca-movil-app/src/screens/TarjetasWalletScreen.tsx",
+      "top": "banca-movil-app",
+      "language": "TypeScript/React",
+      "lines": 8,
+      "bytes": 272
+    },
+    {
+      "path": "banca-movil-app/src/services/mobileApi.ts",
+      "top": "banca-movil-app",
+      "language": "TypeScript",
+      "lines": 12,
+      "bytes": 439
+    },
+    {
+      "path": "banca-online-web/README.md",
+      "top": "banca-online-web",
+      "language": "Markdown",
+      "lines": 5,
+      "bytes": 321
+    },
+    {
+      "path": "banca-online-web/package.json",
+      "top": "banca-online-web",
+      "language": "JSON",
+      "lines": 16,
+      "bytes": 285
+    },
+    {
+      "path": "banca-online-web/src/App.tsx",
+      "top": "banca-online-web",
+      "language": "TypeScript/React",
+      "lines": 26,
+      "bytes": 1140
+    },
+    {
+      "path": "banca-online-web/src/pages/CuentasMovimientosPage.tsx",
+      "top": "banca-online-web",
+      "language": "TypeScript/React",
+      "lines": 26,
+      "bytes": 932
+    },
+    {
+      "path": "banca-online-web/src/pages/FondosPensionesPage.tsx",
+      "top": "banca-online-web",
+      "language": "TypeScript/React",
+      "lines": 15,
+      "bytes": 570
+    },
+    {
+      "path": "banca-online-web/src/pages/HipotecasPrestamosPage.tsx",
+      "top": "banca-online-web",
+      "language": "TypeScript/React",
+      "lines": 15,
+      "bytes": 549
+    },
+    {
+      "path": "banca-online-web/src/pages/LegacyBuzonV1.tsx",
+      "top": "banca-online-web",
+      "language": "TypeScript/React",
+      "lines": 7,
+      "bytes": 231
+    },
+    {
+      "path": "banca-online-web/src/pages/LoginSCAPage.tsx",
+      "top": "banca-online-web",
+      "language": "TypeScript/React",
+      "lines": 29,
+      "bytes": 1057
+    },
+    {
+      "path": "banca-online-web/src/pages/PosicionGlobalPage.tsx",
+      "top": "banca-online-web",
+      "language": "TypeScript/React",
+      "lines": 15,
+      "bytes": 498
+    },
+    {
+      "path": "banca-online-web/src/pages/TarjetasPage.tsx",
+      "top": "banca-online-web",
+      "language": "TypeScript/React",
+      "lines": 15,
+      "bytes": 496
+    },
+    {
+      "path": "banca-online-web/src/pages/TransferenciasPagosPage.tsx",
+      "top": "banca-online-web",
+      "language": "TypeScript/React",
+      "lines": 19,
+      "bytes": 737
+    },
+    {
+      "path": "banca-online-web/src/services/apiClient.ts",
+      "top": "banca-online-web",
+      "language": "TypeScript",
+      "lines": 27,
+      "bytes": 1161
+    },
+    {
+      "path": "banca-privada-patrimonios/README.md",
+      "top": "banca-privada-patrimonios",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 329
+    },
+    {
+      "path": "banca-privada-patrimonios/src/WealthAdvisoryApp.tsx",
+      "top": "banca-privada-patrimonios",
+      "language": "TypeScript/React",
+      "lines": 8,
+      "bytes": 475
+    },
+    {
+      "path": "bancaseguros-vida-novida/README.md",
+      "top": "bancaseguros-vida-novida",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 336
+    },
+    {
+      "path": "bancaseguros-vida-novida/src/main/java/es/banco/seguros/BancasegurosService.java",
+      "top": "bancaseguros-vida-novida",
+      "language": "Java",
+      "lines": 11,
+      "bytes": 432
+    },
+    {
+      "path": "bff-canales-digitales/README.md",
+      "top": "bff-canales-digitales",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 315
+    },
+    {
+      "path": "bff-canales-digitales/pom.xml",
+      "top": "bff-canales-digitales",
+      "language": "XML",
+      "lines": 18,
+      "bytes": 949
+    },
+    {
+      "path": "bff-canales-digitales/src/main/java/es/banco/bff/PosicionGlobalController.java",
+      "top": "bff-canales-digitales",
+      "language": "Java",
+      "lines": 58,
+      "bytes": 2234
+    },
+    {
+      "path": "bff-canales-digitales/src/main/resources/application.yml",
+      "top": "bff-canales-digitales",
+      "language": "YAML",
+      "lines": 23,
+      "bytes": 955
+    },
+    {
+      "path": "bi-cuadros-mando-analitica/README.md",
+      "top": "bi-cuadros-mando-analitica",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 236
+    },
+    {
+      "path": "bi-cuadros-mando-analitica/semantic/kpis-comerciales.yaml",
+      "top": "bi-cuadros-mando-analitica",
+      "language": "YAML",
+      "lines": 10,
+      "bytes": 282
+    },
+    {
+      "path": "ciberseguridad-siem-soc/README.md",
+      "top": "ciberseguridad-siem-soc",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 293
+    },
+    {
+      "path": "ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml",
+      "top": "ciberseguridad-siem-soc",
+      "language": "YAML",
+      "lines": 14,
+      "bytes": 352
+    },
+    {
+      "path": "comercio-exterior-avales/README.md",
+      "top": "comercio-exterior-avales",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 316
+    },
+    {
+      "path": "comercio-exterior-avales/src/main/java/es/banco/trade/TradeFinanceService.java",
+      "top": "comercio-exterior-avales",
+      "language": "Java",
+      "lines": 11,
+      "bytes": 420
+    },
+    {
+      "path": "contabilidad-erp-connector/README.md",
+      "top": "contabilidad-erp-connector",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 362
+    },
+    {
+      "path": "contabilidad-erp-connector/sql/eod_gl_reconciliation.sql",
+      "top": "contabilidad-erp-connector",
+      "language": "SQL",
+      "lines": 10,
+      "bytes": 544
+    },
+    {
+      "path": "contact-center-ivr-bots/README.md",
+      "top": "contact-center-ivr-bots",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 313
+    },
+    {
+      "path": "contact-center-ivr-bots/src/ivr_router.py",
+      "top": "contact-center-ivr-bots",
+      "language": "Python",
+      "lines": 17,
+      "bytes": 733
+    },
+    {
+      "path": "core-bancario-cobol/README.md",
+      "top": "core-bancario-cobol",
+      "language": "Markdown",
+      "lines": 5,
+      "bytes": 434
+    },
+    {
+      "path": "core-bancario-cobol/copybooks/CPYCUENT.cpy",
+      "top": "core-bancario-cobol",
+      "language": "COBOL copybook",
+      "lines": 12,
+      "bytes": 622
+    },
+    {
+      "path": "core-bancario-cobol/jcl/JCLEOD01.jcl",
+      "top": "core-bancario-cobol",
+      "language": "JCL",
+      "lines": 12,
+      "bytes": 561
+    },
+    {
+      "path": "core-bancario-cobol/src/CUENTAS01.cbl",
+      "top": "core-bancario-cobol",
+      "language": "COBOL",
+      "lines": 38,
+      "bytes": 1622
+    },
+    {
+      "path": "core-bancario-cobol/src/EODCIER03.cbl",
+      "top": "core-bancario-cobol",
+      "language": "COBOL",
+      "lines": 15,
+      "bytes": 760
+    },
+    {
+      "path": "corporativo-rrhh-compras-legal/README.md",
+      "top": "corporativo-rrhh-compras-legal",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 307
+    },
+    {
+      "path": "corporativo-rrhh-compras-legal/src/corporate_erp_bridge.py",
+      "top": "corporativo-rrhh-compras-legal",
+      "language": "Python",
+      "lines": 8,
+      "bytes": 325
+    },
+    {
+      "path": "criptografia-hsm-claves/README.md",
+      "top": "criptografia-hsm-claves",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 288
+    },
+    {
+      "path": "criptografia-hsm-claves/src/main/java/es/banco/hsm/HsmKeyService.java",
+      "top": "criptografia-hsm-claves",
+      "language": "Java",
+      "lines": 9,
+      "bytes": 298
+    },
+    {
+      "path": "crm-comercial-360/README.md",
+      "top": "crm-comercial-360",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 304
+    },
+    {
+      "path": "crm-comercial-360/src/main/java/es/banco/crm/CrmService.java",
+      "top": "crm-comercial-360",
+      "language": "Java",
+      "lines": 17,
+      "bytes": 638
+    },
+    {
+      "path": "custodia-valores-broker/README.md",
+      "top": "custodia-valores-broker",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 295
+    },
+    {
+      "path": "custodia-valores-broker/src/main/java/es/banco/valores/CustodySettlementService.java",
+      "top": "custodia-valores-broker",
+      "language": "Java",
+      "lines": 11,
+      "bytes": 392
+    },
+    {
+      "path": "data-warehouse-corporativo/README.md",
+      "top": "data-warehouse-corporativo",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 300
+    },
+    {
+      "path": "data-warehouse-corporativo/sql/fact_balances_daily.sql",
+      "top": "data-warehouse-corporativo",
+      "language": "SQL",
+      "lines": 5,
+      "bytes": 269
+    },
+    {
+      "path": "devsecops-entrega-continua/README.md",
+      "top": "devsecops-entrega-continua",
+      "language": "Markdown",
+      "lines": 3,
+      "bytes": 195
+    },
+    {
+      "path": "devsecops-entrega-continua/pipelines/banking-ci-template.yaml",
+      "top": "devsecops-entrega-continua",
+      "language": "YAML",
+      "lines": 5,
+      "bytes": 269
+    },
+    {
+      "path": "esb-orquestacion-soa/README.md",
+      "top": "esb-orquestacion-soa",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 524
+    },
+    {
+      "path": "esb-orquestacion-soa/routes/esb-routing-table.xml",
+      "top": "esb-orquestacion-soa",
+      "language": "XML",
+      "lines": 95,
+      "bytes": 5068
+    },
+    {
+      "path": "esb-orquestacion-soa/wsdl/CoreAccountService.wsdl",
+      "top": "esb-orquestacion-soa",
+      "language": "WSDL",
+      "lines": 16,
+      "bytes": 728
+    },
+    {
+      "path": "event-streaming-platform/README.md",
+      "top": "event-streaming-platform",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 275
+    },
+    {
+      "path": "event-streaming-platform/connectors/debezium-core-db2.json",
+      "top": "event-streaming-platform",
+      "language": "JSON",
+      "lines": 14,
+      "bytes": 486
+    },
+    {
+      "path": "event-streaming-platform/topics/topics-registry.yaml",
+      "top": "event-streaming-platform",
+      "language": "YAML",
+      "lines": 39,
+      "bytes": 1034
+    },
+    {
+      "path": "financiacion-consumo-pos/README.md",
+      "top": "financiacion-consumo-pos",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 300
+    },
+    {
+      "path": "financiacion-consumo-pos/src/main/java/es/banco/consumo/ConsumoPosController.java",
+      "top": "financiacion-consumo-pos",
+      "language": "Java",
+      "lines": 11,
+      "bytes": 439
+    },
+    {
+      "path": "gestion-activos-pensiones-seguros/README.md",
+      "top": "gestion-activos-pensiones-seguros",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 339
+    },
+    {
+      "path": "gestion-activos-pensiones-seguros/src/portfolio_valuation.py",
+      "top": "gestion-activos-pensiones-seguros",
+      "language": "Python",
+      "lines": 12,
+      "bytes": 490
+    },
+    {
+      "path": "gestion-documental-ecm/README.md",
+      "top": "gestion-documental-ecm",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 284
+    },
+    {
+      "path": "gestion-documental-ecm/src/main/java/es/banco/ecm/EcmVaultService.java",
+      "top": "gestion-documental-ecm",
+      "language": "Java",
+      "lines": 13,
+      "bytes": 403
+    },
+    {
+      "path": "gestion-hipotecaria-core/README.md",
+      "top": "gestion-hipotecaria-core",
+      "language": "Markdown",
+      "lines": 5,
+      "bytes": 382
+    },
+    {
+      "path": "gestion-hipotecaria-core/cobol/HIPOTEC01.cbl",
+      "top": "gestion-hipotecaria-core",
+      "language": "COBOL",
+      "lines": 13,
+      "bytes": 510
+    },
+    {
+      "path": "gestion-hipotecaria-core/src/main/java/es/banco/hipotecas/HipotecaService.java",
+      "top": "gestion-hipotecaria-core",
+      "language": "Java",
+      "lines": 18,
+      "bytes": 644
+    },
+    {
+      "path": "gobierno-seguridad-resiliencia/README.md",
+      "top": "gobierno-seguridad-resiliencia",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 282
+    },
+    {
+      "path": "gobierno-seguridad-resiliencia/controls/dora-pci-matrix.yaml",
+      "top": "gobierno-seguridad-resiliencia",
+      "language": "YAML",
+      "lines": 6,
+      "bytes": 431
+    },
+    {
+      "path": "hub-pagos-iso20022/README.md",
+      "top": "hub-pagos-iso20022",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 391
+    },
+    {
+      "path": "hub-pagos-iso20022/src/main/java/es/banco/payments/PaymentHubService.java",
+      "top": "hub-pagos-iso20022",
+      "language": "Java",
+      "lines": 15,
+      "bytes": 703
+    },
+    {
+      "path": "hub-pagos-iso20022/templates/pacs008-sepa-inst.xml",
+      "top": "hub-pagos-iso20022",
+      "language": "XML",
+      "lines": 10,
+      "bytes": 283
+    },
+    {
+      "path": "iam-autenticacion-sca/README.md",
+      "top": "iam-autenticacion-sca",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 286
+    },
+    {
+      "path": "iam-autenticacion-sca/src/authServer.js",
+      "top": "iam-autenticacion-sca",
+      "language": "JavaScript",
+      "lines": 31,
+      "bytes": 1407
+    },
+    {
+      "path": "infra-observabilidad-iac/README.md",
+      "top": "infra-observabilidad-iac",
+      "language": "Markdown",
+      "lines": 3,
+      "bytes": 211
+    },
+    {
+      "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+      "top": "infra-observabilidad-iac",
+      "language": "YAML",
+      "lines": 67,
+      "bytes": 6564
+    },
+    {
+      "path": "infra-observabilidad-iac/terraform/main.tf",
+      "top": "infra-observabilidad-iac",
+      "language": "Terraform HCL",
+      "lines": 23,
+      "bytes": 702
+    },
+    {
+      "path": "mdm-dato-maestro-cliente/README.md",
+      "top": "mdm-dato-maestro-cliente",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 352
+    },
+    {
+      "path": "mdm-dato-maestro-cliente/src/mdm_match_merge.py",
+      "top": "mdm-dato-maestro-cliente",
+      "language": "Python",
+      "lines": 8,
+      "bytes": 375
+    },
+    {
+      "path": "motor-riesgos-scoring/README.md",
+      "top": "motor-riesgos-scoring",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 316
+    },
+    {
+      "path": "motor-riesgos-scoring/src/scoring_engine.py",
+      "top": "motor-riesgos-scoring",
+      "language": "Python",
+      "lines": 15,
+      "bytes": 728
+    },
+    {
+      "path": "oficinas-terminal-financiero/README.md",
+      "top": "oficinas-terminal-financiero",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 293
+    },
+    {
+      "path": "oficinas-terminal-financiero/src/main/java/es/banco/oficinas/OficinaSoapClient.java",
+      "top": "oficinas-terminal-financiero",
+      "language": "Java",
+      "lines": 20,
+      "bytes": 818
+    },
+    {
+      "path": "oficinas-terminal-financiero/src/main/java/es/banco/oficinas/ui/ConsultaRiesgoPanel.java",
+      "top": "oficinas-terminal-financiero",
+      "language": "Java",
+      "lines": 12,
+      "bytes": 337
+    },
+    {
+      "path": "oficinas-terminal-financiero/src/main/java/es/banco/oficinas/ui/ContratacionProductosPanel.java",
+      "top": "oficinas-terminal-financiero",
+      "language": "Java",
+      "lines": 12,
+      "bytes": 353
+    },
+    {
+      "path": "oficinas-terminal-financiero/src/main/java/es/banco/oficinas/ui/FichaCliente360Panel.java",
+      "top": "oficinas-terminal-financiero",
+      "language": "Java",
+      "lines": 12,
+      "bytes": 363
+    },
+    {
+      "path": "oficinas-terminal-financiero/src/main/java/es/banco/oficinas/ui/OperativaCajaPanel.java",
+      "top": "oficinas-terminal-financiero",
+      "language": "Java",
+      "lines": 12,
+      "bytes": 344
+    },
+    {
+      "path": "oficinas-terminal-financiero/src/main/java/es/banco/oficinas/ui/SimuladorHipotecarioPanel.java",
+      "top": "oficinas-terminal-financiero",
+      "language": "Java",
+      "lines": 12,
+      "bytes": 355
+    },
+    {
+      "path": "onboarding-digital-kyc/README.md",
+      "top": "onboarding-digital-kyc",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 302
+    },
+    {
+      "path": "onboarding-digital-kyc/src/onboardingFlow.ts",
+      "top": "onboarding-digital-kyc",
+      "language": "TypeScript",
+      "lines": 16,
+      "bytes": 741
+    },
+    {
+      "path": "originacion-hipotecas-bpm/README.md",
+      "top": "originacion-hipotecas-bpm",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 299
+    },
+    {
+      "path": "originacion-hipotecas-bpm/bpmn/hipoteca-originacion.bpmn",
+      "top": "originacion-hipotecas-bpm",
+      "language": "BPMN 2.0",
+      "lines": 12,
+      "bytes": 712
+    },
+    {
+      "path": "originacion-hipotecas-bpm/src/main/java/es/banco/bpm/OriginacionService.java",
+      "top": "originacion-hipotecas-bpm",
+      "language": "Java",
+      "lines": 13,
+      "bytes": 578
+    },
+    {
+      "path": "orquestacion-bpm-reglas/README.md",
+      "top": "orquestacion-bpm-reglas",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 308
+    },
+    {
+      "path": "orquestacion-bpm-reglas/rules/politica-credito.drl",
+      "top": "orquestacion-bpm-reglas",
+      "language": "Drools DRL",
+      "lines": 19,
+      "bytes": 513
+    },
+    {
+      "path": "planes-pensiones-prevision/README.md",
+      "top": "planes-pensiones-prevision",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 322
+    },
+    {
+      "path": "planes-pensiones-prevision/src/prevision_engine.py",
+      "top": "planes-pensiones-prevision",
+      "language": "Python",
+      "lines": 11,
+      "bytes": 462
+    },
+    {
+      "path": "plataforma-datos-lakehouse/README.md",
+      "top": "plataforma-datos-lakehouse",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 502
+    },
+    {
+      "path": "plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py",
+      "top": "plataforma-datos-lakehouse",
+      "language": "Python",
+      "lines": 14,
+      "bytes": 807
+    },
+    {
+      "path": "plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql",
+      "top": "plataforma-datos-lakehouse",
+      "language": "SQL",
+      "lines": 11,
+      "bytes": 482
+    },
+    {
+      "path": "plataforma-ml-genai-gobierno/README.md",
+      "top": "plataforma-ml-genai-gobierno",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 377
+    },
+    {
+      "path": "plataforma-ml-genai-gobierno/src/genai_rag_service.py",
+      "top": "plataforma-ml-genai-gobierno",
+      "language": "Python",
+      "lines": 8,
+      "bytes": 371
+    },
+    {
+      "path": "portal-open-banking-psd2/README.md",
+      "top": "portal-open-banking-psd2",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 316
+    },
+    {
+      "path": "portal-open-banking-psd2/src/server.js",
+      "top": "portal-open-banking-psd2",
+      "language": "JavaScript",
+      "lines": 22,
+      "bytes": 806
+    },
+    {
+      "path": "recobros-morosidad-adjudicados/README.md",
+      "top": "recobros-morosidad-adjudicados",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 361
+    },
+    {
+      "path": "recobros-morosidad-adjudicados/src/recovery_engine.py",
+      "top": "recobros-morosidad-adjudicados",
+      "language": "Python",
+      "lines": 12,
+      "bytes": 496
+    },
+    {
+      "path": "red-cajeros-atm-tpv/README.md",
+      "top": "red-cajeros-atm-tpv",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 304
+    },
+    {
+      "path": "red-cajeros-atm-tpv/src/atm_ndc_controller.c",
+      "top": "red-cajeros-atm-tpv",
+      "language": "C",
+      "lines": 12,
+      "bytes": 561
+    },
+    {
+      "path": "reporting-regulatorio-batch/README.md",
+      "top": "reporting-regulatorio-batch",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 364
+    },
+    {
+      "path": "reporting-regulatorio-batch/src/regulatory_packager.py",
+      "top": "reporting-regulatorio-batch",
+      "language": "Python",
+      "lines": 12,
+      "bytes": 479
+    },
+    {
+      "path": "tarjetas-medios-pago/README.md",
+      "top": "tarjetas-medios-pago",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 350
+    },
+    {
+      "path": "tarjetas-medios-pago/src/main/java/es/banco/cards/CardSettlementService.java",
+      "top": "tarjetas-medios-pago",
+      "language": "Java",
+      "lines": 11,
+      "bytes": 346
+    },
+    {
+      "path": "tarjetas-medios-pago/switch/iso8583_auth.c",
+      "top": "tarjetas-medios-pago",
+      "language": "C",
+      "lines": 20,
+      "bytes": 827
+    },
+    {
+      "path": "tesoreria-mercados-adapter/README.md",
+      "top": "tesoreria-mercados-adapter",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 317
+    },
+    {
+      "path": "tesoreria-mercados-adapter/src/fix_markets_bridge.py",
+      "top": "tesoreria-mercados-adapter",
+      "language": "Python",
+      "lines": 11,
+      "bytes": 464
+    },
+    {
+      "path": "transferencia-ficheros-mft/README.md",
+      "top": "transferencia-ficheros-mft",
+      "language": "Markdown",
+      "lines": 4,
+      "bytes": 394
+    },
+    {
+      "path": "transferencia-ficheros-mft/jobs/mft-routes.yaml",
+      "top": "transferencia-ficheros-mft",
+      "language": "YAML",
+      "lines": 21,
+      "bytes": 824
+    }
+  ],
+  "documentation_files": [
+    {
+      "path": "docs-arquitectura-funcional/00-vision-general-arquitectura.md",
+      "language": "Markdown",
+      "lines": 14,
+      "bytes": 1929
+    },
+    {
+      "path": "docs-arquitectura-funcional/01-Arquitectura-Empresarial-Vision-Global.pptx",
+      "language": "PPTX",
+      "lines": null,
+      "bytes": 1242746
+    },
+    {
+      "path": "docs-arquitectura-funcional/01-matriz-integraciones-y-desfases.md",
+      "language": "Markdown",
+      "lines": 17,
+      "bytes": 1524
+    },
+    {
+      "path": "docs-arquitectura-funcional/02-Canales-Digitales-Oficinas-y-Open-Banking.pptx",
+      "language": "PPTX",
+      "lines": null,
+      "bytes": 84243
+    },
+    {
+      "path": "docs-arquitectura-funcional/02-deuda-tecnica-y-riesgos.md",
+      "language": "Markdown",
+      "lines": 7,
+      "bytes": 653
+    },
+    {
+      "path": "docs-arquitectura-funcional/03-Middleware-API-Gateway-ESB-Kafka-y-MFT.pptx",
+      "language": "PPTX",
+      "lines": null,
+      "bytes": 32495
+    },
+    {
+      "path": "docs-arquitectura-funcional/04-Core-Bancario-COBOL-y-Motores-Producto.pptx",
+      "language": "PPTX",
+      "lines": null,
+      "bytes": 32591
+    },
+    {
+      "path": "docs-arquitectura-funcional/05-Plataforma-Datos-Lakehouse-DWH-MDM-y-IA.pptx",
+      "language": "PPTX",
+      "lines": null,
+      "bytes": 108500
+    },
+    {
+      "path": "docs-arquitectura-funcional/06-Mapa-Transicion-AS-IS-a-Dominios-BIAN.pptx",
+      "language": "PPTX",
+      "lines": null,
+      "bytes": 1107402
+    },
+    {
+      "path": "docs-arquitectura-funcional/07-Especificacion-Tecnica-Integraciones-y-Contratos.docx",
+      "language": "DOCX",
+      "lines": null,
+      "bytes": 1117813
+    },
+    {
+      "path": "docs-arquitectura-funcional/08-Diseno-Core-Bancario-COBOL-CICS-y-Batch-EOD.docx",
+      "language": "DOCX",
+      "lines": null,
+      "bytes": 37715
+    },
+    {
+      "path": "docs-arquitectura-funcional/09-Arquitectura-Pagos-ISO20022-Tesoreria-y-Mercados.docx",
+      "language": "DOCX",
+      "lines": null,
+      "bytes": 37605
+    },
+    {
+      "path": "docs-arquitectura-funcional/10-Gobierno-Riesgos-Antifraude-AML-y-Reporting.docx",
+      "language": "DOCX",
+      "lines": null,
+      "bytes": 89593
+    },
+    {
+      "path": "docs-arquitectura-funcional/11-Arquitectura-Seguridad-IAM-HSM-SIEM-y-DORA.docx",
+      "language": "DOCX",
+      "lines": null,
+      "bytes": 114049
+    },
+    {
+      "path": "docs-arquitectura-funcional/12-Guia-Transicion-Arquitectura-Dominios-BIAN.docx",
+      "language": "DOCX",
+      "lines": null,
+      "bytes": 1010365
+    },
+    {
+      "path": "docs-arquitectura-funcional/README.md",
+      "language": "Markdown",
+      "lines": 24,
+      "bytes": 2173
+    },
+    {
+      "path": "docs-arquitectura-funcional/Transicion-Dominios-BIAN-Alto-Impacto.pptx",
+      "language": "PPTX",
+      "lines": null,
+      "bytes": 16536454
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/antifraude-aml-engine-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 6690
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/api-gateway-config-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 6985
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/banca-empresas-instituciones-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7169
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/banca-movil-app-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 6851
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/banca-online-web-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 6332
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/banca-privada-patrimonios-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7155
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/bancaseguros-vida-novida-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7161
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/bff-canales-digitales-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7086
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/bi-cuadros-mando-analitica-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7085
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/ciberseguridad-siem-soc-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7140
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/comercio-exterior-avales-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7067
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/contabilidad-erp-connector-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 6610
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/contact-center-ivr-bots-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 6994
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/core-bancario-cobol-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 6724
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/corporativo-rrhh-compras-legal-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7211
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/criptografia-hsm-claves-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7100
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/crm-comercial-360-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7001
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/custodia-valores-broker-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7127
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/data-warehouse-corporativo-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7175
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/devsecops-entrega-continua-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7092
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/esb-orquestacion-soa-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7063
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/event-streaming-platform-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7039
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/financiacion-consumo-pos-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7165
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/gestion-activos-pensiones-seguros-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7176
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/gestion-documental-ecm-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7017
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/gestion-hipotecaria-core-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 6610
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/gobierno-seguridad-resiliencia-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7173
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/hub-pagos-iso20022-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 6505
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/iam-autenticacion-sca-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7072
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/infra-observabilidad-iac-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7238
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/mdm-dato-maestro-cliente-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7061
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/motor-riesgos-scoring-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7149
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/oficinas-terminal-financiero-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7021
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/onboarding-digital-kyc-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 6569
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/originacion-hipotecas-bpm-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7037
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/orquestacion-bpm-reglas-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7048
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/planes-pensiones-prevision-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7210
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/plataforma-datos-lakehouse-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7217
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/plataforma-ml-genai-gobierno-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7207
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/portal-open-banking-psd2-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7000
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/recobros-morosidad-adjudicados-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7222
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/red-cajeros-atm-tpv-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7000
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/reporting-regulatorio-batch-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7170
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/tarjetas-medios-pago-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 6725
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/tesoreria-mercados-adapter-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7060
+    },
+    {
+      "path": "docs-arquitectura-funcional/bpmn/transferencia-ficheros-mft-bpmn.html",
+      "language": "HTML",
+      "lines": 11,
+      "bytes": 7126
+    },
+    {
+      "path": "docs-arquitectura-funcional/diagramas/landscape-reconstruido-completo.png",
+      "language": "PNG",
+      "lines": null,
+      "bytes": 1120072
+    },
+    {
+      "path": "docs-arquitectura-funcional/diagramas/mapa-transicion-asis-a-bian.png",
+      "language": "PNG",
+      "lines": null,
+      "bytes": 1017105
+    },
+    {
+      "path": "docs-arquitectura-funcional/levantamiento-asis-a-dominios.html",
+      "language": "HTML",
+      "lines": 1432,
+      "bytes": 822673
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/SDD-banca-online-web.docx",
+      "language": "DOCX",
+      "lines": null,
+      "bytes": 189247
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html",
+      "language": "HTML",
+      "lines": 438,
+      "bytes": 109840
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/antifraude-aml-engine-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 9736
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/api-gateway-config-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 9971
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/banca-empresas-instituciones-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10316
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/banca-movil-app-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 9827
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/banca-online-web-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 9520
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/banca-privada-patrimonios-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10249
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/bancaseguros-vida-novida-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10256
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/bff-canales-digitales-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10109
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/bi-cuadros-mando-analitica-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10058
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/ciberseguridad-siem-soc-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10110
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/comercio-exterior-avales-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10035
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/contabilidad-erp-connector-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 9656
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/contact-center-ivr-bots-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10005
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/core-bancario-cobol-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 9934
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/corporativo-rrhh-compras-legal-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10264
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/criptografia-hsm-claves-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 9984
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/crm-comercial-360-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 9994
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/custodia-valores-broker-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10146
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/data-warehouse-corporativo-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10191
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/devsecops-entrega-continua-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10125
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/esb-orquestacion-soa-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10537
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/event-streaming-platform-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10509
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/financiacion-consumo-pos-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10276
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/gestion-activos-pensiones-seguros-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10260
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/gestion-documental-ecm-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10051
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/gestion-hipotecaria-core-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 9932
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/gobierno-seguridad-resiliencia-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10216
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/hub-pagos-iso20022-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 9640
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/iam-autenticacion-sca-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10067
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/infra-observabilidad-iac-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10184
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/mdm-dato-maestro-cliente-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 9939
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/motor-riesgos-scoring-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10127
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/oficinas-terminal-financiero-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10099
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/onboarding-digital-kyc-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 9629
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/originacion-hipotecas-bpm-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10142
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/orquestacion-bpm-reglas-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10170
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/planes-pensiones-prevision-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10289
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/plataforma-datos-lakehouse-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10735
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/plataforma-ml-genai-gobierno-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10216
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/portal-open-banking-psd2-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10070
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/recobros-morosidad-adjudicados-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10239
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/red-cajeros-atm-tpv-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10051
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/reporting-regulatorio-batch-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10200
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/tarjetas-medios-pago-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 9673
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/tesoreria-mercados-adapter-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10078
+    },
+    {
+      "path": "docs-arquitectura-funcional/sdd/transferencia-ficheros-mft-sdd.html",
+      "language": "HTML",
+      "lines": 26,
+      "bytes": 10106
+    }
+  ],
+  "upstream_components": [
+    {
+      "app_folder": "antifraude-aml-engine",
+      "component": "watchman",
+      "path": "antifraude-aml-engine/watchman",
+      "files": 571,
+      "lines": 362400,
+      "bytes": 165760805,
+      "top_languages": [
+        ".csv",
+        "Go",
+        "XML",
+        "Markdown",
+        "YAML"
+      ],
+      "manifest": "antifraude-aml-engine/watchman/go.mod",
+      "declared_version": null,
+      "license_first_line": "Apache License",
+      "analysis_status": "PARTIALLY_ANALYZED",
+      "analysis_scope": "Inventario de manifiesto, versión declarada, licencia, volumen y lenguajes. Análisis funcional línea a línea pendiente (lote U)."
+    },
+    {
+      "app_folder": "banca-movil-app",
+      "component": "mifos-mobile",
+      "path": "banca-movil-app/mifos-mobile",
+      "files": 2168,
+      "lines": 211172,
+      "bytes": 22028793,
+      "top_languages": [
+        "Kotlin",
+        "XML",
+        "Markdown",
+        ".svg",
+        "Shell"
+      ],
+      "manifest": "banca-movil-app/mifos-mobile/build.gradle.kts",
+      "declared_version": null,
+      "license_first_line": "Mozilla Public License, version 2.0",
+      "analysis_status": "PARTIALLY_ANALYZED",
+      "analysis_scope": "Inventario de manifiesto, versión declarada, licencia, volumen y lenguajes. Análisis funcional línea a línea pendiente (lote U)."
+    },
+    {
+      "app_folder": "banca-online-web",
+      "component": "web-app",
+      "path": "banca-online-web/web-app",
+      "files": 4365,
+      "lines": 809697,
+      "bytes": 39472337,
+      "top_languages": [
+        "TypeScript",
+        "JSON",
+        "HTML",
+        "SCSS",
+        "Markdown"
+      ],
+      "manifest": "banca-online-web/web-app/package.json",
+      "declared_version": "1.0.0",
+      "license_first_line": "Mozilla Public License Version 2.0",
+      "analysis_status": "PARTIALLY_ANALYZED",
+      "analysis_scope": "Inventario de manifiesto, versión declarada, licencia, volumen y lenguajes. Análisis funcional línea a línea pendiente (lote U)."
+    },
+    {
+      "app_folder": "banca-privada-patrimonios",
+      "component": "ghostfolio",
+      "path": "banca-privada-patrimonios/ghostfolio",
+      "files": 1783,
+      "lines": 384480,
+      "bytes": 27439719,
+      "top_languages": [
+        ".xlf",
+        "TypeScript",
+        "JSON",
+        "Markdown",
+        "HTML"
+      ],
+      "manifest": "banca-privada-patrimonios/ghostfolio/package.json",
+      "declared_version": "3.103.0",
+      "license_first_line": "GNU AFFERO GENERAL PUBLIC LICENSE",
+      "analysis_status": "PARTIALLY_ANALYZED",
+      "analysis_scope": "Inventario de manifiesto, versión declarada, licencia, volumen y lenguajes. Análisis funcional línea a línea pendiente (lote U)."
+    },
+    {
+      "app_folder": "bff-canales-digitales",
+      "component": "bank-of-anthos",
+      "path": "bff-canales-digitales/bank-of-anthos",
+      "files": 436,
+      "lines": 35298,
+      "bytes": 6172782,
+      "top_languages": [
+        "YAML",
+        "Java",
+        ".lock",
+        "Markdown",
+        "Python"
+      ],
+      "manifest": "bff-canales-digitales/bank-of-anthos/pom.xml",
+      "declared_version": "1.0",
+      "license_first_line": "Apache License",
+      "analysis_status": "PARTIALLY_ANALYZED",
+      "analysis_scope": "Inventario de manifiesto, versión declarada, licencia, volumen y lenguajes. Análisis funcional línea a línea pendiente (lote U)."
+    },
+    {
+      "app_folder": "contabilidad-erp-connector",
+      "component": "bigcapital",
+      "path": "contabilidad-erp-connector/bigcapital",
+      "files": 14624,
+      "lines": 685333,
+      "bytes": 31066637,
+      "top_languages": [
+        "TypeScript",
+        "TypeScript/React",
+        "JSON",
+        "YAML",
+        "SCSS"
+      ],
+      "manifest": "contabilidad-erp-connector/bigcapital/package.json",
+      "declared_version": null,
+      "license_first_line": "### GNU AFFERO GENERAL PUBLIC LICENSE",
+      "analysis_status": "PARTIALLY_ANALYZED",
+      "analysis_scope": "Inventario de manifiesto, versión declarada, licencia, volumen y lenguajes. Análisis funcional línea a línea pendiente (lote U)."
+    },
+    {
+      "app_folder": "core-bancario-cobol",
+      "component": "Bank-of-Z",
+      "path": "core-bancario-cobol/Bank-of-Z",
+      "files": 719,
+      "lines": 108027,
+      "bytes": 22972802,
+      "top_languages": [
+        "COBOL",
+        "YAML",
+        "JSON",
+        "Shell",
+        "Markdown"
+      ],
+      "manifest": null,
+      "declared_version": null,
+      "license_first_line": "Apache License",
+      "analysis_status": "PARTIALLY_ANALYZED",
+      "analysis_scope": "Inventario de manifiesto, versión declarada, licencia, volumen y lenguajes. Análisis funcional línea a línea pendiente (lote U)."
+    },
+    {
+      "app_folder": "crm-comercial-360",
+      "component": "espocrm",
+      "path": "crm-comercial-360/espocrm",
+      "files": 10176,
+      "lines": 967574,
+      "bytes": 37033934,
+      "top_languages": [
+        "PHP",
+        "JSON",
+        "JavaScript",
+        "TypeScript",
+        ".less"
+      ],
+      "manifest": "crm-comercial-360/espocrm/package.json",
+      "declared_version": "10.1.5",
+      "license_first_line": "GNU AFFERO GENERAL PUBLIC LICENSE",
+      "analysis_status": "PARTIALLY_ANALYZED",
+      "analysis_scope": "Inventario de manifiesto, versión declarada, licencia, volumen y lenguajes. Análisis funcional línea a línea pendiente (lote U)."
+    },
+    {
+      "app_folder": "esb-orquestacion-soa",
+      "component": "camel-examples",
+      "path": "esb-orquestacion-soa/camel-examples",
+      "files": 765,
+      "lines": 48430,
+      "bytes": 10468019,
+      "top_languages": [
+        "Java",
+        "XML",
+        ".adoc",
+        ".txt",
+        "Properties"
+      ],
+      "manifest": "esb-orquestacion-soa/camel-examples/pom.xml",
+      "declared_version": "4.25.0-SNAPSHOT",
+      "license_first_line": "Apache License",
+      "analysis_status": "PARTIALLY_ANALYZED",
+      "analysis_scope": "Inventario de manifiesto, versión declarada, licencia, volumen y lenguajes. Análisis funcional línea a línea pendiente (lote U)."
+    },
+    {
+      "app_folder": "event-streaming-platform",
+      "component": "debezium-examples",
+      "path": "event-streaming-platform/debezium-examples",
+      "files": 1227,
+      "lines": 214933,
+      "bytes": 46637827,
+      "top_languages": [
+        "JavaScript",
+        ".excalidraw",
+        "JSON",
+        "Java",
+        "YAML"
+      ],
+      "manifest": "event-streaming-platform/debezium-examples/pom.xml",
+      "declared_version": "1.0-SNAPSHOT",
+      "license_first_line": "Apache License",
+      "analysis_status": "PARTIALLY_ANALYZED",
+      "analysis_scope": "Inventario de manifiesto, versión declarada, licencia, volumen y lenguajes. Análisis funcional línea a línea pendiente (lote U)."
+    },
+    {
+      "app_folder": "gestion-documental-ecm",
+      "component": "paperless-ngx",
+      "path": "gestion-documental-ecm/paperless-ngx",
+      "files": 1623,
+      "lines": 1218015,
+      "bytes": 95703282,
+      "top_languages": [
+        ".xlf",
+        "Python",
+        ".po",
+        "TypeScript",
+        "Markdown"
+      ],
+      "manifest": "gestion-documental-ecm/paperless-ngx/pyproject.toml",
+      "declared_version": "3.5.1",
+      "license_first_line": "GNU GENERAL PUBLIC LICENSE",
+      "analysis_status": "PARTIALLY_ANALYZED",
+      "analysis_scope": "Inventario de manifiesto, versión declarada, licencia, volumen y lenguajes. Análisis funcional línea a línea pendiente (lote U)."
+    },
+    {
+      "app_folder": "gestion-hipotecaria-core",
+      "component": "fineract",
+      "path": "gestion-hipotecaria-core/fineract",
+      "files": 9418,
+      "lines": 1589131,
+      "bytes": 106385842,
+      "top_languages": [
+        "Java",
+        ".feature",
+        "XML",
+        ".htm",
+        ".adoc"
+      ],
+      "manifest": "gestion-hipotecaria-core/fineract/build.gradle",
+      "declared_version": "0.0.0-SNAPSHOT",
+      "license_first_line": null,
+      "analysis_status": "PARTIALLY_ANALYZED",
+      "analysis_scope": "Inventario de manifiesto, versión declarada, licencia, volumen y lenguajes. Análisis funcional línea a línea pendiente (lote U)."
+    },
+    {
+      "app_folder": "hub-pagos-iso20022",
+      "component": "hyperswitch",
+      "path": "hub-pagos-iso20022/hyperswitch",
+      "files": 4906,
+      "lines": 1582569,
+      "bytes": 167885035,
+      "top_languages": [
+        "Rust",
+        "JavaScript",
+        "JSON",
+        ".toml",
+        "Markdown"
+      ],
+      "manifest": "hub-pagos-iso20022/hyperswitch/Cargo.toml",
+      "declared_version": null,
+      "license_first_line": "Apache License",
+      "analysis_status": "PARTIALLY_ANALYZED",
+      "analysis_scope": "Inventario de manifiesto, versión declarada, licencia, volumen y lenguajes. Análisis funcional línea a línea pendiente (lote U)."
+    },
+    {
+      "app_folder": "hub-pagos-iso20022",
+      "component": "prowide-iso20022",
+      "path": "hub-pagos-iso20022/prowide-iso20022",
+      "files": 32600,
+      "lines": 7274144,
+      "bytes": 196629373,
+      "top_languages": [
+        "Java",
+        "XML",
+        "Gradle",
+        "Markdown",
+        ".txt"
+      ],
+      "manifest": "hub-pagos-iso20022/prowide-iso20022/build.gradle",
+      "declared_version": null,
+      "license_first_line": "Apache License",
+      "analysis_status": "PARTIALLY_ANALYZED",
+      "analysis_scope": "Inventario de manifiesto, versión declarada, licencia, volumen y lenguajes. Análisis funcional línea a línea pendiente (lote U)."
+    },
+    {
+      "app_folder": "iam-autenticacion-sca",
+      "component": "keycloak",
+      "path": "iam-autenticacion-sca/keycloak",
+      "files": 13666,
+      "lines": 1901003,
+      "bytes": 126265446,
+      "top_languages": [
+        "Java",
+        "Properties",
+        "TypeScript/React",
+        "JSON",
+        ".adoc"
+      ],
+      "manifest": "iam-autenticacion-sca/keycloak/pom.xml",
+      "declared_version": "999.0.0-SNAPSHOT",
+      "license_first_line": "Apache License",
+      "analysis_status": "PARTIALLY_ANALYZED",
+      "analysis_scope": "Inventario de manifiesto, versión declarada, licencia, volumen y lenguajes. Análisis funcional línea a línea pendiente (lote U)."
+    },
+    {
+      "app_folder": "mdm-dato-maestro-cliente",
+      "component": "OpenMetadata",
+      "path": "mdm-dato-maestro-cliente/OpenMetadata",
+      "files": 28841,
+      "lines": 6023797,
+      "bytes": 607513342,
+      "top_languages": [
+        "Java",
+        "TypeScript/React",
+        "TypeScript",
+        "JSON",
+        "Python"
+      ],
+      "manifest": "mdm-dato-maestro-cliente/OpenMetadata/pom.xml",
+      "declared_version": "2.0.0-SNAPSHOT",
+      "license_first_line": "Apache License",
+      "analysis_status": "PARTIALLY_ANALYZED",
+      "analysis_scope": "Inventario de manifiesto, versión declarada, licencia, volumen y lenguajes. Análisis funcional línea a línea pendiente (lote U)."
+    },
+    {
+      "app_folder": "motor-riesgos-scoring",
+      "component": "Strata",
+      "path": "motor-riesgos-scoring/Strata",
+      "files": 3690,
+      "lines": 888127,
+      "bytes": 34561229,
+      "top_languages": [
+        "Java",
+        ".csv",
+        "XML",
+        ".ini",
+        ".txt"
+      ],
+      "manifest": "motor-riesgos-scoring/Strata/pom.xml",
+      "declared_version": "2.9.2",
+      "license_first_line": "Apache License",
+      "analysis_status": "PARTIALLY_ANALYZED",
+      "analysis_scope": "Inventario de manifiesto, versión declarada, licencia, volumen y lenguajes. Análisis funcional línea a línea pendiente (lote U)."
+    },
+    {
+      "app_folder": "onboarding-digital-kyc",
+      "component": "ballerine",
+      "path": "onboarding-digital-kyc/ballerine",
+      "files": 4987,
+      "lines": 396714,
+      "bytes": 41244453,
+      "top_languages": [
+        "TypeScript",
+        "TypeScript/React",
+        "YAML",
+        "Markdown",
+        "JSON"
+      ],
+      "manifest": "onboarding-digital-kyc/ballerine/package.json",
+      "declared_version": "0.4.0",
+      "license_first_line": "Ballerine monorepo uses multiple licenses.",
+      "analysis_status": "PARTIALLY_ANALYZED",
+      "analysis_scope": "Inventario de manifiesto, versión declarada, licencia, volumen y lenguajes. Análisis funcional línea a línea pendiente (lote U)."
+    },
+    {
+      "app_folder": "orquestacion-bpm-reglas",
+      "component": "flowable-engine",
+      "path": "orquestacion-bpm-reglas/flowable-engine",
+      "files": 16205,
+      "lines": 1744252,
+      "bytes": 141202733,
+      "top_languages": [
+        "Java",
+        "XML",
+        "HTML",
+        ".cmmn",
+        "JavaScript"
+      ],
+      "manifest": "orquestacion-bpm-reglas/flowable-engine/pom.xml",
+      "declared_version": "8.1.0-SNAPSHOT",
+      "license_first_line": "Apache License",
+      "analysis_status": "PARTIALLY_ANALYZED",
+      "analysis_scope": "Inventario de manifiesto, versión declarada, licencia, volumen y lenguajes. Análisis funcional línea a línea pendiente (lote U)."
+    },
+    {
+      "app_folder": "portal-open-banking-psd2",
+      "component": "xs2a",
+      "path": "portal-open-banking-psd2/xs2a",
+      "files": 4546,
+      "lines": 445106,
+      "bytes": 37542034,
+      "top_languages": [
+        "Java",
+        "JSON",
+        "YAML",
+        "XML",
+        ".adoc"
+      ],
+      "manifest": "portal-open-banking-psd2/xs2a/pom.xml",
+      "declared_version": "22.3-SNAPSHOT",
+      "license_first_line": "GNU AFFERO GENERAL PUBLIC LICENSE",
+      "analysis_status": "PARTIALLY_ANALYZED",
+      "analysis_scope": "Inventario de manifiesto, versión declarada, licencia, volumen y lenguajes. Análisis funcional línea a línea pendiente (lote U)."
+    },
+    {
+      "app_folder": "red-cajeros-atm-tpv",
+      "component": "jPOS",
+      "path": "red-cajeros-atm-tpv/jPOS",
+      "files": 1585,
+      "lines": 248887,
+      "bytes": 12709941,
+      "top_languages": [
+        "Java",
+        "XML",
+        ".graffle",
+        ".adoc",
+        ".svg"
+      ],
+      "manifest": "red-cajeros-atm-tpv/jPOS/build.gradle",
+      "declared_version": "binding.variables.get(",
+      "license_first_line": "GNU AFFERO GENERAL PUBLIC LICENSE",
+      "analysis_status": "PARTIALLY_ANALYZED",
+      "analysis_scope": "Inventario de manifiesto, versión declarada, licencia, volumen y lenguajes. Análisis funcional línea a línea pendiente (lote U)."
+    },
+    {
+      "app_folder": "tarjetas-medios-pago",
+      "component": "aws-mainframe-modernization-carddemo",
+      "path": "tarjetas-medios-pago/aws-mainframe-modernization-carddemo",
+      "files": 329,
+      "lines": 59452,
+      "bytes": 8069763,
+      "top_languages": [
+        "COBOL",
+        "COBOL copybook",
+        ".bms",
+        ".txt",
+        "JCL"
+      ],
+      "manifest": null,
+      "declared_version": null,
+      "license_first_line": "Apache License",
+      "analysis_status": "PARTIALLY_ANALYZED",
+      "analysis_scope": "Inventario de manifiesto, versión declarada, licencia, volumen y lenguajes. Análisis funcional línea a línea pendiente (lote U)."
+    },
+    {
+      "app_folder": "tesoreria-mercados-adapter",
+      "component": "quickfixj",
+      "path": "tesoreria-mercados-adapter/quickfixj",
+      "files": 1051,
+      "lines": 167115,
+      "bytes": 8151372,
+      "top_languages": [
+        "XML",
+        "Java",
+        ".def",
+        "HTML",
+        "Markdown"
+      ],
+      "manifest": "tesoreria-mercados-adapter/quickfixj/pom.xml",
+      "declared_version": "3.0.3-SNAPSHOT",
+      "license_first_line": "The QuickFIX Software License, Version 1.0",
+      "analysis_status": "PARTIALLY_ANALYZED",
+      "analysis_scope": "Inventario de manifiesto, versión declarada, licencia, volumen y lenguajes. Análisis funcional línea a línea pendiente (lote U)."
+    }
+  ],
+  "classification_rule": "upstream = subdirectorio de segundo nivel que corresponde a un proyecto open source embebido (con LICENSE/manifiesto propio); custom = resto de ficheros de la carpeta; documentation = docs-arquitectura-funcional."
+}

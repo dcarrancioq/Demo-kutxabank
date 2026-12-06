@@ -1,0 +1,6 @@
+app_id,route,component,path,line
+APP-033,,ConsultaRiesgoPanel,oficinas-terminal-financiero/src/main/java/es/banco/oficinas/ui/ConsultaRiesgoPanel.java,5
+APP-033,,ContratacionProductosPanel,oficinas-terminal-financiero/src/main/java/es/banco/oficinas/ui/ContratacionProductosPanel.java,5
+APP-033,,FichaCliente360Panel,oficinas-terminal-financiero/src/main/java/es/banco/oficinas/ui/FichaCliente360Panel.java,5
+APP-033,,OperativaCajaPanel,oficinas-terminal-financiero/src/main/java/es/banco/oficinas/ui/OperativaCajaPanel.java,5
+APP-033,,SimuladorHipotecarioPanel,oficinas-terminal-financiero/src/main/java/es/banco/oficinas/ui/SimuladorHipotecarioPanel.java,5

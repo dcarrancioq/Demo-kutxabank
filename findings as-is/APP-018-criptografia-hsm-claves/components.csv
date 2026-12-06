@@ -1,0 +1,3 @@
+component,type,language,lines
+criptografia-hsm-claves/README.md,custom,Markdown,4
+criptografia-hsm-claves/src/main/java/es/banco/hsm/HsmKeyService.java,custom,Java,9

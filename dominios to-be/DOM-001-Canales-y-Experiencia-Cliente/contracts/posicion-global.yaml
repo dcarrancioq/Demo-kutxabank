@@ -1,0 +1,10 @@
+# PROPOSED — derivado de evidencia: bff-canales-digitales PosicionGlobalController.getPosicionGlobal (X-Customer-Id → cuentas, hipotecas, tarjetas, inversionYPrevision)
+openapi: 3.0.3
+info: {title: Posición global (PROPOSED), version: 0.1.0}
+paths:
+  /posicion-global:
+    get:
+      operationId: getPosicionGlobal
+      parameters: [{name: X-Customer-Id, in: header, required: true, schema: {type: string}}]
+      responses:
+        '200': {description: Posición consolidada, content: {application/json: {schema: {type: object, properties: {customerId: {type: string}, cuentas: {}, hipotecas: {}, tarjetas: {}, inversionYPrevision: {}}}}}}

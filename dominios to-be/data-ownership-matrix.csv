@@ -1,0 +1,11 @@
+entity,asis_application,owner_domain,status,rule
+CORE.CUENTAS_SALDOS,core-bancario-cobol,DOM-003,PROPOSED,Autoridad única de escritura en el dominio propietario; el resto consume por interfaz o evento.
+CORE.CUENTAS_SALDOS,event-streaming-platform,DOM-013,PROPOSED,Autoridad única de escritura en el dominio propietario; el resto consume por interfaz o evento.
+CORE.HIPOTECAS_MAESTRO,event-streaming-platform,DOM-013,PROPOSED,Autoridad única de escritura en el dominio propietario; el resto consume por interfaz o evento.
+CORE.MOVIMIENTOS_DIA,event-streaming-platform,DOM-013,PROPOSED,Autoridad única de escritura en el dominio propietario; el resto consume por interfaz o evento.
+DWH.FACT_BALANCES_DAILY,data-warehouse-corporativo,DOM-011,PROPOSED,Autoridad única de escritura en el dominio propietario; el resto consume por interfaz o evento.
+ERP_GL_ASIENTOS_DIARIOS,contabilidad-erp-connector,DOM-010,PROPOSED,Autoridad única de escritura en el dominio propietario; el resto consume por interfaz o evento.
+LAKEHOUSE.GOLD_POSICIONES_CONSOLIDADAS,data-warehouse-corporativo,DOM-011,PROPOSED,Autoridad única de escritura en el dominio propietario; el resto consume por interfaz o evento.
+OFICINA_CLIENTES_CACHE,oficinas-terminal-financiero,DOM-001,PROPOSED,Autoridad única de escritura en el dominio propietario; el resto consume por interfaz o evento.
+STG_MFT_EOD_MOVIMIENTOS,contabilidad-erp-connector,DOM-010,PROPOSED,Autoridad única de escritura en el dominio propietario; el resto consume por interfaz o evento.
+WS-CUENTA-REG (CPYCUENT),core-bancario-cobol,DOM-003,PROPOSED,Autoridad única de escritura en el dominio propietario; el resto consume por interfaz o evento.

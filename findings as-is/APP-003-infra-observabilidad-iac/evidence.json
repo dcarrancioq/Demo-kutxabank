@@ -1,0 +1,1138 @@
+[
+  {
+    "id": "EVD-000953",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/README.md",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "# infra-observabilidad-iac (Punto de entrada 3)",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/README.md#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "infra-observabilidad-iac"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000954",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "CODE_LINE",
+    "snippet": "# Catálogo CMDB completo — 1 a 1 con el landscape teórico (7 capas horizontales + 2 pilares transversales)",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L1",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000955",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 2,
+    "line_end": 2,
+    "type": "CONFIG",
+    "snippet": "catalog_version: \"2026.12\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L2",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000956",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "CODE_LINE",
+    "snippet": "services:",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L3",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000957",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 4,
+    "line_end": 4,
+    "type": "CODE_LINE",
+    "snippet": "# 1. Canales (6)",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L4",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000958",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 5,
+    "line_end": 5,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: banca-online-web, layer: canales, tech: \"React 18/TypeScript\", tier: \"Tier 0\", runtime: \"cloud-cdn-k8s\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L5",
+    "status": "CONFIRMED",
+    "refs": [
+      "banca-online-web"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000959",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 6,
+    "line_end": 6,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: banca-movil-app, layer: canales, tech: \"React Native/TypeScript\", tier: \"Tier 0\", runtime: \"mobile-ios-android\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L6",
+    "status": "CONFIRMED",
+    "refs": [
+      "banca-movil-app"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000960",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 7,
+    "line_end": 7,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: oficinas-terminal-financiero, layer: canales, tech: \"Java Swing/JSP Legacy\", tier: \"Tier 1\", runtime: \"onprem-citrix\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L7",
+    "status": "CONFIRMED",
+    "refs": [
+      "oficinas-terminal-financiero"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000961",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 8,
+    "line_end": 8,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: contact-center-ivr-bots, layer: canales, tech: \"Python/SIP/CTI/GenAI\", tier: \"Tier 1\", runtime: \"cloud-k8s\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L8",
+    "status": "CONFIRMED",
+    "refs": [
+      "contact-center-ivr-bots"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000962",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 9,
+    "line_end": 9,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: red-cajeros-atm-tpv, layer: canales, tech: \"C (NDC/DDC/ISO 8583)\", tier: \"Tier 0\", runtime: \"onprem-atm-network\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L9",
+    "status": "CONFIRMED",
+    "refs": [
+      "red-cajeros-atm-tpv"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000963",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 10,
+    "line_end": 10,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: portal-open-banking-psd2, layer: canales, tech: \"Node.js/Express/mTLS\", tier: \"Tier 1\", runtime: \"openshift-dmz\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L10",
+    "status": "CONFIRMED",
+    "refs": [
+      "portal-open-banking-psd2"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000964",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 12,
+    "line_end": 12,
+    "type": "CODE_LINE",
+    "snippet": "# 2. Comercial y Procesos (5)",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L12",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000965",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 13,
+    "line_end": 13,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: crm-comercial-360, layer: comercial-procesos, tech: \"Java Spring Boot\", tier: \"Tier 1\", runtime: \"openshift-private\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L13",
+    "status": "CONFIRMED",
+    "refs": [
+      "crm-comercial-360"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000966",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 14,
+    "line_end": 14,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: onboarding-digital-kyc, layer: comercial-procesos, tech: \"Node.js/TypeScript\", tier: \"Tier 1\", runtime: \"cloud-k8s\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L14",
+    "status": "CONFIRMED",
+    "refs": [
+      "onboarding-digital-kyc"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000967",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 15,
+    "line_end": 15,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: originacion-hipotecas-bpm, layer: comercial-procesos, tech: \"Java/BPMN 2.0\", tier: \"Tier 1\", runtime: \"openshift-private\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L15",
+    "status": "CONFIRMED",
+    "refs": [
+      "originacion-hipotecas-bpm"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000968",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 16,
+    "line_end": 16,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: orquestacion-bpm-reglas, layer: comercial-procesos, tech: \"Java/Drools/DMN\", tier: \"Tier 1\", runtime: \"openshift-private\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L16",
+    "status": "CONFIRMED",
+    "refs": [
+      "orquestacion-bpm-reglas"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000969",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 17,
+    "line_end": 17,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: gestion-documental-ecm, layer: comercial-procesos, tech: \"Java/CMIS/ECM\", tier: \"Tier 2\", runtime: \"onprem-storage\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L17",
+    "status": "CONFIRMED",
+    "refs": [
+      "gestion-documental-ecm"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000970",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 19,
+    "line_end": 19,
+    "type": "CODE_LINE",
+    "snippet": "# 3. Middleware (5)",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L19",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000971",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 20,
+    "line_end": 20,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: api-gateway-config, layer: middleware, tech: \"Kong Declarative YAML\", tier: \"Tier 0\", runtime: \"openshift-dmz\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L20",
+    "status": "CONFIRMED",
+    "refs": [
+      "api-gateway-config"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000972",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 21,
+    "line_end": 21,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: bff-canales-digitales, layer: middleware, tech: \"Java 17/Spring Boot\", tier: \"Tier 0\", runtime: \"openshift-private\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L21",
+    "status": "CONFIRMED",
+    "refs": [
+      "bff-canales-digitales"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000973",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 22,
+    "line_end": 22,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: esb-orquestacion-soa, layer: middleware, tech: \"XML/WSDL/IBM MQ\", tier: \"Tier 0\", runtime: \"onprem-esb\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L22",
+    "status": "CONFIRMED",
+    "refs": [
+      "esb-orquestacion-soa"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000974",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 23,
+    "line_end": 23,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: event-streaming-platform, layer: middleware, tech: \"Kafka/Debezium CDC\", tier: \"Tier 0\", runtime: \"openshift-strimzi\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L23",
+    "status": "CONFIRMED",
+    "refs": [
+      "event-streaming-platform"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000975",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 24,
+    "line_end": 24,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: transferencia-ficheros-mft, layer: middleware, tech: \"MFT/SFTP/AS2 YAML\", tier: \"Tier 1\", runtime: \"onprem-mft\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L24",
+    "status": "CONFIRMED",
+    "refs": [
+      "transferencia-ficheros-mft"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000976",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 26,
+    "line_end": 26,
+    "type": "CODE_LINE",
+    "snippet": "# 4. Backend y Productos (8)",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L26",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000977",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 27,
+    "line_end": 27,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: core-bancario-cobol, layer: backend-productos, tech: \"COBOL/CICS/DB2/JCL\", tier: \"Tier 0\", runtime: \"mainframe-zos\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L27",
+    "status": "CONFIRMED",
+    "refs": [
+      "core-bancario-cobol"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000978",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 28,
+    "line_end": 28,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: gestion-hipotecaria-core, layer: backend-productos, tech: \"COBOL + Java\", tier: \"Tier 0\", runtime: \"mainframe-zos+openshift\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L28",
+    "status": "CONFIRMED",
+    "refs": [
+      "gestion-hipotecaria-core"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000979",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 29,
+    "line_end": 29,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: financiacion-consumo-pos, layer: backend-productos, tech: \"Java Spring Boot\", tier: \"Tier 1\", runtime: \"cloud-k8s\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L29",
+    "status": "CONFIRMED",
+    "refs": [
+      "financiacion-consumo-pos"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000980",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 30,
+    "line_end": 30,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: banca-empresas-instituciones, layer: backend-productos, tech: \"Java Spring Boot\", tier: \"Tier 1\", runtime: \"openshift-private\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L30",
+    "status": "CONFIRMED",
+    "refs": [
+      "banca-empresas-instituciones"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000981",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 31,
+    "line_end": 31,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: tarjetas-medios-pago, layer: backend-productos, tech: \"C (ISO 8583) + Java\", tier: \"Tier 0\", runtime: \"onprem-hsm-switch\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L31",
+    "status": "CONFIRMED",
+    "refs": [
+      "tarjetas-medios-pago"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000982",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 32,
+    "line_end": 32,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: gestion-activos-pensiones-seguros, layer: backend-productos, tech: \"Java + Python (Fondos)\", tier: \"Tier 1\", runtime: \"onprem-vm\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L32",
+    "status": "CONFIRMED",
+    "refs": [
+      "gestion-activos-pensiones-seguros"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000983",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 33,
+    "line_end": 33,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: planes-pensiones-prevision, layer: backend-productos, tech: \"Python/SQL\", tier: \"Tier 1\", runtime: \"onprem-vm\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L33",
+    "status": "CONFIRMED",
+    "refs": [
+      "planes-pensiones-prevision"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000984",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 34,
+    "line_end": 34,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: bancaseguros-vida-novida, layer: backend-productos, tech: \"Java REST/SOAP\", tier: \"Tier 1\", runtime: \"openshift-private\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L34",
+    "status": "CONFIRMED",
+    "refs": [
+      "bancaseguros-vida-novida"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000985",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 36,
+    "line_end": 36,
+    "type": "CODE_LINE",
+    "snippet": "# 5. Pagos y Mercados (5)",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L36",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000986",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 37,
+    "line_end": 37,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: hub-pagos-iso20022, layer: pagos-mercados, tech: \"Java Spring Boot/XML\", tier: \"Tier 0\", runtime: \"openshift-ha\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L37",
+    "status": "CONFIRMED",
+    "refs": [
+      "hub-pagos-iso20022"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000987",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 38,
+    "line_end": 38,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: tesoreria-mercados-adapter, layer: pagos-mercados, tech: \"Python/FIX + Java\", tier: \"Tier 0\", runtime: \"onprem-lowlatency\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L38",
+    "status": "CONFIRMED",
+    "refs": [
+      "tesoreria-mercados-adapter"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000988",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 39,
+    "line_end": 39,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: custodia-valores-broker, layer: pagos-mercados, tech: \"Java/SWIFT MT-MX\", tier: \"Tier 1\", runtime: \"onprem-vm\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L39",
+    "status": "CONFIRMED",
+    "refs": [
+      "custodia-valores-broker"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000989",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 40,
+    "line_end": 40,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: banca-privada-patrimonios, layer: pagos-mercados, tech: \"React/TS + Java\", tier: \"Tier 1\", runtime: \"cloud-k8s\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L40",
+    "status": "CONFIRMED",
+    "refs": [
+      "banca-privada-patrimonios"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000990",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 41,
+    "line_end": 41,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: comercio-exterior-avales, layer: pagos-mercados, tech: \"Java/SWIFT MT700\", tier: \"Tier 2\", runtime: \"onprem-vm\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L41",
+    "status": "CONFIRMED",
+    "refs": [
+      "comercio-exterior-avales"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000991",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 43,
+    "line_end": 43,
+    "type": "CODE_LINE",
+    "snippet": "# 6. Control y Back-office (6)",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L43",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000992",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 44,
+    "line_end": 44,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: motor-riesgos-scoring, layer: control-backoffice, tech: \"Python/SQL\", tier: \"Tier 0\", runtime: \"cloud-hpc\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L44",
+    "status": "CONFIRMED",
+    "refs": [
+      "motor-riesgos-scoring"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000993",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 45,
+    "line_end": 45,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: antifraude-aml-engine, layer: control-backoffice, tech: \"Python/Kafka Streaming\", tier: \"Tier 0\", runtime: \"openshift-ha\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L45",
+    "status": "CONFIRMED",
+    "refs": [
+      "antifraude-aml-engine"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000994",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 46,
+    "line_end": 46,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: contabilidad-erp-connector, layer: control-backoffice, tech: \"Java/SQL Batch\", tier: \"Tier 0\", runtime: \"onprem-batch\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L46",
+    "status": "CONFIRMED",
+    "refs": [
+      "contabilidad-erp-connector"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000995",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 47,
+    "line_end": 47,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: reporting-regulatorio-batch, layer: control-backoffice, tech: \"Python/SQL/XML\", tier: \"Tier 1\", runtime: \"onprem-batch\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L47",
+    "status": "CONFIRMED",
+    "refs": [
+      "reporting-regulatorio-batch"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000996",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 48,
+    "line_end": 48,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: recobros-morosidad-adjudicados, layer: control-backoffice, tech: \"Python/SQL\", tier: \"Tier 1\", runtime: \"onprem-vm\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L48",
+    "status": "CONFIRMED",
+    "refs": [
+      "recobros-morosidad-adjudicados"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000997",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 49,
+    "line_end": 49,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: corporativo-rrhh-compras-legal, layer: control-backoffice, tech: \"Python/ERP Bridge\", tier: \"Tier 2\", runtime: \"cloud-saas-bridge\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L49",
+    "status": "CONFIRMED",
+    "refs": [
+      "corporativo-rrhh-compras-legal"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000998",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 51,
+    "line_end": 51,
+    "type": "CODE_LINE",
+    "snippet": "# 7. Datos e Inteligencia (5 repos cubriendo las 6 cajas de datos)",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L51",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-000999",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 52,
+    "line_end": 52,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: plataforma-datos-lakehouse, layer: datos-inteligencia, tech: \"PySpark/Airflow (Ingesta + Lakehouse)\", tier: \"Tier 1\", runtime: \"cloud-lakehouse\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L52",
+    "status": "CONFIRMED",
+    "refs": [
+      "plataforma-datos-lakehouse"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001000",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 53,
+    "line_end": 53,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: data-warehouse-corporativo, layer: datos-inteligencia, tech: \"SQL/dbt DWH\", tier: \"Tier 1\", runtime: \"cloud-dwh\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L53",
+    "status": "CONFIRMED",
+    "refs": [
+      "data-warehouse-corporativo"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001001",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 54,
+    "line_end": 54,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: mdm-dato-maestro-cliente, layer: datos-inteligencia, tech: \"Python/SQL MDM\", tier: \"Tier 1\", runtime: \"openshift-private\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L54",
+    "status": "CONFIRMED",
+    "refs": [
+      "mdm-dato-maestro-cliente"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001002",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 55,
+    "line_end": 55,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: bi-cuadros-mando-analitica, layer: datos-inteligencia, tech: \"Semantic YAML/SQL BI\", tier: \"Tier 2\", runtime: \"cloud-bi\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L55",
+    "status": "CONFIRMED",
+    "refs": [
+      "bi-cuadros-mando-analitica"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001003",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 56,
+    "line_end": 56,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: plataforma-ml-genai-gobierno, layer: datos-inteligencia, tech: \"Python/ML/RAG/Catálogo\", tier: \"Tier 2\", runtime: \"cloud-ai\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L56",
+    "status": "CONFIRMED",
+    "refs": [
+      "plataforma-ml-genai-gobierno"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001004",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 58,
+    "line_end": 58,
+    "type": "CODE_LINE",
+    "snippet": "# 8. Transversal Seguridad (4 repos cubriendo las 5 cajas de seguridad)",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L58",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001005",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 59,
+    "line_end": 59,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: iam-autenticacion-sca, layer: transversal-seguridad, tech: \"Node.js/OIDC/SAML/SCA\", tier: \"Tier 0\", runtime: \"openshift-ha\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L59",
+    "status": "CONFIRMED",
+    "refs": [
+      "iam-autenticacion-sca"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001006",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 60,
+    "line_end": 60,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: ciberseguridad-siem-soc, layer: transversal-seguridad, tech: \"SIEM/WAF/SOC YAML\", tier: \"Tier 0\", runtime: \"secops-cloud\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L60",
+    "status": "CONFIRMED",
+    "refs": [
+      "ciberseguridad-siem-soc"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001007",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 61,
+    "line_end": 61,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: criptografia-hsm-claves, layer: transversal-seguridad, tech: \"Java/PKCS11/HSM\", tier: \"Tier 0\", runtime: \"onprem-hsm\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L61",
+    "status": "CONFIRMED",
+    "refs": [
+      "criptografia-hsm-claves"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001008",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 62,
+    "line_end": 62,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: gobierno-seguridad-resiliencia, layer: transversal-seguridad, tech: \"DORA/PCI-DSS Controls\", tier: \"Tier 1\", runtime: \"grc-platform\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L62",
+    "status": "CONFIRMED",
+    "refs": [
+      "gobierno-seguridad-resiliencia"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001009",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 64,
+    "line_end": 64,
+    "type": "CODE_LINE",
+    "snippet": "# 9. Transversal Infraestructura y Operación TI (2 repos cubriendo las 5 cajas de infra)",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L64",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001010",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 65,
+    "line_end": 65,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: infra-observabilidad-iac, layer: transversal-infra, tech: \"Terraform/CMDB/Host+Cloud\", tier: \"Tier 0\", runtime: \"hybrid-platform\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L65",
+    "status": "CONFIRMED",
+    "refs": [
+      "infra-observabilidad-iac"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001011",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
+    "line_start": 66,
+    "line_end": 66,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { id: devsecops-entrega-continua, layer: transversal-infra, tech: \"CI/CD/SAST/DAST YAML\", tier: \"Tier 1\", runtime: \"devops-platform\" }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/cmdb/service-catalog.yaml#L66",
+    "status": "CONFIRMED",
+    "refs": [
+      "devsecops-entrega-continua"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001012",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/terraform/main.tf",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "CODE_LINE",
+    "snippet": "terraform {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/terraform/main.tf#L1",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001013",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/terraform/main.tf",
+    "line_start": 2,
+    "line_end": 2,
+    "type": "BUSINESS_RULE",
+    "snippet": "required_version = \">= 1.6.0\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/terraform/main.tf#L2",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001014",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/terraform/main.tf",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/terraform/main.tf#L3",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001015",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/terraform/main.tf",
+    "line_start": 5,
+    "line_end": 5,
+    "type": "CODE_LINE",
+    "snippet": "# Infraestructura híbrida: Cloud VPC + enlace directo a Mainframe z/OS on-premise",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/terraform/main.tf#L5",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001016",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/terraform/main.tf",
+    "line_start": 6,
+    "line_end": 6,
+    "type": "CODE_LINE",
+    "snippet": "resource \"cloud_vpc\" \"banking_hybrid_vpc\" {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/terraform/main.tf#L6",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001017",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/terraform/main.tf",
+    "line_start": 7,
+    "line_end": 7,
+    "type": "CODE_LINE",
+    "snippet": "name       = \"banking-prod-vpc\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/terraform/main.tf#L7",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001018",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/terraform/main.tf",
+    "line_start": 8,
+    "line_end": 8,
+    "type": "CODE_LINE",
+    "snippet": "cidr_block = \"10.40.0.0/16\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/terraform/main.tf#L8",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001019",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/terraform/main.tf",
+    "line_start": 9,
+    "line_end": 9,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/terraform/main.tf#L9",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001020",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/terraform/main.tf",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "CODE_LINE",
+    "snippet": "resource \"cloud_direct_connect\" \"mainframe_bridge\" {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/terraform/main.tf#L11",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001021",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/terraform/main.tf",
+    "line_start": 12,
+    "line_end": 12,
+    "type": "CODE_LINE",
+    "snippet": "name        = \"dx-to-mainframe-zos\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/terraform/main.tf#L12",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001022",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/terraform/main.tf",
+    "line_start": 13,
+    "line_end": 13,
+    "type": "REPO_REFERENCE",
+    "snippet": "destination = \"core-bancario-cobol.mainframe.internal\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/terraform/main.tf#L13",
+    "status": "CONFIRMED",
+    "refs": [
+      "core-bancario-cobol"
+    ],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001023",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/terraform/main.tf",
+    "line_start": 14,
+    "line_end": 14,
+    "type": "CODE_LINE",
+    "snippet": "bandwidth   = \"10Gbps\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/terraform/main.tf#L14",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001024",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/terraform/main.tf",
+    "line_start": 15,
+    "line_end": 15,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/terraform/main.tf#L15",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001025",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/terraform/main.tf",
+    "line_start": 17,
+    "line_end": 17,
+    "type": "MARKER_SECURITY",
+    "snippet": "# IMPERFECCION DE SEGURIDAD: bucket de staging de datos sin cifrado KMS obligatorio y acceso público mal restringido",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/terraform/main.tf#L17",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001026",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/terraform/main.tf",
+    "line_start": 18,
+    "line_end": 18,
+    "type": "CODE_LINE",
+    "snippet": "resource \"cloud_storage_bucket\" \"lakehouse_raw_landing\" {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/terraform/main.tf#L18",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001027",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/terraform/main.tf",
+    "line_start": 19,
+    "line_end": 19,
+    "type": "CODE_LINE",
+    "snippet": "name              = \"bank-lakehouse-raw-landing\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/terraform/main.tf#L19",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001028",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/terraform/main.tf",
+    "line_start": 20,
+    "line_end": 20,
+    "type": "CODE_LINE",
+    "snippet": "public_access     = true",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/terraform/main.tf#L20",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001029",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/terraform/main.tf",
+    "line_start": 21,
+    "line_end": 21,
+    "type": "CODE_LINE",
+    "snippet": "encryption_at_rest = false",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/terraform/main.tf#L21",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001030",
+    "app_folder": "infra-observabilidad-iac",
+    "path": "infra-observabilidad-iac/terraform/main.tf",
+    "line_start": 22,
+    "line_end": 22,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/terraform/main.tf#L22",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-003"
+  },
+  {
+    "id": "EVD-001323",
+    "app_folder": "infra-observabilidad-iac",
+    "app_id": "APP-003",
+    "path": "infra-observabilidad-iac/README.md",
+    "line_start": 2,
+    "line_end": 2,
+    "type": "CODE_BLOCK",
+    "snippet": "Infraestructura como código (Terraform, Kubernetes), catálogo CMDB de servicios y configuración de observabilidad (Prometheus/APM) de todo el paisaje bancario.",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/infra-observabilidad-iac/README.md#L2",
+    "status": "CONFIRMED",
+    "refs": []
+  },
+  {
+    "id": "EVD-001324",
+    "app_folder": "infra-observabilidad-iac",
+    "app_id": "APP-003",
+    "path": "docs-arquitectura-funcional/sdd/infra-observabilidad-iac-sdd.html",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "DOCUMENTATION_SDD",
+    "snippet": "Provisión híbrida (on-prem y nube aprobada) mediante IaC. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla/validación documentad",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/infra-observabilidad-iac-sdd.html#L11",
+    "status": "CONFIRMED",
+    "refs": []
+  }
+]

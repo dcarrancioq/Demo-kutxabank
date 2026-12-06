@@ -1,0 +1,4 @@
+app_id,job,kind,schedule,path,line
+APP-016,JCLEOD01,JCL,UNKNOWN,core-bancario-cobol/jcl/JCLEOD01.jcl,1
+APP-016,EODCIER03,JCL,UNKNOWN,core-bancario-cobol/jcl/JCLEOD01.jcl,3
+APP-016,MFTXFER,JCL,UNKNOWN,core-bancario-cobol/jcl/JCLEOD01.jcl,7

@@ -1,0 +1,3 @@
+component,type,language,lines
+financiacion-consumo-pos/README.md,custom,Markdown,4
+financiacion-consumo-pos/src/main/java/es/banco/consumo/ConsumoPosController.java,custom,Java,11

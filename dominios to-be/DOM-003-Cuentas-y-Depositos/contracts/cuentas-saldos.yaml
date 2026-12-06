@@ -1,0 +1,10 @@
+# PROPOSED — derivado de evidencia: esb-orquestacion-soa/wsdl/CoreAccountService.wsdl (operación GetBalance: iban → availableBalance)
+openapi: 3.0.3
+info: {title: Cuentas y saldos (PROPOSED), version: 0.1.0, description: 'Derivado de CoreAccountService.GetBalance (WSDL). PROPOSED.'}
+paths:
+  /accounts/{iban}/balance:
+    get:
+      operationId: getBalance
+      parameters: [{name: iban, in: path, required: true, schema: {type: string, maxLength: 24}}]
+      responses:
+        '200': {description: Saldo disponible, content: {application/json: {schema: {type: object, required: [iban, availableBalance], properties: {iban: {type: string}, availableBalance: {type: number}, currency: {type: string, default: EUR}}}}}}

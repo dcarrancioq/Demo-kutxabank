@@ -1,0 +1,14 @@
+flowchart LR
+  A["APP-020 custodia-valores-broker"]
+  n0["contabilidad-erp-connector"]
+  A -->|MFT/fichero| n0
+  n1["tesoreria-mercados-adapter"]
+  A -->|HTTP| n1
+  n2["esb-orquestacion-soa"]
+  A -->|FIX+SOAP| n2
+  n3["banca-privada-patrimonios"]
+  n3 -->|HTTP| A
+  n4["esb-orquestacion-soa"]
+  n4 -->|SWIFT-MT+SOAP| A
+  n5["esb-orquestacion-soa"]
+  A -->|MFT-BATCH| n5

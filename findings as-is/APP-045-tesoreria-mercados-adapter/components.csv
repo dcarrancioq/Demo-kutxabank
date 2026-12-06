@@ -1,0 +1,4 @@
+component,type,language,lines,version,analysis_status
+tesoreria-mercados-adapter/README.md,custom,Markdown,4,,
+tesoreria-mercados-adapter/src/fix_markets_bridge.py,custom,Python,11,,
+tesoreria-mercados-adapter/quickfixj,upstream,XML; Java; .def; HTML; Markdown,167115,3.0.3-SNAPSHOT,PARTIALLY_ANALYZED

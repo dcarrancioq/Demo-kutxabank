@@ -1,0 +1,7 @@
+component,type,language,lines,version,analysis_status
+core-bancario-cobol/README.md,custom,Markdown,5,,
+core-bancario-cobol/copybooks/CPYCUENT.cpy,custom,COBOL copybook,12,,
+core-bancario-cobol/jcl/JCLEOD01.jcl,custom,JCL,12,,
+core-bancario-cobol/src/CUENTAS01.cbl,custom,COBOL,38,,
+core-bancario-cobol/src/EODCIER03.cbl,custom,COBOL,15,,
+core-bancario-cobol/Bank-of-Z,upstream,COBOL; YAML; JSON; Shell; Markdown,108027,,PARTIALLY_ANALYZED

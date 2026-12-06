@@ -1,0 +1,14 @@
+flowchart LR
+  A["APP-007 banca-online-web"]
+  n0["iam-autenticacion-sca"]
+  n0 -->|HTTPS| A
+  n1["api-gateway-config"]
+  n1 -->|UNKNOWN| A
+  n2["bff-canales-digitales"]
+  A -->|UNKNOWN| n2
+  n3["api-gateway-config"]
+  A -->|HTTPS / OAuth2| n3
+  n4["api-gateway-config"]
+  A -->|UNKNOWN| n4
+  n5["iam-autenticacion-sca"]
+  A -->|UNKNOWN| n5

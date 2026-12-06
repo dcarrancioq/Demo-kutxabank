@@ -1,0 +1,167 @@
+[
+  {
+    "id": "EVD-000486",
+    "app_folder": "bi-cuadros-mando-analitica",
+    "path": "bi-cuadros-mando-analitica/README.md",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "# bi-cuadros-mando-analitica",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/bi-cuadros-mando-analitica/README.md#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "bi-cuadros-mando-analitica"
+    ],
+    "app_id": "APP-011"
+  },
+  {
+    "id": "EVD-000487",
+    "app_folder": "bi-cuadros-mando-analitica",
+    "path": "bi-cuadros-mando-analitica/README.md",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "Consulta `data-warehouse-corporativo` y `mdm-dato-maestro-cliente`.",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/bi-cuadros-mando-analitica/README.md#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "data-warehouse-corporativo",
+      "mdm-dato-maestro-cliente"
+    ],
+    "app_id": "APP-011"
+  },
+  {
+    "id": "EVD-000488",
+    "app_folder": "bi-cuadros-mando-analitica",
+    "path": "bi-cuadros-mando-analitica/semantic/kpis-comerciales.yaml",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "CONFIG",
+    "snippet": "semantic_layer: corporate-bi-v2",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/bi-cuadros-mando-analitica/semantic/kpis-comerciales.yaml#L1",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-011"
+  },
+  {
+    "id": "EVD-000489",
+    "app_folder": "bi-cuadros-mando-analitica",
+    "path": "bi-cuadros-mando-analitica/semantic/kpis-comerciales.yaml",
+    "line_start": 2,
+    "line_end": 2,
+    "type": "CODE_LINE",
+    "snippet": "datasources:",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/bi-cuadros-mando-analitica/semantic/kpis-comerciales.yaml#L2",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-011"
+  },
+  {
+    "id": "EVD-000490",
+    "app_folder": "bi-cuadros-mando-analitica",
+    "path": "bi-cuadros-mando-analitica/semantic/kpis-comerciales.yaml",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "- data-warehouse-corporativo/DWH.FACT_BALANCES_DAILY",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/bi-cuadros-mando-analitica/semantic/kpis-comerciales.yaml#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "data-warehouse-corporativo"
+    ],
+    "app_id": "APP-011"
+  },
+  {
+    "id": "EVD-000491",
+    "app_folder": "bi-cuadros-mando-analitica",
+    "path": "bi-cuadros-mando-analitica/semantic/kpis-comerciales.yaml",
+    "line_start": 4,
+    "line_end": 4,
+    "type": "REPO_REFERENCE",
+    "snippet": "- mdm-dato-maestro-cliente/MDM_GOLDEN_RECORD",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/bi-cuadros-mando-analitica/semantic/kpis-comerciales.yaml#L4",
+    "status": "CONFIRMED",
+    "refs": [
+      "mdm-dato-maestro-cliente"
+    ],
+    "app_id": "APP-011"
+  },
+  {
+    "id": "EVD-000492",
+    "app_folder": "bi-cuadros-mando-analitica",
+    "path": "bi-cuadros-mando-analitica/semantic/kpis-comerciales.yaml",
+    "line_start": 5,
+    "line_end": 5,
+    "type": "CODE_LINE",
+    "snippet": "dashboards:",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/bi-cuadros-mando-analitica/semantic/kpis-comerciales.yaml#L5",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-011"
+  },
+  {
+    "id": "EVD-000493",
+    "app_folder": "bi-cuadros-mando-analitica",
+    "path": "bi-cuadros-mando-analitica/semantic/kpis-comerciales.yaml",
+    "line_start": 6,
+    "line_end": 6,
+    "type": "CODE_LINE",
+    "snippet": "- produccion_hipotecaria_territorial",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/bi-cuadros-mando-analitica/semantic/kpis-comerciales.yaml#L6",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-011"
+  },
+  {
+    "id": "EVD-000494",
+    "app_folder": "bi-cuadros-mando-analitica",
+    "path": "bi-cuadros-mando-analitica/semantic/kpis-comerciales.yaml",
+    "line_start": 7,
+    "line_end": 7,
+    "type": "CODE_LINE",
+    "snippet": "- captacion_fondos_y_pensiones",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/bi-cuadros-mando-analitica/semantic/kpis-comerciales.yaml#L7",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-011"
+  },
+  {
+    "id": "EVD-000495",
+    "app_folder": "bi-cuadros-mando-analitica",
+    "path": "bi-cuadros-mando-analitica/semantic/kpis-comerciales.yaml",
+    "line_start": 8,
+    "line_end": 8,
+    "type": "CODE_LINE",
+    "snippet": "- morosidad_y_recobros",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/bi-cuadros-mando-analitica/semantic/kpis-comerciales.yaml#L8",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-011"
+  },
+  {
+    "id": "EVD-000496",
+    "app_folder": "bi-cuadros-mando-analitica",
+    "path": "bi-cuadros-mando-analitica/semantic/kpis-comerciales.yaml",
+    "line_start": 9,
+    "line_end": 9,
+    "type": "CODE_LINE",
+    "snippet": "- margen_banca_empresas",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/bi-cuadros-mando-analitica/semantic/kpis-comerciales.yaml#L9",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-011"
+  },
+  {
+    "id": "EVD-001332",
+    "app_folder": "bi-cuadros-mando-analitica",
+    "app_id": "APP-011",
+    "path": "docs-arquitectura-funcional/sdd/bi-cuadros-mando-analitica-sdd.html",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "DOCUMENTATION_SDD",
+    "snippet": "Ingesta batch y en tiempo real con calidad y linaje del dato. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla/validación docume",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/bi-cuadros-mando-analitica-sdd.html#L11",
+    "status": "CONFIRMED",
+    "refs": []
+  }
+]

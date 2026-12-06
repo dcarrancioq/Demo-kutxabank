@@ -1,0 +1,158 @@
+[
+  {
+    "id": "EVD-001289",
+    "app_folder": "tesoreria-mercados-adapter",
+    "path": "tesoreria-mercados-adapter/README.md",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "# tesoreria-mercados-adapter",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/tesoreria-mercados-adapter/README.md#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "tesoreria-mercados-adapter"
+    ],
+    "app_id": "APP-045"
+  },
+  {
+    "id": "EVD-001290",
+    "app_folder": "tesoreria-mercados-adapter",
+    "path": "tesoreria-mercados-adapter/README.md",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "Integrado con `esb-orquestacion-soa`; reporta posiciones y P&L diario a `contabilidad-erp-connector`, `motor-riesgos-scoring` y `plataforma-datos-lakehouse`.",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/tesoreria-mercados-adapter/README.md#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "contabilidad-erp-connector",
+      "esb-orquestacion-soa",
+      "motor-riesgos-scoring",
+      "plataforma-datos-lakehouse"
+    ],
+    "app_id": "APP-045"
+  },
+  {
+    "id": "EVD-001291",
+    "app_folder": "tesoreria-mercados-adapter",
+    "path": "tesoreria-mercados-adapter/src/fix_markets_bridge.py",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "CODE_LINE",
+    "snippet": "\"\"\"Puente de órdenes de mercados (protocolo FIX), custodia de valores y financiación de comercio exterior.\"\"\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/tesoreria-mercados-adapter/src/fix_markets_bridge.py#L1",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-045"
+  },
+  {
+    "id": "EVD-001292",
+    "app_folder": "tesoreria-mercados-adapter",
+    "path": "tesoreria-mercados-adapter/src/fix_markets_bridge.py",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "CODE_LINE",
+    "snippet": "TARGETS = {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/tesoreria-mercados-adapter/src/fix_markets_bridge.py#L3",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-045"
+  },
+  {
+    "id": "EVD-001293",
+    "app_folder": "tesoreria-mercados-adapter",
+    "path": "tesoreria-mercados-adapter/src/fix_markets_bridge.py",
+    "line_start": 4,
+    "line_end": 4,
+    "type": "FILE_ROUTE|REPO_REFERENCE",
+    "snippet": "\"accounting_pnl\": \"contabilidad-erp-connector:/mft/inbound/treasury-pnl\",",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/tesoreria-mercados-adapter/src/fix_markets_bridge.py#L4",
+    "status": "CONFIRMED",
+    "refs": [
+      "contabilidad-erp-connector"
+    ],
+    "app_id": "APP-045"
+  },
+  {
+    "id": "EVD-001294",
+    "app_folder": "tesoreria-mercados-adapter",
+    "path": "tesoreria-mercados-adapter/src/fix_markets_bridge.py",
+    "line_start": 5,
+    "line_end": 5,
+    "type": "FILE_ROUTE|REPO_REFERENCE",
+    "snippet": "\"market_risk\": \"motor-riesgos-scoring:/api/market-risk/positions\",",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/tesoreria-mercados-adapter/src/fix_markets_bridge.py#L5",
+    "status": "CONFIRMED",
+    "refs": [
+      "motor-riesgos-scoring"
+    ],
+    "app_id": "APP-045"
+  },
+  {
+    "id": "EVD-001295",
+    "app_folder": "tesoreria-mercados-adapter",
+    "path": "tesoreria-mercados-adapter/src/fix_markets_bridge.py",
+    "line_start": 6,
+    "line_end": 6,
+    "type": "FILE_ROUTE|REPO_REFERENCE",
+    "snippet": "\"lakehouse\": \"plataforma-datos-lakehouse:/landing/markets\",",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/tesoreria-mercados-adapter/src/fix_markets_bridge.py#L6",
+    "status": "CONFIRMED",
+    "refs": [
+      "plataforma-datos-lakehouse"
+    ],
+    "app_id": "APP-045"
+  },
+  {
+    "id": "EVD-001296",
+    "app_folder": "tesoreria-mercados-adapter",
+    "path": "tesoreria-mercados-adapter/src/fix_markets_bridge.py",
+    "line_start": 7,
+    "line_end": 7,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/tesoreria-mercados-adapter/src/fix_markets_bridge.py#L7",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-045"
+  },
+  {
+    "id": "EVD-001297",
+    "app_folder": "tesoreria-mercados-adapter",
+    "path": "tesoreria-mercados-adapter/src/fix_markets_bridge.py",
+    "line_start": 9,
+    "line_end": 9,
+    "type": "FUNCTION",
+    "snippet": "def build_fix_order(symbol: str, qty: int, side: str) -> str:",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/tesoreria-mercados-adapter/src/fix_markets_bridge.py#L9",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-045"
+  },
+  {
+    "id": "EVD-001298",
+    "app_folder": "tesoreria-mercados-adapter",
+    "path": "tesoreria-mercados-adapter/src/fix_markets_bridge.py",
+    "line_start": 10,
+    "line_end": 10,
+    "type": "CODE_LINE",
+    "snippet": "return f\"8=FIX.4.4|35=D|55={symbol}|54={side}|38={qty}|\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/tesoreria-mercados-adapter/src/fix_markets_bridge.py#L10",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-045"
+  },
+  {
+    "id": "EVD-001383",
+    "app_folder": "tesoreria-mercados-adapter",
+    "app_id": "APP-045",
+    "path": "docs-arquitectura-funcional/sdd/tesoreria-mercados-adapter-sdd.html",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "DOCUMENTATION_SDD",
+    "snippet": "Validación, enrutamiento y liquidación bajo estándares ISO 20022 / SWIFT / FIX. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/tesoreria-mercados-adapter-sdd.html#L11",
+    "status": "CONFIRMED",
+    "refs": []
+  }
+]

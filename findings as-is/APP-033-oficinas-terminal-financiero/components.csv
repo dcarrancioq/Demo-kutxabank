@@ -1,0 +1,8 @@
+component,type,language,lines
+oficinas-terminal-financiero/README.md,custom,Markdown,4
+oficinas-terminal-financiero/src/main/java/es/banco/oficinas/OficinaSoapClient.java,custom,Java,20
+oficinas-terminal-financiero/src/main/java/es/banco/oficinas/ui/ConsultaRiesgoPanel.java,custom,Java,12
+oficinas-terminal-financiero/src/main/java/es/banco/oficinas/ui/ContratacionProductosPanel.java,custom,Java,12
+oficinas-terminal-financiero/src/main/java/es/banco/oficinas/ui/FichaCliente360Panel.java,custom,Java,12
+oficinas-terminal-financiero/src/main/java/es/banco/oficinas/ui/OperativaCajaPanel.java,custom,Java,12
+oficinas-terminal-financiero/src/main/java/es/banco/oficinas/ui/SimuladorHipotecarioPanel.java,custom,Java,12

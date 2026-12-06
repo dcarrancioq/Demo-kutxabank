@@ -1,0 +1,12 @@
+flowchart LR
+  A["APP-037 planes-pensiones-prevision"]
+  n0["esb-orquestacion-soa"]
+  A -->|MFT-BATCH| n0
+  n1["esb-orquestacion-soa"]
+  n1 -->|SOAP+MQ| A
+  n2["plataforma-datos-lakehouse"]
+  A -->|UNKNOWN| n2
+  n3["esb-orquestacion-soa"]
+  A -->|MQ| n3
+  n4["contabilidad-erp-connector"]
+  A -->|UNKNOWN| n4

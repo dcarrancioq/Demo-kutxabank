@@ -1,0 +1,3 @@
+component,type,language,lines
+plataforma-ml-genai-gobierno/README.md,custom,Markdown,4
+plataforma-ml-genai-gobierno/src/genai_rag_service.py,custom,Python,8

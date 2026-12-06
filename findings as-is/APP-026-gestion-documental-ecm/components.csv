@@ -1,0 +1,4 @@
+component,type,language,lines,version,analysis_status
+gestion-documental-ecm/README.md,custom,Markdown,4,,
+gestion-documental-ecm/src/main/java/es/banco/ecm/EcmVaultService.java,custom,Java,13,,
+gestion-documental-ecm/paperless-ngx,upstream,.xlf; Python; .po; TypeScript; Markdown,1218015,3.5.1,PARTIALLY_ANALYZED

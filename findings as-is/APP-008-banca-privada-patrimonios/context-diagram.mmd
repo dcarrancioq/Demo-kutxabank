@@ -1,0 +1,16 @@
+flowchart LR
+  A["APP-008 banca-privada-patrimonios"]
+  n0["crm-comercial-360"]
+  A -->|HTTP| n0
+  n1["api-gateway-config"]
+  n1 -->|HTTP| A
+  n2["mdm-dato-maestro-cliente"]
+  n2 -->|UNKNOWN| A
+  n3["custodia-valores-broker"]
+  A -->|HTTP| n3
+  n4["gestion-activos-pensiones-seguros"]
+  A -->|HTTP| n4
+  n5["esb-orquestacion-soa"]
+  A -->|SWIFT-MT+SOAP| n5
+  n6["esb-orquestacion-soa"]
+  A -->|SOAP+MFT| n6

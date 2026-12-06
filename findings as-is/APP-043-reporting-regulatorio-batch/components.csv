@@ -1,0 +1,3 @@
+component,type,language,lines
+reporting-regulatorio-batch/README.md,custom,Markdown,4
+reporting-regulatorio-batch/src/regulatory_packager.py,custom,Python,12

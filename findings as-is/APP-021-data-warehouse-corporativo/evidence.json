@@ -1,0 +1,102 @@
+[
+  {
+    "id": "EVD-000660",
+    "app_folder": "data-warehouse-corporativo",
+    "path": "data-warehouse-corporativo/README.md",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "# data-warehouse-corporativo",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/data-warehouse-corporativo/README.md#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "data-warehouse-corporativo"
+    ],
+    "app_id": "APP-021"
+  },
+  {
+    "id": "EVD-000661",
+    "app_folder": "data-warehouse-corporativo",
+    "path": "data-warehouse-corporativo/README.md",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "Consume tablas curadas de `plataforma-datos-lakehouse` y alimenta `reporting-regulatorio-batch`, `motor-riesgos-scoring` y `bi-cuadros-mando-analitica`.",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/data-warehouse-corporativo/README.md#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "bi-cuadros-mando-analitica",
+      "motor-riesgos-scoring",
+      "plataforma-datos-lakehouse",
+      "reporting-regulatorio-batch"
+    ],
+    "app_id": "APP-021"
+  },
+  {
+    "id": "EVD-000662",
+    "app_folder": "data-warehouse-corporativo",
+    "path": "data-warehouse-corporativo/sql/fact_balances_daily.sql",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "-- Tabla de hechos diaria de saldos y márgenes (fuente: plataforma-datos-lakehouse)",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/data-warehouse-corporativo/sql/fact_balances_daily.sql#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "plataforma-datos-lakehouse"
+    ],
+    "app_id": "APP-021"
+  },
+  {
+    "id": "EVD-000663",
+    "app_folder": "data-warehouse-corporativo",
+    "path": "data-warehouse-corporativo/sql/fact_balances_daily.sql",
+    "line_start": 2,
+    "line_end": 2,
+    "type": "DATA_STRUCTURE",
+    "snippet": "CREATE TABLE IF NOT EXISTS DWH.FACT_BALANCES_DAILY AS",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/data-warehouse-corporativo/sql/fact_balances_daily.sql#L2",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-021"
+  },
+  {
+    "id": "EVD-000664",
+    "app_folder": "data-warehouse-corporativo",
+    "path": "data-warehouse-corporativo/sql/fact_balances_daily.sql",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "CODE_LINE",
+    "snippet": "SELECT fecha_dato, cod_cliente, cod_producto, saldo_medio_eur, margen_financiero_eur",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/data-warehouse-corporativo/sql/fact_balances_daily.sql#L3",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-021"
+  },
+  {
+    "id": "EVD-000665",
+    "app_folder": "data-warehouse-corporativo",
+    "path": "data-warehouse-corporativo/sql/fact_balances_daily.sql",
+    "line_start": 4,
+    "line_end": 4,
+    "type": "DATA_STRUCTURE",
+    "snippet": "FROM LAKEHOUSE.GOLD_POSICIONES_CONSOLIDADAS;",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/data-warehouse-corporativo/sql/fact_balances_daily.sql#L4",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-021"
+  },
+  {
+    "id": "EVD-001342",
+    "app_folder": "data-warehouse-corporativo",
+    "app_id": "APP-021",
+    "path": "docs-arquitectura-funcional/sdd/data-warehouse-corporativo-sdd.html",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "DOCUMENTATION_SDD",
+    "snippet": "Ingesta batch y en tiempo real con calidad y linaje del dato. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla/validación docume",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/data-warehouse-corporativo-sdd.html#L11",
+    "status": "CONFIRMED",
+    "refs": []
+  }
+]

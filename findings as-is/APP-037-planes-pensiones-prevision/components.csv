@@ -1,0 +1,3 @@
+component,type,language,lines
+planes-pensiones-prevision/README.md,custom,Markdown,4
+planes-pensiones-prevision/src/prevision_engine.py,custom,Python,11

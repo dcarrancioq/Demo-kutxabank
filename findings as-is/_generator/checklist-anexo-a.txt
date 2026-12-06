@@ -1,0 +1,341 @@
+TEC-01: Lenguajes de programación y versiones.
+TEC-02: Frameworks de desarrollo y versiones.
+TEC-03: Runtimes, máquinas virtuales e intérpretes.
+TEC-04: Compiladores y sus versiones.
+TEC-05: Servidores de aplicaciones.
+TEC-06: Servidores web.
+TEC-07: Sistemas operativos y versiones.
+TEC-08: Middleware utilizado.
+TEC-09: Motores de bases de datos.
+TEC-10: Librerías propietarias.
+TEC-11: Librerías open source.
+TEC-12: Dependencias directas y transitivas.
+TEC-13: Componentes End of Life (EOL).
+TEC-14: Componentes End of Support (EOS).
+TEC-15: Componentes en soporte extendido.
+TEC-16: Componentes sin posibilidad de actualización.
+TEC-17: Tecnologías discontinuadas por fabricantes.
+TEC-18: Incompatibilidades entre versiones tecnológicas.
+TEC-19: Dependencia de hardware específico.
+TEC-20: Dependencia de sistemas operativos específicos.
+TEC-21: Dependencia de software propietario.
+TEC-22: Componentes sin alternativa tecnológica directa.
+TEC-23: Vendor lock-in.
+TEC-24: Restricciones de licenciamiento ante una migración.
+TEC-25: Disponibilidad de profesionales con conocimiento de estas tecnologías.
+TEC-26: Compatibilidad del stack con plataformas destino.
+TEC-27: Existencia de un inventario tecnológico o SBOM actualizado.
+TEC-28: Dependencias sobre binarios o paquetes sin código fuente.
+ARQ-01: Arquitectura lógica actual (AS-IS).
+ARQ-02: Arquitectura física actual.
+ARQ-03: Patrones de diseño utilizados.
+ARQ-04: Número de capas y responsabilidades.
+ARQ-05: Separación entre presentación, negocio y datos.
+ARQ-06: Nivel de modularización.
+ARQ-07: Grado de acoplamiento entre componentes.
+ARQ-08: Grado de cohesión de los módulos.
+ARQ-09: Dependencias circulares.
+ARQ-10: Existencia de monolitos fuertemente acoplados.
+ARQ-11: Existencia de monolitos distribuidos.
+ARQ-12: Componentes desplegables de forma independiente.
+ARQ-13: Componentes escalables de forma independiente.
+ARQ-14: Gestión de estado: stateful vs. stateless.
+ARQ-15: Uso de variables globales y memoria compartida.
+ARQ-16: Gestión de sesiones de usuario.
+ARQ-17: Dependencias de sistemas de ficheros locales.
+ARQ-18: Dependencias de almacenamiento compartido.
+ARQ-19: Gestión de la concurrencia.
+ARQ-20: Gestión de transacciones locales y distribuidas.
+ARQ-21: Límites transaccionales entre componentes.
+ARQ-22: Gestión centralizada o distribuida de errores.
+ARQ-23: Externalización de la configuración.
+ARQ-24: Uso de parámetros hardcodeados.
+ARQ-25: Existencia de puntos únicos de fallo (SPOF).
+ARQ-26: Dependencias de servicios corporativos comunes.
+ARQ-27: Existencia de límites de dominio de negocio identificables.
+ARQ-28: Posibilidad de separar componentes sin afectar al resto.
+ARQ-29: Existencia de arquitecturas orientadas a eventos.
+ARQ-30: Existencia de mecanismos de extensibilidad.
+ARQ-31: Cumplimiento de los estándares de arquitectura corporativa.
+ARQ-32: Desviaciones entre la arquitectura documentada y la arquitectura real.
+COD-01: Número de repositorios de código.
+COD-02: Líneas de código totales (LOC).
+COD-03: Líneas de código por lenguaje y módulo.
+COD-04: Código generado automáticamente.
+COD-05: Código duplicado.
+COD-06: Código muerto o no utilizado.
+COD-07: Código comentado sin justificación.
+COD-08: Complejidad ciclomática.
+COD-09: Complejidad cognitiva.
+COD-10: Profundidad de anidamiento.
+COD-11: Tamaño excesivo de programas, clases y métodos.
+COD-12: Code smells.
+COD-13: Antipatrones de desarrollo.
+COD-14: Índice de mantenibilidad.
+COD-15: Deuda técnica estimada.
+COD-16: Densidad de defectos.
+COD-17: Uso inadecuado de excepciones.
+COD-18: Gestión incorrecta de recursos.
+COD-19: Fugas de memoria.
+COD-20: Condiciones de carrera y problemas de concurrencia.
+COD-21: Dependencias hardcodeadas.
+COD-22: Uso de APIs y funciones deprecadas.
+COD-23: Dependencias sobre código nativo o ensamblador.
+COD-24: Dependencias sobre componentes binarios.
+COD-25: Funciones o programas con excesivas responsabilidades.
+COD-26: Inexistencia de interfaces y contratos internos.
+COD-27: Uso de reflexión o invocaciones dinámicas.
+COD-28: Código específico de una plataforma.
+COD-29: Nivel de cumplimiento de estándares de codificación.
+COD-30: Calidad de la documentación embebida en el código.
+COD-31: Reglas de negocio mezcladas con lógica técnica.
+COD-32: Reglas de negocio duplicadas en diferentes módulos.
+COD-33: Reglas de negocio implícitas o no documentadas.
+COD-34: Dependencias del orden de ejecución de programas.
+COD-35: Trazabilidad entre código y requisitos funcionales.
+COD-36: Correspondencia entre código fuente y versión desplegada en producción.
+COD-37: Capacidad de recompilar la aplicación desde cero.
+COD-38: Disponibilidad de herramientas de análisis estático.
+COD-39: Complejidad de conversión a otra tecnología.
+COD-40: Porcentaje de código potencialmente reutilizable, convertible o que requiere rediseño.
+DEP-01: Inventario de aplicaciones consumidoras (downstream).
+DEP-02: Inventario de aplicaciones proveedoras (upstream).
+DEP-03: Número de dependencias directas.
+DEP-04: Número de dependencias indirectas y transitivas.
+DEP-05: Dependencias bidireccionales.
+DEP-06: Dependencias circulares entre aplicaciones.
+DEP-07: Criticidad de cada aplicación dependiente.
+DEP-08: Acoplamiento funcional entre aplicaciones.
+DEP-09: Acoplamiento tecnológico entre aplicaciones.
+DEP-10: Acoplamiento temporal entre aplicaciones.
+DEP-11: Dependencias síncronas y asíncronas.
+DEP-12: Dependencias sobre aplicaciones legacy.
+DEP-13: Dependencias sobre aplicaciones pendientes de modernización.
+DEP-14: Dependencias sobre aplicaciones próximas a su retirada.
+DEP-15: Dependencias sobre plataformas corporativas compartidas.
+DEP-16: Dependencias sobre servicios de autenticación corporativos.
+DEP-17: Dependencias sobre sistemas maestros de datos.
+DEP-18: Dependencias sobre sistemas de reporting y BI.
+DEP-19: Dependencias sobre ERP y CRM corporativos.
+DEP-20: Dependencias sobre gestores documentales.
+DEP-21: Dependencias sobre sistemas de notificaciones.
+DEP-22: Dependencias sobre motores de reglas y workflows.
+DEP-23: Dependencias no documentadas.
+DEP-24: Dependencias sobre componentes reutilizados por múltiples aplicaciones.
+DEP-25: Necesidad de modificar aplicaciones consumidoras.
+DEP-26: Necesidad de modificar aplicaciones proveedoras.
+DEP-27: Compatibilidad entre versiones antiguas y modernas.
+DEP-28: Capacidad de coexistencia tecnológica durante la transición.
+DEP-29: Impacto en cascada ante la indisponibilidad de una aplicación.
+DEP-30: Existencia de mecanismos de desacoplamiento.
+DEP-31: Dependencias observadas en ejecución, pero no identificadas en el código.
+DEP-32: Dependencias activadas únicamente en determinados periodos del año.
+DEP-33: Necesidad de sincronizar los roadmaps de modernización.
+DEP-34: Disponibilidad de entornos de prueba de las aplicaciones dependientes.
+DEP-35: Número de equipos y propietarios que deben coordinarse.
+EXT-01: Inventario de integraciones con terceros.
+EXT-02: Integraciones con partners de negocio.
+EXT-03: Integraciones con organismos públicos y reguladores.
+EXT-04: Integraciones con entidades financieras.
+EXT-05: Dependencias sobre plataformas SaaS.
+EXT-06: Dependencias sobre APIs comerciales.
+EXT-07: Dependencias sobre servicios de pago.
+EXT-08: Dependencias sobre proveedores de identidad externos.
+EXT-09: Contratos técnicos y funcionales con terceros.
+EXT-10: SLA comprometidos por terceros.
+EXT-11: Ventanas de disponibilidad de servicios externos.
+EXT-12: Restricciones de conectividad y direccionamiento IP.
+EXT-13: Dependencias sobre VPN, MPLS o conexiones dedicadas.
+EXT-14: Dependencias sobre certificados emitidos por terceros.
+EXT-15: Restricciones de consumo, cuotas y rate limits.
+EXT-16: Costes asociados a transacciones externas.
+EXT-17: Versionado y políticas de deprecación de APIs externas.
+EXT-18: Disponibilidad de sandboxes externos.
+EXT-19: Necesidad de recertificación u homologación de interfaces.
+EXT-20: Capacidad de los terceros para adaptar sus sistemas.
+EXT-21: Plazos de modificación de integraciones externas.
+EXT-22: Dependencias sobre protocolos propietarios.
+EXT-23: Tratamiento de información por terceros.
+EXT-24: Riesgo de interrupción de servicios externos.
+EXT-25: Existencia de proveedores o servicios alternativos.
+EXT-26: Restricciones contractuales de migración, portabilidad y salida.
+INT-01: Inventario completo de interfaces inbound y outbound.
+INT-02: Número de APIs expuestas y consumidas.
+INT-03: APIs REST.
+INT-04: Web Services SOAP.
+INT-05: Servicios gRPC y RPC.
+INT-06: Interfaces CORBA, RMI, COM y DCOM.
+INT-07: Integraciones mediante IBM MQ, Kafka, RabbitMQ u otros brokers.
+INT-08: Integraciones mediante ESB o plataformas iPaaS.
+INT-09: Integraciones mediante FTP, SFTP y FTPS.
+INT-10: Integraciones mediante sistemas de ficheros compartidos.
+INT-11: Integraciones mediante acceso directo a bases de datos.
+INT-12: Integraciones mediante ETL, ELT y CDC.
+INT-13: Integraciones mediante sockets TCP/IP.
+INT-14: Integraciones mediante protocolos propietarios.
+INT-15: Integraciones mediante screen scraping.
+INT-16: Integraciones mediante correo electrónico.
+INT-17: Integraciones mediante webhooks.
+INT-18: Integraciones mediante RPA.
+INT-19: Formatos de datos: JSON, XML, CSV, EDI, EBCDIC, binario, etc.
+INT-20: Esquemas y contratos de datos.
+INT-21: Disponibilidad de especificaciones OpenAPI, WSDL o AsyncAPI.
+INT-22: Versionado de interfaces.
+INT-23: Compatibilidad hacia atrás y hacia delante.
+INT-24: Endpoints y direcciones IP hardcodeados.
+INT-25: Frecuencia de invocación por interfaz.
+INT-26: Volumen de datos intercambiados.
+INT-27: Tamaño medio y máximo de los mensajes.
+INT-28: Latencia actual y máxima permitida.
+INT-29: Throughput requerido.
+INT-30: Timeouts configurados.
+INT-31: Políticas de reintentos.
+INT-32: Existencia de circuit breakers.
+INT-33: Gestión de errores de integración.
+INT-34: Gestión de mensajes duplicados.
+INT-35: Idempotencia de operaciones.
+INT-36: Garantías de entrega de mensajes.
+INT-37: Garantías de ordenamiento de mensajes.
+INT-38: Gestión de mensajes no procesables y Dead Letter Queues.
+INT-39: Capacidad de reprocesamiento de mensajes.
+INT-40: Gestión de transacciones distribuidas.
+INT-41: Mecanismos de compensación transaccional.
+INT-42: Monitorización y trazabilidad de integraciones.
+INT-43: Existencia de API Gateway.
+INT-44: Existencia de un catálogo corporativo de APIs.
+INT-45: Mecanismos de autenticación por interfaz.
+INT-46: Mecanismos de autorización por interfaz.
+INT-47: Cifrado de las comunicaciones.
+INT-48: Dependencias sobre transformaciones realizadas en middleware.
+INT-49: Reglas de negocio implementadas en la capa de integración.
+INT-50: Impacto de cambios de contrato sobre los consumidores.
+INT-51: Disponibilidad de mocks y stubs de servicios.
+INT-52: Existencia de pruebas automatizadas de contratos.
+INT-53: Interfaces sin propietario identificado.
+INT-54: Interfaces aparentemente obsoletas, pero todavía activas.
+DAT-01: Inventario de bases de datos.
+DAT-02: Motores y versiones de bases de datos.
+DAT-03: Bases de datos relacionales, NoSQL, jerárquicas y de red.
+DAT-04: Inventario de esquemas y tablas.
+DAT-05: Número de registros por entidad.
+DAT-06: Volumen total de datos almacenados.
+DAT-07: Crecimiento diario, mensual y anual.
+DAT-08: Modelos de datos lógicos y físicos.
+DAT-09: Calidad de los modelos de datos.
+DAT-10: Normalización y desnormalización.
+DAT-11: Existencia de bases de datos compartidas entre aplicaciones.
+DAT-12: Tablas compartidas entre aplicaciones.
+DAT-13: Aplicaciones con acceso directo a datos de terceros sistemas.
+DAT-14: Propietario y sistema maestro de cada dato.
+DAT-15: Existencia de múltiples fuentes de verdad.
+DAT-16: Stored procedures y funciones de base de datos.
+DAT-17: Triggers con lógica de negocio.
+DAT-18: Vistas y vistas materializadas.
+DAT-19: Jobs de base de datos.
+DAT-20: Uso de SQL propietario.
+DAT-21: Uso de SQL dinámico.
+DAT-22: Dependencias sobre características específicas del motor.
+DAT-23: Enlaces entre bases de datos y database links.
+DAT-24: Índices y estrategias de particionamiento.
+DAT-25: Niveles de aislamiento transaccional.
+DAT-26: Bloqueos y contención de recursos.
+DAT-27: Dependencias sobre secuencias e identificadores.
+DAT-28: Integridad referencial.
+DAT-29: Datos huérfanos.
+DAT-30: Registros duplicados.
+DAT-31: Inconsistencias y problemas de calidad de datos.
+DAT-32: Datos históricos y archivados.
+DAT-33: Políticas de retención.
+DAT-34: Políticas de purgado.
+DAT-35: Replicación de datos.
+DAT-36: Change Data Capture (CDC).
+DAT-37: Mecanismos de sincronización de datos.
+DAT-38: Consistencia fuerte o eventual.
+DAT-39: Procesos de conciliación de datos.
+DAT-40: Linaje de datos (Data Lineage).
+DAT-41: Dependencias de procesos analíticos y de reporting.
+DAT-42: Uso de caches y gestión de su invalidación.
+DAT-43: Dependencias sobre almacenamiento de objetos.
+DAT-44: Ficheros planos, secuenciales y de acceso indexado.
+DAT-45: Codificación de caracteres.
+DAT-46: Precisión y representación de datos numéricos.
+DAT-47: Tratamiento de fechas, calendarios y zonas horarias.
+DAT-48: Datos binarios y objetos serializados.
+DAT-49: Capacidad de exportación e importación masiva.
+DAT-50: Complejidad de transformación de datos.
+DAT-51: Compatibilidad con motores de persistencia destino.
+DAT-52: Capacidad de migración de datos sin interrupción.
+DAT-53: Disponibilidad de mecanismos de validación de datos migrados.
+DAT-54: Capacidad de reversión de una migración de datos.
+BAT-01: Inventario completo de procesos batch.
+BAT-02: Número de jobs diarios, semanales, mensuales y anuales.
+BAT-03: Herramientas de scheduling utilizadas.
+BAT-04: Dependencias entre jobs.
+BAT-05: Dependencias entre cadenas batch de distintas aplicaciones.
+BAT-06: Procesos batch síncronos y asíncronos.
+BAT-07: Procesos activados por eventos.
+BAT-08: Procesos activados por llegada de ficheros.
+BAT-09: Procesos activados manualmente.
+BAT-10: Ventanas de ejecución batch.
+BAT-11: Duración media y máxima de cada proceso.
+BAT-12: Camino crítico de ejecución.
+BAT-13: Dependencias respecto a calendarios laborales.
+BAT-14: Procesos de cierre contable.
+BAT-15: Procesos de fin de mes y fin de año.
+BAT-16: Procesos de liquidación y conciliación.
+BAT-17: Dependencias sobre utilidades propietarias.
+BAT-18: Volumen de registros procesados.
+BAT-19: Consumo de CPU, memoria e I/O.
+BAT-20: Gestión de errores y códigos de retorno.
+BAT-21: Mecanismos de checkpoint y restart.
+BAT-22: Capacidad de reiniciar un job parcialmente ejecutado.
+BAT-23: Capacidad de reprocesamiento sin duplicidades.
+BAT-24: Dependencias entre procesamiento online y batch.
+BAT-25: Necesidad de detener servicios online durante el batch.
+BAT-26: Posibilidad de paralelizar procesos.
+BAT-27: Posibilidad de sustituir procesamiento batch por eventos o streaming.
+BAT-28: Intervenciones manuales necesarias.
+BAT-29: Dependencias sobre operadores especializados.
+BAT-30: SLA de finalización de cadenas batch.
+BAT-31: Procesos con incumplimientos recurrentes de sus ventanas.
+BAT-32: Dependencias sobre ficheros temporales e intermedios.
+BAT-33: Transferencia de datos a sistemas externos tras el batch.
+BAT-34: Mecanismos de recuperación ante fallos parciales.
+INF-01: Modelo de hosting: on-premise, cloud, híbrido, mainframe, etc.
+INF-02: Inventario de servidores físicos.
+INF-03: Inventario de máquinas virtuales.
+INF-04: Inventario de contenedores.
+INF-05: Inventario de clústeres.
+INF-06: Arquitectura de procesadores: x86, ARM, IBM Z, Power, etc.
+INF-07: Capacidad de CPU instalada y utilizada.
+INF-08: Capacidad de memoria instalada y utilizada.
+INF-09: Capacidad y utilización de almacenamiento.
+INF-10: Dependencias sobre SAN y NAS.
+INF-11: Dependencias sobre dispositivos físicos.
+INF-12: Dependencias sobre impresoras y sistemas de impresión.
+INF-13: Dependencias sobre unidades de cinta.
+INF-14: Dependencias sobre aceleradores hardware.
+INF-15: Dependencias sobre drivers específicos.
+INF-16: Configuraciones específicas del sistema operativo.
+INF-17: Dependencias sobre balanceadores de carga.
+INF-18: Dependencias sobre servidores proxy.
+INF-19: Dependencias sobre DNS.
+INF-20: Dependencias sobre NTP y sincronización horaria.
+INF-21: Dependencias sobre direcciones IP estáticas.
+INF-22: Dependencias sobre servicios de red corporativos.
+INF-23: Topología de red y segmentación.
+INF-24: Puertos y protocolos utilizados.
+INF-25: Dependencias sobre datacenters concretos.
+INF-26: Configuración de alta disponibilidad.
+INF-27: Capacidad de escalado vertical y horizontal.
+INF-28: Aprovisionamiento manual de infraestructura.
+INF-29: Existencia de Infrastructure as Code (IaC).
+INF-30: Configuraciones divergentes entre entornos.
+INF-31: Capacidad de contenerización.
+INF-32: Compatibilidad con Kubernetes u otros orquestadores.
+INF-33: Posibilidad de utilización de servicios gestionados.
+INF-34: Dependencias sobre agentes instalados en servidores.
+INF-35: Capacidad de automatización del aprovisionamiento.
+INF-36: Restricciones de conectividad híbrida.
+INF-37: Costes de infraestructura y licenciamiento.
+INF-38: Existencia de recursos sobredimensionados o infrautilizados.

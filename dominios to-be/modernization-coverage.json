@@ -1,0 +1,20 @@
+{
+  "generated": "2026-12-06",
+  "asis_requirements": 1018,
+  "coverage_accounted_for": "1018/1018",
+  "dispositions": {
+    "CONTEXT": 46,
+    "TRANSFORM": 37,
+    "PLATFORM_CAPABILITY": 78,
+    "PRESERVE_PENDING_VALIDATION": 615,
+    "PRESERVE": 228,
+    "RETIRE_CANDIDATE": 14
+  },
+  "functional_preservation_coverage": "343/958 requisitos confirmados en código con destino (el resto son documentales pendientes de validación)",
+  "implementation_readiness": "635/1717 requisitos TO-BE READY",
+  "tobe_requirements": 1717,
+  "integrations": 74,
+  "domains": 14,
+  "docx_valid": true,
+  "unique_ids": true
+}

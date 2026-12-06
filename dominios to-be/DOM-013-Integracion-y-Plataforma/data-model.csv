@@ -1,0 +1,4 @@
+entity,asis_application,owner_domain,status,rule
+CORE.CUENTAS_SALDOS,event-streaming-platform,DOM-013,PROPOSED,Autoridad única de escritura en el dominio propietario; el resto consume por interfaz o evento.
+CORE.HIPOTECAS_MAESTRO,event-streaming-platform,DOM-013,PROPOSED,Autoridad única de escritura en el dominio propietario; el resto consume por interfaz o evento.
+CORE.MOVIMIENTOS_DIA,event-streaming-platform,DOM-013,PROPOSED,Autoridad única de escritura en el dominio propietario; el resto consume por interfaz o evento.

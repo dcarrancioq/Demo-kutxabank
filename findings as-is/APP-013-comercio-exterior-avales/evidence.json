@@ -1,0 +1,156 @@
+[
+  {
+    "id": "EVD-000512",
+    "app_folder": "comercio-exterior-avales",
+    "path": "comercio-exterior-avales/README.md",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "# comercio-exterior-avales",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/comercio-exterior-avales/README.md#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "comercio-exterior-avales"
+    ],
+    "app_id": "APP-013"
+  },
+  {
+    "id": "EVD-000513",
+    "app_folder": "comercio-exterior-avales",
+    "path": "comercio-exterior-avales/README.md",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "Integrado con `banca-empresas-instituciones`, `esb-orquestacion-soa`, `hub-pagos-iso20022` y `antifraude-aml-engine` (screening de sanciones).",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/comercio-exterior-avales/README.md#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "antifraude-aml-engine",
+      "banca-empresas-instituciones",
+      "esb-orquestacion-soa",
+      "hub-pagos-iso20022"
+    ],
+    "app_id": "APP-013"
+  },
+  {
+    "id": "EVD-000514",
+    "app_folder": "comercio-exterior-avales",
+    "path": "comercio-exterior-avales/src/main/java/es/banco/trade/TradeFinanceService.java",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "CODE_LINE",
+    "snippet": "package es.banco.trade;",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/comercio-exterior-avales/src/main/java/es/banco/trade/TradeFinanceService.java#L1",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-013"
+  },
+  {
+    "id": "EVD-000515",
+    "app_folder": "comercio-exterior-avales",
+    "path": "comercio-exterior-avales/src/main/java/es/banco/trade/TradeFinanceService.java",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "CODE_LINE",
+    "snippet": "public class TradeFinanceService {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/comercio-exterior-avales/src/main/java/es/banco/trade/TradeFinanceService.java#L3",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-013"
+  },
+  {
+    "id": "EVD-000516",
+    "app_folder": "comercio-exterior-avales",
+    "path": "comercio-exterior-avales/src/main/java/es/banco/trade/TradeFinanceService.java",
+    "line_start": 4,
+    "line_end": 4,
+    "type": "URL|FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "public static final String AML_SANCTIONS = \"http://antifraude-aml-engine.internal:8410/api/aml/screen\";",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/comercio-exterior-avales/src/main/java/es/banco/trade/TradeFinanceService.java#L4",
+    "status": "CONFIRMED",
+    "refs": [
+      "antifraude-aml-engine"
+    ],
+    "app_id": "APP-013"
+  },
+  {
+    "id": "EVD-000517",
+    "app_folder": "comercio-exterior-avales",
+    "path": "comercio-exterior-avales/src/main/java/es/banco/trade/TradeFinanceService.java",
+    "line_start": 5,
+    "line_end": 5,
+    "type": "URL|FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "public static final String PAYMENTS_HUB = \"http://hub-pagos-iso20022.internal:8200/api/payments/swift\";",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/comercio-exterior-avales/src/main/java/es/banco/trade/TradeFinanceService.java#L5",
+    "status": "CONFIRMED",
+    "refs": [
+      "hub-pagos-iso20022"
+    ],
+    "app_id": "APP-013"
+  },
+  {
+    "id": "EVD-000518",
+    "app_folder": "comercio-exterior-avales",
+    "path": "comercio-exterior-avales/src/main/java/es/banco/trade/TradeFinanceService.java",
+    "line_start": 7,
+    "line_end": 7,
+    "type": "FUNCTION",
+    "snippet": "public String issueLetterOfCredit(String exporter, double amountUsd) {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/comercio-exterior-avales/src/main/java/es/banco/trade/TradeFinanceService.java#L7",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-013"
+  },
+  {
+    "id": "EVD-000519",
+    "app_folder": "comercio-exterior-avales",
+    "path": "comercio-exterior-avales/src/main/java/es/banco/trade/TradeFinanceService.java",
+    "line_start": 8,
+    "line_end": 8,
+    "type": "CODE_LINE",
+    "snippet": "return \"SWIFT-MT700:\" + exporter + \":\" + amountUsd;",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/comercio-exterior-avales/src/main/java/es/banco/trade/TradeFinanceService.java#L8",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-013"
+  },
+  {
+    "id": "EVD-000520",
+    "app_folder": "comercio-exterior-avales",
+    "path": "comercio-exterior-avales/src/main/java/es/banco/trade/TradeFinanceService.java",
+    "line_start": 9,
+    "line_end": 9,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/comercio-exterior-avales/src/main/java/es/banco/trade/TradeFinanceService.java#L9",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-013"
+  },
+  {
+    "id": "EVD-000521",
+    "app_folder": "comercio-exterior-avales",
+    "path": "comercio-exterior-avales/src/main/java/es/banco/trade/TradeFinanceService.java",
+    "line_start": 10,
+    "line_end": 10,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/comercio-exterior-avales/src/main/java/es/banco/trade/TradeFinanceService.java#L10",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-013"
+  },
+  {
+    "id": "EVD-001334",
+    "app_folder": "comercio-exterior-avales",
+    "app_id": "APP-013",
+    "path": "docs-arquitectura-funcional/sdd/comercio-exterior-avales-sdd.html",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "DOCUMENTATION_SDD",
+    "snippet": "Validación, enrutamiento y liquidación bajo estándares ISO 20022 / SWIFT / FIX. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/comercio-exterior-avales-sdd.html#L11",
+    "status": "CONFIRMED",
+    "refs": []
+  }
+]

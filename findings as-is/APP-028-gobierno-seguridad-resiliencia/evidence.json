@@ -1,0 +1,121 @@
+[
+  {
+    "id": "EVD-000897",
+    "app_folder": "gobierno-seguridad-resiliencia",
+    "path": "gobierno-seguridad-resiliencia/README.md",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "# gobierno-seguridad-resiliencia",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/gobierno-seguridad-resiliencia/README.md#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "gobierno-seguridad-resiliencia"
+    ],
+    "app_id": "APP-028"
+  },
+  {
+    "id": "EVD-000898",
+    "app_folder": "gobierno-seguridad-resiliencia",
+    "path": "gobierno-seguridad-resiliencia/README.md",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "Audita todos los servicios del catálogo `infra-observabilidad-iac/cmdb/service-catalog.yaml`.",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/gobierno-seguridad-resiliencia/README.md#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "infra-observabilidad-iac"
+    ],
+    "app_id": "APP-028"
+  },
+  {
+    "id": "EVD-000899",
+    "app_folder": "gobierno-seguridad-resiliencia",
+    "path": "gobierno-seguridad-resiliencia/controls/dora-pci-matrix.yaml",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "CONFIG",
+    "snippet": "framework: [DORA, PCI-DSS-4.0, RGPD]",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/gobierno-seguridad-resiliencia/controls/dora-pci-matrix.yaml#L1",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-028"
+  },
+  {
+    "id": "EVD-000900",
+    "app_folder": "gobierno-seguridad-resiliencia",
+    "path": "gobierno-seguridad-resiliencia/controls/dora-pci-matrix.yaml",
+    "line_start": 2,
+    "line_end": 2,
+    "type": "CODE_LINE",
+    "snippet": "critical_scopes:",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/gobierno-seguridad-resiliencia/controls/dora-pci-matrix.yaml#L2",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-028"
+  },
+  {
+    "id": "EVD-000901",
+    "app_folder": "gobierno-seguridad-resiliencia",
+    "path": "gobierno-seguridad-resiliencia/controls/dora-pci-matrix.yaml",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { domain: tarjetas-y-cajeros, repos: [tarjetas-medios-pago, red-cajeros-atm-tpv, criptografia-hsm-claves], standard: PCI-DSS }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/gobierno-seguridad-resiliencia/controls/dora-pci-matrix.yaml#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "criptografia-hsm-claves",
+      "red-cajeros-atm-tpv",
+      "tarjetas-medios-pago"
+    ],
+    "app_id": "APP-028"
+  },
+  {
+    "id": "EVD-000902",
+    "app_folder": "gobierno-seguridad-resiliencia",
+    "path": "gobierno-seguridad-resiliencia/controls/dora-pci-matrix.yaml",
+    "line_start": 4,
+    "line_end": 4,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { domain: core-y-pagos, repos: [core-bancario-cobol, hub-pagos-iso20022, esb-orquestacion-soa], standard: DORA-ICT-Tier0 }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/gobierno-seguridad-resiliencia/controls/dora-pci-matrix.yaml#L4",
+    "status": "CONFIRMED",
+    "refs": [
+      "core-bancario-cobol",
+      "esb-orquestacion-soa",
+      "hub-pagos-iso20022"
+    ],
+    "app_id": "APP-028"
+  },
+  {
+    "id": "EVD-000903",
+    "app_folder": "gobierno-seguridad-resiliencia",
+    "path": "gobierno-seguridad-resiliencia/controls/dora-pci-matrix.yaml",
+    "line_start": 5,
+    "line_end": 5,
+    "type": "REPO_REFERENCE",
+    "snippet": "- { domain: nube-y-datos, repos: [plataforma-datos-lakehouse, infra-observabilidad-iac], standard: DORA-ThirdParty }",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/gobierno-seguridad-resiliencia/controls/dora-pci-matrix.yaml#L5",
+    "status": "CONFIRMED",
+    "refs": [
+      "infra-observabilidad-iac",
+      "plataforma-datos-lakehouse"
+    ],
+    "app_id": "APP-028"
+  },
+  {
+    "id": "EVD-001350",
+    "app_folder": "gobierno-seguridad-resiliencia",
+    "app_id": "APP-028",
+    "path": "docs-arquitectura-funcional/sdd/gobierno-seguridad-resiliencia-sdd.html",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "DOCUMENTATION_SDD",
+    "snippet": "Identidad única SSO/OIDC y autorización por rol. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla/validación documentada: Toda e",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/gobierno-seguridad-resiliencia-sdd.html#L11",
+    "status": "CONFIRMED",
+    "refs": []
+  }
+]

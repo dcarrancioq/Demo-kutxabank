@@ -1,0 +1,13 @@
+# PROPOSED — derivado de evidencia: PosicionGlobalController.sendP2P, mobileApi.sendP2P {phone, amount, concept}, portal-open-banking-psd2 PISP (202 RCVD)
+openapi: 3.0.3
+info: {title: Pagos (PROPOSED), version: 0.1.0}
+paths:
+  /p2p-instant:
+    post:
+      operationId: sendP2P
+      requestBody: {required: true, content: {application/json: {schema: {type: object, required: [phone, amount], properties: {phone: {type: string}, amount: {type: number}, concept: {type: string}}}}}}
+      responses: {'200': {description: Resultado del pago}}
+  /pisp/payments:
+    post:
+      operationId: initiatePayment
+      responses: {'202': {description: 'Aceptado (status RCVD)'}}

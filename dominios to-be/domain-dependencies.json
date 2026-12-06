@@ -1,0 +1,446 @@
+[
+  {
+    "source": "DOM-001",
+    "target": "DOM-002",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0001"
+  },
+  {
+    "source": "DOM-001",
+    "target": "DOM-003",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0002"
+  },
+  {
+    "source": "DOM-001",
+    "target": "DOM-004",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0003"
+  },
+  {
+    "source": "DOM-001",
+    "target": "DOM-005",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0004"
+  },
+  {
+    "source": "DOM-001",
+    "target": "DOM-006",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0005"
+  },
+  {
+    "source": "DOM-001",
+    "target": "DOM-007",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0006"
+  },
+  {
+    "source": "DOM-001",
+    "target": "DOM-011",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0007"
+  },
+  {
+    "source": "DOM-001",
+    "target": "DOM-012",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0008"
+  },
+  {
+    "source": "DOM-001",
+    "target": "DOM-013",
+    "style": "ASYNC_EVENT",
+    "tif": "TIF-0009"
+  },
+  {
+    "source": "DOM-002",
+    "target": "DOM-003",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0010"
+  },
+  {
+    "source": "DOM-002",
+    "target": "DOM-004",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0011"
+  },
+  {
+    "source": "DOM-002",
+    "target": "DOM-007",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0012"
+  },
+  {
+    "source": "DOM-002",
+    "target": "DOM-009",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0013"
+  },
+  {
+    "source": "DOM-002",
+    "target": "DOM-012",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0014"
+  },
+  {
+    "source": "DOM-002",
+    "target": "DOM-013",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0015"
+  },
+  {
+    "source": "DOM-003",
+    "target": "DOM-002",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0016"
+  },
+  {
+    "source": "DOM-003",
+    "target": "DOM-005",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0017"
+  },
+  {
+    "source": "DOM-003",
+    "target": "DOM-006",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0018"
+  },
+  {
+    "source": "DOM-003",
+    "target": "DOM-010",
+    "style": "BATCH_FILE",
+    "tif": "TIF-0019"
+  },
+  {
+    "source": "DOM-003",
+    "target": "DOM-011",
+    "style": "BATCH_FILE",
+    "tif": "TIF-0020"
+  },
+  {
+    "source": "DOM-003",
+    "target": "DOM-013",
+    "style": "ASYNC_EVENT",
+    "tif": "TIF-0021"
+  },
+  {
+    "source": "DOM-004",
+    "target": "DOM-003",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0022"
+  },
+  {
+    "source": "DOM-004",
+    "target": "DOM-009",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0023"
+  },
+  {
+    "source": "DOM-004",
+    "target": "DOM-010",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0024"
+  },
+  {
+    "source": "DOM-004",
+    "target": "DOM-013",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0025"
+  },
+  {
+    "source": "DOM-004",
+    "target": "DOM-014",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0026"
+  },
+  {
+    "source": "DOM-005",
+    "target": "DOM-003",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0027"
+  },
+  {
+    "source": "DOM-005",
+    "target": "DOM-009",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0028"
+  },
+  {
+    "source": "DOM-005",
+    "target": "DOM-010",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0029"
+  },
+  {
+    "source": "DOM-005",
+    "target": "DOM-013",
+    "style": "ASYNC_EVENT",
+    "tif": "TIF-0030"
+  },
+  {
+    "source": "DOM-006",
+    "target": "DOM-003",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0031"
+  },
+  {
+    "source": "DOM-006",
+    "target": "DOM-012",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0032"
+  },
+  {
+    "source": "DOM-006",
+    "target": "DOM-013",
+    "style": "ASYNC_EVENT",
+    "tif": "TIF-0033"
+  },
+  {
+    "source": "DOM-007",
+    "target": "DOM-002",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0034"
+  },
+  {
+    "source": "DOM-007",
+    "target": "DOM-009",
+    "style": "BATCH_FILE",
+    "tif": "TIF-0035"
+  },
+  {
+    "source": "DOM-007",
+    "target": "DOM-010",
+    "style": "BATCH_FILE",
+    "tif": "TIF-0036"
+  },
+  {
+    "source": "DOM-007",
+    "target": "DOM-011",
+    "style": "BATCH_FILE",
+    "tif": "TIF-0037"
+  },
+  {
+    "source": "DOM-007",
+    "target": "DOM-013",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0038"
+  },
+  {
+    "source": "DOM-007",
+    "target": "DOM-014",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0039"
+  },
+  {
+    "source": "DOM-008",
+    "target": "DOM-005",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0040"
+  },
+  {
+    "source": "DOM-008",
+    "target": "DOM-009",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0041"
+  },
+  {
+    "source": "DOM-008",
+    "target": "DOM-013",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0042"
+  },
+  {
+    "source": "DOM-009",
+    "target": "DOM-010",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0043"
+  },
+  {
+    "source": "DOM-009",
+    "target": "DOM-013",
+    "style": "ASYNC_EVENT",
+    "tif": "TIF-0044"
+  },
+  {
+    "source": "DOM-010",
+    "target": "DOM-009",
+    "style": "ASYNC_EVENT",
+    "tif": "TIF-0045"
+  },
+  {
+    "source": "DOM-010",
+    "target": "DOM-011",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0046"
+  },
+  {
+    "source": "DOM-011",
+    "target": "DOM-001",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0047"
+  },
+  {
+    "source": "DOM-011",
+    "target": "DOM-002",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0048"
+  },
+  {
+    "source": "DOM-011",
+    "target": "DOM-007",
+    "style": "BATCH_FILE",
+    "tif": "TIF-0049"
+  },
+  {
+    "source": "DOM-011",
+    "target": "DOM-009",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0050"
+  },
+  {
+    "source": "DOM-011",
+    "target": "DOM-010",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0051"
+  },
+  {
+    "source": "DOM-011",
+    "target": "DOM-013",
+    "style": "ASYNC_EVENT",
+    "tif": "TIF-0052"
+  },
+  {
+    "source": "DOM-012",
+    "target": "DOM-001",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0053"
+  },
+  {
+    "source": "DOM-012",
+    "target": "DOM-003",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0054"
+  },
+  {
+    "source": "DOM-012",
+    "target": "DOM-005",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0055"
+  },
+  {
+    "source": "DOM-012",
+    "target": "DOM-006",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0056"
+  },
+  {
+    "source": "DOM-012",
+    "target": "DOM-011",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0057"
+  },
+  {
+    "source": "DOM-012",
+    "target": "DOM-013",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0058"
+  },
+  {
+    "source": "DOM-013",
+    "target": "DOM-001",
+    "style": "ASYNC_EVENT",
+    "tif": "TIF-0059"
+  },
+  {
+    "source": "DOM-013",
+    "target": "DOM-002",
+    "style": "ASYNC_EVENT",
+    "tif": "TIF-0060"
+  },
+  {
+    "source": "DOM-013",
+    "target": "DOM-003",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0061"
+  },
+  {
+    "source": "DOM-013",
+    "target": "DOM-004",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0062"
+  },
+  {
+    "source": "DOM-013",
+    "target": "DOM-005",
+    "style": "ASYNC_EVENT",
+    "tif": "TIF-0063"
+  },
+  {
+    "source": "DOM-013",
+    "target": "DOM-006",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0064"
+  },
+  {
+    "source": "DOM-013",
+    "target": "DOM-007",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0065"
+  },
+  {
+    "source": "DOM-013",
+    "target": "DOM-008",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0066"
+  },
+  {
+    "source": "DOM-013",
+    "target": "DOM-009",
+    "style": "ASYNC_EVENT",
+    "tif": "TIF-0067"
+  },
+  {
+    "source": "DOM-013",
+    "target": "DOM-010",
+    "style": "ASYNC_EVENT",
+    "tif": "TIF-0068"
+  },
+  {
+    "source": "DOM-013",
+    "target": "DOM-011",
+    "style": "ASYNC_EVENT",
+    "tif": "TIF-0069"
+  },
+  {
+    "source": "DOM-013",
+    "target": "DOM-012",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0070"
+  },
+  {
+    "source": "DOM-013",
+    "target": "DOM-014",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0071"
+  },
+  {
+    "source": "DOM-014",
+    "target": "DOM-010",
+    "style": "BATCH_FILE",
+    "tif": "TIF-0072"
+  },
+  {
+    "source": "DOM-014",
+    "target": "DOM-012",
+    "style": "BATCH_FILE",
+    "tif": "TIF-0073"
+  },
+  {
+    "source": "DOM-014",
+    "target": "DOM-013",
+    "style": "SYNC_REQUEST",
+    "tif": "TIF-0074"
+  }
+]

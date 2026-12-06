@@ -1,0 +1,20 @@
+flowchart LR
+  A["APP-043 reporting-regulatorio-batch"]
+  n0["motor-riesgos-scoring"]
+  A -->|UNKNOWN| n0
+  n1["plataforma-datos-lakehouse"]
+  A -->|UNKNOWN| n1
+  n2["antifraude-aml-engine"]
+  A -->|Kafka| n2
+  n3["motor-riesgos-scoring"]
+  n3 -->|UNKNOWN| A
+  n4["contabilidad-erp-connector"]
+  A -->|UNKNOWN| n4
+  n5["external-supervisor-sftp"]
+  A -->|SFTP-KEY| n5
+  n6["event-streaming-platform"]
+  n6 -->|Kafka| A
+  n7["recobros-morosidad-adjudicados"]
+  n7 -->|UNKNOWN| A
+  n8["plataforma-datos-lakehouse"]
+  n8 -->|UNKNOWN| A

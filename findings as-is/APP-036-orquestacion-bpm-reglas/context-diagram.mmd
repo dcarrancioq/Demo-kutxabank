@@ -1,0 +1,12 @@
+flowchart LR
+  A["APP-036 orquestacion-bpm-reglas"]
+  n0["esb-orquestacion-soa"]
+  A -->|MQ| n0
+  n1["originacion-hipotecas-bpm"]
+  A -->|UNKNOWN| n1
+  n2["esb-orquestacion-soa"]
+  A -->|CICS-CTG+REST| n2
+  n3["esb-orquestacion-soa"]
+  A -->|REST| n3
+  n4["financiacion-consumo-pos"]
+  A -->|UNKNOWN| n4

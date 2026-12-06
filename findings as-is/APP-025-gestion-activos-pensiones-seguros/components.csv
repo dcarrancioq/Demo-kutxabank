@@ -1,0 +1,3 @@
+component,type,language,lines
+gestion-activos-pensiones-seguros/README.md,custom,Markdown,4
+gestion-activos-pensiones-seguros/src/portfolio_valuation.py,custom,Python,12

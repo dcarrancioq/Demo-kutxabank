@@ -1,0 +1,3 @@
+component,type,language,lines
+bancaseguros-vida-novida/README.md,custom,Markdown,4
+bancaseguros-vida-novida/src/main/java/es/banco/seguros/BancasegurosService.java,custom,Java,11

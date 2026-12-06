@@ -1,0 +1,22 @@
+flowchart LR
+  A["APP-027 gestion-hipotecaria-core"]
+  n0["bff-canales-digitales"]
+  n0 -->|HTTP| A
+  n1["core-bancario-cobol"]
+  A -->|UNKNOWN| n1
+  n2["contabilidad-erp-connector"]
+  A -->|UNKNOWN| n2
+  n3["bff-canales-digitales"]
+  n3 -->|UNKNOWN| A
+  n4["esb-orquestacion-soa"]
+  n4 -->|CICS-CTG+REST| A
+  n5["originacion-hipotecas-bpm"]
+  n5 -->|HTTP| A
+  n6["originacion-hipotecas-bpm"]
+  n6 -->|SOAP / REST| A
+  n7["originacion-hipotecas-bpm"]
+  n7 -->|UNKNOWN| A
+  n8["esb-orquestacion-soa"]
+  A -->|MQ+BATCH| n8
+  n9["recobros-morosidad-adjudicados"]
+  A -->|UNKNOWN| n9

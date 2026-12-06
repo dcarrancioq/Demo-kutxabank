@@ -1,0 +1,48 @@
+flowchart LR
+  A["APP-033 oficinas-terminal-financiero"]
+  n0["esb-orquestacion-soa"]
+  A -->|FIX+SOAP| n0
+  n1["iam-autenticacion-sca"]
+  n1 -->|UNKNOWN| A
+  n2["ciberseguridad-siem-soc"]
+  n2 -->|UNKNOWN| A
+  n3["esb-orquestacion-soa"]
+  A -->|HTTP| n3
+  n4["esb-orquestacion-soa"]
+  A -->|SOAP+MQ| n4
+  n5["esb-orquestacion-soa"]
+  A -->|SWIFT-MT+SOAP| n5
+  n6["esb-orquestacion-soa"]
+  A -->|UNKNOWN| n6
+  n7["esb-orquestacion-soa"]
+  A -->|IBM-MQ| n7
+  n8["esb-orquestacion-soa"]
+  A -->|REST+SOAP| n8
+  n9["esb-orquestacion-soa"]
+  A -->|SOAP+REST| n9
+  n10["esb-orquestacion-soa"]
+  A -->|SOAP / IBM MQ| n10
+  n11["esb-orquestacion-soa"]
+  A -->|CICS-CTG+REST| n11
+  n12["esb-orquestacion-soa"]
+  A -->|CICS-CTG| n12
+  n13["esb-orquestacion-soa"]
+  A -->|SWIFT-MT700+SOAP| n13
+  n14["crm-comercial-360"]
+  A -->|HTTP| n14
+  n15["esb-orquestacion-soa"]
+  A -->|ISO8583-BRIDGE| n15
+  n16["crm-comercial-360"]
+  A -->|UNKNOWN| n16
+  n17["core-bancario-cobol"]
+  A -->|UNKNOWN| n17
+  n18["esb-orquestacion-soa"]
+  A -->|SOAP+MFT| n18
+  n19["esb-orquestacion-soa"]
+  A -->|CMIS+REST| n19
+  n20["esb-orquestacion-soa"]
+  A -->|ISO20022-MQ| n20
+  n21["esb-orquestacion-soa"]
+  A -->|REST| n21
+  n22["originacion-hipotecas-bpm"]
+  A -->|UNKNOWN| n22

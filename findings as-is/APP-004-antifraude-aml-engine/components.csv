@@ -1,0 +1,4 @@
+component,type,language,lines,version,analysis_status
+antifraude-aml-engine/README.md,custom,Markdown,4,,
+antifraude-aml-engine/src/realtime_fraud_consumer.py,custom,Python,16,,
+antifraude-aml-engine/watchman,upstream,.csv; Go; XML; Markdown; YAML,362400,,PARTIALLY_ANALYZED

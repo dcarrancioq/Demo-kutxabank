@@ -1,0 +1,22 @@
+flowchart LR
+  A["APP-044 tarjetas-medios-pago"]
+  n0["esb-orquestacion-soa"]
+  n0 -->|ISO8583-BRIDGE| A
+  n1["core-bancario-cobol"]
+  n1 -->|UNKNOWN| A
+  n2["red-cajeros-atm-tpv"]
+  n2 -->|TCP| A
+  n3["bff-canales-digitales"]
+  n3 -->|UNKNOWN| A
+  n4["event-streaming-platform"]
+  A -->|Kafka| n4
+  n5["core-bancario-cobol"]
+  A -->|UNKNOWN| n5
+  n6["red-cajeros-atm-tpv"]
+  n6 -->|UNKNOWN| A
+  n7["criptografia-hsm-claves"]
+  n7 -->|UNKNOWN| A
+  n8["gobierno-seguridad-resiliencia"]
+  n8 -->|UNKNOWN| A
+  n9["bff-canales-digitales"]
+  n9 -->|HTTP| A

@@ -1,0 +1,4 @@
+component,type,language,lines,version,analysis_status
+crm-comercial-360/README.md,custom,Markdown,4,,
+crm-comercial-360/src/main/java/es/banco/crm/CrmService.java,custom,Java,17,,
+crm-comercial-360/espocrm,upstream,PHP; JSON; JavaScript; TypeScript; .less,967574,10.1.5,PARTIALLY_ANALYZED

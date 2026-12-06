@@ -1,0 +1,4 @@
+component,type,language,lines,version,analysis_status
+banca-privada-patrimonios/README.md,custom,Markdown,4,,
+banca-privada-patrimonios/src/WealthAdvisoryApp.tsx,custom,TypeScript/React,8,,
+banca-privada-patrimonios/ghostfolio,upstream,.xlf; TypeScript; JSON; Markdown; HTML,384480,3.103.0,PARTIALLY_ANALYZED

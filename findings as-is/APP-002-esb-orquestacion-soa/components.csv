@@ -1,0 +1,5 @@
+component,type,language,lines,version,analysis_status
+esb-orquestacion-soa/README.md,custom,Markdown,4,,
+esb-orquestacion-soa/routes/esb-routing-table.xml,custom,XML,95,,
+esb-orquestacion-soa/wsdl/CoreAccountService.wsdl,custom,WSDL,16,,
+esb-orquestacion-soa/camel-examples,upstream,Java; XML; .adoc; .txt; Properties,48430,4.25.0-SNAPSHOT,PARTIALLY_ANALYZED

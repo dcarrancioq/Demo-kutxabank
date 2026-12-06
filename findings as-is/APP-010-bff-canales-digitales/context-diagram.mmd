@@ -1,0 +1,56 @@
+flowchart LR
+  A["APP-010 bff-canales-digitales"]
+  n0["gestion-activos-pensiones-seguros"]
+  A -->|UNKNOWN| n0
+  n1["banca-online-web"]
+  n1 -->|UNKNOWN| A
+  n2["event-streaming-platform"]
+  A -->|Kafka| n2
+  n3["esb-orquestacion-soa"]
+  A -->|SOAP+MFT| n3
+  n4["hub-pagos-iso20022"]
+  A -->|HTTP| n4
+  n5["event-streaming-platform"]
+  n5 -->|Kafka| A
+  n6["hub-pagos-iso20022"]
+  A -->|UNKNOWN| n6
+  n7["esb-orquestacion-soa"]
+  A -->|ISO20022-MQ| n7
+  n8["gestion-hipotecaria-core"]
+  A -->|HTTP| n8
+  n9["gestion-hipotecaria-core"]
+  A -->|UNKNOWN| n9
+  n10["esb-orquestacion-soa"]
+  A -->|HTTP| n10
+  n11["esb-orquestacion-soa"]
+  A -->|SOAP+MQ| n11
+  n12["api-gateway-config"]
+  n12 -->|HTTP| A
+  n13["esb-orquestacion-soa"]
+  A -->|UNKNOWN| n13
+  n14["api-gateway-config"]
+  n14 -->|REST / OpenAPI| A
+  n15["esb-orquestacion-soa"]
+  A -->|SOAP+REST| n15
+  n16["esb-orquestacion-soa"]
+  A -->|REST+SOAP| n16
+  n17["api-gateway-config"]
+  n17 -->|UNKNOWN| A
+  n18["tarjetas-medios-pago"]
+  A -->|HTTP| n18
+  n19["esb-orquestacion-soa"]
+  A -->|CICS-CTG+REST| n19
+  n20["tarjetas-medios-pago"]
+  A -->|UNKNOWN| n20
+  n21["esb-orquestacion-soa"]
+  A -->|CICS-CTG| n21
+  n22["crm-comercial-360"]
+  A -->|HTTP| n22
+  n23["iam-autenticacion-sca"]
+  A -->|HTTP| n23
+  n24["esb-orquestacion-soa"]
+  A -->|ISO8583-BRIDGE| n24
+  n25["gestion-activos-pensiones-seguros"]
+  A -->|HTTP| n25
+  n26["contact-center-ivr-bots"]
+  n26 -->|HTTP| A

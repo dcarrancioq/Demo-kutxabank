@@ -1,0 +1,4 @@
+component,type,language,lines,version,analysis_status
+mdm-dato-maestro-cliente/README.md,custom,Markdown,4,,
+mdm-dato-maestro-cliente/src/mdm_match_merge.py,custom,Python,8,,
+mdm-dato-maestro-cliente/OpenMetadata,upstream,Java; TypeScript/React; TypeScript; JSON; Python,6023797,2.0.0-SNAPSHOT,PARTIALLY_ANALYZED

@@ -1,0 +1,223 @@
+[
+  {
+    "id": "EVD-000635",
+    "app_folder": "crm-comercial-360",
+    "path": "crm-comercial-360/README.md",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "# crm-comercial-360",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/crm-comercial-360/README.md#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "crm-comercial-360"
+    ],
+    "app_id": "APP-019"
+  },
+  {
+    "id": "EVD-000636",
+    "app_folder": "crm-comercial-360",
+    "path": "crm-comercial-360/README.md",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "REPO_REFERENCE",
+    "snippet": "Consume el Dato Maestro (MDM) de `plataforma-datos-lakehouse`, eventos de saldo de `event-streaming-platform` e integra contrataciones con `esb-orquestacion-soa` y `originacion-hipotecas-bpm`.",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/crm-comercial-360/README.md#L3",
+    "status": "CONFIRMED",
+    "refs": [
+      "esb-orquestacion-soa",
+      "event-streaming-platform",
+      "originacion-hipotecas-bpm",
+      "plataforma-datos-lakehouse"
+    ],
+    "app_id": "APP-019"
+  },
+  {
+    "id": "EVD-000637",
+    "app_folder": "crm-comercial-360",
+    "path": "crm-comercial-360/src/main/java/es/banco/crm/CrmService.java",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "CODE_LINE",
+    "snippet": "package es.banco.crm;",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/crm-comercial-360/src/main/java/es/banco/crm/CrmService.java#L1",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-019"
+  },
+  {
+    "id": "EVD-000638",
+    "app_folder": "crm-comercial-360",
+    "path": "crm-comercial-360/src/main/java/es/banco/crm/CrmService.java",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "CODE_LINE",
+    "snippet": "public class CrmService {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/crm-comercial-360/src/main/java/es/banco/crm/CrmService.java#L3",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-019"
+  },
+  {
+    "id": "EVD-000639",
+    "app_folder": "crm-comercial-360",
+    "path": "crm-comercial-360/src/main/java/es/banco/crm/CrmService.java",
+    "line_start": 4,
+    "line_end": 4,
+    "type": "CONFIG|REPO_REFERENCE",
+    "snippet": "public static final String MDM_SOURCE = \"plataforma-datos-lakehouse/mdm_golden_record\";",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/crm-comercial-360/src/main/java/es/banco/crm/CrmService.java#L4",
+    "status": "CONFIRMED",
+    "refs": [
+      "plataforma-datos-lakehouse"
+    ],
+    "app_id": "APP-019"
+  },
+  {
+    "id": "EVD-000640",
+    "app_folder": "crm-comercial-360",
+    "path": "crm-comercial-360/src/main/java/es/banco/crm/CrmService.java",
+    "line_start": 5,
+    "line_end": 5,
+    "type": "URL|FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "public static final String ESB_TARGET = \"http://esb-orquestacion-soa.internal:8100/soap\";",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/crm-comercial-360/src/main/java/es/banco/crm/CrmService.java#L5",
+    "status": "CONFIRMED",
+    "refs": [
+      "esb-orquestacion-soa"
+    ],
+    "app_id": "APP-019"
+  },
+  {
+    "id": "EVD-000641",
+    "app_folder": "crm-comercial-360",
+    "path": "crm-comercial-360/src/main/java/es/banco/crm/CrmService.java",
+    "line_start": 6,
+    "line_end": 6,
+    "type": "URL|FILE_ROUTE|CONFIG|REPO_REFERENCE",
+    "snippet": "public static final String BPM_TARGET = \"http://originacion-hipotecas-bpm.internal:8150/api/bpm\";",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/crm-comercial-360/src/main/java/es/banco/crm/CrmService.java#L6",
+    "status": "CONFIRMED",
+    "refs": [
+      "originacion-hipotecas-bpm"
+    ],
+    "app_id": "APP-019"
+  },
+  {
+    "id": "EVD-000642",
+    "app_folder": "crm-comercial-360",
+    "path": "crm-comercial-360/src/main/java/es/banco/crm/CrmService.java",
+    "line_start": 8,
+    "line_end": 8,
+    "type": "FUNCTION",
+    "snippet": "public String getCustomer360(String customerId) {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/crm-comercial-360/src/main/java/es/banco/crm/CrmService.java#L8",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-019"
+  },
+  {
+    "id": "EVD-000643",
+    "app_folder": "crm-comercial-360",
+    "path": "crm-comercial-360/src/main/java/es/banco/crm/CrmService.java",
+    "line_start": 9,
+    "line_end": 9,
+    "type": "CODE_LINE",
+    "snippet": "return \"CRM360:\" + customerId + \" <- \" + MDM_SOURCE;",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/crm-comercial-360/src/main/java/es/banco/crm/CrmService.java#L9",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-019"
+  },
+  {
+    "id": "EVD-000644",
+    "app_folder": "crm-comercial-360",
+    "path": "crm-comercial-360/src/main/java/es/banco/crm/CrmService.java",
+    "line_start": 10,
+    "line_end": 10,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/crm-comercial-360/src/main/java/es/banco/crm/CrmService.java#L10",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-019"
+  },
+  {
+    "id": "EVD-000645",
+    "app_folder": "crm-comercial-360",
+    "path": "crm-comercial-360/src/main/java/es/banco/crm/CrmService.java",
+    "line_start": 12,
+    "line_end": 12,
+    "type": "MARKER_DEAD_CODE",
+    "snippet": "// CODIGO MUERTO: conector de campañas SMS heredado",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/crm-comercial-360/src/main/java/es/banco/crm/CrmService.java#L12",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-019"
+  },
+  {
+    "id": "EVD-000646",
+    "app_folder": "crm-comercial-360",
+    "path": "crm-comercial-360/src/main/java/es/banco/crm/CrmService.java",
+    "line_start": 13,
+    "line_end": 13,
+    "type": "FUNCTION",
+    "snippet": "private void sendLegacySmsCampaign(String phone) {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/crm-comercial-360/src/main/java/es/banco/crm/CrmService.java#L13",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-019"
+  },
+  {
+    "id": "EVD-000647",
+    "app_folder": "crm-comercial-360",
+    "path": "crm-comercial-360/src/main/java/es/banco/crm/CrmService.java",
+    "line_start": 14,
+    "line_end": 14,
+    "type": "CODE_LINE",
+    "snippet": "// Sin uso desde migración a notificaciones push",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/crm-comercial-360/src/main/java/es/banco/crm/CrmService.java#L14",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-019"
+  },
+  {
+    "id": "EVD-000648",
+    "app_folder": "crm-comercial-360",
+    "path": "crm-comercial-360/src/main/java/es/banco/crm/CrmService.java",
+    "line_start": 15,
+    "line_end": 15,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/crm-comercial-360/src/main/java/es/banco/crm/CrmService.java#L15",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-019"
+  },
+  {
+    "id": "EVD-000649",
+    "app_folder": "crm-comercial-360",
+    "path": "crm-comercial-360/src/main/java/es/banco/crm/CrmService.java",
+    "line_start": 16,
+    "line_end": 16,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/crm-comercial-360/src/main/java/es/banco/crm/CrmService.java#L16",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-019"
+  },
+  {
+    "id": "EVD-001340",
+    "app_folder": "crm-comercial-360",
+    "app_id": "APP-019",
+    "path": "docs-arquitectura-funcional/sdd/crm-comercial-360-sdd.html",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "DOCUMENTATION_SDD",
+    "snippet": "Captura y validación de datos de cliente y expediente. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla/validación documentada: ",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/crm-comercial-360-sdd.html#L11",
+    "status": "CONFIRMED",
+    "refs": []
+  }
+]

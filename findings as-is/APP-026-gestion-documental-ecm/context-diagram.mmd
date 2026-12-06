@@ -1,0 +1,10 @@
+flowchart LR
+  A["APP-026 gestion-documental-ecm"]
+  n0["bancaseguros-vida-novida"]
+  n0 -->|HTTP| A
+  n1["corporativo-rrhh-compras-legal"]
+  n1 -->|MFT/fichero| A
+  n2["banca-empresas-instituciones"]
+  n2 -->|HTTP| A
+  n3["esb-orquestacion-soa"]
+  n3 -->|CMIS+REST| A

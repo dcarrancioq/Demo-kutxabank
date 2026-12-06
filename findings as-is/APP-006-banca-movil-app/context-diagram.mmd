@@ -1,0 +1,14 @@
+flowchart LR
+  A["APP-006 banca-movil-app"]
+  n0["iam-autenticacion-sca"]
+  n0 -->|UNKNOWN| A
+  n1["api-gateway-config"]
+  A -->|HTTPS / OAuth2| n1
+  n2["iam-autenticacion-sca"]
+  A -->|UNKNOWN| n2
+  n3["hub-pagos-iso20022"]
+  A -->|UNKNOWN| n3
+  n4["event-streaming-platform"]
+  n4 -->|Kafka| A
+  n5["api-gateway-config"]
+  n5 -->|UNKNOWN| A

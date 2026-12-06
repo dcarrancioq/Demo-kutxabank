@@ -1,0 +1,15 @@
+app_id,route,component,path,line
+APP-007,/login,LoginSCAPage,banca-online-web/src/App.tsx,15
+APP-007,/,PosicionGlobalPage,banca-online-web/src/App.tsx,16
+APP-007,/cuentas,CuentasMovimientosPage,banca-online-web/src/App.tsx,17
+APP-007,/transferencias,TransferenciasPagosPage,banca-online-web/src/App.tsx,18
+APP-007,/hipotecas,HipotecasPrestamosPage,banca-online-web/src/App.tsx,19
+APP-007,/tarjetas,TarjetasPage,banca-online-web/src/App.tsx,20
+APP-007,/inversion,FondosPensionesPage,banca-online-web/src/App.tsx,21
+APP-007,,CuentasMovimientosPage,banca-online-web/src/pages/CuentasMovimientosPage.tsx,4
+APP-007,,FondosPensionesPage,banca-online-web/src/pages/FondosPensionesPage.tsx,4
+APP-007,,HipotecasPrestamosPage,banca-online-web/src/pages/HipotecasPrestamosPage.tsx,4
+APP-007,,LoginSCAPage,banca-online-web/src/pages/LoginSCAPage.tsx,4
+APP-007,,PosicionGlobalPage,banca-online-web/src/pages/PosicionGlobalPage.tsx,4
+APP-007,,TarjetasPage,banca-online-web/src/pages/TarjetasPage.tsx,4
+APP-007,,TransferenciasPagosPage,banca-online-web/src/pages/TransferenciasPagosPage.tsx,4

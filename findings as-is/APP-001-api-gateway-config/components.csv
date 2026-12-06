@@ -1,0 +1,4 @@
+component,type,language,lines
+api-gateway-config/README.md,custom,Markdown,4
+api-gateway-config/kong-declarative.yaml,custom,YAML,97
+api-gateway-config/openapi/gateway-catalog.yaml,custom,YAML,39

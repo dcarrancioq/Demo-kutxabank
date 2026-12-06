@@ -1,0 +1,2 @@
+app_id,entity,attribute,type,path,line
+APP-033,OFICINA_CLIENTES_CACHE,,FROM,oficinas-terminal-financiero/src/main/java/es/banco/oficinas/OficinaSoapClient.java,12

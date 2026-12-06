@@ -1,0 +1,18 @@
+flowchart LR
+  A["APP-045 tesoreria-mercados-adapter"]
+  n0["esb-orquestacion-soa"]
+  n0 -->|FIX+SOAP| A
+  n1["contabilidad-erp-connector"]
+  A -->|MFT/fichero| n1
+  n2["plataforma-datos-lakehouse"]
+  n2 -->|MFT/fichero| A
+  n3["custodia-valores-broker"]
+  n3 -->|HTTP| A
+  n4["plataforma-datos-lakehouse"]
+  A -->|MFT/fichero| n4
+  n5["motor-riesgos-scoring"]
+  A -->|MFT/fichero| n5
+  n6["esb-orquestacion-soa"]
+  A -->|MFT-BATCH| n6
+  n7["contabilidad-erp-connector"]
+  A -->|UNKNOWN| n7

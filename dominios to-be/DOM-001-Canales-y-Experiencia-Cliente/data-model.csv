@@ -1,0 +1,2 @@
+entity,asis_application,owner_domain,status,rule
+OFICINA_CLIENTES_CACHE,oficinas-terminal-financiero,DOM-001,PROPOSED,Autoridad única de escritura en el dominio propietario; el resto consume por interfaz o evento.
