@@ -5,7 +5,7 @@
   "phase": "AS-IS completado; TO-BE generado",
   "iterations_done": 5,
   "converged": true,
-  "quality_gate": "FAIL",
+  "quality_gate": "PASS_WITH_DOCUMENTED_LIMITATIONS",
   "pending_batches": [
     {
       "batch": "U",

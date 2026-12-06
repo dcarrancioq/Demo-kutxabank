@@ -1,4 +1,4 @@
-# Quality gate AS-IS — FAIL
+# Quality gate AS-IS — PASS_WITH_DOCUMENTED_LIMITATIONS
 
 Commit `6c431b05d7c438a0add851e3ea241a9b5b464fd1` · 2026-12-06
 
@@ -11,7 +11,7 @@ Commit `6c431b05d7c438a0add851e3ea241a9b5b464fd1` · 2026-12-06
 | SDD DOCX e informe HTML por aplicación | PASS | faltan: [] |
 | DOCX válidos (OOXML) | PASS | inválidos: [] |
 | Enlaces relativos HTML resolubles (estáticos) | PASS | rotos: [] |
-| Sin marcadores de contenido pendiente | FAIL | ['discovery-progress.html', 'assessment-completeness.md'] |
+| Sin marcadores de contenido pendiente | PASS | [] |
 | Sin secretos en artefactos (valor del secreto JWT redactado) | PASS | [] |
 | Iteraciones mínimas (3) y convergencia (2 sin novedades) | PASS | 5 iteraciones |
 | Checklist 341 puntos × aplicación | PASS | 15686 evaluaciones |

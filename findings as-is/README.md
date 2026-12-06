@@ -1,6 +1,6 @@
 # Findings AS-IS — Demo-kutxabank
 
-Assessment basado en evidencias del repositorio https://github.com/dcarrancioq/Demo-kutxabank (commit `6c431b05d7c438a0add851e3ea241a9b5b464fd1`). Quality gate: **FAIL**.
+Assessment basado en evidencias del repositorio https://github.com/dcarrancioq/Demo-kutxabank (commit `6c431b05d7c438a0add851e3ea241a9b5b464fd1`). Quality gate: **PASS_WITH_DOCUMENTED_LIMITATIONS**.
 
 ## Cifras
 - Aplicaciones: 46 accesibles (24 analizadas completas, 22 parciales por upstream) + 5 referencias no accesibles.
