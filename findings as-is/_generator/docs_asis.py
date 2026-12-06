@@ -54,7 +54,7 @@ def main():
     status, checks = gate()
     wjson(ASIS / "discovery-state.json", {"repository": REPO_URL, "commit": COMMIT, "generated": TODAY, "phase": "AS-IS completado; TO-BE generado", "iterations_done": len(its),
         "converged": True, "quality_gate": status, "pending_batches": [{"batch": "U", "scope": "Análisis funcional de componentes upstream embebidos", "components": [u["path"] for u in ups]}],
-        "regenerate": "cd 'findings as-is/_generator' && python3 discover.py && python3 integrations.py && python3 requirements.py && python3 build_asis.py && python3 render_asis.py && python3 landscape_asis.py && python3 docs_asis.py && python3 tobe.py && python3 tobe_docs.py && python3 tobe_landscape.py"})
+        "regenerate": "cd 'findings as-is/_generator' && python3 discover.py && python3 integrations.py && python3 requirements.py && python3 build_asis.py && python3 render_asis.py && python3 landscape_asis.py && python3 tobe.py && python3 tobe_docs.py && python3 tobe_landscape.py && python3 tech_report.py && python3 docs_asis.py"})
     sev = collections.Counter(f["severity"] for f in fnd)
     md = [f"# Quality gate AS-IS — {status}", "", f"Commit `{COMMIT}` · {TODAY}", "", "| Verificación | Resultado | Detalle |", "|---|---|---|",
           *[f"| {c['check']} | {c['result']} | {c['detail']} |" for c in checks], "", "## Limitaciones documentadas",

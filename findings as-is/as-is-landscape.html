@@ -15,7 +15,7 @@ header h1{margin:2px 0;font-size:22px}header p{margin:0;color:#475569}.lgd{float
 .app .n{font-weight:700;font-size:11.5px;padding-right:12px}.app .t{color:#64748b;font-size:10.5px;margin-top:2px}.app .dot{position:absolute;right:6px;top:6px;width:7px;height:7px;border-radius:50%;background:#dc2626}
 .app .sv{display:inline-block;margin-top:4px;font-size:9.5px;color:#fff;border-radius:3px;padding:0 5px}.app.ext{background:#f1f5f9;border-style:dashed;color:#475569}
 .app.hl{outline:3px solid #0f172a}.app.dim{opacity:.18}.app.hid{opacity:.12}.app.out{outline:2px solid #d84315}.app.in{outline:2px solid #1565c0}
-#ed{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}#ed path{fill:none;stroke:#94a3b8;stroke-width:1;opacity:0}#ed.all path{opacity:.25}#ed path.o{stroke:#d84315;opacity:.95;stroke-width:2}#ed path.i{stroke:#1565c0;opacity:.95;stroke-width:2}
+#ed{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:4}#ed path{fill:none;stroke:#475569;stroke-width:1.2;opacity:0}#ed.all path{opacity:.55}#ed path.o{stroke:#d84315;opacity:1;stroke-width:2.4;marker-end:url(#mo)}#ed path.i{stroke:#1565c0;opacity:1;stroke-width:2.4;marker-end:url(#mi)}
 #tip{position:fixed;pointer-events:none;background:#0f172ae6;color:#fff;padding:6px 8px;border-radius:4px;display:none;max-width:320px;z-index:5}
 #panel{position:fixed;right:0;top:0;width:360px;height:100%;background:#fff;border-left:1px solid #cbd5e1;overflow:auto;padding:12px;display:none;box-shadow:-2px 0 8px #0003;z-index:6}
 footer{padding:6px 22px;color:#64748b;font-size:11px}</style>
@@ -55,7 +55,7 @@ const subs=[...new Set(ns.map(n=>n.sub))];if(subs.length>1||subs[0]){subs.forEac
 else ns.forEach(n=>row.appendChild(box(n)));d.appendChild(row);mid.appendChild(d)});
 const cv=document.getElementById('cv'),vp=document.getElementById('vp'),ed=document.getElementById('ed'),NS='http://www.w3.org/2000/svg';let k=1,tx=0,ty=0;
 function geo(n){const r=n.el.getBoundingClientRect(),c=cv.getBoundingClientRect();return{x:(r.left-c.left)/k,y:(r.top-c.top)/k,w:r.width/k,h:r.height/k}}
-function draw(){ed.innerHTML='';ed.setAttribute('width',cv.offsetWidth);ed.setAttribute('height',cv.offsetHeight);D.edges.forEach(e=>{const a=geo(M[e.s]),b=geo(M[e.t]);let x1=a.x+a.w/2,x2=b.x+b.w/2,y1,y2;
+function draw(){ed.innerHTML='<defs><marker id=mo viewBox="0 0 10 10" refX=9 refY=5 markerWidth=6 markerHeight=6 orient=auto><path d="M0 0L10 5L0 10z" fill="#d84315"/></marker><marker id=mi viewBox="0 0 10 10" refX=9 refY=5 markerWidth=6 markerHeight=6 orient=auto><path d="M0 0L10 5L0 10z" fill="#1565c0"/></marker></defs>';ed.setAttribute('width',cv.offsetWidth);ed.setAttribute('height',cv.offsetHeight);D.edges.forEach(e=>{const a=geo(M[e.s]),b=geo(M[e.t]);let x1=a.x+a.w/2,x2=b.x+b.w/2,y1,y2;
 if(b.y>a.y+a.h){y1=a.y+a.h;y2=b.y}else if(a.y>b.y+b.h){y1=a.y;y2=b.y+b.h}else{y1=a.y+a.h/2;y2=b.y+b.h/2;x1=a.x+(b.x>a.x?a.w:0);x2=b.x+(b.x>a.x?0:b.w)}
 const p=document.createElementNS(NS,'path');const my=(y1+y2)/2;p.setAttribute('d',Math.abs(y1-y2)<5?`M${x1},${y1} C${x1},${y1-40} ${x2},${y2-40} ${x2},${y2}`:`M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`);e.el=p;ed.appendChild(p)});apply()}
 let sel=null;function reach(n,dir,depth){const s=new Set([n.id]);let fr=[n.id];for(let d=0;d<depth;d++){const nx=[];D.edges.forEach(e=>{const a=dir=='out'?e.s:e.t,b=dir=='out'?e.t:e.s;if(fr.includes(a)&&!s.has(b)){s.add(b);nx.push(b)}});fr=nx}return s}
