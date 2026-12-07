@@ -1,21 +1,21 @@
 test_id,type,scope,waves,owner_role,exit_criterion
-TST-01,Unitarias,Lógica de dominio TO-BE,W0-W7,Equipo de dominio,Cobertura de reglas BR/VAL de la oleada
-TST-02,Componente,Servicio de dominio con dependencias simuladas,W0-W7,Equipo de dominio,Todas las reglas y errores de la oleada
-TST-03,Contrato API (OpenAPI),Compatibilidad de los endpoints heredados,W1-W7,Equipo de dominio + QA,100 % de rutas de la oleada
-TST-04,Contrato de eventos (AsyncAPI/Avro),Compatibilidad hacia atrás de los 196 eventos,W2-W7,Integración,100 % de eventos del dominio
-TST-05,Integración de convivencia,"Gateway, ACL, CDC, sincronización inversa, puente de eventos",W0-W8,Plataforma,Sin pérdida/duplicado; latencias en umbral
-TST-06,Extremo a extremo (E2E),Procesos de negocio completos cruzando AS-IS y TO-BE,W1-W7,QA,Procesos de la oleada + procesos cruzados
-TST-07,Regresión AS-IS,"Suite AS-IS (226 features, tests de integración) contra el gateway",W0-W7,QA,0 regresiones en lo que sigue en AS-IS
-TST-08,Ejecución en paralelo,"Comparador de respuestas, eventos, saldos y asientos",W1-W7,QA + negocio,0 diferencias no explicadas en la ventana
-TST-09,Reconciliación de datos,"Recuentos, checksums, sumas monetarias, invariantes",W1-W8,Datos,0 diferencias
-TST-10,Ensayos de migración (mock),"Mock 1 subconjunto, mock 2 copia completa anonimizada, mock 3 ensayo cronometrado",W1-W7,Datos + operaciones,3 ensayos superados; tiempos dentro de la ventana
-TST-11,Ensayo de cutover y rollback,Ejecución completa del runbook y su vuelta atrás,W1-W7,Operaciones,Rollback ensayado y medido
-TST-12,Rendimiento y carga,"Picos, COB, cierres, carga masiva",W0-W7,Rendimiento,No regresión frente a la línea base W0
-TST-13,Resiliencia y caos,"Caídas de CDC, bus, gateway, BD; particiones de red",W0-W7,Plataforma,Recuperación sin pérdida
-TST-14,Seguridad,"SAST, SCA, DAST, pentest, matriz de autorización, modelo SECURITY.md",W0-W8,Seguridad,Sin hallazgos críticos/altos abiertos
-TST-15,Batch y COB,Equivalencia de jobs y pasos COB; catch-up; fecha de negocio,W2-W7,QA + operaciones,Mismos efectos y eventos
-TST-16,Multi-tenant,Aislamiento y enrutamiento por tenant; anillos,W0-W7,Plataforma,Sin fuga entre tenants
-TST-17,Aceptación de usuario (UAT),Escenarios de negocio por rol,W1-W7,Negocio,Firma de negocio
-TST-18,Aceptación operativa (OAT),"Monitorización, alertas, backups, procedimientos",W0-W8,Operaciones,Runbooks ensayados
-TST-19,Recuperación ante desastre,RPO/RTO de AS-IS + TO-BE en convivencia,"W0, W5, W8",Operaciones,RPO/RTO acordados (hoy UNKNOWN)
-TST-20,Archivo e histórico,Acceso a auditoría e históricos tras la decomisión,W8,Cumplimiento,Consultas regulatorias disponibles
+TST-01,Unitarias,Lógica de dominio TO-BE,W0-W10,Equipo de dominio,Cobertura de reglas BR/VAL de la oleada
+TST-02,Componente,Servicio de dominio con dependencias simuladas,W0-W10,Equipo de dominio,Todas las reglas y errores de la oleada
+TST-03,Contrato API (OpenAPI),Compatibilidad de los endpoints heredados,W1-W10,Equipo de dominio + QA,100 % de rutas de la oleada
+TST-04,Contrato de eventos (AsyncAPI/Avro),Compatibilidad hacia atrás de los 196 eventos,W2-W10,Integración,100 % de eventos del dominio
+TST-05,Integración de convivencia,"Gateway, ACL, CDC, sincronización inversa, puente de eventos",W0-W11,Plataforma,Sin pérdida/duplicado; latencias en umbral
+TST-06,Extremo a extremo (E2E),Procesos de negocio completos cruzando AS-IS y TO-BE,W1-W10,QA,Procesos de la oleada + procesos cruzados
+TST-07,Regresión AS-IS,"Suite AS-IS (226 features, tests de integración) contra el gateway",W0-W10,QA,0 regresiones en lo que sigue en AS-IS
+TST-08,Ejecución en paralelo,"Comparador de respuestas, eventos, saldos y asientos",W1-W10,QA + negocio,0 diferencias no explicadas en la ventana
+TST-09,Reconciliación de datos,"Recuentos, checksums, sumas monetarias, invariantes",W1-W11,Datos,0 diferencias
+TST-10,Ensayos de migración (mock),"Mock 1 subconjunto, mock 2 copia completa anonimizada, mock 3 ensayo cronometrado",W1-W10,Datos + operaciones,3 ensayos superados; tiempos dentro de la ventana
+TST-11,Ensayo de cutover y rollback,Ejecución completa del runbook y su vuelta atrás,W1-W10,Operaciones,Rollback ensayado y medido
+TST-12,Rendimiento y carga,"Picos, COB, cierres, carga masiva",W0-W10,Rendimiento,No regresión frente a la línea base W0
+TST-13,Resiliencia y caos,"Caídas de CDC, bus, gateway, BD; particiones de red",W0-W10,Plataforma,Recuperación sin pérdida
+TST-14,Seguridad,"SAST, SCA, DAST, pentest, matriz de autorización, modelo SECURITY.md",W0-W11,Seguridad,Sin hallazgos críticos/altos abiertos
+TST-15,Batch y COB,Equivalencia de jobs y pasos COB; catch-up; fecha de negocio,W1-W10,QA + operaciones,Mismos efectos y eventos
+TST-16,Multi-tenant,Aislamiento y enrutamiento por tenant; anillos,W0-W10,Plataforma,Sin fuga entre tenants
+TST-17,Aceptación de usuario (UAT),Escenarios de negocio por rol,W1-W10,Negocio,Firma de negocio
+TST-18,Aceptación operativa (OAT),"Monitorización, alertas, backups, procedimientos",W0-W11,Operaciones,Runbooks ensayados
+TST-19,Recuperación ante desastre,RPO/RTO de AS-IS + TO-BE en convivencia,"W0, W6, W11",Operaciones,RPO/RTO acordados (hoy UNKNOWN)
+TST-20,Archivo e histórico,Acceso a auditoría e históricos tras la decomisión,W11,Cumplimiento,Consultas regulatorias disponibles

@@ -43,17 +43,17 @@ d.innerHTML=`<h3>${esc(w.id)} · ${esc(w.name)}</h3><div class="k">${esc(w.domai
 d.onclick=d.onkeydown=e=>{if(e.type==='keydown'&&e.key!=='Enter')return;showWave(w)};wv.appendChild(d)});
 function ul(a){return '<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>'}
 function showWave(w){document.getElementById('wd').innerHTML=`<h2>${esc(w.id)} — ${esc(w.name)}</h2><p><b>Objetivo:</b> ${esc(w.objective)}</p><p><b>Justificación:</b> ${esc(w.rationale)}</p>`+
-(w.subwaves.length?'<h3>Sub-oleadas</h3>'+ul(w.subwaves.map(s=>s[0]+': '+s[1])):'')+
+(w.subwaves.length?'<h3>Anillos de tenants</h3>'+ul(w.subwaves.map(s=>s[0]+': '+s[1])):'')+
 '<h3>Criterios de entrada</h3>'+ul(w.entry)+'<h3>Actividades</h3>'+ul(w.activities)+'<h3>Convivencia</h3>'+ul(w.coexistence)+'<h3>Pruebas</h3>'+ul(w.tests)+
 `<p><b>Paralelo:</b> ${esc(w.parallel)}</p>`+'<h3>Cutover</h3>'+ul(w.cutover)+`<p><b>Rollback:</b> ${esc(w.rollback)}</p><p><b>PONR:</b> ${esc(w.ponr)}</p>`+'<h3>Criterios de salida</h3>'+ul(w.exit)}
 showWave(DATA.waves[0]);
 const g=document.getElementById('agrid');
 g.innerHTML='<tr><th>App</th><th>Nombre</th>'+W.map(w=>`<th>${w}</th>`).join('')+'</tr>'+DATA.apps.map(a=>{
- const f=WI[a.first_wave||'W8'],fd=WI[a.functional_decommission_wave],lr=WI[a.legacy_data_retirement_wave];
+ const f=WI[a.first_wave||W[W.length-1]],fd=WI[a.functional_decommission_wave],lr=WI[a.legacy_data_retirement_wave];
  return `<tr><td>${esc(a.application_id)}</td><td style="text-align:left">${esc(a.name)}</td>`+W.map((w,i)=>{
   const n=(a.requirements_by_wave||{})[w]||0;let c='c-as',t='AS-IS';
-  if(n){c='c-act';t=n+' req.'} else if(i>fd && i<=lr && i<8){c='c-co';t='réplica'} else if(i>Math.max(fd,lr)||(i>fd&&i===8)){c='c-off';t='off'} else if(i>f){c='c-co';t='convive'}
-  if(i===8 && w==='W8') {c=n?'c-act':'c-off';t=n?n+' req. · apagado':'apagado'}
+  if(n){c='c-act';t=n+' req.'} else if(i>fd && i<=lr && i<W.length-1){c='c-co';t='réplica'} else if(i>Math.max(fd,lr)||(i>fd&&i===W.length-1)){c='c-off';t='off'} else if(i>f){c='c-co';t='convive'}
+  if(i===W.length-1) {c=n?'c-act':'c-off';t=n?n+' req. · apagado':'apagado'}
   return `<td class="${c}" title="${esc(a.application_id+' '+w)}">${t}</td>`}).join('')+'</tr>'}).join('');
 const ds=document.getElementById('ds'),q=document.getElementById('q'),wf=document.getElementById('wf'),qi=document.getElementById('qinfo');
 W.forEach(w=>wf.insertAdjacentHTML('beforeend',`<option>${w}</option>`));
@@ -80,7 +80,7 @@ def tab(label, rows, cols, file, wave_col):
 def main(model=None):
     model, reqs, tables, routes, ints, jobs = M.build()
     waves = []
-    for w in M.WAVES:
+    for w in model["waves"]:
         waves.append(dict(w, domains=[k for k, v in M.DOMAIN_WAVE.items() if v == w["id"]], n_req=sum(1 for r in reqs if r["wave"] == w["id"]),
                           n_tab=sum(1 for t in tables if t["migration_wave"] == w["id"]), n_routes=sum(1 for r in routes if r["cutover_wave"] == w["id"]),
                           n_jobs=sum(1 for j in jobs if j["transfer_wave"] == w["id"])))
@@ -101,7 +101,7 @@ def main(model=None):
                     "test": tab("Estrategia de pruebas", model["tests"], [("ID", "test_id"), ("Tipo", "type"), ("Alcance", "scope"), ("Oleadas", "waves"), ("Responsable", "owner_role"), ("Criterio", "exit_criterion")], "test-strategy.csv", "waves"),
                     "app": tab("Decomisión de aplicaciones", model["apps"], [("App", "application_id"), ("Nombre", "name"), ("Req.", "requirements"), ("Primera", "first_wave"), ("Decomisión funcional", "functional_decommission_wave"), ("Retirada datos legacy", "legacy_data_retirement_wave"), ("Consumidores AS-IS", "as_is_consumers"), ("Rol residual", "hosts")], "application-decommission.csv", "functional_decommission_wave"),
                 })
-    html = page("Plan de transición por oleadas — Apache Fineract", "AS-IS (27 aplicaciones) → TO-BE (17 dominios BIAN 12.0.0) con convivencia hasta W8 · PROPOSED", BODY, data, SCRIPT)
+    html = page("Plan de transición por oleadas — Apache Fineract", f"AS-IS (27 aplicaciones) → TO-BE (17 dominios BIAN 12.0.0) por dominios completos, con convivencia hasta {M.LAST} · PROPOSED", BODY, data, SCRIPT)
     (M.OUT / "roadmap.html").write_text(html, encoding="utf-8")
 
 

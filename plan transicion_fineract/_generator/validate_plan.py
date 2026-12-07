@@ -36,8 +36,8 @@ def main():
     apps = list(csv.DictReader(open(o / "application-decommission.csv", encoding="utf-8")))
     chk("27 aplicaciones con plan de decomisión", len(apps) == len(M.APPS) == 27)
     chk("Decomisión funcional >= primera oleada", all(M.WI[a["functional_decommission_wave"]] >= M.WI[a["first_wave"]] for a in apps if a["first_wave"]))
-    chk("Retirada física sólo en W8 (despliegue único)", all(a["physical_decommission_wave"] == "W8" for a in apps))
-    chk("Al menos una aplicación se decomisiona en la última oleada", any(a["functional_decommission_wave"] == "W8" for a in apps))
+    chk(f"Retirada física sólo en {M.LAST} (despliegue único)", all(a["physical_decommission_wave"] == M.LAST for a in apps))
+    chk("Al menos una aplicación se decomisiona en la última oleada", any(a["functional_decommission_wave"] == M.LAST for a in apps))
     model = json.load(open(o / "transition-plan.json", encoding="utf-8"))
     chk("Plan marcado PROPOSED", model["status"] == "PROPOSED")
     for w in model["waves"]:
@@ -47,9 +47,17 @@ def main():
     for prov in ("DOM-T01", "DOM-F10", "DOM-F08", "DOM-F01", "DOM-F07"):
         bad = [d["source_domain"] for d in M.TDEPS if d["target"] == prov and d["target_kind"] == "DOMAIN" and d["source_domain"] in M.DOMAIN_WAVE
                and M.DOMS[d["source_domain"]]["kind"] == "FUNCTIONAL" and M.WI[M.DOMAIN_WAVE[d["source_domain"]]] < M.WI[M.DOMAIN_WAVE[prov]]
-               and M.DOMAIN_WAVE[d["source_domain"]] not in ("W1", "W2")]
+               and M.DOMAIN_WAVE[d["source_domain"]] not in ("W1", "W2", "W3")]
         chk(f"Consumidores transaccionales de {prov} migran después o con él", not bad, bad)
     routes = list(csv.DictReader(open(o / "routing-plan.csv", encoding="utf-8")))
+    jobs0 = list(csv.DictReader(open(o / "batch-transition.csv", encoding="utf-8")))
+    dw = M.DOMAIN_WAVE
+    chk("Dominio completo: requisitos migrados en la oleada de su dominio (sólo las retiradas van a la decomisión)",
+        all(r["wave"] == (M.MAP_WAVE.get(r["mapping_type"]) or dw[r["target_domain"]]) for r in reqs) and not model.get("capability_overrides"))
+    chk("Dominio completo: tablas en la oleada de su dominio propietario", all(t["migration_wave"] == dw[t["owner_domain"]] for t in tabs))
+    chk("Dominio completo: rutas API en la oleada de su dominio", all(r["cutover_wave"] == dw[r["target_domain"]] for r in routes))
+    chk("Dominio completo: jobs y pasos COB en la oleada de su dominio", all(j["transfer_wave"] == dw[j["target_domain"]] for j in jobs0))
+    chk("Cada dominio se asigna a una sola oleada de negocio (ni W0 ni la decomisión)", all(v not in ("W0", M.LAST) for v in dw.values()))
     ops = sum(1 for f in M.T.glob("DOM-*/contracts/openapi.json") for p in json.load(open(f))["paths"].values() for v in p.values() if isinstance(v, dict) and "x-as-is" in v)
     chk("Todas las operaciones OpenAPI con origen AS-IS tienen ruta planificada", len(routes) == ops, f"{len(routes)}/{ops}")
     ints = list(csv.DictReader(open(o / "integration-coexistence.csv", encoding="utf-8")))

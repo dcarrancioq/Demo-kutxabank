@@ -47,7 +47,7 @@
    "detail": ""
   },
   {
-   "check": "Retirada física sólo en W8 (despliegue único)",
+   "check": "Retirada física sólo en W11 (despliegue único)",
    "result": "PASS",
    "detail": ""
   },
@@ -107,6 +107,21 @@
    "detail": ""
   },
   {
+   "check": "W9 tiene entrada, salida, pruebas, rollback y PONR",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "W10 tiene entrada, salida, pruebas, rollback y PONR",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "W11 tiene entrada, salida, pruebas, rollback y PONR",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
    "check": "Todos los dominios tienen oleada",
    "result": "PASS",
    "detail": ""
@@ -137,6 +152,31 @@
    "detail": "[]"
   },
   {
+   "check": "Dominio completo: requisitos migrados en la oleada de su dominio (sólo las retiradas van a la decomisión)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Dominio completo: tablas en la oleada de su dominio propietario",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Dominio completo: rutas API en la oleada de su dominio",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Dominio completo: jobs y pasos COB en la oleada de su dominio",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Cada dominio se asigna a una sola oleada de negocio (ni W0 ni la decomisión)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
    "check": "Todas las operaciones OpenAPI con origen AS-IS tienen ruta planificada",
    "result": "PASS",
    "detail": "866/866"
@@ -159,7 +199,7 @@
   {
    "check": "DOCX OOXML válido",
    "result": "PASS",
-   "detail": "385 párrafos, 46 tablas"
+   "detail": "454 párrafos, 61 tablas"
   },
   {
    "check": "HTML autocontenido (sin recursos externos)",

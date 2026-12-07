@@ -54,16 +54,19 @@ def main():
     d.h1("Resumen ejecutivo")
     d.p("Fineract AS-IS es un único despliegue con 27 aplicaciones lógicas fuertemente acopladas (ciclo de dependencias de código entre 22 aplicaciones y 78 pares de aplicaciones unidas por claves foráneas). "
         "Una migración en bloque (big bang) o una extracción inmediata a microservicios no está justificada por la evidencia. "
-        "El plan propone una transición estranguladora (strangler) en 9 oleadas (W0–W8), en la que el sistema de registro de cada capacidad se mueve de AS-IS a TO-BE detrás de un gateway, "
+        "El plan propone una transición estranguladora (strangler) en {len(M.WAVES)} oleadas (W0–{M.LAST}), en la que el sistema de registro de cada dominio TO-BE se mueve COMPLETO (requisitos, tablas, rutas, jobs, pasos COB, integraciones y eventos), por anillos de tenants, de AS-IS a TO-BE detrás de un gateway, "
         "con datos replicados en ambos sentidos, eventos puenteados y sagas para las operaciones que cruzan sistemas, hasta que la última aplicación AS-IS deja de tener datos, rutas, jobs y consumidores.")
     d.bullets([
-        "W0: plataforma, gobierno y habilitadores de convivencia (gateway, registro de propiedad, CDC, sincronización inversa, puente de eventos, ACL, comparador). Sin cambios de negocio.",
-        "W1–W2: identidad, documentos, informes, comunicaciones e integración periférica: dominios sin saldos, que validan el patrón con riesgo bajo.",
-        "W3–W4: datos de referencia (organización, productos/precios, parametrización) y Parte/Cliente: los maestros de los que dependen los contratos.",
-        "W5: contabilidad, capital social y fecha de negocio única: primer dominio con dinero, con riesgo acotado.",
-        "W6: ahorro, depósitos, pagos y transferencias (sagas cruzadas con los préstamos AS-IS).",
-        "W7: originación, préstamos (nuevo negocio primero, cartera viva después, por tenant tras COB) e inversores.",
-        "W8: decomisión final: archivo de históricos, retirada de sincronizaciones y del despliegue único AS-IS."])
+        "W0: gobierno y habilitadores de convivencia (gateway, registro de propiedad, CDC, sincronización inversa, puente de eventos, ACL, comparador). Ningún dominio cambia de sistema de registro.",
+        "W1: DOM-T04 Plataforma núcleo + DOM-T03 Orquestación y COB (fecha de negocio y planificador únicos; el orquestador TO-BE dispara los jobs AS-IS por API).",
+        "W2: DOM-T01 Identidad y acceso + DOM-T02 Integración y eventos.",
+        "W3: DOM-F12 Documentos, DOM-F11 Comunicaciones y DOM-F13 Informes: dominios de negocio sin saldos.",
+        "W4: DOM-F10 Organización + DOM-F08 Catálogo de productos y precios (datos de referencia).",
+        "W5: DOM-F01 Parte y Cliente (maestro del que cuelgan los contratos).",
+        "W6: DOM-F07 Contabilidad + DOM-F05 Capital social (primer dinero, riesgo acotado).",
+        "W7: DOM-F04 Depósitos y ahorro + DOM-F06 Pagos (sagas con préstamos AS-IS).",
+        "W8: DOM-F02 Originación; W9: DOM-F03 Préstamos (cartera completa por tenant); W10: DOM-F09 Inversores.",
+        f"{M.LAST}: decomisión final: archivo de históricos, retirada de sincronizaciones y del despliegue único AS-IS."])
     d.table(["Indicador", "Valor"], [
         ("Requisitos AS-IS asignados a una oleada", f"{cnt['requirements']} (100 %)"), ("Tablas con oleada y estrategia de migración", cnt["tables"]),
         ("Rutas API con plan de enrutamiento", cnt["routes"]), ("Integraciones con plan de convivencia", cnt["integrations"]),
@@ -93,7 +96,8 @@ def main():
     d.h1("Principios de transición segura")
     d.bullets([
         "P1 — Un solo sistema de registro por (tenant, entidad) en cada momento; el registro de propiedad es la única fuente de verdad.",
-        "P2 — Conectividad permanente: AS-IS y TO-BE se comunican por gateway, ACL, CDC, sincronización inversa y puente de eventos desde W0 hasta W8.",
+        "P2 — Conectividad permanente: AS-IS y TO-BE se comunican por gateway, ACL, CDC, sincronización inversa y puente de eventos desde W0 hasta W11.",
+        "P0 — Migración por dominio completo: un dominio cambia de sistema de registro entero en una sola oleada; el riesgo se acota por anillos de tenants, paralelo en ciclos de negocio y rollback por tenant, no partiendo el dominio.",
         "P3 — Comportamiento preservado: cada requisito AS-IS (ID sin cambios) se verifica en TO-BE en su oleada; los cambios sólo con aprobación (PENDING_APPROVAL).",
         "P4 — Datos primero, tráfico después: no se conmuta una ruta sin datos reconciliados al 100 % y sin réplica inversa activa.",
         "P5 — Reversibilidad: toda conmutación es por configuración, por tenant y con rollback ensayado; se declara explícitamente el punto de no retorno (PONR).",
@@ -107,16 +111,16 @@ def main():
     d.h1("Arquitectura de convivencia")
     d.image(out / "diagrams" / "coexistence.png", 16.5, "Figura 2. Componentes de convivencia.")
     d.table(["Componente", "Función", "Desde", "Hasta"], [
-        ("Gateway de convivencia", "Punto de entrada único; enrutamiento por tenant/ruta/entidad; shadow, comparación y agregación", "W0", "W8 (queda como gateway TO-BE)"),
-        ("Registro de propiedad", "Tabla (tenant, tipo de entidad, id) → sistema de registro; versionado y auditado", "W0", "W8"),
-        ("IdP común OAuth2/OIDC", "Una sesión válida en ambos sistemas; permisos con los mismos códigos", "W1", "permanente"),
-        ("ACL", "Traducción JsonCommand/CommandWrapper ↔ DTOs tipados; llamadas cruzadas y sagas", "W0", "W8"),
-        ("CDC AS-IS → TO-BE", "Captura basada en log de la BD de cada tenant; modelos de lectura y cargas delta", "W0", "W8"),
-        ("Sincronización inversa TO-BE → AS-IS", "Mantiene completas las tablas legacy de dominios ya migrados para el código y las FKs AS-IS", "W1", "W8"),
-        ("Puente de eventos", "Republica el outbox AS-IS (m_external_event) en el bus TO-BE con el mismo esquema Avro", "W0", "W8"),
-        ("Orquestador de cierre", "Fecha de negocio única; secuencia COB AS-IS y TO-BE", "W5", "W8"),
-        ("Comparador de paralelo", "Compara respuestas, eventos, saldos, calendarios y asientos", "W0", "W7"),
-        ("Motor de reconciliación", "Recuentos, checksums, sumas de control monetarias, invariantes", "W0", "W8")], widths=[4, 8, 2, 3])
+        ("Gateway de convivencia", "Punto de entrada único; enrutamiento por tenant/ruta/entidad; shadow, comparación y agregación", "W0", "W11 (queda como gateway TO-BE)"),
+        ("Registro de propiedad", "Tabla (tenant, tipo de entidad, id) → sistema de registro; versionado y auditado", "W0", "W11"),
+        ("IdP común OAuth2/OIDC", "Una sesión válida en ambos sistemas; permisos con los mismos códigos", "W2", "permanente"),
+        ("ACL", "Traducción JsonCommand/CommandWrapper ↔ DTOs tipados; llamadas cruzadas y sagas", "W0", "W11"),
+        ("CDC AS-IS → TO-BE", "Captura basada en log de la BD de cada tenant; modelos de lectura y cargas delta", "W0", "W11"),
+        ("Sincronización inversa TO-BE → AS-IS", "Mantiene completas las tablas legacy de dominios ya migrados para el código y las FKs AS-IS", "W1", "W11"),
+        ("Puente de eventos", "Republica el outbox AS-IS (m_external_event) en el bus TO-BE con el mismo esquema Avro", "W0", "W11"),
+        ("Orquestador de cierre (DOM-T03)", "Fecha de negocio y planificador únicos; dispara jobs/COB AS-IS por la API de jobs y secuencia el COB TO-BE", "W1", "W11"),
+        ("Comparador de paralelo", "Compara respuestas, eventos, saldos, calendarios y asientos", "W0", "W10"),
+        ("Motor de reconciliación", "Recuentos, checksums, sumas de control monetarias, invariantes", "W0", "W11")], widths=[4, 8, 2, 3])
     d.h2("Modos de enrutamiento")
     d.table(["Modo", "Comportamiento", "Uso"], [
         ("AS-IS", "La petición va al AS-IS", "Antes de la oleada"),
@@ -134,15 +138,18 @@ def main():
     d.table(["Dominio", "Nombre", "Oleada", "Req.", "Tablas", "APIs", "Eventos", "Jobs/COB", "Fan-in", "Fan-out", "Dinero"],
             [(m["domain_id"], m["name"], m["wave"], m["requirements"], m["tables"], m["apis"], m["events"], m["jobs_and_cob"], m["fan_in"], m["fan_out"], m["money"])
              for m in sorted(model["metrics"], key=lambda x: (M.WI[x["wave"]], x["domain_id"]))], font=7)
-    d.p("Excepciones por capacidad: algunas capacidades cambian de sistema en una oleada distinta a la de su dominio.")
-    d.table(["Dominio", "Capacidad", "Oleada"], [(c["domain"], c["capability"], c["wave"]) for c in model["capability_overrides"]] +
-            [("DOM-T04", "Requisitos TECHNICAL_REPLACEMENT_PROPOSED y RETIREMENT_CANDIDATE", "W8")], widths=[3, 11, 3])
+    d.p("Unidad de migración: el dominio completo. No hay excepciones por capacidad: todos los requisitos, tablas, rutas, jobs y pasos COB de un dominio cambian de sistema de registro en la misma oleada (comprobado por el quality gate). "
+        "Dentro de la oleada el riesgo se reduce desplegando el dominio por anillos de tenants (prueba -> piloto -> resto), cada uno con su paralelo, su PONR y su rollback.")
+    d.p("Única salvedad, que no es una migración: los requisitos que se retiran en lugar de migrarse se verifican en la decomisión final.")
+    d.table(["Tipo de mapping", "Oleada", "Requisitos"], [(c["mapping_type"], c["wave"], c["requirements"]) for c in model["retirement_exceptions"]], widths=[8, 4, 5])
+    d.p("Jobs con lógica de otro dominio: el planificador (DOM-T03) migra completo en W1 y dispara por la API de jobs AS-IS (POST /v1/jobs/{jobId}?command=executeJob) la lógica que todavía pertenece a dominios en AS-IS (p. ej. LOAN_COB hasta W9). "
+        "Así el dominio de orquestación no se parte y nunca hay dos planificadores para el mismo job.")
     d.p("Alternativas descartadas: (a) big bang — riesgo inaceptable por el acoplamiento observado; (b) empezar por préstamos — DOM-F03 depende de 13 dominios y tiene 73 tablas; "
         "(c) extraer microservicios por Service Domain BIAN — los Service Domains son referencia de capacidades, no unidades de despliegue (ADR-001).", italic=True)
 
     # 7 ----------------------------------------------------------------
     d.h1("Detalle por oleada")
-    for w in M.WAVES:
+    for w in model["waves"]:
         s = wave_slice(w["id"], reqs, tables, routes, ints, jobs, model["apps"])
         d.h2(f"{w['id']} — {w['name']}")
         d.kv([("Objetivo", w["objective"]), ("Justificación", w["rationale"]),
@@ -155,14 +162,13 @@ def main():
               ("Jobs / pasos COB que se traspasan", ", ".join(j["name"] for j in s["jobs"]) or "—"),
               ("Integraciones que pasan a nativas TO-BE", len(s["ints"])), ("Puentes de convivencia activos en la oleada", len(s["bridges"]))])
         if w["subwaves"]:
-            d.table(["Sub-oleada", "Contenido"], w["subwaves"], widths=[3, 14])
+            d.table(["Anillo", "Contenido"], w["subwaves"], widths=[3, 14])
         for title, key in (("Criterios de entrada", "entry"), ("Actividades", "activities"), ("Convivencia durante la oleada", "coexistence"),
                            ("Pruebas específicas", "tests"), ("Runbook de cutover", "cutover"), ("Criterios de salida", "exit")):
             d.h3(title)
             d.bullets(w[key])
         d.kv([("Paralelo", w["parallel"]), ("Rollback", w["rollback"]), ("Punto de no retorno (PONR)", w["ponr"]),
-              ("Riesgos principales", ", ".join(r["risk_id"] for r in model["risks"] if w["id"] in r["waves"] or
-                                               (("-" in r["waves"]) and M.WI[r["waves"].split("-")[0]] <= M.WI[w["id"]] <= M.WI[r["waves"].split("-")[1]])))])
+              ("Riesgos principales", ", ".join(r["risk_id"] for r in model["risks"] if M.in_waves(w["id"], r["waves"])))])
 
     # 8 ----------------------------------------------------------------
     d.h1("Integraciones durante la convivencia")
@@ -176,7 +182,7 @@ def main():
     d.table(["Sistema", "Nombre", "Oleada de conmutación", "Enfoque"], [(e["system_id"], e["name"], e["switch_wave"], e["approach"]) for e in model["externals"]], widths=[3, 4, 2.5, 7.5], font=7.5)
     d.h2("APIs y contratos")
     d.bullets(["Los consumidores (web-app, SDK, integraciones) siguen usando /v1 con el mismo contrato: el gateway decide el destino. Contrato OpenAPI TO-BE versionado por dominio; cambios incompatibles prohibidos durante la convivencia.",
-               f"{len(routes)} operaciones con plan de enrutamiento (routing-plan.csv); clave de enrutamiento por tenant + método + ruta, y además por id de préstamo en W7A.",
+               f"{len(routes)} operaciones con plan de enrutamiento (routing-plan.csv); clave de enrutamiento por tenant + método + ruta, conmutada por dominio completo y por anillo de tenants.",
                "Errores: mismo código funcional (userMessageGlobalisationCode) y mismo estado HTTP que AS-IS (verificado por requisitos ERR).",
                "Idempotencia: cabecera de idempotencia en todas las escrituras cruzadas y en las sagas; el AS-IS incluye un módulo de idempotencia para el pipeline tipado (fineract-command-idempotency); su cobertura en los endpoints legacy es UNKNOWN y se valida por endpoint en W0."])
     d.h2("Eventos")
@@ -193,7 +199,7 @@ def main():
                "Ciclo por tabla: perfilado → limpieza → carga inicial → CDC de puesta al día → reconciliación → congelación → delta final → reconciliación final → conmutación → sincronización inversa.",
                "Datos monetarios: sumas de control por columna DECIMAL, por tenant, oficina, producto y divisa; tolerancia 0.",
                "Datatables de usuario (x_registered_table) y códigos: se migran con su entidad propietaria; su esquema es dinámico por tenant y se inventaría en W0.",
-               "Históricos y auditoría (m_portfolio_command_source, request_audit_table, batch_*): se archivan en sólo lectura en W8, no se migran como operativos.",
+               "Históricos y auditoría (m_portfolio_command_source, request_audit_table, batch_*): se archivan en sólo lectura en W11, no se migran como operativos.",
                "Tablas transitorias (bloqueos, cachés, tokens): se drenan antes del corte y se regeneran.",
                "Multi-tenant: la migración se repite por tenant; el registro de tenants se lee por CDC desde W0."])
     d.h2("Tablas por oleada y categoría")
@@ -218,9 +224,9 @@ def main():
     # 10 ----------------------------------------------------------------
     d.h1("Batch, COB y fecha de negocio")
     d.bullets(["Regla de oro: cada job y cada paso COB se ejecuta en un único sistema por tenant; la desactivación en AS-IS y la activación en TO-BE se hacen en el mismo cambio controlado.",
-               "Fecha de negocio y fecha COB únicas: maestro AS-IS hasta W5; desde W5 el orquestador TO-BE las gobierna y ordena el COB de ambos sistemas.",
+               "Fecha de negocio y fecha COB únicas: maestro AS-IS hasta W1; desde W1 DOM-T04/DOM-T03 en TO-BE las gobiernan, las replican a legacy antes de cada COB y ordenan el COB de ambos sistemas.",
                "Orden del cierre en convivencia: COB AS-IS (lo que quede) → ingestión CDC → COB TO-BE → contabilidad → informes. Un fallo detiene la cadena (no se avanza la fecha).",
-               "Préstamos en dos sistemas (W7A): el COB AS-IS sólo debe procesar préstamos AS-IS; el mecanismo de exclusión (p. ej. los bloqueos m_loan_account_locks) es UNKNOWN y debe validarse antes de W7A.",
+               "Préstamos: DOM-F03 se corta por tenant completo en W9, así un tenant nunca tiene préstamos en dos COB y no hace falta excluir préstamos migrados del COB AS-IS.",
                "Catch-up: si un sistema se retrasa, se recupera antes de avanzar la fecha común.",
                "Paralelo de COB: TO-BE ejecuta en modo cálculo sin efectos y se comparan resultados y eventos paso a paso."])
     d.table(["Tipo", "Nombre", "App AS-IS", "Dominio", "Oleada"], [(j["kind"], j["name"], j["as_is_application"], j["target_domain"], j["transfer_wave"])
@@ -235,7 +241,7 @@ def main():
 
     # 12 ----------------------------------------------------------------
     d.h1("Seguridad y acceso durante la convivencia")
-    d.bullets(["Identidad: IdP OAuth2/OIDC común desde W1; usuarios, roles y permisos maestros en TO-BE (DOM-T01) con réplica a AS-IS.",
+    d.bullets(["Identidad: IdP OAuth2/OIDC común desde W2; usuarios, roles y permisos maestros en TO-BE (DOM-T01) con réplica a AS-IS.",
                "Autorización: mismos códigos de permiso; matriz de autorización probada en ambos sistemas (1.025 requisitos AUTH).",
                "Maker-checker: misma configuración por tarea; bandeja agregada; las aprobaciones pendientes se drenan antes de cada cutover de su entidad.",
                "Tenant: propagación de la cabecera de tenant en gateway, ACL, CDC y eventos; pruebas de aislamiento.",
@@ -324,7 +330,7 @@ def main():
 
     # 19 ----------------------------------------------------------------
     d.h1("Decomisión progresiva")
-    d.p("Decomisión funcional: la aplicación ya no tiene rutas, escrituras, jobs ni eventos propios en AS-IS. Retirada de datos legacy: se desactiva la sincronización inversa de sus tablas cuando ningún consumidor AS-IS las necesita. Retirada física: el despliegue único se apaga en W8.")
+    d.p("Decomisión funcional: la aplicación ya no tiene rutas, escrituras, jobs ni eventos propios en AS-IS. Retirada de datos legacy: se desactiva la sincronización inversa de sus tablas cuando ningún consumidor AS-IS las necesita. Retirada física: el despliegue único se apaga en W11.")
     d.table(["App", "Nombre", "Req.", "Primera oleada", "Decomisión funcional", "Retirada datos legacy", "Rol residual"], [
         (a["application_id"], a["name"], a["requirements"], a["first_wave"], a["functional_decommission_wave"], a["legacy_data_retirement_wave"], a["hosts"])
         for a in model["apps"]], font=7)
@@ -337,9 +343,9 @@ def main():
     d.h1("Decisiones pendientes")
     d.table(["Decisión", "Necesaria para"], [
         ("ADR-001..ADR-007 (todos PROPOSED/PENDING_APPROVAL)", "W0"), ("Tecnología de gateway, CDC y bus (no observable en el AS-IS)", "W0"),
-        ("Triaje de los 1.138 requisitos PENDING_APPROVAL (DOM-F08 1.082, DOM-T04 56)", "W0/W3"), ("Migración de credenciales (hash compatible o re-enrolamiento)", "W1"),
-        ("Estrategia de reescritura de informes SQL", "W2"), ("Rango reservado de IDs por tenant", "W1"), ("Mecanismo de exclusión de préstamos migrados en el COB AS-IS", "W7A"),
-        ("Periodo de retención y formato de archivo del AS-IS", "W8"), ("Umbrales de NFR y RPO/RTO (tras medir la línea base)", "W0")], widths=[12, 5])
+        ("Triaje de los 1.138 requisitos PENDING_APPROVAL (DOM-F08 1.082, DOM-T04 56)", "W0/W4"), ("Migración de credenciales (hash compatible o re-enrolamiento)", "W2"),
+        ("Estrategia de reescritura de informes SQL", "W3"), ("Rango reservado de IDs por tenant", "W1"), ("Composición de los anillos de tenants por dominio (en especial DOM-F03)", "W0/W9"),
+        ("Periodo de retención y formato de archivo del AS-IS", "W11"), ("Umbrales de NFR y RPO/RTO (tras medir la línea base)", "W0")], widths=[12, 5])
 
     # Anexos -----------------------------------------------------------
     d.h1("Anexo A — Requisitos por oleada y dominio")

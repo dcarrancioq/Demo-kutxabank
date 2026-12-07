@@ -1,18 +1,18 @@
 system_id,name,switch_wave,approach
-EXT-RDBMS,Base de datos relacional del tenant (PostgreSQL / MariaDB / MySQL),W0-W8,BD por tenant AS-IS de origen del CDC; BD TO-BE por dominio/esquema. Validar motor por tenant (SQL específico de motor).
-EXT-OAUTH2-IDP,Proveedor de identidad OAuth2/OIDC (p. ej. Keycloak),W1,IdP común para AS-IS (perfil OAuth2) y TO-BE desde W1.
-EXT-WEB-APP,Mifos/Fineract Community web-app (openMF/web-app),W0-W8,La web-app (repo externo) apunta al gateway: el enrutamiento es transparente si los contratos REST se mantienen.
-EXT-S3,Amazon S3 (almacenamiento de documentos),W1,Mismo bucket o copia verificada por checksum; DOM-F12 maestro desde W1.
+EXT-RDBMS,Base de datos relacional del tenant (PostgreSQL / MariaDB / MySQL),W0-W11,BD por tenant AS-IS de origen del CDC; BD TO-BE por dominio/esquema. Validar motor por tenant (SQL específico de motor).
+EXT-OAUTH2-IDP,Proveedor de identidad OAuth2/OIDC (p. ej. Keycloak),W2,IdP común para AS-IS (perfil OAuth2) y TO-BE desde W2 (DOM-T01).
+EXT-WEB-APP,Mifos/Fineract Community web-app (openMF/web-app),W0-W11,La web-app (repo externo) apunta al gateway: el enrutamiento es transparente si los contratos REST se mantienen.
+EXT-S3,Amazon S3 (almacenamiento de documentos),W3,Mismo bucket o copia verificada por checksum; DOM-F12 maestro desde W3.
 EXT-LOCALSTACK,LocalStack (emulación AWS en pruebas),W0,Sólo pruebas: emulación S3 en entornos de integración.
-EXT-KAFKA,Apache Kafka (eventos externos y mensajería de jobs remotos),W0/W2,Bus TO-BE desde W0; consumidores externos conmutados en W2; outbox AS-IS puenteado hasta W8.
+EXT-KAFKA,Apache Kafka (eventos externos y mensajería de jobs remotos),W0/W2,Bus TO-BE desde W0; consumidores externos conmutados con DOM-T02 en W2; outbox AS-IS puenteado hasta W11.
 EXT-ACTIVEMQ,ActiveMQ / JMS (eventos externos y particionado remoto),W0/W2,Igual que Kafka para despliegues con JMS; armonizar versión del broker (finding TEC).
-EXT-SMTP,Servidor SMTP (correo),W2,Envíos desde TO-BE en W2; AS-IS en modo 'no enviar' durante el paralelo.
-EXT-SMS-GATEWAY,Pasarela SMS (message-gateway),W2,Campañas y 2FA por SMS desde TO-BE; un único emisor por tenant.
-EXT-FCM,Firebase Cloud Messaging / GCM (push),W2,Notificaciones push desde TO-BE.
-EXT-TWILIO,Twilio (hook SMS),W2,Hook SMS desde TO-BE.
-EXT-PENTAHO,Motor de informes Pentaho (plugin externo),W2,Informes Pentaho contra el modelo de lectura TO-BE con forma legacy.
+EXT-SMTP,Servidor SMTP (correo),W3,Envíos desde TO-BE en W3 (DOM-F11); AS-IS en modo 'no enviar' durante el paralelo.
+EXT-SMS-GATEWAY,Pasarela SMS (message-gateway),W3,Campañas y 2FA por SMS desde TO-BE; un único emisor por tenant.
+EXT-FCM,Firebase Cloud Messaging / GCM (push),W3,Notificaciones push desde TO-BE.
+EXT-TWILIO,Twilio (hook SMS),W3,Hook SMS desde TO-BE.
+EXT-PENTAHO,Motor de informes Pentaho (plugin externo),W3,Informes Pentaho contra el modelo de lectura TO-BE con forma legacy.
 EXT-OTEL,Observabilidad (OpenTelemetry / Prometheus / Grafana / Tempo / Loki),W0,Trazas correlacionadas extremo a extremo gateway -> AS-IS/TO-BE.
-EXT-QUARTZ-STORE,Almacén de Quartz/planificador en BD,W5,Planificador TO-BE maestro en W5; Quartz AS-IS limitado a los jobs no migrados.
+EXT-QUARTZ-STORE,Almacén de Quartz/planificador en BD,W1,Planificador TO-BE (DOM-T03) maestro desde W1; triggers Quartz AS-IS deshabilitados; el AS-IS ejecuta sólo lo que el orquestador le ordena por la API de jobs.
 EXT-WEBHOOK-TARGETS,Destinos HTTP de webhooks configurados por el usuario,W2,Destinos de webhooks reciben desde TO-BE; mismo payload.
-EXT-THITSAWORKS,Buró de crédito ThitsaWorks,W7A,Buró de crédito invocado desde TO-BE con la originación.
-EXT-INTEROP-SWITCH,Switch de interoperabilidad (Mojaloop u otro) consumidor de /interoperation,W6,El switch de interoperabilidad conmuta a TO-BE con DOM-F06.
+EXT-THITSAWORKS,Buró de crédito ThitsaWorks,W8,Buró de crédito invocado desde TO-BE con la originación.
+EXT-INTEROP-SWITCH,Switch de interoperabilidad (Mojaloop u otro) consumidor de /interoperation,W7,El switch de interoperabilidad conmuta a TO-BE con DOM-F06.

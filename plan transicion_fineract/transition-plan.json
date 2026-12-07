@@ -6,37 +6,37 @@
   {
    "id": "W0",
    "name": "Preparación, gobierno y habilitadores de convivencia",
-   "objective": "Construir la plataforma TO-BE y todos los mecanismos que permiten que AS-IS y TO-BE convivan conectados, sin mover todavía ningún sistema de registro de negocio.",
-   "rationale": "DOM-T04, DOM-T01 y DOM-T02 tienen el mayor fan-in del modelo (16, 15 y 14 dominios dependientes): ninguna oleada de negocio es segura sin plataforma, identidad y eventos comunes. Los findings bloqueantes de arquitectura (unidad de despliegue única, ciclo de 22 aplicaciones, 78 pares de FKs entre aplicaciones) se tratan aquí con decisiones, no con código de negocio.",
+   "domains_in_scope": [],
+   "objective": "Construir la plataforma de ejecución TO-BE y todos los mecanismos que mantienen AS-IS y TO-BE conectados, sin mover todavía el sistema de registro de ningún dominio.",
+   "rationale": "Ningún dominio es seguro de mover sin gateway, registro de propiedad, CDC, sincronización inversa, puente de eventos, ACL, comparador y reconciliación. Los findings bloqueantes de arquitectura (unidad de despliegue única, ciclo de 22 aplicaciones, 78 pares de FKs entre aplicaciones) se tratan aquí con decisiones, no con código de negocio.",
    "subwaves": [],
    "entry": [
-    "Patrocinio y comité de transición constituidos (go/no-go por oleada).",
+    "Patrocinio y comité de transición constituidos (go/no-go por oleada y por anillo de tenants).",
     "ADR-001..ADR-007 revisados; ADR-002 (SPLIT de producto, 1.082 requisitos) y ADR-003 (pipeline tipado FSIP-5) aprobados o rechazados formalmente.",
     "1.138 requisitos PENDING_APPROVAL triados: aprobados, rechazados o diferidos con dueño.",
     "Inventario de tenants y bases de datos reales del banco (motor PostgreSQL/MariaDB/MySQL por tenant) disponible."
    ],
    "activities": [
-    "Plataforma TO-BE (DOM-T04): runtime, multi-tenancy por cabecera Fineract-Platform-TenantId (ADR-006), configuración externa, observabilidad OpenTelemetry, CI/CD con SBOM y firma de artefactos.",
-    "Pipeline de escritura tipado (CommandDispatcher, ADR-003) como estándar en TO-BE; sin handlers legacy nuevos.",
-    "Gateway de convivencia delante de AS-IS: inicialmente enruta el 100 % al AS-IS (modo transparente) y registra tráfico para la línea base.",
-    "Registro de propiedad (system-of-record registry): (tenant, tipo de entidad, id) -> AS-IS | TO-BE; único punto de verdad del enrutamiento.",
-    "Bus de eventos TO-BE (DOM-T02) con outbox y Avro (ADR-005); puente que reemite los eventos del outbox AS-IS (m_external_event) con los mismos esquemas.",
-    "CDC basado en log sobre la BD AS-IS de cada tenant hacia modelos de lectura TO-BE; sincronización inversa TO-BE -> tablas legacy preparada (desactivada).",
-    "Capa anticorrupción (ACL) que traduce JsonCommand/CommandWrapper legacy a DTOs tipados y viceversa.",
-    "Comparador de ejecución en paralelo (respuestas API, eventos Avro, saldos, calendarios, asientos) y motor de reconciliación de datos.",
-    "Línea base de rendimiento, volumetría y SLA medida en producción AS-IS (hoy UNKNOWN en el descubrimiento).",
-    "Remediación previa de findings SEC con avisos publicados en dependencias, credenciales por defecto, keystore autofirmado y autenticación Basic (ver registro de riesgos).",
-    "Arnés de regresión: automatizar como oráculo las 226 features y 2.081 ficheros de test AS-IS (fineract-e2e-tests, integration-tests, unitarios)."
+    "Infraestructura de ejecución TO-BE (runtime, CI/CD con SBOM y firma, observabilidad OpenTelemetry) sin sistema de registro de negocio.",
+    "Gateway de convivencia delante de AS-IS en modo transparente (100 % a AS-IS) registrando tráfico para la línea base.",
+    "Registro de propiedad (tenant, dominio, tipo de entidad, id) -> AS-IS | TO-BE; la conmutación se hace por dominio completo y por tenant.",
+    "Bus de eventos TO-BE con outbox y Avro (ADR-005); puente que reemite el outbox AS-IS (m_external_event) con los mismos esquemas.",
+    "CDC basado en log sobre la BD AS-IS de cada tenant; sincronización inversa TO-BE -> tablas legacy preparada (desactivada).",
+    "ACL que traduce JsonCommand/CommandWrapper legacy a DTOs tipados y viceversa; adaptador de disparo de jobs AS-IS por su API (POST /v1/jobs/{jobId}?command=executeJob).",
+    "Comparador de ejecución en paralelo (respuestas API, eventos Avro, saldos, calendarios, asientos) y motor de reconciliación.",
+    "Línea base de rendimiento, volumetría y SLA medida en producción AS-IS (hoy UNKNOWN).",
+    "Remediación previa de findings SEC con avisos publicados en dependencias, credenciales por defecto, keystore autofirmado y autenticación Basic.",
+    "Arnés de regresión: las 226 features y 2.081 ficheros de test AS-IS automatizados como oráculo contra el gateway."
    ],
    "coexistence": [
     "Todo el tráfico de negocio sigue en AS-IS; TO-BE sólo recibe tráfico espejado de lectura (shadow) para calibrar el comparador.",
     "Fecha de negocio, COB y jobs siguen gobernados por AS-IS."
    ],
    "tests": [
-    "Pruebas de la plataforma: unitarias, componentes, contratos de gateway/ACL, CDC (latencia, orden, duplicados, reanudación).",
-    "Pruebas de seguridad (SAST, SCA, DAST) y revisión del modelo de amenazas de SECURITY.md para la arquitectura de convivencia.",
-    "Pruebas de resiliencia: caída del CDC, del bus y del gateway con recuperación sin pérdida (idempotencia).",
-    "Ensayo de enrutamiento: activar/desactivar una ruta ficticia por tenant en < 1 cambio de configuración."
+    "Pruebas de plataforma: unitarias, componentes, contratos de gateway/ACL, CDC (latencia, orden, duplicados, reanudación).",
+    "Seguridad (SAST, SCA, DAST) y revisión del modelo de amenazas de SECURITY.md para la arquitectura de convivencia.",
+    "Resiliencia: caída del CDC, del bus y del gateway con recuperación sin pérdida (idempotencia).",
+    "Ensayo de conmutación de un dominio ficticio por tenant en un único cambio de configuración, ida y vuelta."
    ],
    "parallel": "Shadow de lectura sobre tráfico real sin efecto en negocio; objetivo: comparador con 0 falsos positivos conocidos.",
    "cutover": [
@@ -47,302 +47,561 @@
    "exit": [
     "Gateway, registro de propiedad, CDC, bus, ACL, comparador y reconciliación en producción con monitorización.",
     "Línea base de NFR medida y aprobada como umbral de no regresión.",
-    "Plan de pruebas maestro y entornos (DEV, SIT, PRE con copia anonimizada, PARALELO) disponibles."
+    "Entornos DEV, SIT, PRE (copia anonimizada) y PARALELO disponibles."
    ]
   },
   {
    "id": "W1",
-   "name": "Identidad y acceso + Gestión documental (piloto de convivencia)",
-   "objective": "Mover el sistema de registro de usuarios, roles y permisos a TO-BE y pilotar la convivencia con un dominio de bajo riesgo financiero (documentos).",
-   "rationale": "DOM-T01 es prerequisito de cualquier operación TO-BE (fan-in 15). DOM-F12 tiene 126 requisitos, 4 tablas, fan-out 3 y no mueve dinero: valida el patrón completo (enrutamiento, sincronización inversa, rollback) con riesgo mínimo.",
-   "subwaves": [],
+   "name": "Plataforma núcleo y orquestación de operaciones",
+   "domains_in_scope": [
+    "DOM-T04",
+    "DOM-T03"
+   ],
+   "objective": "Mover completos DOM-T04 (multi-tenancy, configuración global, códigos y valores, servicios externos, fecha de negocio, caché, resiliencia, pipeline de comandos tipado) y DOM-T03 (planificación de jobs, COB, particionado) a TO-BE.",
+   "rationale": "Son los dominios con más fan-in (DOM-T04: 16 dominios dependientes) y no mueven saldos. Van juntos porque la fecha de negocio (dato de DOM-T04) y su avance (jobs de DOM-T03) deben tener un único maestro. El orquestador TO-BE dispara por API los jobs y el COB que siguen ejecutando lógica AS-IS hasta que su dominio migra, así nunca hay dos planificadores sobre el mismo job.",
+   "subwaves": [
+    [
+     "W1.0",
+     "Anillo 0: tenant de prueba con copia anonimizada"
+    ],
+    [
+     "W1.1",
+     "Anillo 1: tenant piloto real de bajo volumen"
+    ],
+    [
+     "W1.2",
+     "Anillo 2: resto de tenants por lotes"
+    ]
+   ],
    "entry": [
     "W0 cerrada.",
-    "IdP OAuth2/OIDC corporativo operativo (ADR-007) y decisión sobre migración de credenciales (hash compatible o re-enrolamiento).",
-    "Matriz de permisos AS-IS (1.025 requisitos AUTH, códigos de permiso, maker-checker por tarea) congelada como contrato."
+    "Inventario por tenant de configuraciones (c_configuration), códigos (m_code, m_code_value), servicios externos y formatos de numeración congelado como contrato.",
+    "Adaptador de disparo de jobs AS-IS probado para los 42 jobs y la cadena COB (incluido catch-up)."
    ],
    "activities": [
-    "TO-BE DOM-T01 como maestro de m_appuser, m_role, m_permission, m_role_permission y políticas de contraseña; sincronización inversa a AS-IS.",
-    "AS-IS pasa a validar tokens del IdP común (perfil OAuth2 de Fineract) para que una sesión sirva en ambos sistemas.",
-    "Mismos códigos de permiso en TO-BE (sin renombrar) y misma configuración maker-checker por tarea.",
-    "DOM-F12: documentos e imágenes de clientes, préstamos, etc. con almacenamiento S3/fichero; referencias por (entityType, entityId) válidas en ambos sistemas.",
-    "Bandeja de checker unificada: el gateway agrega /v1/makercheckers de AS-IS y TO-BE."
+    "DOM-T04 maestro en TO-BE de configuración, códigos, servicios externos, fecha de negocio y tenants; sincronización inversa inmediata a las tablas legacy (el AS-IS las lee en cada petición).",
+    "DOM-T03: planificador TO-BE maestro; jobs de orquestación (INCREASE_BUSINESS_DATE_BY_1_DAY, INCREASE_COB_DATE_BY_1_DAY, LOAN_COB, WORKING_CAPITAL_LOAN_COB_JOB, UPDATE_NPA, EXECUTE_DIRTY_JOBS, JOURNAL_ENTRY_AGGREGATION, RETAINED_EARNING) disparados desde TO-BE.",
+    "Quartz AS-IS: todos los triggers deshabilitados por tenant; el AS-IS sólo ejecuta lo que el orquestador TO-BE le ordena por la API de jobs.",
+    "Requisitos de procesamiento de comandos legacy (TECHNICAL_REPLACEMENT_PROPOSED) no se migran: se retiran con aprobación en la decomisión final."
    ],
    "coexistence": [
-    "Las entidades propietarias de documentos (cliente, préstamo...) siguen en AS-IS: DOM-F12 las referencia por ID y valida existencia por API/CDC.",
-    "Tokens oauth_access_token y twofactor_access_token no se migran: re-autenticación en el corte."
+    "El código AS-IS lee configuración, códigos y fecha de negocio de sus tablas legacy, alimentadas por sincronización inversa antes de cada disparo de COB.",
+    "Pasos COB de préstamos, ahorro e inversores siguen ejecutando su lógica en AS-IS (son de DOM-F03/F04/F09) pero los secuencia el orquestador TO-BE."
    ],
    "tests": [
-    "Matriz de autorización completa: cada endpoint x permiso x rol, en AS-IS y TO-BE, mismo resultado (permitido/denegado).",
-    "Pruebas de maker-checker extremo a extremo con bandeja unificada.",
-    "Pruebas de seguridad del IdP (MFA, expiración, revocación).",
-    "Documentos: subida, descarga, borrado, tamaños límite y tipos, con objetos S3 verificados por checksum."
+    "Paridad de configuración: mismo comportamiento AS-IS con la configuración servida desde TO-BE (requisitos CFG).",
+    "Equivalencia de planificación: misma secuencia, horarios y parámetros de jobs que el Quartz AS-IS; catch-up de COB atrasado.",
+    "Fecha de negocio: avance, COB atrasado y viaje en el tiempo en entorno de prueba.",
+    "Rendimiento: latencia de la sincronización inversa de configuración por debajo del umbral W0."
    ],
-   "parallel": "Shadow de autorización: cada decisión del AS-IS se recalcula en TO-BE y se compara (objetivo 0 discrepancias) durante al menos un ciclo de altas/bajas de usuarios y un cambio de roles.",
+   "parallel": "Planificador TO-BE en modo sombra (calcula qué dispararía) frente al Quartz AS-IS durante al menos un cierre mensual; configuración en paralelo con 0 diferencias.",
    "cutover": [
-    "Congelar altas/cambios de usuarios y roles.",
-    "Carga final + verificación de usuarios/roles/permisos.",
-    "Cambiar rutas /v1/users, /v1/roles, /v1/permissions, /v1/passwordpreferences, /v1/twofactor y documentos a TO-BE en el registro de propiedad.",
-    "Activar sincronización inversa a tablas legacy.",
-    "Smoke test por rol crítico; hypercare."
+    "Congelar cambios de configuración y códigos.",
+    "Carga, reconciliación y conmutación de /v1/codes, /v1/configurations, /v1/externalservice, /v1/businessdate, /v1/jobs, /v1/scheduler y resto de rutas de DOM-T04/DOM-T03.",
+    "En el mismo cambio: deshabilitar triggers Quartz AS-IS y habilitar el planificador TO-BE por tenant."
    ],
-   "rollback": "Rutas de vuelta a AS-IS; las tablas legacy están completas por la sincronización inversa.",
-   "ponr": "Primera baja/alta de usuario realizada sólo en el IdP sin réplica legacy (se evita mientras dure la convivencia).",
+   "rollback": "Reactivar triggers Quartz AS-IS y rutas a AS-IS; las tablas legacy están completas por la sincronización inversa.",
+   "ponr": "Ninguno mientras la sincronización inversa de configuración y fecha sea completa.",
    "exit": [
-    "0 discrepancias de autorización en el periodo de paralelo.",
-    "APP-002 y APP-019 sin escrituras propias en AS-IS (decomisión funcional)."
+    "Todas las rutas, tablas, jobs, pasos COB e integraciones del dominio con sistema de registro TO-BE en todos los tenants (verificado en el registro de propiedad).",
+    "Requisitos del dominio verificados (técnica de wave-requirements.csv) y firmados por negocio, operaciones, seguridad y riesgos.",
+    "APP-001 y APP-014 sin escrituras ni planificación propias (siguen alojando código ejecutado por orden de TO-BE)."
    ]
   },
   {
    "id": "W2",
-   "name": "Informes, comunicaciones e integración periférica",
-   "objective": "Migrar consumidores de datos y eventos que no son sistema de registro de saldos: informes, comunicaciones, webhooks, carga masiva, SDK y la fachada de eventos externos.",
-   "rationale": "DOM-F13, DOM-F11 y DOM-T02 consumen datos de casi todos los dominios pero no los modifican financieramente; pueden alimentarse por CDC/eventos desde AS-IS y validar el bus de eventos con consumidores reales antes de mover saldos.",
-   "subwaves": [],
+   "name": "Identidad y acceso + Integración y eventos",
+   "domains_in_scope": [
+    "DOM-T01",
+    "DOM-T02"
+   ],
+   "objective": "Mover completos DOM-T01 (usuarios, roles, permisos, autenticación, 2FA) y DOM-T02 (eventos externos, webhooks, carga masiva, API Batch, SDK, interoperabilidad técnica) a TO-BE.",
+   "rationale": "DOM-T01 (fan-in 15) y DOM-T02 (fan-in 14) son prerrequisito de cualquier dominio de negocio TO-BE. No mueven saldos y validan el patrón completo (enrutamiento, sincronización inversa, rollback) con riesgo bajo.",
+   "subwaves": [
+    [
+     "W2.0",
+     "Anillo 0: tenant de prueba con copia anonimizada"
+    ],
+    [
+     "W2.1",
+     "Anillo 1: tenant piloto real de bajo volumen"
+    ],
+    [
+     "W2.2",
+     "Anillo 2: resto de tenants por lotes"
+    ]
+   ],
    "entry": [
     "W1 cerrada.",
-    "Modelo de lectura con forma legacy (vista de compatibilidad) alimentado por CDC para que los informes SQL (stretchy_report) sigan funcionando sin reescritura inmediata.",
-    "Inventario de destinos de webhooks, pasarelas SMS/SMTP/FCM y consumidores Kafka/ActiveMQ del banco."
+    "IdP OAuth2/OIDC corporativo operativo (ADR-007) y decisión sobre migración de credenciales.",
+    "Matriz de permisos AS-IS (1.025 requisitos AUTH, códigos de permiso, maker-checker por tarea) congelada como contrato.",
+    "Inventario de destinos de webhooks y consumidores Kafka/ActiveMQ del banco."
    ],
    "activities": [
-    "DOM-F13: informes y consultas ad-hoc ejecutados sobre el modelo de lectura TO-BE; inventario y reescritura progresiva de los SQL de informes.",
-    "DOM-F11: campañas SMS/email, notificaciones y encuestas en TO-BE, disparadas por eventos (AS-IS vía puente y TO-BE nativos).",
-    "DOM-T02: webhooks, carga masiva (siempre por API del gateway, que enruta al sistema de registro de cada entidad), API Batch y SDK cliente; los consumidores externos se suscriben al bus TO-BE.",
-    "Jobs que cambian de sistema: EXECUTE_REPORT_MAILING_JOBS, UPDATE_SMS_OUTBOUND_WITH_CAMPAIGN_MESSAGE, SEND_MESSAGES_TO_SMS_GATEWAY, GET_DELIVERY_REPORTS_FROM_SMS_GATEWAY, UPDATE_EMAIL_OUTBOUND_WITH_CAMPAIGN_MESSAGE, EXECUTE_EMAIL."
+    "DOM-T01 maestro de m_appuser, m_role, m_permission, m_role_permission y políticas de contraseña; sincronización inversa a AS-IS; AS-IS valida tokens del IdP común (perfil OAuth2).",
+    "Bandeja de checker unificada: el gateway agrega /v1/makercheckers de AS-IS y TO-BE.",
+    "DOM-T02: bus TO-BE maestro para consumidores externos; webhooks, carga masiva (siempre vía gateway hacia el sistema de registro de cada entidad), API Batch y SDK en TO-BE.",
+    "SEND_ASYNCHRONOUS_EVENTS y PURGE_EXTERNAL_EVENTS de TO-BE activos; la instancia AS-IS que drena m_external_event la dispara el orquestador TO-BE hasta la decomisión."
    ],
    "coexistence": [
-    "Los eventos AS-IS se siguen generando en m_external_event (SEND_ASYNCHRONOUS_EVENTS/PURGE_EXTERNAL_EVENTS activos en AS-IS hasta W8) y el puente los publica en el bus TO-BE.",
-    "Los webhooks AS-IS se desactivan por tenant sólo cuando su equivalente TO-BE dispara para el mismo (entidad, acción)."
+    "Tokens oauth_access_token y twofactor_access_token no se migran: re-autenticación en el corte.",
+    "Los eventos de dominios aún en AS-IS se generan en m_external_event y el puente los publica en el bus TO-BE con el mismo esquema."
    ],
    "tests": [
-    "Regresión de informes: mismos parámetros -> mismo resultado (filas, totales) en AS-IS y TO-BE.",
-    "Contratos AsyncAPI/Avro: compatibilidad hacia atrás de los 196 eventos; sin pérdida ni duplicado (idempotencia por id de evento).",
-    "Pruebas de extremo a extremo de comunicaciones con pasarelas de prueba; reintentos y DLQ.",
-    "Carga masiva: plantillas existentes producen las mismas altas, enrutadas al sistema de registro correcto."
+    "Matriz de autorización completa: endpoint x permiso x rol, en AS-IS y TO-BE, mismo resultado.",
+    "Maker-checker extremo a extremo con bandeja unificada.",
+    "Contratos AsyncAPI/Avro: compatibilidad hacia atrás de los 196 eventos; sin pérdida ni duplicado.",
+    "Seguridad del IdP (MFA, expiración, revocación); webhooks con mismo payload."
    ],
-   "parallel": "Doble ejecución de informes y doble generación de mensajes en modo 'no enviar' durante al menos un cierre mensual y una campaña completa.",
+   "parallel": "Shadow de autorización (0 discrepancias) durante un ciclo de altas/bajas y cambios de rol; doble emisión de webhooks en modo 'no enviar' durante un cierre mensual.",
    "cutover": [
-    "Desactivar jobs de comunicaciones en AS-IS y activarlos en TO-BE por tenant.",
-    "Conmutar suscripciones de consumidores externos al bus TO-BE.",
-    "Conmutar rutas de informes y hooks."
+    "Congelar altas/cambios de usuarios y roles.",
+    "Carga final y verificación de usuarios/roles/permisos.",
+    "Conmutar rutas de DOM-T01 y DOM-T02 y suscripciones externas al bus TO-BE.",
+    "Activar sincronización inversa."
    ],
-   "rollback": "Reactivar jobs y rutas AS-IS; el bus mantiene el offset para reprocesar sin pérdida.",
-   "ponr": "Ninguno técnico mientras el outbox AS-IS siga activo.",
+   "rollback": "Rutas de vuelta a AS-IS; tablas legacy completas; el bus conserva offsets para reprocesar.",
+   "ponr": "Ninguno mientras la sincronización inversa y el outbox AS-IS sigan activos.",
    "exit": [
-    "Paridad de informes y mensajes en el periodo de paralelo.",
-    "APP-016, APP-017, APP-018, APP-020, APP-024, APP-025 en decomisión funcional."
+    "Todas las rutas, tablas, jobs, pasos COB e integraciones del dominio con sistema de registro TO-BE en todos los tenants (verificado en el registro de propiedad).",
+    "Requisitos del dominio verificados (técnica de wave-requirements.csv) y firmados por negocio, operaciones, seguridad y riesgos.",
+    "Aplicaciones AS-IS en decomisión funcional al cierre: APP-002, APP-016, APP-020, APP-025."
    ]
   },
   {
    "id": "W3",
-   "name": "Datos de referencia: organización, productos, precios y parametrización",
-   "objective": "Hacer de TO-BE el maestro de oficinas, personal, cajas, festivos, divisas, productos, cargos, impuestos, tipos y códigos, manteniendo réplica legacy para los contratos que siguen en AS-IS.",
-   "rationale": "DOM-F10 (fan-in 13) y DOM-F08 (fan-in 11) son datos de referencia de los dominios de cumplimiento. Moverlos antes que los contratos permite que los nuevos contratos TO-BE nazcan con referencias nativas; el AS-IS sigue funcionando con la réplica legacy.",
-   "subwaves": [],
+   "name": "Documentos, comunicaciones e informes (dominios funcionales sin saldos)",
+   "domains_in_scope": [
+    "DOM-F12",
+    "DOM-F11",
+    "DOM-F13"
+   ],
+   "objective": "Mover completos DOM-F12 (documentos e imágenes), DOM-F11 (campañas, SMS, email, notificaciones, encuestas) y DOM-F13 (informes y analítica).",
+   "rationale": "Son los primeros dominios de negocio y no modifican saldos: consumen datos de los demás por CDC/eventos. DOM-F12 (126 requisitos, 4 tablas) actúa como piloto del patrón en negocio.",
+   "subwaves": [
+    [
+     "W3.0",
+     "Anillo 0: tenant de prueba con copia anonimizada"
+    ],
+    [
+     "W3.1",
+     "Anillo 1: tenant piloto real de bajo volumen"
+    ],
+    [
+     "W3.2",
+     "Anillo 2: resto de tenants por lotes"
+    ]
+   ],
    "entry": [
     "W2 cerrada.",
+    "Modelo de lectura con forma legacy alimentado por CDC para que los informes SQL (stretchy_report) funcionen sin reescritura inmediata.",
+    "Inventario de pasarelas SMS/SMTP/FCM y almacenamiento S3/fichero."
+   ],
+   "activities": [
+    "DOM-F12: documentos e imágenes con referencias (entityType, entityId) válidas en ambos sistemas.",
+    "DOM-F11: comunicaciones disparadas por eventos AS-IS (vía puente) y TO-BE; jobs EXECUTE_REPORT_MAILING_JOBS, UPDATE_SMS_OUTBOUND_WITH_CAMPAIGN_MESSAGE, SEND_MESSAGES_TO_SMS_GATEWAY, GET_DELIVERY_REPORTS_FROM_SMS_GATEWAY, UPDATE_EMAIL_OUTBOUND_WITH_CAMPAIGN_MESSAGE, EXECUTE_EMAIL.",
+    "DOM-F13: informes y consultas sobre el modelo de lectura TO-BE; reescritura progresiva de SQL de informes."
+   ],
+   "coexistence": [
+    "Las entidades propietarias (cliente, préstamo...) siguen en AS-IS: se referencian por ID y se validan por API/CDC.",
+    "Un único emisor de mensajes por tenant; AS-IS en modo 'no enviar' durante el paralelo."
+   ],
+   "tests": [
+    "Documentos: subida, descarga, borrado, límites y tipos; objetos verificados por checksum.",
+    "Regresión de informes: mismos parámetros -> mismas filas y totales.",
+    "E2E de comunicaciones con pasarelas de prueba; reintentos y DLQ."
+   ],
+   "parallel": "Doble ejecución de informes y doble generación de mensajes en modo 'no enviar' durante al menos un cierre mensual y una campaña completa.",
+   "cutover": [
+    "Conmutar rutas de los tres dominios.",
+    "Desactivar jobs de comunicaciones en AS-IS y activarlos en TO-BE por tenant en el mismo cambio."
+   ],
+   "rollback": "Reactivar jobs y rutas AS-IS; el bus mantiene offsets.",
+   "ponr": "Ninguno técnico mientras el outbox AS-IS siga activo.",
+   "exit": [
+    "Todas las rutas, tablas, jobs, pasos COB e integraciones del dominio con sistema de registro TO-BE en todos los tenants (verificado en el registro de propiedad).",
+    "Requisitos del dominio verificados (técnica de wave-requirements.csv) y firmados por negocio, operaciones, seguridad y riesgos.",
+    "Aplicaciones AS-IS en decomisión funcional al cierre: APP-017, APP-018, APP-019, APP-024."
+   ]
+  },
+  {
+   "id": "W4",
+   "name": "Datos de referencia: organización y catálogo de productos y precios",
+   "domains_in_scope": [
+    "DOM-F10",
+    "DOM-F08"
+   ],
+   "objective": "Hacer de TO-BE el maestro completo de oficinas, personal, cajas, festivos y divisas (DOM-F10) y de productos, cargos, impuestos, tipos, fondos y formatos de cuenta (DOM-F08).",
+   "rationale": "DOM-F10 (fan-in 13) y DOM-F08 (fan-in 11) son datos de referencia de los dominios de cumplimiento. Moverlos antes que los contratos permite que el AS-IS siga funcionando con réplica legacy y que los contratos TO-BE nazcan con referencias nativas.",
+   "subwaves": [
+    [
+     "W4.0",
+     "Anillo 0: tenant de prueba con copia anonimizada"
+    ],
+    [
+     "W4.1",
+     "Anillo 1: tenant piloto real de bajo volumen"
+    ],
+    [
+     "W4.2",
+     "Anillo 2: resto de tenants por lotes"
+    ]
+   ],
+   "entry": [
+    "W3 cerrada.",
     "ADR-002 aprobado: DOM-F08 absorbe por SPLIT 1.082 requisitos de definición de producto de APP-006, APP-008, APP-009 y APP-010.",
-    "Estrategia de identificadores: se preservan los IDs legacy; los nuevos registros TO-BE usan un rango reservado sin colisión."
+    "Estrategia de identificadores: IDs legacy preservados; nuevos registros TO-BE en rango reservado."
    ],
    "activities": [
     "DOM-F10: oficinas, jerarquía, personal, cajas/tellers, festivos, días laborables, divisas.",
-    "DOM-F08: productos de préstamo, ahorro, depósitos, acciones y capital circulante, cargos, impuestos, tipos, fondos, formatos de número de cuenta.",
-    "DOM-T04 (capacidades de referencia): códigos y valores, configuración global, servicios externos.",
+    "DOM-F08: productos de préstamo, ahorro, depósitos, acciones y capital circulante, cargos, impuestos, tipos y tipos flotantes, fondos, formatos de número de cuenta, mezclas de productos (aplicación de referencia en app-dom-f08-catalogo-productos/).",
     "Sincronización inversa obligatoria a las tablas legacy (FKs de m_loan, m_savings_account, etc.)."
    ],
    "coexistence": [
-    "AS-IS lee productos/oficinas/códigos de sus tablas legacy, alimentadas desde TO-BE.",
-    "Cambios de producto que afectan a contratos vivos (p. ej. tipos) se validan contra ambos sistemas antes de publicarse."
+    "AS-IS lee productos y oficinas de sus tablas legacy alimentadas desde TO-BE.",
+    "Cambios de producto que afectan a contratos vivos se validan contra ambos sistemas antes de publicarse."
    ],
    "tests": [
     "Reconciliación campo a campo de catálogos (0 diferencias).",
-    "Regresión de cálculo: calendarios de amortización y simulaciones AS-IS con producto replicado == antes del corte.",
-    "Festivos y días laborables: reprogramación de cuotas (APPLY_HOLIDAYS_TO_LOANS) idéntica."
+    "Regresión de cálculo: calendarios y simulaciones AS-IS con producto replicado idénticos.",
+    "Festivos: reprogramación de cuotas (APPLY_HOLIDAYS_TO_LOANS) idéntica."
    ],
    "parallel": "Comparación diaria de catálogos y de simulaciones de calendario durante al menos un cambio de tipos/cargos publicado.",
    "cutover": [
     "Congelar cambios de catálogo.",
-    "Carga, reconciliación, conmutación de rutas /v1/offices, /v1/staff, /v1/tellers, /v1/holidays, /v1/currencies, /v1/loanproducts, /v1/savingsproducts, /v1/charges, /v1/taxes, /v1/codes, /v1/configurations...",
+    "Carga, reconciliación y conmutación de todas las rutas de DOM-F10 y DOM-F08.",
     "Activar sincronización inversa."
    ],
    "rollback": "Rutas de vuelta a AS-IS; tablas legacy completas.",
    "ponr": "Primer producto creado en TO-BE con atributo sin equivalente legacy (se prohíbe durante la convivencia).",
    "exit": [
-    "Catálogos reconciliados; APP-004 y APP-013 en decomisión funcional."
+    "Todas las rutas, tablas, jobs, pasos COB e integraciones del dominio con sistema de registro TO-BE en todos los tenants (verificado en el registro de propiedad).",
+    "Requisitos del dominio verificados (técnica de wave-requirements.csv) y firmados por negocio, operaciones, seguridad y riesgos.",
+    "Aplicaciones AS-IS en decomisión funcional al cierre: APP-004."
    ]
   },
   {
-   "id": "W4",
+   "id": "W5",
    "name": "Parte y Cliente",
-   "objective": "Mover el sistema de registro de clientes, grupos, centros, direcciones, identificadores, notas, reuniones y familia a TO-BE.",
+   "domains_in_scope": [
+    "DOM-F01"
+   ],
+   "objective": "Mover completo el sistema de registro de clientes, grupos, centros, direcciones, identificadores, familia, notas, reuniones y asistencia.",
    "rationale": "DOM-F01 tiene fan-in 14 y 47 FKs entrantes en AS-IS: es el maestro del que cuelgan todos los contratos. Se mueve antes que los contratos y se replica a legacy.",
-   "subwaves": [],
+   "subwaves": [
+    [
+     "W5.0",
+     "Anillo 0: tenant de prueba con copia anonimizada"
+    ],
+    [
+     "W5.1",
+     "Anillo 1: tenant piloto real de bajo volumen"
+    ],
+    [
+     "W5.2",
+     "Anillo 2: resto de tenants por lotes"
+    ]
+   ],
    "entry": [
-    "W3 cerrada.",
-    "Calidad de datos de cliente perfilada (duplicados, identificadores, direcciones) con plan de limpieza aprobado.",
-    "Datatables de usuario (x_registered_table) asociadas a m_client/m_group inventariadas en cada tenant."
+    "W4 cerrada.",
+    "Calidad de datos de cliente perfilada con plan de limpieza aprobado.",
+    "Datatables de usuario (x_registered_table) de m_client/m_group inventariadas por tenant."
    ],
    "activities": [
-    "Clientes, grupos, centros, direcciones, identificadores, familia, notas, reuniones y asistencia en TO-BE.",
-    "Transferencias de clientes entre oficinas/grupos: orquestadas desde TO-BE con actualización de contratos AS-IS por ACL (los préstamos JLG del cliente siguen en AS-IS).",
-    "Búsqueda global (/v1/search) agregada: clientes desde TO-BE y cuentas desde el sistema de registro de cada producto."
+    "Clientes, grupos, centros y relaciones en TO-BE.",
+    "Transferencias de clientes entre oficinas/grupos orquestadas desde TO-BE con actualización de contratos AS-IS por ACL (SAGA-10).",
+    "Búsqueda global (/v1/search) agregada por sistema de registro."
    ],
    "coexistence": [
     "Contratos AS-IS referencian m_client legacy, alimentada por sincronización inversa con el mismo ID.",
-    "Alta de cliente y apertura de cuenta en la misma operación: saga TO-BE (cliente) -> AS-IS (cuenta)."
+    "Alta de cliente + apertura de cuenta: saga TO-BE (cliente) -> AS-IS (cuenta)."
    ],
    "tests": [
     "Reconciliación 1:1 de clientes y relaciones.",
-    "Ciclo de vida: alta, activación, rechazo, retirada, cierre, reactivación, transferencia, con mismos estados y eventos.",
-    "Regresión de procesos dependientes AS-IS (apertura de préstamo/ahorro de un cliente migrado)."
+    "Ciclo de vida completo con mismos estados y eventos.",
+    "Regresión de procesos AS-IS dependientes (apertura de préstamo/ahorro de un cliente migrado)."
    ],
-   "parallel": "Shadow de escrituras: cada alta/modificación se ejecuta en TO-BE como sistema de registro y se verifica su reflejo legacy y la respuesta equivalente del AS-IS en entorno espejo.",
+   "parallel": "Shadow de escrituras: cada alta/modificación en TO-BE se verifica contra su reflejo legacy y la respuesta equivalente del AS-IS en entorno espejo.",
    "cutover": [
-    "Drenar el maker-checker pendiente de entidades de cliente.",
+    "Drenar maker-checker pendiente de entidades de cliente.",
     "Carga final + CDC catch-up + reconciliación.",
-    "Conmutar rutas /v1/clients, /v1/groups, /v1/centers.",
+    "Conmutar rutas /v1/clients, /v1/groups, /v1/centers y resto del dominio.",
     "Activar sincronización inversa."
    ],
    "rollback": "Rutas de vuelta a AS-IS; legacy completo por sincronización inversa.",
    "ponr": "Ninguno mientras la sincronización inversa sea completa.",
    "exit": [
-    "APP-005 en decomisión funcional; datos de cliente reconciliados."
-   ]
-  },
-  {
-   "id": "W5",
-   "name": "Contabilidad, capital social y orquestación de cierre",
-   "objective": "Mover el libro mayor, el capital social y la fecha de negocio/planificador a TO-BE; primer dominio que mueve dinero (acciones) con riesgo acotado.",
-   "rationale": "Los productos que migran después (ahorro, préstamos) contabilizan en DOM-F07; tener el mayor en TO-BE evita contabilizar desde TO-BE en AS-IS. DOM-F05 (166 requisitos, 6 tablas, 1 job) es el producto financiero más pequeño. La fecha de negocio debe ser única para ambos sistemas.",
-   "subwaves": [],
-   "entry": [
-    "W4 cerrada.",
-    "Contabilización AS-IS -> TO-BE probada: los asientos que siguen generando préstamos y ahorro AS-IS llegan al mayor TO-BE por CDC/eventos sin pérdida ni duplicado.",
-    "Calendario contable acordado: el corte se hace tras un cierre de periodo."
-   ],
-   "activities": [
-    "DOM-F07: plan de cuentas, mapeos, asientos manuales, cierres, provisiones, saldo acumulado y balance de comprobación (ACCOUNTING_RUNNING_BALANCE_UPDATE, UPDATE_TRIAL_BALANCE_DETAILS, JOURNAL_ENTRY_AGGREGATION, RETAINED_EARNING).",
-    "DOM-F05: cuentas de acciones, compras/rescates, dividendos (POST_DIVIDENTS_FOR_SHARES) con abono en ahorro AS-IS por saga.",
-    "DOM-T03 (planificación): fecha de negocio y fecha COB maestras en TO-BE; un orquestador de cierre conjunto secuencia COB AS-IS y TO-BE (INCREASE_BUSINESS_DATE_BY_1_DAY, INCREASE_COB_DATE_BY_1_DAY)."
-   ],
-   "coexistence": [
-    "Préstamos y ahorro AS-IS siguen escribiendo acc_gl_journal_entry legacy; el CDC los ingiere en el mayor TO-BE como asientos de subledger con su id de origen (idempotencia).",
-    "El AS-IS consulta saldos GL de la réplica legacy alimentada desde TO-BE para sus propias validaciones."
-   ],
-   "tests": [
-    "Reconciliación contable diaria: balance de comprobación AS-IS (paralelo) == TO-BE, por oficina, divisa y cuenta, tolerancia 0.",
-    "Pruebas de cierre: cierre de periodo, asientos de cierre, ganancias retenidas.",
-    "Dividendos: cálculo y abono idénticos.",
-    "Pruebas de fecha de negocio: avance, COB atrasado (catch-up) y viaje en el tiempo en entorno de prueba."
-   ],
-   "parallel": "Mayor en paralelo durante al menos dos cierres mensuales consecutivos y un ciclo de dividendos.",
-   "cutover": [
-    "Tras el cierre de periodo: carga del mayor, reconciliación de saldos, conmutación de rutas /v1/glaccounts, /v1/journalentries, /v1/accountingrules, /v1/glclosures, /v1/shareproduct, /v1/accounts/share.",
-    "Mover el gobierno de fecha de negocio al orquestador TO-BE."
-   ],
-   "rollback": "Antes del PONR: rutas a AS-IS y reaplicación de asientos TO-BE en legacy desde el log de sincronización inversa.",
-   "ponr": "Primer cierre de periodo contable ejecutado sólo en TO-BE.",
-   "exit": [
-    "Dos cierres con 0 diferencias.",
-    "APP-010 y APP-011 en decomisión funcional."
+    "Todas las rutas, tablas, jobs, pasos COB e integraciones del dominio con sistema de registro TO-BE en todos los tenants (verificado en el registro de propiedad).",
+    "Requisitos del dominio verificados (técnica de wave-requirements.csv) y firmados por negocio, operaciones, seguridad y riesgos."
    ]
   },
   {
    "id": "W6",
-   "name": "Depósitos y ahorro + Pagos y transferencias",
-   "objective": "Mover cuentas de ahorro, depósitos a plazo fijo y recurrentes, transferencias entre cuentas, instrucciones permanentes e interoperabilidad a TO-BE.",
-   "rationale": "DOM-F04 tiene 1.783 requisitos, 10 jobs y 6 pasos COB. DOM-F06 coordina movimientos entre ahorro y préstamos; se mueve con el ahorro para que el orquestador de sagas viva en TO-BE mientras los préstamos sigan en AS-IS.",
-   "subwaves": [],
+   "name": "Contabilidad financiera + Capital social",
+   "domains_in_scope": [
+    "DOM-F07",
+    "DOM-F05"
+   ],
+   "objective": "Mover completos el libro mayor (DOM-F07) y el capital social de socios (DOM-F05): primer movimiento de dinero, con riesgo acotado.",
+   "rationale": "Ahorro y préstamos contabilizan en DOM-F07; tener el mayor en TO-BE antes evita contabilizar desde TO-BE en AS-IS. DOM-F05 (166 requisitos, 6 tablas, 1 job) es el producto financiero más pequeño.",
+   "subwaves": [
+    [
+     "W6.0",
+     "Anillo 0: tenant de prueba con copia anonimizada"
+    ],
+    [
+     "W6.1",
+     "Anillo 1: tenant piloto real de bajo volumen"
+    ],
+    [
+     "W6.2",
+     "Anillo 2: resto de tenants por lotes"
+    ]
+   ],
    "entry": [
     "W5 cerrada.",
-    "Sagas cruzadas ahorro (TO-BE) <-> préstamo (AS-IS) probadas con compensación e idempotencia.",
-    "Retenciones de garantía sobre ahorro (guarantor hold) inventariadas por préstamo AS-IS."
+    "Contabilización AS-IS -> TO-BE probada: los asientos de préstamos y ahorro AS-IS llegan al mayor TO-BE por CDC/eventos sin pérdida ni duplicado.",
+    "Calendario contable acordado: el corte se hace tras un cierre de periodo."
    ],
    "activities": [
-    "DOM-F04: ciclo de vida de cuentas, depósitos, retiradas, bloqueos, intereses, cargos, dormancia, vencimientos, SAVINGS_COB.",
-    "DOM-F06: transferencias, instrucciones permanentes (EXECUTE_STANDING_INSTRUCTIONS), /v1/interoperation, medios de pago.",
-    "Jobs que cambian de sistema: APPLY_ANNUAL_FEE_FOR_SAVINGS, POST_INTEREST_FOR_SAVINGS, PAY_DUE_SAVINGS_CHARGES, UPDATE_DEPOSITS_ACCOUNT_MATURITY_DETAILS, TRANSFER_INTEREST_TO_SAVINGS, GENERATE_RD_SCEHDULE, UPDATE_SAVINGS_DORMANT_ACCOUNTS, GENERATE_ADHOC_CLIENT_SCHEDULE, ADD_PERIODIC_ACCRUAL_ENTRIES_FOR_SAVINGS_WITH_INCOME_POSTED_AS_TRANSACTIONS, SAVINGS_COB."
+    "DOM-F07: plan de cuentas, mapeos, asientos manuales, cierres, provisiones, saldo acumulado y balance de comprobación (ACCOUNTING_RUNNING_BALANCE_UPDATE, UPDATE_TRIAL_BALANCE_DETAILS).",
+    "DOM-F05: cuentas de acciones, compras/rescates, dividendos (POST_DIVIDENTS_FOR_SHARES) con abono en ahorro AS-IS por saga (SAGA-13)."
    ],
    "coexistence": [
-    "Repago de préstamo AS-IS desde ahorro TO-BE, desembolso a ahorro y retenciones de garantía: sagas con reserva -> confirmación -> compensación.",
-    "Por tenant, los jobs de ahorro se ejecutan en un único sistema (se desactivan en AS-IS en el mismo cambio que se activan en TO-BE)."
+    "Préstamos y ahorro AS-IS siguen escribiendo acc_gl_journal_entry legacy; el CDC los ingiere en el mayor TO-BE con su id de origen (idempotencia).",
+    "El AS-IS consulta saldos GL de la réplica legacy alimentada desde TO-BE."
    ],
    "tests": [
-    "Reconciliación de saldos por cuenta (saldo, disponible, retenido) y de transacciones; tolerancia 0.",
-    "Intereses: abono de intereses en paralelo con mismo resultado al céntimo.",
-    "Sagas: fallos inyectados en cada paso (timeout, rechazo, caída) con estado final consistente.",
-    "Interoperabilidad: pruebas con el switch de interoperabilidad en entorno de prueba."
+    "Reconciliación contable diaria: balance de comprobación AS-IS (paralelo) == TO-BE por oficina, divisa y cuenta, tolerancia 0.",
+    "Cierre de periodo, asientos de cierre y ganancias retenidas.",
+    "Dividendos: cálculo y abono idénticos."
    ],
-   "parallel": "Ahorro en paralelo durante al menos un ciclo de abono de intereses, un cierre mensual, un vencimiento de depósitos y la ejecución de instrucciones permanentes.",
+   "parallel": "Mayor en paralelo durante al menos dos cierres mensuales consecutivos y un ciclo de dividendos.",
    "cutover": [
-    "Tras COB: drenar sagas y maker-checker; carga final; reconciliación; conmutar rutas /v1/savingsaccounts, /v1/fixeddepositaccounts, /v1/recurringdepositaccounts, /v1/accounttransfers, /v1/standinginstructions, /v1/interoperation.",
-    "Conmutar jobs por tenant."
+    "Tras el cierre de periodo: carga del mayor, reconciliación de saldos y conmutación de todas las rutas de DOM-F07 y DOM-F05."
    ],
-   "rollback": "Antes del PONR: rutas y jobs a AS-IS; legacy completo por sincronización inversa.",
-   "ponr": "Primer abono de intereses ejecutado sólo en TO-BE.",
+   "rollback": "Antes del PONR: rutas a AS-IS y reaplicación de asientos TO-BE en legacy desde el log de sincronización inversa.",
+   "ponr": "Primer cierre de periodo contable ejecutado sólo en TO-BE.",
    "exit": [
-    "Paralelo sin diferencias; APP-009, APP-012, APP-023 en decomisión funcional."
+    "Todas las rutas, tablas, jobs, pasos COB e integraciones del dominio con sistema de registro TO-BE en todos los tenants (verificado en el registro de propiedad).",
+    "Requisitos del dominio verificados (técnica de wave-requirements.csv) y firmados por negocio, operaciones, seguridad y riesgos.",
+    "Dos cierres con 0 diferencias.",
+    "Aplicaciones AS-IS en decomisión funcional al cierre: APP-010, APP-011."
    ]
   },
   {
    "id": "W7",
-   "name": "Originación, préstamos, inversores y COB de préstamos",
-   "objective": "Mover el dominio más grande y crítico (3.185 requisitos propietarios, 73 tablas, 161 eventos) en tres sub-oleadas: nuevo negocio, cartera viva e inversores.",
-   "rationale": "DOM-F03 concentra la mayor complejidad (11 jobs, 11 pasos COB de préstamos y 8 de capital circulante, máquina de estados con 21 transiciones). Se mueve al final, cuando todos sus proveedores (cliente, producto, ahorro, contabilidad, pagos) ya están en TO-BE.",
+   "name": "Depósitos y ahorro + Pagos y transferencias",
+   "domains_in_scope": [
+    "DOM-F04",
+    "DOM-F06"
+   ],
+   "objective": "Mover completos cuentas de ahorro, depósitos a plazo y recurrentes (DOM-F04) y transferencias, instrucciones permanentes e interoperabilidad (DOM-F06).",
+   "rationale": "DOM-F04 tiene 1.783 requisitos, 10 jobs y 6 pasos COB. DOM-F06 coordina movimientos entre ahorro y préstamos; se mueve con el ahorro para que el orquestador de sagas viva en TO-BE mientras los préstamos sigan en AS-IS.",
    "subwaves": [
     [
-     "W7A",
-     "Nuevo negocio: originación (DOM-F02) y nuevos préstamos creados en TO-BE; la cartera existente sigue en AS-IS."
+     "W7.0",
+     "Anillo 0: tenant de prueba con copia anonimizada"
     ],
     [
-     "W7B",
-     "Cartera viva: migración de los préstamos existentes por tenant completo tras COB; COB de préstamos y capital circulante en TO-BE."
+     "W7.1",
+     "Anillo 1: tenant piloto real de bajo volumen"
     ],
     [
-     "W7C",
-     "Inversores (DOM-F09): propietarios de activos externos y paso COB EXTERNAL_ASSET_OWNER_TRANSFER."
+     "W7.2",
+     "Anillo 2: resto de tenants por lotes"
     ]
    ],
    "entry": [
     "W6 cerrada.",
-    "Equivalencia de cálculo certificada: calendarios, intereses, recálculo, morosidad, devengos y provisiones idénticos para todos los productos de préstamo del banco.",
-    "Decisión sobre exclusión de préstamos migrados en el COB AS-IS (los bloqueos m_loan_account_locks son candidatos pero su semántica debe validarse)."
+    "Sagas ahorro (TO-BE) <-> préstamo (AS-IS) probadas con compensación e idempotencia.",
+    "Retenciones de garantía sobre ahorro inventariadas por préstamo AS-IS."
    ],
    "activities": [
-    "W7A: originación y buró de crédito (ThitsaWorks) en TO-BE; solicitudes aprobadas crean préstamo TO-BE.",
-    "W7B: carga de cartera viva (préstamos, calendarios, transacciones, cargos, garantías, morosidad, reestructuraciones) con estado y fecha de negocio coherentes; COB de préstamos (LOAN_COB, WORKING_CAPITAL_LOAN_COB_JOB, UPDATE_NPA, EXECUTE_DIRTY_JOBS, jobs de APP-006) en TO-BE.",
-    "W7C: inversores, compras/recompras y su paso COB."
+    "DOM-F04: ciclo de vida de cuentas, depósitos, retiradas, bloqueos, intereses, cargos, dormancia, vencimientos y sus 10 jobs y 6 pasos COB.",
+    "DOM-F06: transferencias, instrucciones permanentes (EXECUTE_STANDING_INSTRUCTIONS), /v1/interoperation, medios de pago."
    ],
    "coexistence": [
-    "En W7A, un mismo tenant tiene préstamos en ambos sistemas: el registro de propiedad enruta por id de préstamo; los préstamos TO-BE no se replican a legacy y el COB AS-IS sólo procesa los suyos.",
-    "En W7B el corte es por tenant completo para no tener dos COB sobre la misma cartera."
+    "Repago de préstamo AS-IS desde ahorro TO-BE, desembolso a ahorro y retenciones de garantía: sagas con reserva -> confirmación -> compensación.",
+    "Por tenant, los jobs y pasos COB de ahorro se ejecutan en un único sistema."
    ],
    "tests": [
-    "Golden master de cálculo: miles de préstamos reales anonimizados recalculados en TO-BE y comparados cuota a cuota.",
-    "Equivalencia COB: paso a paso, mismo resultado y mismos eventos.",
-    "Máquina de estados: las 21 transiciones observadas con sus eventos de negocio.",
-    "Pruebas de rendimiento del COB con volumen real (umbral = línea base W0)."
+    "Reconciliación de saldos por cuenta (saldo, disponible, retenido) y de transacciones; tolerancia 0.",
+    "Abono de intereses en paralelo al céntimo.",
+    "Sagas con fallos inyectados en cada paso.",
+    "Interoperabilidad con el switch en entorno de prueba."
    ],
-   "parallel": "COB en paralelo (TO-BE en modo cálculo sin efectos) durante al menos un ciclo completo de cuotas mensual, un cierre de mes con provisiones y la clasificación de morosidad.",
+   "parallel": "Ahorro en paralelo durante al menos un abono de intereses, un cierre mensual, un vencimiento de depósitos y la ejecución de instrucciones permanentes.",
    "cutover": [
-    "W7A: conmutar la creación de solicitudes/préstamos al TO-BE.",
-    "W7B por tenant: tras COB, congelar operaciones, carga final, reconciliación (principal, intereses, cargos, penalizaciones, sobrepagos por préstamo), conmutar rutas /v1/loans, /v1/working-capital-loans, /v1/rescheduleloans, /v1/collectionsheet y jobs.",
-    "W7C: conmutar /v1/external-asset-owners y el paso COB."
+    "Tras COB: drenar sagas y maker-checker; carga final; reconciliación; conmutar todas las rutas, jobs y pasos COB de DOM-F04 y DOM-F06 por tenant."
    ],
-   "rollback": "W7A: rutas de creación a AS-IS. W7B: antes del primer COB TO-BE, rutas a AS-IS sin pérdida (la cartera AS-IS queda intacta hasta el PONR).",
-   "ponr": "Primer COB de préstamos ejecutado sólo en TO-BE para el tenant.",
+   "rollback": "Antes del PONR: rutas y jobs a AS-IS; legacy completo por sincronización inversa.",
+   "ponr": "Primer abono de intereses ejecutado sólo en TO-BE.",
    "exit": [
-    "Cartera reconciliada al céntimo; APP-006, APP-007, APP-008, APP-021, APP-022 en decomisión funcional."
+    "Todas las rutas, tablas, jobs, pasos COB e integraciones del dominio con sistema de registro TO-BE en todos los tenants (verificado en el registro de propiedad).",
+    "Requisitos del dominio verificados (técnica de wave-requirements.csv) y firmados por negocio, operaciones, seguridad y riesgos.",
+    "Aplicaciones AS-IS en decomisión funcional al cierre: APP-009, APP-012, APP-013, APP-023."
    ]
   },
   {
    "id": "W8",
+   "name": "Originación y evaluación de crédito",
+   "domains_in_scope": [
+    "DOM-F02"
+   ],
+   "objective": "Mover completa la originación (solicitudes, evaluación, buró de crédito ThitsaWorks) a TO-BE; la cartera de préstamos sigue en AS-IS.",
+   "rationale": "DOM-F02 (271 requisitos) es pequeño y ensaya, con riesgo acotado, la integración con DOM-F03 antes de mover el dominio más crítico. Las solicitudes aprobadas crean el préstamo en AS-IS por ACL.",
+   "subwaves": [
+    [
+     "W8.0",
+     "Anillo 0: tenant de prueba con copia anonimizada"
+    ],
+    [
+     "W8.1",
+     "Anillo 1: tenant piloto real de bajo volumen"
+    ],
+    [
+     "W8.2",
+     "Anillo 2: resto de tenants por lotes"
+    ]
+   ],
+   "entry": [
+    "W7 cerrada.",
+    "Contrato ACL de creación de préstamo AS-IS desde TO-BE probado con idempotencia."
+   ],
+   "activities": [
+    "Solicitudes, evaluación, consulta y reporte a buró en TO-BE.",
+    "Creación del préstamo aprobado en AS-IS por ACL con clave de idempotencia; compensación si falla."
+   ],
+   "coexistence": [
+    "DOM-F03 sigue en AS-IS: TO-BE lo invoca por gateway/ACL y recibe sus eventos por el puente."
+   ],
+   "tests": [
+    "E2E solicitud -> aprobación -> préstamo AS-IS.",
+    "Integración con buró de crédito en entorno de prueba.",
+    "Contratos ACL con fallos inyectados."
+   ],
+   "parallel": "Doble evaluación (AS-IS de referencia, TO-BE sin efectos) durante al menos un ciclo mensual de solicitudes.",
+   "cutover": [
+    "Conmutar todas las rutas de DOM-F02 por tenant; conmutar el conector de buró."
+   ],
+   "rollback": "Rutas de originación a AS-IS.",
+   "ponr": "Ninguno: los préstamos creados siguen en AS-IS.",
+   "exit": [
+    "Todas las rutas, tablas, jobs, pasos COB e integraciones del dominio con sistema de registro TO-BE en todos los tenants (verificado en el registro de propiedad).",
+    "Requisitos del dominio verificados (técnica de wave-requirements.csv) y firmados por negocio, operaciones, seguridad y riesgos.",
+    "Aplicaciones AS-IS en decomisión funcional al cierre: APP-007, APP-022."
+   ]
+  },
+  {
+   "id": "W9",
+   "name": "Cumplimiento de préstamos (cartera completa y COB de préstamos)",
+   "domains_in_scope": [
+    "DOM-F03"
+   ],
+   "objective": "Mover completo DOM-F03 por tenant: préstamos, capital circulante, calendarios, transacciones, cargos, garantías, morosidad, reestructuraciones, 11 jobs y 19 pasos COB.",
+   "rationale": "Es el dominio más grande y crítico (3.185 requisitos propietarios, 73 tablas, 161 eventos, máquina de estados con 21 transiciones). Se mueve al final, cuando todos sus proveedores ya están en TO-BE, y por tenant completo para que nunca haya préstamos del mismo tenant en dos COB.",
+   "subwaves": [
+    [
+     "W9.0",
+     "Anillo 0: tenant de prueba con copia anonimizada"
+    ],
+    [
+     "W9.1",
+     "Anillo 1: tenant piloto real de bajo volumen"
+    ],
+    [
+     "W9.2",
+     "Anillo 2: resto de tenants por lotes"
+    ]
+   ],
+   "entry": [
+    "W8 cerrada.",
+    "Equivalencia de cálculo certificada: calendarios, intereses, recálculo, morosidad, devengos y provisiones idénticos para todos los productos del banco."
+   ],
+   "activities": [
+    "Carga de cartera viva con estado y fecha de negocio coherentes; COB de préstamos y de capital circulante ejecutado en TO-BE.",
+    "Jobs de APP-006 (UPDATE_LOAN_ARREARS_AGEING, APPLY_HOLIDAYS_TO_LOANS, ADD_ACCRUAL_ENTRIES, RECALCULATE_INTEREST_FOR_LOAN, GENERATE_LOANLOSS_PROVISIONING, LOAN_DELINQUENCY_CLASSIFICATION...) en TO-BE."
+   ],
+   "coexistence": [
+    "Hasta el corte del tenant, el orquestador TO-BE dispara el LOAN_COB AS-IS por la API de jobs; tras el corte ejecuta el COB TO-BE. Nunca ambos para el mismo tenant.",
+    "Sagas con ahorro (SAGA-04/06/08/09) pasan a transacciones locales TO-BE."
+   ],
+   "tests": [
+    "Golden master: préstamos reales anonimizados recalculados en TO-BE y comparados cuota a cuota.",
+    "Equivalencia COB paso a paso con mismos eventos.",
+    "Las 21 transiciones de estado observadas.",
+    "Rendimiento del COB con volumen real (umbral = línea base W0)."
+   ],
+   "parallel": "COB en paralelo (TO-BE en modo cálculo sin efectos) durante al menos un ciclo completo de cuotas, un cierre de mes con provisiones y la clasificación de morosidad.",
+   "cutover": [
+    "Por tenant, tras COB: congelar operaciones, carga final, reconciliación (principal, intereses, cargos, penalizaciones, sobrepagos por préstamo), conmutar todas las rutas, jobs y pasos COB del dominio."
+   ],
+   "rollback": "Antes del primer COB TO-BE del tenant: rutas a AS-IS sin pérdida (la cartera AS-IS queda intacta hasta el PONR).",
+   "ponr": "Primer COB de préstamos ejecutado sólo en TO-BE para el tenant.",
+   "exit": [
+    "Todas las rutas, tablas, jobs, pasos COB e integraciones del dominio con sistema de registro TO-BE en todos los tenants (verificado en el registro de propiedad).",
+    "Requisitos del dominio verificados (técnica de wave-requirements.csv) y firmados por negocio, operaciones, seguridad y riesgos.",
+    "Cartera reconciliada al céntimo.",
+    "Aplicaciones AS-IS en decomisión funcional al cierre: APP-005, APP-006, APP-008."
+   ]
+  },
+  {
+   "id": "W10",
+   "name": "Transferencia de activos a inversores",
+   "domains_in_scope": [
+    "DOM-F09"
+   ],
+   "objective": "Mover completo DOM-F09: propietarios de activos externos, compras/recompras y el paso COB EXTERNAL_ASSET_OWNER_TRANSFER.",
+   "rationale": "Depende de DOM-F03 (préstamos transferidos) y DOM-F07 (contabilización); se mueve cuando ambos están en TO-BE, eliminando la última saga cruzada (SAGA-12).",
+   "subwaves": [
+    [
+     "W10.0",
+     "Anillo 0: tenant de prueba con copia anonimizada"
+    ],
+    [
+     "W10.1",
+     "Anillo 1: tenant piloto real de bajo volumen"
+    ],
+    [
+     "W10.2",
+     "Anillo 2: resto de tenants por lotes"
+    ]
+   ],
+   "entry": [
+    "W9 cerrada en todos los tenants."
+   ],
+   "activities": [
+    "Inversores, transferencias y su paso COB en TO-BE."
+   ],
+   "coexistence": [
+    "Hasta el corte, el paso COB AS-IS contabiliza en legacy y el CDC lo ingiere en el mayor TO-BE."
+   ],
+   "tests": [
+    "Reconciliación de titularidad y asientos por préstamo transferido.",
+    "Equivalencia del paso COB."
+   ],
+   "parallel": "Paso COB en paralelo (modo cálculo) durante al menos un ciclo de transferencias.",
+   "cutover": [
+    "Conmutar /v1/external-asset-owners y el paso COB por tenant."
+   ],
+   "rollback": "Rutas y paso COB a AS-IS.",
+   "ponr": "Primera transferencia liquidada sólo en TO-BE.",
+   "exit": [
+    "Todas las rutas, tablas, jobs, pasos COB e integraciones del dominio con sistema de registro TO-BE en todos los tenants (verificado en el registro de propiedad).",
+    "Requisitos del dominio verificados (técnica de wave-requirements.csv) y firmados por negocio, operaciones, seguridad y riesgos.",
+    "Aplicaciones AS-IS en decomisión funcional al cierre: APP-021."
+   ]
+  },
+  {
+   "id": "W11",
    "name": "Decomisión final y cierre de la transición",
+   "domains_in_scope": [],
    "objective": "Retirar el AS-IS: desactivar sincronizaciones, archivar históricos, retirar tablas legacy y el despliegue único del monolito.",
-   "rationale": "Fineract AS-IS es una unidad de despliegue única (APP-001-FND-ARQ-001): ninguna aplicación lógica se apaga físicamente hasta que no quede ninguna con sistema de registro en AS-IS.",
+   "rationale": "Fineract AS-IS es una unidad de despliegue única (APP-001-FND-ARQ-001): ninguna aplicación lógica se apaga físicamente hasta que ningún dominio tenga sistema de registro en AS-IS.",
    "subwaves": [],
    "entry": [
-    "W7 cerrada en todos los tenants.",
+    "W10 cerrada en todos los tenants.",
     "Periodo de retención AS-IS acordado con cumplimiento normativo."
    ],
    "activities": [
@@ -354,76 +613,59 @@
     "No queda convivencia: el gateway enruta el 100 % a TO-BE."
    ],
    "tests": [
-    "Prueba de acceso a histórico (consulta, auditoría, informes regulatorios) desde el archivo.",
-    "Prueba de recuperación ante desastre del TO-BE completo."
+    "Acceso a histórico (consulta, auditoría, informes regulatorios) desde el archivo.",
+    "Recuperación ante desastre del TO-BE completo."
    ],
    "parallel": "No aplica.",
    "cutover": [
-    "Apagado del AS-IS en modo sólo-lectura durante el periodo de retención; después, retirada definitiva."
+    "Apagado del AS-IS en sólo lectura durante el periodo de retención; después, retirada definitiva."
    ],
    "rollback": "Reactivación del AS-IS en sólo lectura desde la última copia (no hay vuelta atrás operativa).",
    "ponr": "Retirada de la BD AS-IS.",
    "exit": [
-    "Las 27 aplicaciones AS-IS decomisionadas; 12.718 requisitos verificados en TO-BE o retirados con aprobación."
+    "Las 27 aplicaciones AS-IS decomisionadas; 12.718 requisitos verificados en TO-BE o retirados con aprobación.",
+    "Aplicaciones AS-IS en decomisión funcional al cierre: APP-001, APP-003, APP-014, APP-015, APP-026, APP-027."
    ]
   }
  ],
  "domain_wave": {
-  "DOM-T04": "W0",
-  "DOM-T01": "W1",
-  "DOM-F12": "W1",
-  "DOM-F13": "W2",
-  "DOM-F11": "W2",
+  "DOM-T04": "W1",
+  "DOM-T03": "W1",
+  "DOM-T01": "W2",
   "DOM-T02": "W2",
-  "DOM-F10": "W3",
-  "DOM-F08": "W3",
-  "DOM-F01": "W4",
-  "DOM-F07": "W5",
-  "DOM-F05": "W5",
-  "DOM-T03": "W5",
-  "DOM-F04": "W6",
-  "DOM-F06": "W6",
-  "DOM-F02": "W7",
-  "DOM-F03": "W7",
-  "DOM-F09": "W7"
+  "DOM-F12": "W3",
+  "DOM-F11": "W3",
+  "DOM-F13": "W3",
+  "DOM-F10": "W4",
+  "DOM-F08": "W4",
+  "DOM-F01": "W5",
+  "DOM-F07": "W6",
+  "DOM-F05": "W6",
+  "DOM-F04": "W7",
+  "DOM-F06": "W7",
+  "DOM-F02": "W8",
+  "DOM-F03": "W9",
+  "DOM-F09": "W10"
  },
- "capability_overrides": [
+ "migration_unit": "DOMINIO_COMPLETO",
+ "capability_overrides": [],
+ "retirement_exceptions": [
   {
-   "domain": "DOM-T04",
-   "capability": "Códigos y valores",
-   "wave": "W3"
+   "mapping_type": "RETIREMENT_CANDIDATE",
+   "wave": "W11",
+   "requirements": 5
   },
   {
-   "domain": "DOM-T04",
-   "capability": "Configuración global y servicios externos",
-   "wave": "W3"
-  },
-  {
-   "domain": "DOM-T04",
-   "capability": "Fecha de negocio",
-   "wave": "W5"
-  },
-  {
-   "domain": "DOM-T03",
-   "capability": "Close-of-Business",
-   "wave": "W7"
-  },
-  {
-   "domain": "DOM-T03",
-   "capability": "Close-of-Business (COB) y planificación de jobs",
-   "wave": "W7"
-  },
-  {
-   "domain": "DOM-T03",
-   "capability": "Particionado Spring Batch",
-   "wave": "W7"
+   "mapping_type": "TECHNICAL_REPLACEMENT_PROPOSED",
+   "wave": "W11",
+   "requirements": 51
   }
  ],
  "metrics": [
   {
    "domain_id": "DOM-F01",
    "name": "Gestión de Parte y Cliente",
-   "wave": "W4",
+   "wave": "W5",
    "requirements": 1027,
    "tables": 22,
    "apis": 101,
@@ -438,7 +680,7 @@
   {
    "domain_id": "DOM-F02",
    "name": "Originación y Evaluación de Crédito",
-   "wave": "W7",
+   "wave": "W8",
    "requirements": 271,
    "tables": 9,
    "apis": 46,
@@ -453,7 +695,7 @@
   {
    "domain_id": "DOM-F03",
    "name": "Cumplimiento de Préstamos",
-   "wave": "W7",
+   "wave": "W9",
    "requirements": 3185,
    "tables": 73,
    "apis": 214,
@@ -468,7 +710,7 @@
   {
    "domain_id": "DOM-F04",
    "name": "Depósitos y Ahorro",
-   "wave": "W6",
+   "wave": "W7",
    "requirements": 1783,
    "tables": 20,
    "apis": 91,
@@ -483,7 +725,7 @@
   {
    "domain_id": "DOM-F05",
    "name": "Capital Social de Socios",
-   "wave": "W5",
+   "wave": "W6",
    "requirements": 166,
    "tables": 6,
    "apis": 8,
@@ -498,7 +740,7 @@
   {
    "domain_id": "DOM-F06",
    "name": "Pagos y Transferencias",
-   "wave": "W6",
+   "wave": "W7",
    "requirements": 266,
    "tables": 8,
    "apis": 32,
@@ -513,7 +755,7 @@
   {
    "domain_id": "DOM-F07",
    "name": "Contabilidad Financiera",
-   "wave": "W5",
+   "wave": "W6",
    "requirements": 517,
    "tables": 15,
    "apis": 19,
@@ -528,7 +770,7 @@
   {
    "domain_id": "DOM-F08",
    "name": "Catálogo de Productos y Precios",
-   "wave": "W3",
+   "wave": "W4",
    "requirements": 1399,
    "tables": 28,
    "apis": 72,
@@ -543,7 +785,7 @@
   {
    "domain_id": "DOM-F09",
    "name": "Transferencia de Activos a Inversores",
-   "wave": "W7",
+   "wave": "W10",
    "requirements": 240,
    "tables": 9,
    "apis": 19,
@@ -558,7 +800,7 @@
   {
    "domain_id": "DOM-F10",
    "name": "Estructura Organizativa y Oficinas",
-   "wave": "W3",
+   "wave": "W4",
    "requirements": 377,
    "tables": 11,
    "apis": 47,
@@ -573,7 +815,7 @@
   {
    "domain_id": "DOM-F11",
    "name": "Comunicaciones y Compromiso de Cliente",
-   "wave": "W2",
+   "wave": "W3",
    "requirements": 484,
    "tables": 19,
    "apis": 60,
@@ -588,7 +830,7 @@
   {
    "domain_id": "DOM-F12",
    "name": "Gestión Documental",
-   "wave": "W1",
+   "wave": "W3",
    "requirements": 126,
    "tables": 4,
    "apis": 14,
@@ -603,7 +845,7 @@
   {
    "domain_id": "DOM-F13",
    "name": "Informes y Analítica",
-   "wave": "W2",
+   "wave": "W3",
    "requirements": 506,
    "tables": 10,
    "apis": 25,
@@ -618,7 +860,7 @@
   {
    "domain_id": "DOM-T01",
    "name": "Identidad y Control de Acceso",
-   "wave": "W1",
+   "wave": "W2",
    "requirements": 540,
    "tables": 14,
    "apis": 41,
@@ -648,7 +890,7 @@
   {
    "domain_id": "DOM-T03",
    "name": "Orquestación de Operaciones y COB",
-   "wave": "W5",
+   "wave": "W1",
    "requirements": 243,
    "tables": 13,
    "apis": 30,
@@ -663,7 +905,7 @@
   {
    "domain_id": "DOM-T04",
    "name": "Plataforma Núcleo e Ingeniería",
-   "wave": "W0",
+   "wave": "W1",
    "requirements": 1280,
    "tables": 28,
    "apis": 36,
@@ -688,15 +930,15 @@
     "DOM-T04"
    ],
    "requirements_by_wave": {
-    "W0": 909,
-    "W1": 138,
-    "W3": 211,
-    "W5": 12
+    "W1": 1101,
+    "W2": 104,
+    "W3": 34,
+    "W4": 31
    },
-   "first_wave": "W0",
-   "functional_decommission_wave": "W8",
-   "legacy_data_retirement_wave": "W8",
-   "physical_decommission_wave": "W8",
+   "first_wave": "W1",
+   "functional_decommission_wave": "W11",
+   "legacy_data_retirement_wave": "W11",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [
     "APP-002",
     "APP-003",
@@ -737,12 +979,12 @@
     "DOM-T01"
    ],
    "requirements_by_wave": {
-    "W1": 433
+    "W2": 433
    },
-   "first_wave": "W1",
-   "functional_decommission_wave": "W1",
-   "legacy_data_retirement_wave": "W8",
-   "physical_decommission_wave": "W8",
+   "first_wave": "W2",
+   "functional_decommission_wave": "W2",
+   "legacy_data_retirement_wave": "W11",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [
     "APP-001",
     "APP-003",
@@ -782,15 +1024,14 @@
     "DOM-T04"
    ],
    "requirements_by_wave": {
-    "W0": 51,
-    "W1": 2,
-    "W2": 6,
-    "W8": 51
+    "W1": 51,
+    "W2": 8,
+    "W11": 51
    },
-   "first_wave": "W0",
-   "functional_decommission_wave": "W8",
-   "legacy_data_retirement_wave": "W8",
-   "physical_decommission_wave": "W8",
+   "first_wave": "W1",
+   "functional_decommission_wave": "W11",
+   "legacy_data_retirement_wave": "W11",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [
     "APP-001",
     "APP-002",
@@ -830,12 +1071,12 @@
     "DOM-F10"
    ],
    "requirements_by_wave": {
-    "W3": 377
+    "W4": 377
    },
-   "first_wave": "W3",
-   "functional_decommission_wave": "W3",
-   "legacy_data_retirement_wave": "W8",
-   "physical_decommission_wave": "W8",
+   "first_wave": "W4",
+   "functional_decommission_wave": "W4",
+   "legacy_data_retirement_wave": "W11",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [
     "APP-001",
     "APP-002",
@@ -869,13 +1110,13 @@
     "DOM-F03"
    ],
    "requirements_by_wave": {
-    "W4": 983,
-    "W7": 50
+    "W5": 983,
+    "W9": 50
    },
-   "first_wave": "W4",
-   "functional_decommission_wave": "W7",
-   "legacy_data_retirement_wave": "W8",
-   "physical_decommission_wave": "W8",
+   "first_wave": "W5",
+   "functional_decommission_wave": "W9",
+   "legacy_data_retirement_wave": "W11",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [
     "APP-001",
     "APP-002",
@@ -914,13 +1155,13 @@
     "DOM-F08"
    ],
    "requirements_by_wave": {
-    "W3": 627,
-    "W7": 2110
+    "W4": 627,
+    "W9": 2110
    },
-   "first_wave": "W3",
-   "functional_decommission_wave": "W7",
-   "legacy_data_retirement_wave": "W8",
-   "physical_decommission_wave": "W8",
+   "first_wave": "W4",
+   "functional_decommission_wave": "W9",
+   "legacy_data_retirement_wave": "W11",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [
     "APP-001",
     "APP-003",
@@ -956,12 +1197,12 @@
     "DOM-F02"
    ],
    "requirements_by_wave": {
-    "W7": 136
+    "W8": 136
    },
-   "first_wave": "W7",
-   "functional_decommission_wave": "W7",
-   "legacy_data_retirement_wave": "W7",
-   "physical_decommission_wave": "W8",
+   "first_wave": "W8",
+   "functional_decommission_wave": "W8",
+   "legacy_data_retirement_wave": "W9",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [
     "APP-006",
     "APP-008"
@@ -981,13 +1222,13 @@
     "DOM-F08"
    ],
    "requirements_by_wave": {
-    "W3": 179,
-    "W7": 1025
+    "W4": 179,
+    "W9": 1025
    },
-   "first_wave": "W3",
-   "functional_decommission_wave": "W7",
-   "legacy_data_retirement_wave": "W8",
-   "physical_decommission_wave": "W8",
+   "first_wave": "W4",
+   "functional_decommission_wave": "W9",
+   "legacy_data_retirement_wave": "W11",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [
     "APP-003",
     "APP-005",
@@ -1013,13 +1254,13 @@
     "DOM-F08"
    ],
    "requirements_by_wave": {
-    "W3": 182,
-    "W6": 1783
+    "W4": 182,
+    "W7": 1783
    },
-   "first_wave": "W3",
-   "functional_decommission_wave": "W6",
-   "legacy_data_retirement_wave": "W8",
-   "physical_decommission_wave": "W8",
+   "first_wave": "W4",
+   "functional_decommission_wave": "W7",
+   "legacy_data_retirement_wave": "W11",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [
     "APP-001",
     "APP-003",
@@ -1052,13 +1293,13 @@
     "DOM-F08"
    ],
    "requirements_by_wave": {
-    "W3": 94,
-    "W5": 166
+    "W4": 94,
+    "W6": 166
    },
-   "first_wave": "W3",
-   "functional_decommission_wave": "W5",
-   "legacy_data_retirement_wave": "W8",
-   "physical_decommission_wave": "W8",
+   "first_wave": "W4",
+   "functional_decommission_wave": "W6",
+   "legacy_data_retirement_wave": "W11",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [
     "APP-005",
     "APP-011",
@@ -1082,12 +1323,12 @@
     "DOM-F07"
    ],
    "requirements_by_wave": {
-    "W5": 517
+    "W6": 517
    },
-   "first_wave": "W5",
-   "functional_decommission_wave": "W5",
-   "legacy_data_retirement_wave": "W8",
-   "physical_decommission_wave": "W8",
+   "first_wave": "W6",
+   "functional_decommission_wave": "W6",
+   "legacy_data_retirement_wave": "W11",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [
     "APP-001",
     "APP-004",
@@ -1116,13 +1357,13 @@
     "DOM-F06"
    ],
    "requirements_by_wave": {
-    "W4": 44,
-    "W6": 123
+    "W5": 44,
+    "W7": 123
    },
-   "first_wave": "W4",
-   "functional_decommission_wave": "W6",
-   "legacy_data_retirement_wave": "W7",
-   "physical_decommission_wave": "W8",
+   "first_wave": "W5",
+   "functional_decommission_wave": "W7",
+   "legacy_data_retirement_wave": "W9",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [
     "APP-005",
     "APP-006",
@@ -1146,13 +1387,13 @@
     "DOM-F08"
    ],
    "requirements_by_wave": {
-    "W3": 286,
-    "W6": 25
+    "W4": 286,
+    "W7": 25
    },
-   "first_wave": "W3",
-   "functional_decommission_wave": "W6",
-   "legacy_data_retirement_wave": "W8",
-   "physical_decommission_wave": "W8",
+   "first_wave": "W4",
+   "functional_decommission_wave": "W7",
+   "legacy_data_retirement_wave": "W11",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [
     "APP-001",
     "APP-005",
@@ -1180,13 +1421,12 @@
     "DOM-T03"
    ],
    "requirements_by_wave": {
-    "W5": 161,
-    "W7": 82
+    "W1": 243
    },
-   "first_wave": "W5",
-   "functional_decommission_wave": "W8",
-   "legacy_data_retirement_wave": "W8",
-   "physical_decommission_wave": "W8",
+   "first_wave": "W1",
+   "functional_decommission_wave": "W11",
+   "legacy_data_retirement_wave": "W11",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [
     "APP-001",
     "APP-002",
@@ -1202,7 +1442,7 @@
     "APP-021",
     "APP-026"
    ],
-   "hosts": "Planificador y COB de los préstamos AS-IS hasta W7B",
+   "hosts": "Ejecución, por orden del orquestador TO-BE (W1), de los jobs y pasos COB de dominios aún en AS-IS hasta W10",
    "jobs": "8",
    "cob_steps": "0",
    "tables": "13",
@@ -1219,9 +1459,9 @@
     "W2": 173
    },
    "first_wave": "W2",
-   "functional_decommission_wave": "W8",
-   "legacy_data_retirement_wave": "W8",
-   "physical_decommission_wave": "W8",
+   "functional_decommission_wave": "W11",
+   "legacy_data_retirement_wave": "W11",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [
     "APP-001",
     "APP-005",
@@ -1256,8 +1496,8 @@
    },
    "first_wave": "W2",
    "functional_decommission_wave": "W2",
-   "legacy_data_retirement_wave": "W8",
-   "physical_decommission_wave": "W8",
+   "legacy_data_retirement_wave": "W11",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [
     "APP-003"
    ],
@@ -1275,12 +1515,12 @@
     "DOM-F11"
    ],
    "requirements_by_wave": {
-    "W2": 387
+    "W3": 387
    },
-   "first_wave": "W2",
-   "functional_decommission_wave": "W2",
-   "legacy_data_retirement_wave": "W8",
-   "physical_decommission_wave": "W8",
+   "first_wave": "W3",
+   "functional_decommission_wave": "W3",
+   "legacy_data_retirement_wave": "W11",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [
     "APP-001",
     "APP-002",
@@ -1301,13 +1541,13 @@
     "DOM-T01"
    ],
    "requirements_by_wave": {
-    "W1": 1,
-    "W2": 506
+    "W2": 1,
+    "W3": 506
    },
-   "first_wave": "W1",
-   "functional_decommission_wave": "W2",
-   "legacy_data_retirement_wave": "W8",
-   "physical_decommission_wave": "W8",
+   "first_wave": "W2",
+   "functional_decommission_wave": "W3",
+   "legacy_data_retirement_wave": "W11",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [
     "APP-001",
     "APP-003",
@@ -1336,12 +1576,12 @@
     "DOM-F12"
    ],
    "requirements_by_wave": {
-    "W1": 92
+    "W3": 92
    },
-   "first_wave": "W1",
-   "functional_decommission_wave": "W1",
-   "legacy_data_retirement_wave": "W8",
-   "physical_decommission_wave": "W8",
+   "first_wave": "W3",
+   "functional_decommission_wave": "W3",
+   "legacy_data_retirement_wave": "W11",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [
     "APP-004",
     "APP-005",
@@ -1366,8 +1606,8 @@
    },
    "first_wave": "W2",
    "functional_decommission_wave": "W2",
-   "legacy_data_retirement_wave": "W7",
-   "physical_decommission_wave": "W8",
+   "legacy_data_retirement_wave": "W9",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [
     "APP-002",
     "APP-004",
@@ -1391,12 +1631,12 @@
     "DOM-F09"
    ],
    "requirements_by_wave": {
-    "W7": 240
+    "W10": 240
    },
-   "first_wave": "W7",
-   "functional_decommission_wave": "W7",
-   "legacy_data_retirement_wave": "W8",
-   "physical_decommission_wave": "W8",
+   "first_wave": "W10",
+   "functional_decommission_wave": "W10",
+   "legacy_data_retirement_wave": "W11",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [
     "APP-001",
     "APP-006",
@@ -1416,12 +1656,12 @@
     "DOM-F02"
    ],
    "requirements_by_wave": {
-    "W7": 135
+    "W8": 135
    },
-   "first_wave": "W7",
-   "functional_decommission_wave": "W7",
-   "legacy_data_retirement_wave": "W8",
-   "physical_decommission_wave": "W8",
+   "first_wave": "W8",
+   "functional_decommission_wave": "W8",
+   "legacy_data_retirement_wave": "W11",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [
     "APP-001"
    ],
@@ -1439,12 +1679,12 @@
     "DOM-F06"
    ],
    "requirements_by_wave": {
-    "W6": 118
+    "W7": 118
    },
-   "first_wave": "W6",
-   "functional_decommission_wave": "W6",
-   "legacy_data_retirement_wave": "W6",
-   "physical_decommission_wave": "W8",
+   "first_wave": "W7",
+   "functional_decommission_wave": "W7",
+   "legacy_data_retirement_wave": "W7",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [
     "APP-009"
    ],
@@ -1462,12 +1702,12 @@
     "DOM-F11"
    ],
    "requirements_by_wave": {
-    "W2": 97
+    "W3": 97
    },
-   "first_wave": "W2",
-   "functional_decommission_wave": "W2",
-   "legacy_data_retirement_wave": "W2",
-   "physical_decommission_wave": "W8",
+   "first_wave": "W3",
+   "functional_decommission_wave": "W3",
+   "legacy_data_retirement_wave": "W3",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [],
    "hosts": "",
    "jobs": "0",
@@ -1488,7 +1728,7 @@
    "first_wave": "W2",
    "functional_decommission_wave": "W2",
    "legacy_data_retirement_wave": "W2",
-   "physical_decommission_wave": "W8",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [],
    "hosts": "",
    "jobs": "0",
@@ -1504,12 +1744,12 @@
     "DOM-T04"
    ],
    "requirements_by_wave": {
-    "W8": 5
+    "W11": 5
    },
-   "first_wave": "W8",
-   "functional_decommission_wave": "W8",
-   "legacy_data_retirement_wave": "W8",
-   "physical_decommission_wave": "W8",
+   "first_wave": "W11",
+   "functional_decommission_wave": "W11",
+   "legacy_data_retirement_wave": "W11",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [],
    "hosts": "Extensión de ejemplo acoplada al core (RETIREMENT_CANDIDATE)",
    "jobs": "0",
@@ -1525,12 +1765,12 @@
     "DOM-T04"
    ],
    "requirements_by_wave": {
-    "W0": 72
+    "W1": 72
    },
-   "first_wave": "W0",
-   "functional_decommission_wave": "W8",
-   "legacy_data_retirement_wave": "W8",
-   "physical_decommission_wave": "W8",
+   "first_wave": "W1",
+   "functional_decommission_wave": "W11",
+   "legacy_data_retirement_wave": "W11",
+   "physical_decommission_wave": "W11",
    "as_is_consumers": [],
    "hosts": "Construcción, pruebas y entrega del AS-IS mientras exista",
    "jobs": "0",
@@ -1543,26 +1783,26 @@
   {
    "system_id": "EXT-RDBMS",
    "name": "Base de datos relacional del tenant (PostgreSQL / MariaDB / MySQL)",
-   "switch_wave": "W0-W8",
+   "switch_wave": "W0-W11",
    "approach": "BD por tenant AS-IS de origen del CDC; BD TO-BE por dominio/esquema. Validar motor por tenant (SQL específico de motor)."
   },
   {
    "system_id": "EXT-OAUTH2-IDP",
    "name": "Proveedor de identidad OAuth2/OIDC (p. ej. Keycloak)",
-   "switch_wave": "W1",
-   "approach": "IdP común para AS-IS (perfil OAuth2) y TO-BE desde W1."
+   "switch_wave": "W2",
+   "approach": "IdP común para AS-IS (perfil OAuth2) y TO-BE desde W2 (DOM-T01)."
   },
   {
    "system_id": "EXT-WEB-APP",
    "name": "Mifos/Fineract Community web-app (openMF/web-app)",
-   "switch_wave": "W0-W8",
+   "switch_wave": "W0-W11",
    "approach": "La web-app (repo externo) apunta al gateway: el enrutamiento es transparente si los contratos REST se mantienen."
   },
   {
    "system_id": "EXT-S3",
    "name": "Amazon S3 (almacenamiento de documentos)",
-   "switch_wave": "W1",
-   "approach": "Mismo bucket o copia verificada por checksum; DOM-F12 maestro desde W1."
+   "switch_wave": "W3",
+   "approach": "Mismo bucket o copia verificada por checksum; DOM-F12 maestro desde W3."
   },
   {
    "system_id": "EXT-LOCALSTACK",
@@ -1574,7 +1814,7 @@
    "system_id": "EXT-KAFKA",
    "name": "Apache Kafka (eventos externos y mensajería de jobs remotos)",
    "switch_wave": "W0/W2",
-   "approach": "Bus TO-BE desde W0; consumidores externos conmutados en W2; outbox AS-IS puenteado hasta W8."
+   "approach": "Bus TO-BE desde W0; consumidores externos conmutados con DOM-T02 en W2; outbox AS-IS puenteado hasta W11."
   },
   {
    "system_id": "EXT-ACTIVEMQ",
@@ -1585,31 +1825,31 @@
   {
    "system_id": "EXT-SMTP",
    "name": "Servidor SMTP (correo)",
-   "switch_wave": "W2",
-   "approach": "Envíos desde TO-BE en W2; AS-IS en modo 'no enviar' durante el paralelo."
+   "switch_wave": "W3",
+   "approach": "Envíos desde TO-BE en W3 (DOM-F11); AS-IS en modo 'no enviar' durante el paralelo."
   },
   {
    "system_id": "EXT-SMS-GATEWAY",
    "name": "Pasarela SMS (message-gateway)",
-   "switch_wave": "W2",
+   "switch_wave": "W3",
    "approach": "Campañas y 2FA por SMS desde TO-BE; un único emisor por tenant."
   },
   {
    "system_id": "EXT-FCM",
    "name": "Firebase Cloud Messaging / GCM (push)",
-   "switch_wave": "W2",
+   "switch_wave": "W3",
    "approach": "Notificaciones push desde TO-BE."
   },
   {
    "system_id": "EXT-TWILIO",
    "name": "Twilio (hook SMS)",
-   "switch_wave": "W2",
+   "switch_wave": "W3",
    "approach": "Hook SMS desde TO-BE."
   },
   {
    "system_id": "EXT-PENTAHO",
    "name": "Motor de informes Pentaho (plugin externo)",
-   "switch_wave": "W2",
+   "switch_wave": "W3",
    "approach": "Informes Pentaho contra el modelo de lectura TO-BE con forma legacy."
   },
   {
@@ -1621,8 +1861,8 @@
   {
    "system_id": "EXT-QUARTZ-STORE",
    "name": "Almacén de Quartz/planificador en BD",
-   "switch_wave": "W5",
-   "approach": "Planificador TO-BE maestro en W5; Quartz AS-IS limitado a los jobs no migrados."
+   "switch_wave": "W1",
+   "approach": "Planificador TO-BE (DOM-T03) maestro desde W1; triggers Quartz AS-IS deshabilitados; el AS-IS ejecuta sólo lo que el orquestador le ordena por la API de jobs."
   },
   {
    "system_id": "EXT-WEBHOOK-TARGETS",
@@ -1633,13 +1873,13 @@
   {
    "system_id": "EXT-THITSAWORKS",
    "name": "Buró de crédito ThitsaWorks",
-   "switch_wave": "W7A",
+   "switch_wave": "W8",
    "approach": "Buró de crédito invocado desde TO-BE con la originación."
   },
   {
    "system_id": "EXT-INTEROP-SWITCH",
    "name": "Switch de interoperabilidad (Mojaloop u otro) consumidor de /interoperation",
-   "switch_wave": "W6",
+   "switch_wave": "W7",
    "approach": "El switch de interoperabilidad conmuta a TO-BE con DOM-F06."
   }
  ],
@@ -1649,8 +1889,8 @@
    "flow": "Contabilización de transacciones de préstamo en el mayor",
    "source_domain": "DOM-F03",
    "target_domain": "DOM-F07",
-   "cross_system_from": "W5",
-   "cross_system_until": "W7",
+   "cross_system_from": "W6",
+   "cross_system_until": "W9",
    "cross_system": true,
    "handling": "Asiento generado por el préstamo AS-IS en la misma transacción BD; CDC lo ingiere en el mayor TO-BE con id de origen.",
    "guarantees": "Clave de idempotencia; outbox; compensación definida; reconciliación diaria; alerta si queda en estado intermedio",
@@ -1661,8 +1901,8 @@
    "flow": "Contabilización de transacciones de ahorro en el mayor",
    "source_domain": "DOM-F04",
    "target_domain": "DOM-F07",
-   "cross_system_from": "W5",
-   "cross_system_until": "W6",
+   "cross_system_from": "W6",
+   "cross_system_until": "W7",
    "cross_system": true,
    "handling": "Igual que SAGA-01 hasta que el ahorro migra; después, evento de contabilización TO-BE nativo.",
    "guarantees": "Clave de idempotencia; outbox; compensación definida; reconciliación diaria; alerta si queda en estado intermedio",
@@ -1673,8 +1913,8 @@
    "flow": "Contabilización de operaciones de acciones",
    "source_domain": "DOM-F05",
    "target_domain": "DOM-F07",
-   "cross_system_from": "W5",
-   "cross_system_until": "W5",
+   "cross_system_from": "W6",
+   "cross_system_until": "W6",
    "cross_system": false,
    "handling": "Ambos migran juntos: contabilización nativa TO-BE.",
    "guarantees": "Transacción local TO-BE",
@@ -1685,8 +1925,8 @@
    "flow": "Transferencia ahorro -> repago de préstamo",
    "source_domain": "DOM-F06",
    "target_domain": "DOM-F03",
-   "cross_system_from": "W6",
-   "cross_system_until": "W7",
+   "cross_system_from": "W7",
+   "cross_system_until": "W9",
    "cross_system": true,
    "handling": "Saga TO-BE: retención en ahorro -> repago AS-IS por ACL con clave de idempotencia -> confirmación; compensación: liberar retención.",
    "guarantees": "Clave de idempotencia; outbox; compensación definida; reconciliación diaria; alerta si queda en estado intermedio",
@@ -1697,8 +1937,8 @@
    "flow": "Transferencia entre cuentas de ahorro",
    "source_domain": "DOM-F06",
    "target_domain": "DOM-F04",
-   "cross_system_from": "W6",
-   "cross_system_until": "W6",
+   "cross_system_from": "W7",
+   "cross_system_until": "W7",
    "cross_system": false,
    "handling": "Ambos migran juntos: transacción local TO-BE.",
    "guarantees": "Transacción local TO-BE",
@@ -1709,8 +1949,8 @@
    "flow": "Ejecución de instrucciones permanentes",
    "source_domain": "DOM-F06",
    "target_domain": "DOM-F03",
-   "cross_system_from": "W6",
-   "cross_system_until": "W7",
+   "cross_system_from": "W7",
+   "cross_system_until": "W9",
    "cross_system": true,
    "handling": "Como SAGA-04 cuando el destino es un préstamo AS-IS.",
    "guarantees": "Clave de idempotencia; outbox; compensación definida; reconciliación diaria; alerta si queda en estado intermedio",
@@ -1721,8 +1961,8 @@
    "flow": "Transferencia de intereses a ahorro (job)",
    "source_domain": "DOM-F04",
    "target_domain": "DOM-F04",
-   "cross_system_from": "W6",
-   "cross_system_until": "W6",
+   "cross_system_from": "W7",
+   "cross_system_until": "W7",
    "cross_system": false,
    "handling": "Job movido con el ahorro.",
    "guarantees": "Transacción local TO-BE",
@@ -1733,8 +1973,8 @@
    "flow": "Desembolso de préstamo a cuenta de ahorro",
    "source_domain": "DOM-F03",
    "target_domain": "DOM-F04",
-   "cross_system_from": "W6",
-   "cross_system_until": "W7",
+   "cross_system_from": "W7",
+   "cross_system_until": "W9",
    "cross_system": true,
    "handling": "AS-IS desembolsa e invoca depósito TO-BE por ACL; si el depósito falla, se revierte el desembolso (compensación) antes de confirmar.",
    "guarantees": "Clave de idempotencia; outbox; compensación definida; reconciliación diaria; alerta si queda en estado intermedio",
@@ -1745,8 +1985,8 @@
    "flow": "Retención de fondos de garantes sobre ahorro",
    "source_domain": "DOM-F03",
    "target_domain": "DOM-F04",
-   "cross_system_from": "W6",
-   "cross_system_until": "W7",
+   "cross_system_from": "W7",
+   "cross_system_until": "W9",
    "cross_system": true,
    "handling": "Retenciones existentes migradas con el ahorro; nuevas retenciones solicitadas por AS-IS a TO-BE por ACL.",
    "guarantees": "Clave de idempotencia; outbox; compensación definida; reconciliación diaria; alerta si queda en estado intermedio",
@@ -1757,8 +1997,8 @@
    "flow": "Transferencia de clientes entre grupos/oficinas con sus préstamos",
    "source_domain": "DOM-F01",
    "target_domain": "DOM-F03",
-   "cross_system_from": "W4",
-   "cross_system_until": "W7",
+   "cross_system_from": "W5",
+   "cross_system_until": "W9",
    "cross_system": true,
    "handling": "TO-BE mueve el cliente y ordena por ACL la actualización de oficina/grupo/oficial en los préstamos AS-IS; compensación: revertir el cliente.",
    "guarantees": "Clave de idempotencia; outbox; compensación definida; reconciliación diaria; alerta si queda en estado intermedio",
@@ -1769,8 +2009,8 @@
    "flow": "Interoperabilidad: depósitos/retiradas desde switch",
    "source_domain": "DOM-F06",
    "target_domain": "DOM-F04",
-   "cross_system_from": "W6",
-   "cross_system_until": "W6",
+   "cross_system_from": "W7",
+   "cross_system_until": "W7",
    "cross_system": false,
    "handling": "Ambos migran juntos.",
    "guarantees": "Transacción local TO-BE",
@@ -1781,10 +2021,10 @@
    "flow": "Transferencia de préstamos a inversores en COB y su contabilización",
    "source_domain": "DOM-F09",
    "target_domain": "DOM-F07",
-   "cross_system_from": "W5",
-   "cross_system_until": "W7",
+   "cross_system_from": "W6",
+   "cross_system_until": "W10",
    "cross_system": true,
-   "handling": "Paso COB AS-IS contabiliza en legacy (CDC al mayor TO-BE) hasta W7C.",
+   "handling": "Paso COB AS-IS contabiliza en legacy (CDC al mayor TO-BE) hasta que DOM-F09 migra (W10).",
    "guarantees": "Clave de idempotencia; outbox; compensación definida; reconciliación diaria; alerta si queda en estado intermedio",
    "evidence": "https://github.com/apache/fineract/blob/0c1124ac75b8a143edb24fcbcd1ab6c97e1e8fca/fineract-investor/src/main/java/org/apache/fineract/investor/cob/loan/LoanAccountOwnerTransferBusinessStep.java#L155"
   },
@@ -1793,8 +2033,8 @@
    "flow": "Abono de dividendos de acciones en ahorro",
    "source_domain": "DOM-F05",
    "target_domain": "DOM-F04",
-   "cross_system_from": "W5",
-   "cross_system_until": "W6",
+   "cross_system_from": "W6",
+   "cross_system_until": "W7",
    "cross_system": true,
    "handling": "TO-BE calcula dividendos y abona en ahorro AS-IS por ACL con idempotencia; reconciliación del ciclo.",
    "guarantees": "Clave de idempotencia; outbox; compensación definida; reconciliación diaria; alerta si queda en estado intermedio",
@@ -1840,7 +2080,7 @@
   },
   {
    "risk_id": "RSK-02",
-   "waves": "W3-W7",
+   "waves": "W4-W10",
    "risk": "FKs entre tablas de distintas aplicaciones rompen al mover el sistema de registro",
    "source_findings": [
     "APP-018-FND-DAT-001",
@@ -1876,14 +2116,14 @@
   },
   {
    "risk_id": "RSK-03",
-   "waves": "W0-W8",
+   "waves": "W0-W11",
    "risk": "Unidad de despliegue única: no se puede apagar una aplicación AS-IS de forma independiente",
    "source_findings": [
     "APP-001-FND-ARQ-001"
    ],
    "probability": "ALTA",
    "impact": "MEDIA",
-   "mitigation": "Decomisión funcional (sin rutas ni escrituras ni jobs) por oleada; retirada física sólo en W8.",
+   "mitigation": "Decomisión funcional (sin rutas ni escrituras ni jobs) por oleada; retirada física sólo en W11.",
    "contingency": "N/A",
    "indicator": "Ver KPIs de convivencia",
    "status": "PROPOSED",
@@ -1891,7 +2131,7 @@
   },
   {
    "risk_id": "RSK-04",
-   "waves": "W5-W7",
+   "waves": "W1-W10",
    "risk": "Doble ejecución de jobs/COB sobre el mismo contrato",
    "source_findings": [],
    "probability": "MEDIA",
@@ -1904,7 +2144,7 @@
   },
   {
    "risk_id": "RSK-05",
-   "waves": "W6-W7",
+   "waves": "W7-W9",
    "risk": "Pérdida de atomicidad en movimientos ahorro <-> préstamo entre sistemas",
    "source_findings": [],
    "probability": "MEDIA",
@@ -1917,7 +2157,7 @@
   },
   {
    "risk_id": "RSK-06",
-   "waves": "W5",
+   "waves": "W6",
    "risk": "Diferencias contables entre el mayor AS-IS y TO-BE",
    "source_findings": [],
    "probability": "MEDIA",
@@ -1930,7 +2170,7 @@
   },
   {
    "risk_id": "RSK-07",
-   "waves": "W7",
+   "waves": "W9",
    "risk": "Diferencias de cálculo en calendarios, intereses y morosidad de préstamos",
    "source_findings": [],
    "probability": "MEDIA",
@@ -1956,12 +2196,12 @@
   },
   {
    "risk_id": "RSK-09",
-   "waves": "W2",
+   "waves": "W3",
    "risk": "Informes SQL (stretchy_report) y datatables de usuario acoplados al esquema legacy",
    "source_findings": [],
    "probability": "ALTA",
    "impact": "MEDIA",
-   "mitigation": "Modelo de lectura con forma legacy hasta W8; inventario por tenant de x_registered_table; reescritura progresiva.",
+   "mitigation": "Modelo de lectura con forma legacy hasta W11; inventario por tenant de x_registered_table; reescritura progresiva.",
    "contingency": "Ejecutar el informe en AS-IS (sólo lectura) mientras exista.",
    "indicator": "Ver KPIs de convivencia",
    "status": "PROPOSED",
@@ -2001,7 +2241,7 @@
   },
   {
    "risk_id": "RSK-11",
-   "waves": "W1",
+   "waves": "W2",
    "risk": "Migración de credenciales y 2FA al IdP",
    "source_findings": [
     "APP-002-FND-SEC-005"
@@ -2016,7 +2256,7 @@
   },
   {
    "risk_id": "RSK-12",
-   "waves": "W0-W7",
+   "waves": "W0-W10",
    "risk": "Requisitos PENDING_APPROVAL (1.138) sin decisión bloquean el diseño de DOM-F08 y DOM-T04",
    "source_findings": [],
    "probability": "ALTA",
@@ -2029,7 +2269,7 @@
   },
   {
    "risk_id": "RSK-13",
-   "waves": "W2-W8",
+   "waves": "W2-W11",
    "risk": "Eventos perdidos o duplicados en el puente outbox AS-IS -> bus TO-BE",
    "source_findings": [
     "APP-015-FND-INT-001"
@@ -2044,7 +2284,7 @@
   },
   {
    "risk_id": "RSK-14",
-   "waves": "W0-W8",
+   "waves": "W0-W11",
    "risk": "SQL y DDL específicos de motor y procedimiento almacenado en Liquibase",
    "source_findings": [
     "APP-001-FND-DAT-002"
@@ -2058,8 +2298,21 @@
    "rating_basis": "Valoración cualitativa del plan (no medida)"
   },
   {
+   "risk_id": "RSK-16",
+   "waves": "W1-W10",
+   "risk": "Un dominio grande movido completo concentra el riesgo de su oleada (p. ej. DOM-F03 con 3.185 requisitos)",
+   "source_findings": [],
+   "probability": "MEDIA",
+   "impact": "ALTA",
+   "mitigation": "Dominio completo pero por anillos de tenants (prueba -> piloto -> resto); paralelo en ciclos de negocio; PONR por tenant; cada tenant con rollback independiente.",
+   "contingency": "Detener el despliegue de anillos y mantener el resto de tenants en AS-IS.",
+   "indicator": "Ver KPIs de convivencia",
+   "status": "PROPOSED",
+   "rating_basis": "Valoración cualitativa del plan (no medida)"
+  },
+  {
    "risk_id": "RSK-15",
-   "waves": "W0-W8",
+   "waves": "W0-W11",
    "risk": "Extensiones custom acopladas a paquetes internos del core",
    "source_findings": [
     "APP-026-FND-DEP-001"
@@ -2067,7 +2320,7 @@
    "probability": "BAJA",
    "impact": "MEDIA",
    "mitigation": "Inventario de extensiones reales del banco; reimplementación sobre contratos TO-BE.",
-   "contingency": "Mantener la extensión en AS-IS hasta W8.",
+   "contingency": "Mantener la extensión en AS-IS hasta W11.",
    "indicator": "Ver KPIs de convivencia",
    "status": "PROPOSED",
    "rating_basis": "Valoración cualitativa del plan (no medida)"
@@ -2078,7 +2331,7 @@
    "test_id": "TST-01",
    "type": "Unitarias",
    "scope": "Lógica de dominio TO-BE",
-   "waves": "W0-W7",
+   "waves": "W0-W10",
    "owner_role": "Equipo de dominio",
    "exit_criterion": "Cobertura de reglas BR/VAL de la oleada"
   },
@@ -2086,7 +2339,7 @@
    "test_id": "TST-02",
    "type": "Componente",
    "scope": "Servicio de dominio con dependencias simuladas",
-   "waves": "W0-W7",
+   "waves": "W0-W10",
    "owner_role": "Equipo de dominio",
    "exit_criterion": "Todas las reglas y errores de la oleada"
   },
@@ -2094,7 +2347,7 @@
    "test_id": "TST-03",
    "type": "Contrato API (OpenAPI)",
    "scope": "Compatibilidad de los endpoints heredados",
-   "waves": "W1-W7",
+   "waves": "W1-W10",
    "owner_role": "Equipo de dominio + QA",
    "exit_criterion": "100 % de rutas de la oleada"
   },
@@ -2102,7 +2355,7 @@
    "test_id": "TST-04",
    "type": "Contrato de eventos (AsyncAPI/Avro)",
    "scope": "Compatibilidad hacia atrás de los 196 eventos",
-   "waves": "W2-W7",
+   "waves": "W2-W10",
    "owner_role": "Integración",
    "exit_criterion": "100 % de eventos del dominio"
   },
@@ -2110,7 +2363,7 @@
    "test_id": "TST-05",
    "type": "Integración de convivencia",
    "scope": "Gateway, ACL, CDC, sincronización inversa, puente de eventos",
-   "waves": "W0-W8",
+   "waves": "W0-W11",
    "owner_role": "Plataforma",
    "exit_criterion": "Sin pérdida/duplicado; latencias en umbral"
   },
@@ -2118,7 +2371,7 @@
    "test_id": "TST-06",
    "type": "Extremo a extremo (E2E)",
    "scope": "Procesos de negocio completos cruzando AS-IS y TO-BE",
-   "waves": "W1-W7",
+   "waves": "W1-W10",
    "owner_role": "QA",
    "exit_criterion": "Procesos de la oleada + procesos cruzados"
   },
@@ -2126,7 +2379,7 @@
    "test_id": "TST-07",
    "type": "Regresión AS-IS",
    "scope": "Suite AS-IS (226 features, tests de integración) contra el gateway",
-   "waves": "W0-W7",
+   "waves": "W0-W10",
    "owner_role": "QA",
    "exit_criterion": "0 regresiones en lo que sigue en AS-IS"
   },
@@ -2134,7 +2387,7 @@
    "test_id": "TST-08",
    "type": "Ejecución en paralelo",
    "scope": "Comparador de respuestas, eventos, saldos y asientos",
-   "waves": "W1-W7",
+   "waves": "W1-W10",
    "owner_role": "QA + negocio",
    "exit_criterion": "0 diferencias no explicadas en la ventana"
   },
@@ -2142,7 +2395,7 @@
    "test_id": "TST-09",
    "type": "Reconciliación de datos",
    "scope": "Recuentos, checksums, sumas monetarias, invariantes",
-   "waves": "W1-W8",
+   "waves": "W1-W11",
    "owner_role": "Datos",
    "exit_criterion": "0 diferencias"
   },
@@ -2150,7 +2403,7 @@
    "test_id": "TST-10",
    "type": "Ensayos de migración (mock)",
    "scope": "Mock 1 subconjunto, mock 2 copia completa anonimizada, mock 3 ensayo cronometrado",
-   "waves": "W1-W7",
+   "waves": "W1-W10",
    "owner_role": "Datos + operaciones",
    "exit_criterion": "3 ensayos superados; tiempos dentro de la ventana"
   },
@@ -2158,7 +2411,7 @@
    "test_id": "TST-11",
    "type": "Ensayo de cutover y rollback",
    "scope": "Ejecución completa del runbook y su vuelta atrás",
-   "waves": "W1-W7",
+   "waves": "W1-W10",
    "owner_role": "Operaciones",
    "exit_criterion": "Rollback ensayado y medido"
   },
@@ -2166,7 +2419,7 @@
    "test_id": "TST-12",
    "type": "Rendimiento y carga",
    "scope": "Picos, COB, cierres, carga masiva",
-   "waves": "W0-W7",
+   "waves": "W0-W10",
    "owner_role": "Rendimiento",
    "exit_criterion": "No regresión frente a la línea base W0"
   },
@@ -2174,7 +2427,7 @@
    "test_id": "TST-13",
    "type": "Resiliencia y caos",
    "scope": "Caídas de CDC, bus, gateway, BD; particiones de red",
-   "waves": "W0-W7",
+   "waves": "W0-W10",
    "owner_role": "Plataforma",
    "exit_criterion": "Recuperación sin pérdida"
   },
@@ -2182,7 +2435,7 @@
    "test_id": "TST-14",
    "type": "Seguridad",
    "scope": "SAST, SCA, DAST, pentest, matriz de autorización, modelo SECURITY.md",
-   "waves": "W0-W8",
+   "waves": "W0-W11",
    "owner_role": "Seguridad",
    "exit_criterion": "Sin hallazgos críticos/altos abiertos"
   },
@@ -2190,7 +2443,7 @@
    "test_id": "TST-15",
    "type": "Batch y COB",
    "scope": "Equivalencia de jobs y pasos COB; catch-up; fecha de negocio",
-   "waves": "W2-W7",
+   "waves": "W1-W10",
    "owner_role": "QA + operaciones",
    "exit_criterion": "Mismos efectos y eventos"
   },
@@ -2198,7 +2451,7 @@
    "test_id": "TST-16",
    "type": "Multi-tenant",
    "scope": "Aislamiento y enrutamiento por tenant; anillos",
-   "waves": "W0-W7",
+   "waves": "W0-W10",
    "owner_role": "Plataforma",
    "exit_criterion": "Sin fuga entre tenants"
   },
@@ -2206,7 +2459,7 @@
    "test_id": "TST-17",
    "type": "Aceptación de usuario (UAT)",
    "scope": "Escenarios de negocio por rol",
-   "waves": "W1-W7",
+   "waves": "W1-W10",
    "owner_role": "Negocio",
    "exit_criterion": "Firma de negocio"
   },
@@ -2214,7 +2467,7 @@
    "test_id": "TST-18",
    "type": "Aceptación operativa (OAT)",
    "scope": "Monitorización, alertas, backups, procedimientos",
-   "waves": "W0-W8",
+   "waves": "W0-W11",
    "owner_role": "Operaciones",
    "exit_criterion": "Runbooks ensayados"
   },
@@ -2222,7 +2475,7 @@
    "test_id": "TST-19",
    "type": "Recuperación ante desastre",
    "scope": "RPO/RTO de AS-IS + TO-BE en convivencia",
-   "waves": "W0, W5, W8",
+   "waves": "W0, W6, W11",
    "owner_role": "Operaciones",
    "exit_criterion": "RPO/RTO acordados (hoy UNKNOWN)"
   },
@@ -2230,7 +2483,7 @@
    "test_id": "TST-20",
    "type": "Archivo e histórico",
    "scope": "Acceso a auditoría e históricos tras la decomisión",
-   "waves": "W8",
+   "waves": "W11",
    "owner_role": "Cumplimiento",
    "exit_criterion": "Consultas regulatorias disponibles"
   }

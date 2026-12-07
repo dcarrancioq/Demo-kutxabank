@@ -3,7 +3,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 FONTB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-COLORS = ["#5d6d7e", "#2874a6", "#1abc9c", "#7d3c98", "#ca6f1e", "#b03a2e", "#148f77", "#922b21", "#283747"]
+COLORS = ["#5d6d7e", "#4f46e5", "#0891b2", "#0d9488", "#16a34a", "#ca8a04", "#ea580c", "#db2777", "#7c3aed", "#b03a2e", "#922b21", "#283747"]
 
 
 def f(s, b=False):
@@ -31,7 +31,7 @@ def roadmap(path, waves, domain_wave, dom_names, apps):
     H = 120 + rowh * n + 60
     im = Image.new("RGB", (W, H), "white")
     dr = ImageDraw.Draw(im)
-    dr.text((30, 25), "Hoja de ruta de transición por oleadas (PROPOSED) — convivencia AS-IS ↔ TO-BE hasta W8", fill="#13294b", font=f(26, True))
+    dr.text((30, 25), f"Hoja de ruta por dominios completos (PROPOSED) — convivencia AS-IS ↔ TO-BE hasta {waves[-1]['id']}", fill="#13294b", font=f(26, True))
     colw = (W - left - 40) / n
     for i, w in enumerate(waves):
         x = left + i * colw
@@ -46,12 +46,13 @@ def roadmap(path, waves, domain_wave, dom_names, apps):
         dr.text((30, y + 48), ", ".join(doms) if doms else "—", fill="#5b6878", font=f(13))
         x0 = left + i * colw
         dr.rounded_rectangle([x0 + 2, y + 10, x0 + colw - 6, y + rowh - 16], radius=8, fill=COLORS[i])
-        dr.text((x0 + 10, y + 26), "SoR → TO-BE" if i < n - 1 else "Apagado AS-IS", fill="white", font=f(14, True))
+        dr.text((x0 + 10, y + 26), ("Habilitadores" if i == 0 else "SoR → TO-BE") if i < n - 1 else "Apagado", fill="white", font=f(14, True))
         if i < n - 1:
             dr.rectangle([x0 + colw - 6, y + 34, W - 40, y + 50], fill="#d6eaf8")
-            lbl = "convivencia: CDC + sincronización inversa + puente de eventos" if W - 40 - (x0 + colw) > 470 else "convivencia hasta W8"
+            free = W - 40 - (x0 + colw)
+            lbl = "convivencia: CDC + sincronización inversa + puente de eventos" if free > 470 else (f"convivencia hasta {waves[-1]['id']}" if free > 160 else f"→ {waves[-1]['id']}")
             dr.text((x0 + colw + 4, y + 34), lbl, fill="#1f5fa8", font=f(12))
-    dr.text((30, H - 42), "Las 27 aplicaciones AS-IS se decomisionan funcionalmente en su oleada; la retirada física del despliegue único se hace en W8.", fill="#5b6878", font=f(15))
+    dr.text((30, H - 42), f"Cada dominio migra completo en una oleada; las 27 aplicaciones AS-IS se decomisionan funcionalmente en su oleada y la retirada física del despliegue único se hace en {waves[-1]['id']}.", fill="#5b6878", font=f(15))
     im.save(path)
 
 
