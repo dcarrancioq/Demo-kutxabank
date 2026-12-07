@@ -1,0 +1,1450 @@
+[
+ {
+  "requirement_id": "APP-007-FR-0001",
+  "application_id": "APP-007",
+  "capability": "Originación de préstamos",
+  "kind": "query",
+  "actor": "Administrador de originación",
+  "operation": "consultar el listado de los originadores de préstamos",
+  "statement": "El administrador de originación puede consultar el listado de los originadores de préstamos.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «LOAN_ORIGINATOR» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de originación autenticado con el permiso LOAN_ORIGINATOR y datos existentes",
+    "solicita consultar el listado de los originadores de préstamos",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-007-FR-0001"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los originadores de préstamos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-007-FR-0001"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/loan-originators"
+  ],
+  "component": "LoanOriginatorApiResource.retrieveAll",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "LoanOriginatorApiResource.retrieveAll",
+   "LoanOriginatorReadPlatformServiceImpl.retrieveAll"
+  ],
+  "events": [],
+  "linked": {
+   "APP-007-INT-0001": "contrato"
+  },
+  "contract_ids": [
+   "APP-007-INT-0001"
+  ],
+  "evidence_ids": [
+   "EVD-002183"
+  ]
+ },
+ {
+  "requirement_id": "APP-007-FR-0002",
+  "application_id": "APP-007",
+  "capability": "Originación de préstamos",
+  "kind": "query",
+  "actor": "Administrador de originación",
+  "operation": "consultar el detalle del originador de préstamos por identificador externo",
+  "statement": "El administrador de originación puede consultar el detalle del originador de préstamos por identificador externo.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-007-ERR-0020",
+    "Si no se encuentra el originador de préstamos indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «LOAN_ORIGINATOR» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de originación autenticado con el permiso LOAN_ORIGINATOR y datos existentes",
+    "solicita consultar el detalle del originador de préstamos por identificador externo",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-007-FR-0002"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador de originación autenticado con el permiso LOAN_ORIGINATOR y un identificador que no existe",
+    "solicita consultar el detalle del originador de préstamos por identificador externo",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-007-FR-0002"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle del originador de préstamos por identificador externo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-007-FR-0002"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/loan-originators/external-id/{externalId}"
+  ],
+  "component": "LoanOriginatorApiResource.retrieveByExternalId",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "LoanOriginatorApiResource.retrieveByExternalId",
+   "LoanOriginatorReadPlatformServiceImpl.retrieveByExternalId"
+  ],
+  "events": [],
+  "linked": {
+   "APP-007-ERR-0020": "regla",
+   "APP-007-INT-0004": "contrato"
+  },
+  "contract_ids": [
+   "APP-007-INT-0004"
+  ],
+  "evidence_ids": [
+   "EVD-002184"
+  ]
+ },
+ {
+  "requirement_id": "APP-007-FR-0003",
+  "application_id": "APP-007",
+  "capability": "Originación de préstamos",
+  "kind": "query",
+  "actor": "Administrador de originación",
+  "operation": "obtener la plantilla (valores por defecto y opciones) para el originador de préstamos",
+  "statement": "El administrador de originación puede obtener la plantilla (valores por defecto y opciones) para el originador de préstamos.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «LOAN_ORIGINATOR» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de originación autenticado con el permiso LOAN_ORIGINATOR y datos existentes",
+    "solicita obtener la plantilla (valores por defecto y opciones) para el originador de préstamos",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-007-FR-0003"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita obtener la plantilla (valores por defecto y opciones) para el originador de préstamos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-007-FR-0003"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/loan-originators/template"
+  ],
+  "component": "LoanOriginatorApiResource.retrieveLoanOriginatorTemplate",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "LoanOriginatorApiResource.retrieveLoanOriginatorTemplate",
+   "LoanOriginatorReadPlatformServiceImpl.retrieveTemplate"
+  ],
+  "events": [],
+  "linked": {
+   "APP-007-INT-0006": "contrato"
+  },
+  "contract_ids": [
+   "APP-007-INT-0006"
+  ],
+  "evidence_ids": [
+   "EVD-002185"
+  ]
+ },
+ {
+  "requirement_id": "APP-007-FR-0004",
+  "application_id": "APP-007",
+  "capability": "Originación de préstamos",
+  "kind": "query",
+  "actor": "Administrador de originación",
+  "operation": "consultar el detalle del originador de préstamos",
+  "statement": "El administrador de originación puede consultar el detalle del originador de préstamos.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-007-ERR-0019",
+    "Si no se encuentra el originador de préstamos indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «LOAN_ORIGINATOR» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de originación autenticado con el permiso LOAN_ORIGINATOR y datos existentes",
+    "solicita consultar el detalle del originador de préstamos",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-007-FR-0004"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador de originación autenticado con el permiso LOAN_ORIGINATOR y un identificador que no existe",
+    "solicita consultar el detalle del originador de préstamos",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-007-FR-0004"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle del originador de préstamos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-007-FR-0004"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/loan-originators/{originatorId}"
+  ],
+  "component": "LoanOriginatorApiResource.retrieveOne",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "LoanOriginatorApiResource.retrieveOne",
+   "LoanOriginatorReadPlatformServiceImpl.retrieveById"
+  ],
+  "events": [],
+  "linked": {
+   "APP-007-ERR-0019": "regla",
+   "APP-007-INT-0008": "contrato"
+  },
+  "contract_ids": [
+   "APP-007-INT-0008"
+  ],
+  "evidence_ids": [
+   "EVD-002186"
+  ]
+ },
+ {
+  "requirement_id": "APP-007-FR-0005",
+  "application_id": "APP-007",
+  "capability": "Originación de préstamos",
+  "kind": "query",
+  "actor": "Administrador de originación",
+  "operation": "consultar el listado de los originadores por el identificador externo de préstamo por identificador externo",
+  "statement": "El administrador de originación puede consultar el listado de los originadores por el identificador externo de préstamo por identificador externo.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-007-ERR-0006",
+    "Si no se encuentra el préstamo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «LOAN» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de originación autenticado con el permiso LOAN y datos existentes",
+    "solicita consultar el listado de los originadores por el identificador externo de préstamo por identificador externo",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-007-FR-0005"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los originadores por el identificador externo de préstamo por identificador externo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-007-FR-0005"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/loans/external-id/{loanExternalId}/originators"
+  ],
+  "component": "LoanOriginatorsApiResource.retrieveOriginatorsByLoanExternalId",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "LoanOriginatorsApiResource.retrieveOriginatorsByLoanExternalId",
+   "LoanReadPlatformServiceImpl.retrieveLoanIdByExternalId",
+   "LoanOriginatorReadPlatformServiceImpl.retrieveByLoanId",
+   "LoanIdentifierResolverServiceImpl.retrieveLoanIdByExternalId"
+  ],
+  "events": [],
+  "linked": {
+   "APP-007-ERR-0006": "regla",
+   "APP-007-INT-0010": "contrato"
+  },
+  "contract_ids": [
+   "APP-007-INT-0010"
+  ],
+  "evidence_ids": [
+   "EVD-002187"
+  ]
+ },
+ {
+  "requirement_id": "APP-007-FR-0006",
+  "application_id": "APP-007",
+  "capability": "Originación de préstamos",
+  "kind": "query",
+  "actor": "Administrador de originación",
+  "operation": "consultar el listado de los originadores por el identificador de préstamo",
+  "statement": "El administrador de originación puede consultar el listado de los originadores por el identificador de préstamo.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-007-ERR-0005",
+    "Si no se encuentra el préstamo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «LOAN» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de originación autenticado con el permiso LOAN y datos existentes",
+    "solicita consultar el listado de los originadores por el identificador de préstamo",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-007-FR-0006"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los originadores por el identificador de préstamo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-007-FR-0006"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/loans/{loanId}/originators"
+  ],
+  "component": "LoanOriginatorsApiResource.retrieveOriginatorsByLoanId",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "LoanOriginatorsApiResource.retrieveOriginatorsByLoanId",
+   "LoanReadPlatformServiceImpl.existsByLoanId",
+   "LoanOriginatorReadPlatformServiceImpl.retrieveByLoanId",
+   "LoanIdentifierResolverServiceImpl.existsByLoanId"
+  ],
+  "events": [],
+  "linked": {
+   "APP-007-ERR-0005": "regla",
+   "APP-007-INT-0015": "contrato"
+  },
+  "contract_ids": [
+   "APP-007-INT-0015"
+  ],
+  "evidence_ids": [
+   "EVD-002188"
+  ]
+ },
+ {
+  "requirement_id": "APP-007-FR-0007",
+  "application_id": "APP-007",
+  "capability": "Originación de préstamos",
+  "kind": "query",
+  "actor": "Administrador de originación",
+  "operation": "consultar el listado de los originadores por el identificador externo de préstamo de capital circulante por identificador externo",
+  "statement": "El administrador de originación puede consultar el listado de los originadores por el identificador externo de préstamo de capital circulante por identificador externo.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-007-ERR-0012",
+    "Si no se encuentra el préstamo de capital circulante indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «WORKINGCAPITALLOAN» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de originación autenticado con el permiso WORKINGCAPITALLOAN y datos existentes",
+    "solicita consultar el listado de los originadores por el identificador externo de préstamo de capital circulante por identificador externo",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-007-FR-0007"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los originadores por el identificador externo de préstamo de capital circulante por identificador externo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-007-FR-0007"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/working-capital-loans/external-id/{loanExternalId}/originators"
+  ],
+  "component": "WorkingCapitalLoanOriginatorsApiResource.retrieveOriginatorsByWorkingCapitalLoanExternalId",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "WorkingCapitalLoanOriginatorsApiResource.retrieveOriginatorsByWorkingCapitalLoanExternalId",
+   "WorkingCapitalLoanApplicationReadPlatformServiceImpl.getResolvedLoanId",
+   "WorkingCapitalLoanOriginatorReadPlatformServiceImpl.retrieveByLoanId"
+  ],
+  "events": [],
+  "linked": {
+   "APP-007-ERR-0012": "regla",
+   "APP-007-INT-0020": "contrato"
+  },
+  "contract_ids": [
+   "APP-007-INT-0020"
+  ],
+  "evidence_ids": [
+   "EVD-002189"
+  ]
+ },
+ {
+  "requirement_id": "APP-007-FR-0008",
+  "application_id": "APP-007",
+  "capability": "Originación de préstamos",
+  "kind": "query",
+  "actor": "Administrador de originación",
+  "operation": "consultar el listado de los originadores por el identificador de préstamo de capital circulante",
+  "statement": "El administrador de originación puede consultar el listado de los originadores por el identificador de préstamo de capital circulante.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-007-ERR-0011",
+    "Si no se encuentra el préstamo de capital circulante indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «WORKINGCAPITALLOAN» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de originación autenticado con el permiso WORKINGCAPITALLOAN y datos existentes",
+    "solicita consultar el listado de los originadores por el identificador de préstamo de capital circulante",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-007-FR-0008"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los originadores por el identificador de préstamo de capital circulante",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-007-FR-0008"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/working-capital-loans/{loanId}/originators"
+  ],
+  "component": "WorkingCapitalLoanOriginatorsApiResource.retrieveOriginatorsByWorkingCapitalLoanId",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "WorkingCapitalLoanOriginatorsApiResource.retrieveOriginatorsByWorkingCapitalLoanId",
+   "WorkingCapitalLoanApplicationReadPlatformServiceImpl.existsByLoanId",
+   "WorkingCapitalLoanOriginatorReadPlatformServiceImpl.retrieveByLoanId"
+  ],
+  "events": [],
+  "linked": {
+   "APP-007-ERR-0011": "regla",
+   "APP-007-INT-0025": "contrato"
+  },
+  "contract_ids": [
+   "APP-007-INT-0025"
+  ],
+  "evidence_ids": [
+   "EVD-002190"
+  ]
+ },
+ {
+  "requirement_id": "APP-007-FR-0009",
+  "application_id": "APP-007",
+  "capability": "Originación de préstamos",
+  "kind": "command",
+  "actor": "Administrador de originación",
+  "operation": "vincular el originador de préstamos",
+  "statement": "El administrador de originación puede vincular el originador de préstamos.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-007-BR-0007",
+    "Si el préstamo no está pendiente de aprobación, el sistema rechaza la operación con el aviso «loan not in submitted status»."
+   ],
+   [
+    "APP-007-BR-0008",
+    "El sistema rechaza la operación cuando se da la situación «loan originator not active»."
+   ],
+   [
+    "APP-007-BR-0009",
+    "El sistema rechaza la operación cuando se da la situación «loan originator mapping already exists»."
+   ],
+   [
+    "APP-007-ERR-0024",
+    "Si no se encuentra el originador de préstamos indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-007-AUTH-0001",
+    "Solo los usuarios cuyo rol incluye el permiso «ATTACH_LOAN_ORIGINATOR» (o ALL_FUNCTIONS) pueden vincular el originador de préstamos."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de originación autenticado con el permiso ATTACH_LOAN_ORIGINATOR y datos de entrada válidos",
+    "solicita vincular el originador de préstamos",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-007-FR-0009"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de originación autenticado con el permiso ATTACH_LOAN_ORIGINATOR y la situación descrita en la regla APP-007-BR-0007",
+    "solicita vincular el originador de préstamos",
+    "si el préstamo no está pendiente de aprobación, el sistema rechaza la operación con el aviso «loan not in submitted status»; no se guarda ningún cambio",
+    "APP-007-BR-0007"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de originación autenticado con el permiso ATTACH_LOAN_ORIGINATOR y la situación descrita en la regla APP-007-BR-0008",
+    "solicita vincular el originador de préstamos",
+    "el sistema rechaza la operación cuando se da la situación «loan originator not active»; no se guarda ningún cambio",
+    "APP-007-BR-0008"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de originación autenticado con el permiso ATTACH_LOAN_ORIGINATOR y la situación descrita en la regla APP-007-BR-0009",
+    "solicita vincular el originador de préstamos",
+    "el sistema rechaza la operación cuando se da la situación «loan originator mapping already exists»; no se guarda ningún cambio",
+    "APP-007-BR-0009"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de originación autenticado con el permiso ATTACH_LOAN_ORIGINATOR y la situación descrita en la regla APP-007-ERR-0024",
+    "solicita vincular el originador de préstamos",
+    "si no se encuentra el originador de préstamos indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-007-ERR-0024"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso ATTACH_LOAN_ORIGINATOR",
+    "un usuario solicita vincular el originador de préstamos",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-007-FR-0009"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita vincular el originador de préstamos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-007-AUTH-0001"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/loans/{loanId}/originators/{originatorId};",
+   "POST /api/v1/loans/{loanId}/originators/external-id/{originatorExternalId};",
+   "POST /api/v1/loans/external-id/{loanExternalId}/originators/{originatorId};",
+   "POST /api/v1/loans/external-id/{loanExternalId}/originators/external-id/{originatorExternalId}"
+  ],
+  "component": "AttachLoanOriginatorCommandHandler",
+  "service": "LoanOriginatorWritePlatformServiceImpl.attachOriginatorToLoan",
+  "validators": [],
+  "call_chain": [
+   "LoanOriginatorWritePlatformServiceImpl.attachOriginatorToLoan"
+  ],
+  "events": [],
+  "linked": {
+   "APP-007-BR-0007": "regla",
+   "APP-007-BR-0008": "regla",
+   "APP-007-BR-0009": "regla",
+   "APP-007-ERR-0024": "regla",
+   "APP-007-AUTH-0001": "permiso",
+   "APP-007-INT-0012": "contrato"
+  },
+  "contract_ids": [
+   "APP-007-INT-0012"
+  ],
+  "evidence_ids": [
+   "EVD-000775",
+   "EVD-000776",
+   "EVD-000777",
+   "EVD-000778",
+   "EVD-000779",
+   "EVD-000780",
+   "EVD-000781",
+   "EVD-000782"
+  ]
+ },
+ {
+  "requirement_id": "APP-007-FR-0010",
+  "application_id": "APP-007",
+  "capability": "Originación de préstamos",
+  "kind": "command",
+  "actor": "Administrador de originación",
+  "operation": "vincular el originador de préstamo de capital circulante",
+  "statement": "El administrador de originación puede vincular el originador de préstamo de capital circulante.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-007-BR-0012",
+    "El sistema rechaza la operación cuando se da la situación «wc loan not in submitted status»."
+   ],
+   [
+    "APP-007-BR-0013",
+    "El sistema rechaza la operación cuando se da la situación «loan originator not active»."
+   ],
+   [
+    "APP-007-BR-0014",
+    "El sistema rechaza la operación cuando se da la situación «loan originator mapping already exists»."
+   ],
+   [
+    "APP-007-ERR-0028",
+    "Si no se encuentra el préstamo de capital circulante indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-007-ERR-0029",
+    "Si no se encuentra el originador de préstamos indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-007-AUTH-0002",
+    "Solo los usuarios cuyo rol incluye el permiso «ATTACH_WORKING_CAPITAL_LOAN_ORIGINATOR» (o ALL_FUNCTIONS) pueden vincular el originador de préstamo de capital circulante."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de originación autenticado con el permiso ATTACH_WORKING_CAPITAL_LOAN_ORIGINATOR y datos de entrada válidos",
+    "solicita vincular el originador de préstamo de capital circulante",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-007-FR-0010"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de originación autenticado con el permiso ATTACH_WORKING_CAPITAL_LOAN_ORIGINATOR y la situación descrita en la regla APP-007-BR-0012",
+    "solicita vincular el originador de préstamo de capital circulante",
+    "el sistema rechaza la operación cuando se da la situación «wc loan not in submitted status»; no se guarda ningún cambio",
+    "APP-007-BR-0012"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de originación autenticado con el permiso ATTACH_WORKING_CAPITAL_LOAN_ORIGINATOR y la situación descrita en la regla APP-007-BR-0013",
+    "solicita vincular el originador de préstamo de capital circulante",
+    "el sistema rechaza la operación cuando se da la situación «loan originator not active»; no se guarda ningún cambio",
+    "APP-007-BR-0013"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de originación autenticado con el permiso ATTACH_WORKING_CAPITAL_LOAN_ORIGINATOR y la situación descrita en la regla APP-007-BR-0014",
+    "solicita vincular el originador de préstamo de capital circulante",
+    "el sistema rechaza la operación cuando se da la situación «loan originator mapping already exists»; no se guarda ningún cambio",
+    "APP-007-BR-0014"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de originación autenticado con el permiso ATTACH_WORKING_CAPITAL_LOAN_ORIGINATOR y la situación descrita en la regla APP-007-ERR-0028",
+    "solicita vincular el originador de préstamo de capital circulante",
+    "si no se encuentra el préstamo de capital circulante indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-007-ERR-0028"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de originación autenticado con el permiso ATTACH_WORKING_CAPITAL_LOAN_ORIGINATOR y la situación descrita en la regla APP-007-ERR-0029",
+    "solicita vincular el originador de préstamo de capital circulante",
+    "si no se encuentra el originador de préstamos indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-007-ERR-0029"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso ATTACH_WORKING_CAPITAL_LOAN_ORIGINATOR",
+    "un usuario solicita vincular el originador de préstamo de capital circulante",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-007-FR-0010"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita vincular el originador de préstamo de capital circulante",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-007-AUTH-0002"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/working-capital-loans/{loanId}/originators/{originatorId};",
+   "POST /api/v1/working-capital-loans/{loanId}/originators/external-id/{originatorExternalId};",
+   "POST /api/v1/working-capital-loans/external-id/{loanExternalId}/originators/{originatorId};",
+   "POST /api/v1/working-capital-loans/external-id/{loanExternalId}/originators/external-id/{originatorExternalId}"
+  ],
+  "component": "AttachWorkingCapitalLoanOriginatorCommandHandler",
+  "service": "WorkingCapitalLoanOriginatorWritePlatformServiceImpl.attachOriginatorToWorkingCapitalLoan",
+  "validators": [],
+  "call_chain": [
+   "WorkingCapitalLoanOriginatorWritePlatformServiceImpl.attachOriginatorToWorkingCapitalLoan"
+  ],
+  "events": [],
+  "linked": {
+   "APP-007-BR-0012": "regla",
+   "APP-007-BR-0013": "regla",
+   "APP-007-BR-0014": "regla",
+   "APP-007-ERR-0028": "regla",
+   "APP-007-ERR-0029": "regla",
+   "APP-007-AUTH-0002": "permiso",
+   "APP-007-INT-0022": "contrato"
+  },
+  "contract_ids": [
+   "APP-007-INT-0022"
+  ],
+  "evidence_ids": [
+   "EVD-000783",
+   "EVD-000784",
+   "EVD-000785",
+   "EVD-000786",
+   "EVD-000787",
+   "EVD-000788",
+   "EVD-000789",
+   "EVD-000790"
+  ]
+ },
+ {
+  "requirement_id": "APP-007-FR-0011",
+  "application_id": "APP-007",
+  "capability": "Originación de préstamos",
+  "kind": "command",
+  "actor": "Administrador de originación",
+  "operation": "dar de alta el originador de préstamos",
+  "statement": "El administrador de originación puede dar de alta el originador de préstamos.",
+  "inputs": [
+   [
+    "externalId",
+    "obligatorio y no vacío, longitud máxima 100"
+   ],
+   [
+    "name",
+    "opcional (se valida sólo si se informa), longitud máxima 255"
+   ],
+   [
+    "status",
+    "obligatorio y no vacío"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-007-BR-0011",
+    "El sistema rechaza la operación cuando se da la situación «loan originator duplicate external id»."
+   ],
+   [
+    "APP-007-BR-0001",
+    "El sistema rechaza la operación cuando se da la situación «loan originator invalid status»."
+   ],
+   [
+    "APP-007-ERR-0015",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-007-AUTH-0003",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_LOAN_ORIGINATOR» (o ALL_FUNCTIONS) pueden dar de alta el originador de préstamos."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de originación autenticado con el permiso CREATE_LOAN_ORIGINATOR y datos de entrada válidos",
+    "solicita dar de alta el originador de préstamos",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-007-FR-0011"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador de originación autenticado con el permiso CREATE_LOAN_ORIGINATOR que no informa «externalId», «status»",
+    "solicita dar de alta el originador de préstamos",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-007-VAL-0006"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de originación autenticado con el permiso CREATE_LOAN_ORIGINATOR y la situación descrita en la regla APP-007-BR-0011",
+    "solicita dar de alta el originador de préstamos",
+    "el sistema rechaza la operación cuando se da la situación «loan originator duplicate external id»; no se guarda ningún cambio",
+    "APP-007-BR-0011"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de originación autenticado con el permiso CREATE_LOAN_ORIGINATOR y la situación descrita en la regla APP-007-BR-0001",
+    "solicita dar de alta el originador de préstamos",
+    "el sistema rechaza la operación cuando se da la situación «loan originator invalid status»; no se guarda ningún cambio",
+    "APP-007-BR-0001"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_LOAN_ORIGINATOR",
+    "un usuario solicita dar de alta el originador de préstamos",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-007-FR-0011"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta el originador de préstamos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-007-AUTH-0003"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/loan-originators"
+  ],
+  "component": "CreateLoanOriginatorCommandHandler",
+  "service": "LoanOriginatorWritePlatformServiceImpl.create",
+  "validators": [
+   "LoanOriginatorDataValidator.validateForCreate"
+  ],
+  "call_chain": [
+   "LoanOriginatorWritePlatformServiceImpl.create",
+   "LoanOriginatorDataValidator.validateForCreate",
+   "LoanOriginatorWritePlatformServiceImpl.resolveCodeValue",
+   "LoanOriginatorDataValidator.validateStatus",
+   "LoanOriginatorDataValidator.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-007-VAL-0006": "dato",
+   "APP-007-VAL-0007": "dato",
+   "APP-007-VAL-0008": "dato",
+   "APP-007-BR-0011": "regla",
+   "APP-007-ERR-0016": "error técnico",
+   "APP-007-BR-0001": "regla",
+   "APP-007-ERR-0015": "regla",
+   "APP-007-AUTH-0003": "permiso",
+   "APP-007-INT-0002": "contrato"
+  },
+  "contract_ids": [
+   "APP-007-INT-0002"
+  ],
+  "evidence_ids": [
+   "EVD-000791",
+   "EVD-000792",
+   "EVD-000793",
+   "EVD-000794",
+   "EVD-000795"
+  ]
+ },
+ {
+  "requirement_id": "APP-007-FR-0012",
+  "application_id": "APP-007",
+  "capability": "Originación de préstamos",
+  "kind": "command",
+  "actor": "Administrador de originación",
+  "operation": "eliminar el originador de préstamos",
+  "statement": "El administrador de originación puede eliminar el originador de préstamos.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-007-BR-0006",
+    "El sistema rechaza la operación cuando se da la situación «loan originator cannot be deleted mapped to loan»."
+   ],
+   [
+    "APP-007-ERR-0023",
+    "Si no se encuentra el originador de préstamos indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "APP-007-AUTH-0004",
+    "Solo los usuarios cuyo rol incluye el permiso «DELETE_LOAN_ORIGINATOR» (o ALL_FUNCTIONS) pueden eliminar el originador de préstamos."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de originación autenticado con el permiso DELETE_LOAN_ORIGINATOR y datos de entrada válidos",
+    "solicita eliminar el originador de préstamos",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-007-FR-0012"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de originación autenticado con el permiso DELETE_LOAN_ORIGINATOR y la situación descrita en la regla APP-007-BR-0006",
+    "solicita eliminar el originador de préstamos",
+    "el sistema rechaza la operación cuando se da la situación «loan originator cannot be deleted mapped to loan»; no se guarda ningún cambio",
+    "APP-007-BR-0006"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de originación autenticado con el permiso DELETE_LOAN_ORIGINATOR y la situación descrita en la regla APP-007-ERR-0023",
+    "solicita eliminar el originador de préstamos",
+    "si no se encuentra el originador de préstamos indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-007-ERR-0023"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso DELETE_LOAN_ORIGINATOR",
+    "un usuario solicita eliminar el originador de préstamos",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-007-FR-0012"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar el originador de préstamos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-007-AUTH-0004"
+   ]
+  ],
+  "endpoints": [
+   "DELETE /api/v1/loan-originators/{originatorId};",
+   "DELETE /api/v1/loan-originators/external-id/{externalId}"
+  ],
+  "component": "DeleteLoanOriginatorCommandHandler",
+  "service": "LoanOriginatorWritePlatformServiceImpl.delete",
+  "validators": [],
+  "call_chain": [
+   "LoanOriginatorWritePlatformServiceImpl.delete"
+  ],
+  "events": [],
+  "linked": {
+   "APP-007-BR-0006": "regla",
+   "APP-007-ERR-0023": "regla",
+   "APP-007-AUTH-0004": "permiso",
+   "APP-007-INT-0003": "contrato"
+  },
+  "contract_ids": [
+   "APP-007-INT-0003"
+  ],
+  "evidence_ids": [
+   "EVD-000796",
+   "EVD-000797",
+   "EVD-000798",
+   "EVD-000799",
+   "EVD-000800",
+   "EVD-000801"
+  ]
+ },
+ {
+  "requirement_id": "APP-007-FR-0013",
+  "application_id": "APP-007",
+  "capability": "Originación de préstamos",
+  "kind": "command",
+  "actor": "Administrador de originación",
+  "operation": "desvincular el originador de préstamos",
+  "statement": "El administrador de originación puede desvincular el originador de préstamos.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-007-BR-0010",
+    "Si el préstamo no está pendiente de aprobación, el sistema rechaza la operación con el aviso «loan not in submitted status»."
+   ],
+   [
+    "APP-007-ERR-0025",
+    "Si no se encuentra el originador de préstamos indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-007-ERR-0026",
+    "Si no se encuentra la correspondencia de originador de préstamos indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-007-AUTH-0005",
+    "Solo los usuarios cuyo rol incluye el permiso «DETACH_LOAN_ORIGINATOR» (o ALL_FUNCTIONS) pueden desvincular el originador de préstamos."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de originación autenticado con el permiso DETACH_LOAN_ORIGINATOR y datos de entrada válidos",
+    "solicita desvincular el originador de préstamos",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-007-FR-0013"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de originación autenticado con el permiso DETACH_LOAN_ORIGINATOR y la situación descrita en la regla APP-007-BR-0010",
+    "solicita desvincular el originador de préstamos",
+    "si el préstamo no está pendiente de aprobación, el sistema rechaza la operación con el aviso «loan not in submitted status»; no se guarda ningún cambio",
+    "APP-007-BR-0010"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de originación autenticado con el permiso DETACH_LOAN_ORIGINATOR y la situación descrita en la regla APP-007-ERR-0025",
+    "solicita desvincular el originador de préstamos",
+    "si no se encuentra el originador de préstamos indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-007-ERR-0025"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de originación autenticado con el permiso DETACH_LOAN_ORIGINATOR y la situación descrita en la regla APP-007-ERR-0026",
+    "solicita desvincular el originador de préstamos",
+    "si no se encuentra la correspondencia de originador de préstamos indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-007-ERR-0026"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso DETACH_LOAN_ORIGINATOR",
+    "un usuario solicita desvincular el originador de préstamos",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-007-FR-0013"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita desvincular el originador de préstamos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-007-AUTH-0005"
+   ]
+  ],
+  "endpoints": [
+   "DELETE /api/v1/loans/{loanId}/originators/{originatorId};",
+   "DELETE /api/v1/loans/{loanId}/originators/external-id/{originatorExternalId};",
+   "DELETE /api/v1/loans/external-id/{loanExternalId}/originators/{originatorId};",
+   "DELETE /api/v1/loans/external-id/{loanExternalId}/originators/external-id/{originatorExternalId}"
+  ],
+  "component": "DetachLoanOriginatorCommandHandler",
+  "service": "LoanOriginatorWritePlatformServiceImpl.detachOriginatorFromLoan",
+  "validators": [],
+  "call_chain": [
+   "LoanOriginatorWritePlatformServiceImpl.detachOriginatorFromLoan"
+  ],
+  "events": [],
+  "linked": {
+   "APP-007-BR-0010": "regla",
+   "APP-007-ERR-0025": "regla",
+   "APP-007-ERR-0026": "regla",
+   "APP-007-AUTH-0005": "permiso",
+   "APP-007-INT-0011": "contrato"
+  },
+  "contract_ids": [
+   "APP-007-INT-0011"
+  ],
+  "evidence_ids": [
+   "EVD-000802",
+   "EVD-000803",
+   "EVD-000804",
+   "EVD-000805",
+   "EVD-000806",
+   "EVD-000807",
+   "EVD-000808",
+   "EVD-000809"
+  ]
+ },
+ {
+  "requirement_id": "APP-007-FR-0014",
+  "application_id": "APP-007",
+  "capability": "Originación de préstamos",
+  "kind": "command",
+  "actor": "Administrador de originación",
+  "operation": "desvincular el originador de préstamo de capital circulante",
+  "statement": "El administrador de originación puede desvincular el originador de préstamo de capital circulante.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-007-BR-0015",
+    "El sistema rechaza la operación cuando se da la situación «wc loan not in submitted status»."
+   ],
+   [
+    "APP-007-ERR-0030",
+    "Si no se encuentra el préstamo de capital circulante indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-007-ERR-0031",
+    "Si no se encuentra el originador de préstamos indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-007-ERR-0032",
+    "Si no se encuentra la correspondencia de originador de préstamo de capital circulante indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-007-AUTH-0006",
+    "Solo los usuarios cuyo rol incluye el permiso «DETACH_WORKING_CAPITAL_LOAN_ORIGINATOR» (o ALL_FUNCTIONS) pueden desvincular el originador de préstamo de capital circulante."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de originación autenticado con el permiso DETACH_WORKING_CAPITAL_LOAN_ORIGINATOR y datos de entrada válidos",
+    "solicita desvincular el originador de préstamo de capital circulante",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-007-FR-0014"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de originación autenticado con el permiso DETACH_WORKING_CAPITAL_LOAN_ORIGINATOR y la situación descrita en la regla APP-007-BR-0015",
+    "solicita desvincular el originador de préstamo de capital circulante",
+    "el sistema rechaza la operación cuando se da la situación «wc loan not in submitted status»; no se guarda ningún cambio",
+    "APP-007-BR-0015"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de originación autenticado con el permiso DETACH_WORKING_CAPITAL_LOAN_ORIGINATOR y la situación descrita en la regla APP-007-ERR-0030",
+    "solicita desvincular el originador de préstamo de capital circulante",
+    "si no se encuentra el préstamo de capital circulante indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-007-ERR-0030"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de originación autenticado con el permiso DETACH_WORKING_CAPITAL_LOAN_ORIGINATOR y la situación descrita en la regla APP-007-ERR-0031",
+    "solicita desvincular el originador de préstamo de capital circulante",
+    "si no se encuentra el originador de préstamos indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-007-ERR-0031"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de originación autenticado con el permiso DETACH_WORKING_CAPITAL_LOAN_ORIGINATOR y la situación descrita en la regla APP-007-ERR-0032",
+    "solicita desvincular el originador de préstamo de capital circulante",
+    "si no se encuentra la correspondencia de originador de préstamo de capital circulante indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-007-ERR-0032"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso DETACH_WORKING_CAPITAL_LOAN_ORIGINATOR",
+    "un usuario solicita desvincular el originador de préstamo de capital circulante",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-007-FR-0014"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita desvincular el originador de préstamo de capital circulante",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-007-AUTH-0006"
+   ]
+  ],
+  "endpoints": [
+   "DELETE /api/v1/working-capital-loans/{loanId}/originators/{originatorId};",
+   "DELETE /api/v1/working-capital-loans/{loanId}/originators/external-id/{originatorExternalId};",
+   "DELETE /api/v1/working-capital-loans/external-id/{loanExternalId}/originators/{originatorId};",
+   "DELETE /api/v1/working-capital-loans/external-id/{loanExternalId}/originators/external-id/{originatorExternalId}"
+  ],
+  "component": "DetachWorkingCapitalLoanOriginatorCommandHandler",
+  "service": "WorkingCapitalLoanOriginatorWritePlatformServiceImpl.detachOriginatorFromWorkingCapitalLoan",
+  "validators": [],
+  "call_chain": [
+   "WorkingCapitalLoanOriginatorWritePlatformServiceImpl.detachOriginatorFromWorkingCapitalLoan"
+  ],
+  "events": [],
+  "linked": {
+   "APP-007-BR-0015": "regla",
+   "APP-007-ERR-0030": "regla",
+   "APP-007-ERR-0031": "regla",
+   "APP-007-ERR-0032": "regla",
+   "APP-007-AUTH-0006": "permiso",
+   "APP-007-INT-0021": "contrato"
+  },
+  "contract_ids": [
+   "APP-007-INT-0021"
+  ],
+  "evidence_ids": [
+   "EVD-000810",
+   "EVD-000811",
+   "EVD-000812",
+   "EVD-000813",
+   "EVD-000814",
+   "EVD-000815",
+   "EVD-000816",
+   "EVD-000817"
+  ]
+ },
+ {
+  "requirement_id": "APP-007-FR-0015",
+  "application_id": "APP-007",
+  "capability": "Originación de préstamos",
+  "kind": "command",
+  "actor": "Administrador de originación",
+  "operation": "modificar el originador de préstamos",
+  "statement": "El administrador de originación puede modificar el originador de préstamos.",
+  "inputs": [
+   [
+    "name",
+    "opcional (se valida sólo si se informa), longitud máxima 255"
+   ],
+   [
+    "status",
+    "obligatorio y no vacío"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-007-ERR-0022",
+    "Si no se encuentra el originador de préstamos indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-007-BR-0001",
+    "El sistema rechaza la operación cuando se da la situación «loan originator invalid status»."
+   ],
+   [
+    "APP-007-ERR-0015",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-007-AUTH-0008",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_LOAN_ORIGINATOR» (o ALL_FUNCTIONS) pueden modificar el originador de préstamos."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-007-TRX-0001",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de originación autenticado con el permiso UPDATE_LOAN_ORIGINATOR y datos de entrada válidos",
+    "solicita modificar el originador de préstamos",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-007-FR-0015"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador de originación autenticado con el permiso UPDATE_LOAN_ORIGINATOR que no informa «status»",
+    "solicita modificar el originador de préstamos",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-007-VAL-0009"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de originación autenticado con el permiso UPDATE_LOAN_ORIGINATOR y la situación descrita en la regla APP-007-ERR-0022",
+    "solicita modificar el originador de préstamos",
+    "si no se encuentra el originador de préstamos indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-007-ERR-0022"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de originación autenticado con el permiso UPDATE_LOAN_ORIGINATOR y la situación descrita en la regla APP-007-BR-0001",
+    "solicita modificar el originador de préstamos",
+    "el sistema rechaza la operación cuando se da la situación «loan originator invalid status»; no se guarda ningún cambio",
+    "APP-007-BR-0001"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_LOAN_ORIGINATOR",
+    "un usuario solicita modificar el originador de préstamos",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-007-FR-0015"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el originador de préstamos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-007-AUTH-0008"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/loan-originators/{originatorId};",
+   "PUT /api/v1/loan-originators/external-id/{externalId}"
+  ],
+  "component": "UpdateLoanOriginatorCommandHandler",
+  "service": "LoanOriginatorWritePlatformServiceImpl.update",
+  "validators": [
+   "LoanOriginatorDataValidator.validateForUpdate"
+  ],
+  "call_chain": [
+   "LoanOriginatorWritePlatformServiceImpl.update",
+   "LoanOriginatorDataValidator.validateForUpdate",
+   "LoanOriginatorWritePlatformServiceImpl.resolveCodeValue",
+   "LoanOriginatorDataValidator.validateStatus",
+   "LoanOriginatorDataValidator.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-007-VAL-0009": "dato",
+   "APP-007-VAL-0010": "dato",
+   "APP-007-ERR-0022": "regla",
+   "APP-007-ERR-0017": "error técnico",
+   "APP-007-BR-0001": "regla",
+   "APP-007-ERR-0015": "regla",
+   "APP-007-AUTH-0008": "permiso",
+   "APP-007-TRX-0001": "atomicidad",
+   "APP-007-INT-0005": "contrato"
+  },
+  "contract_ids": [
+   "APP-007-INT-0005"
+  ],
+  "evidence_ids": [
+   "EVD-000818",
+   "EVD-000819",
+   "EVD-000820",
+   "EVD-000821",
+   "EVD-000822",
+   "EVD-000823"
+  ]
+ }
+]

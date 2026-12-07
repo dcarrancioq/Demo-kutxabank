@@ -1,0 +1,4550 @@
+[
+ {
+  "requirement_id": "APP-004-FR-0001",
+  "application_id": "APP-004",
+  "capability": "Monedas",
+  "kind": "query",
+  "actor": "Responsable de organización",
+  "operation": "consultar el listado de las monedas",
+  "statement": "El responsable de organización puede consultar el listado de las monedas.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de organización autenticado y datos existentes",
+    "solicita consultar el listado de las monedas",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-004-FR-0001"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las monedas",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0001"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/currencies"
+  ],
+  "component": "CurrenciesApiResource.retrieveCurrencies",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "CurrenciesApiResource.retrieveCurrencies",
+   "OrganisationCurrencyReadPlatformServiceImpl.retrieveCurrencyConfiguration",
+   "CurrencyReadPlatformServiceImpl.retrieveAllowedCurrencies",
+   "CurrencyReadPlatformServiceImpl.retrieveAllPlatformCurrencies"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-INT-0001": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0001"
+  ],
+  "evidence_ids": [
+   "EVD-001949"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0002",
+  "application_id": "APP-004",
+  "capability": "Festivos",
+  "kind": "query",
+  "actor": "Responsable de organización",
+  "operation": "consultar el listado de los festivos",
+  "statement": "El responsable de organización puede consultar el listado de los festivos.",
+  "inputs": [
+   [
+    "dateFormat",
+    "criterio opcional de consulta (formato de fecha)"
+   ],
+   [
+    "fromDate",
+    "criterio opcional de consulta (fecha desde)"
+   ],
+   [
+    "locale",
+    "criterio opcional de consulta (idioma/región)"
+   ],
+   [
+    "officeId",
+    "criterio opcional de consulta (oficina)"
+   ],
+   [
+    "toDate",
+    "criterio opcional de consulta (fecha hasta)"
+   ]
+  ],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de organización autenticado y datos existentes",
+    "solicita consultar el listado de los festivos",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-004-FR-0002"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los festivos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0002"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/holidays"
+  ],
+  "component": "HolidaysApiResource.retrieveAllHolidays",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "HolidaysApiResource.retrieveAllHolidays",
+   "HolidayReadPlatformServiceImpl.retrieveAllHolidaysBySearchParamerters"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-INT-0003": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0003"
+  ],
+  "evidence_ids": [
+   "EVD-001951"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0003",
+  "application_id": "APP-004",
+  "capability": "Festivos",
+  "kind": "query",
+  "actor": "Responsable de organización",
+  "operation": "obtener la plantilla (valores por defecto y opciones) para la opción de tipo de actualización de calendario de reembolsos",
+  "statement": "El responsable de organización puede obtener la plantilla (valores por defecto y opciones) para la opción de tipo de actualización de calendario de reembolsos.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de organización autenticado y datos existentes",
+    "solicita obtener la plantilla (valores por defecto y opciones) para la opción de tipo de actualización de calendario de reembolsos",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-004-FR-0003"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita obtener la plantilla (valores por defecto y opciones) para la opción de tipo de actualización de calendario de reembolsos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0003"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/holidays/template"
+  ],
+  "component": "HolidaysApiResource.retrieveRepaymentScheduleUpdationTyeOptions",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "HolidaysApiResource.retrieveRepaymentScheduleUpdationTyeOptions",
+   "HolidayReadPlatformServiceImpl.retrieveRepaymentScheduleUpdationTyeOptions"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-INT-0005": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0005"
+  ],
+  "evidence_ids": [
+   "EVD-001952"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0004",
+  "application_id": "APP-004",
+  "capability": "Festivos",
+  "kind": "query",
+  "actor": "Responsable de organización",
+  "operation": "consultar el detalle del festivo",
+  "statement": "El responsable de organización puede consultar el detalle del festivo.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-004-ERR-0038",
+    "Si no se encuentra el festivo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de organización autenticado y datos existentes",
+    "solicita consultar el detalle del festivo",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-004-FR-0004"
+   ],
+   [
+    "Elemento inexistente",
+    "un responsable de organización autenticado y un identificador que no existe",
+    "solicita consultar el detalle del festivo",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-004-FR-0004"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle del festivo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0004"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/holidays/{holidayId}"
+  ],
+  "component": "HolidaysApiResource.retrieveOne",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "HolidaysApiResource.retrieveOne",
+   "HolidayReadPlatformServiceImpl.retrieveHoliday"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-ERR-0038": "regla",
+   "APP-004-INT-0007": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0007"
+  ],
+  "evidence_ids": [
+   "EVD-001953"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0005",
+  "application_id": "APP-004",
+  "capability": "Gestión de oficinas",
+  "kind": "query",
+  "actor": "Responsable de organización",
+  "operation": "consultar el listado de las oficinas",
+  "statement": "El responsable de organización puede consultar el listado de las oficinas.",
+  "inputs": [
+   [
+    "includeAllOffices",
+    "criterio opcional de consulta"
+   ],
+   [
+    "orderBy",
+    "criterio opcional de consulta (campo de ordenación)"
+   ],
+   [
+    "sortOrder",
+    "criterio opcional de consulta (sentido de ordenación)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-002-BR-0003",
+    "El sistema rechaza la operación cuando se da la situación «invalid SQL statement (detected '…' pattern)»."
+   ],
+   [
+    "APP-004-BR-0011",
+    "El sistema rechaza la operación cuando se da la situación «invalid sort order value '…'»."
+   ],
+   [
+    "APP-002-BR-0001",
+    "El sistema rechaza la operación cuando se da la situación «no input validation profile registered for '…'»."
+   ],
+   [
+    "APP-002-BR-0002",
+    "El sistema rechaza la operación cuando se da la situación «invalid input for profile '…': does not match any permitted pattern»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «OFFICE» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de organización autenticado con el permiso OFFICE y datos existentes",
+    "solicita consultar el listado de las oficinas",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-004-FR-0005"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las oficinas",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0005"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/offices"
+  ],
+  "component": "OfficesApiResource.retrieveOffices",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "OfficesApiResource.retrieveOffices",
+   "DefaultSqlValidator.validate",
+   "OfficeReadPlatformServiceImpl.retrieveAllOffices",
+   "DefaultInputValidator.validate"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-BR-0003": "regla",
+   "APP-004-BR-0011": "regla",
+   "APP-002-BR-0001": "regla",
+   "APP-002-BR-0002": "regla",
+   "APP-004-INT-0010": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0010"
+  ],
+  "evidence_ids": [
+   "EVD-001954"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0006",
+  "application_id": "APP-004",
+  "capability": "Gestión de oficinas",
+  "kind": "query",
+  "actor": "Responsable de organización",
+  "operation": "descargar la plantilla Excel de carga masiva para las oficinas",
+  "statement": "El responsable de organización puede descargar la plantilla Excel de carga masiva para las oficinas.",
+  "inputs": [
+   [
+    "dateFormat",
+    "criterio opcional de consulta (formato de fecha)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-020-BR-0004",
+    "El sistema rechaza la operación cuando se da la situación «The parameter dateFormat is mandatory»."
+   ],
+   [
+    "APP-020-BR-0005",
+    "El sistema rechaza la operación cuando se da la situación «Unable to find requested resource»."
+   ],
+   [
+    "APP-020-BR-0006",
+    "El sistema rechaza la operación cuando se da la situación «Given Entity type is null»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de organización autenticado y datos existentes",
+    "solicita descargar la plantilla Excel de carga masiva para las oficinas",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-004-FR-0006"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita descargar la plantilla Excel de carga masiva para las oficinas",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0006"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/offices/downloadtemplate"
+  ],
+  "component": "OfficesApiResource.getOfficeTemplate",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "OfficesApiResource.getOfficeTemplate",
+   "BulkImportWorkbookPopulatorServiceImpl.getTemplate",
+   "BulkImportWorkbookPopulatorServiceImpl.requiresDateFormat",
+   "BulkImportWorkbookPopulatorServiceImpl.populateClientWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateCenterWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateGroupsWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateLoanWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateLoanRepaymentWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateJournalEntriesWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateGuarantorWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateOfficeWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateChartOfAccountsWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateStaffWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateSharedAccountsWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateSavingsAccountWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateSavingsTransactionWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateRecurringDepositWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateRecurringDepositTransactionWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateFixedDepositWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateFixedDepositTransactionsWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateUserWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.buildResponse"
+  ],
+  "events": [],
+  "linked": {
+   "APP-020-BR-0004": "regla",
+   "APP-020-BR-0005": "regla",
+   "APP-020-BR-0006": "regla",
+   "APP-004-INT-0012": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0012"
+  ],
+  "evidence_ids": [
+   "EVD-001956"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0007",
+  "application_id": "APP-004",
+  "capability": "Gestión de oficinas",
+  "kind": "query",
+  "actor": "Responsable de organización",
+  "operation": "consultar el detalle de la oficina por el identificador externo por identificador externo",
+  "statement": "El responsable de organización puede consultar el detalle de la oficina por el identificador externo por identificador externo.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-004-ERR-0044",
+    "Si no se encuentra la oficina indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «OFFICE» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de organización autenticado con el permiso OFFICE y datos existentes",
+    "solicita consultar el detalle de la oficina por el identificador externo por identificador externo",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-004-FR-0007"
+   ],
+   [
+    "Elemento inexistente",
+    "un responsable de organización autenticado con el permiso OFFICE y un identificador que no existe",
+    "solicita consultar el detalle de la oficina por el identificador externo por identificador externo",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-004-FR-0007"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la oficina por el identificador externo por identificador externo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0007"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/offices/external-id/{externalId}"
+  ],
+  "component": "OfficesApiResource.retrieveOfficeByExternalId",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "OfficesApiResource.retrieveOfficeByExternalId",
+   "OfficeReadPlatformServiceImpl.retrieveOfficeWithExternalId",
+   "OfficeReadPlatformServiceImpl.retrieveAllowedParents",
+   "OfficeReadPlatformServiceImpl.isNotHeadOffice",
+   "OfficeReadPlatformServiceImpl.retrieveAllOfficesForDropdown"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-ERR-0044": "regla",
+   "APP-004-INT-0013": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0013"
+  ],
+  "evidence_ids": [
+   "EVD-001957"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0008",
+  "application_id": "APP-004",
+  "capability": "Gestión de oficinas",
+  "kind": "query",
+  "actor": "Responsable de organización",
+  "operation": "obtener la plantilla (valores por defecto y opciones) para la oficina",
+  "statement": "El responsable de organización puede obtener la plantilla (valores por defecto y opciones) para la oficina.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «OFFICE» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de organización autenticado con el permiso OFFICE y datos existentes",
+    "solicita obtener la plantilla (valores por defecto y opciones) para la oficina",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-004-FR-0008"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita obtener la plantilla (valores por defecto y opciones) para la oficina",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0008"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/offices/template"
+  ],
+  "component": "OfficesApiResource.retrieveOfficeTemplate",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "OfficesApiResource.retrieveOfficeTemplate",
+   "OfficeReadPlatformServiceImpl.retrieveNewOfficeTemplate",
+   "OfficeReadPlatformServiceImpl.retrieveAllOfficesForDropdown"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-INT-0015": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0015"
+  ],
+  "evidence_ids": [
+   "EVD-001959"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0009",
+  "application_id": "APP-004",
+  "capability": "Gestión de oficinas",
+  "kind": "query",
+  "actor": "Responsable de organización",
+  "operation": "consultar el detalle de la oficina",
+  "statement": "El responsable de organización puede consultar el detalle de la oficina.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-004-ERR-0043",
+    "Si no se encuentra la oficina indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «OFFICE» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de organización autenticado con el permiso OFFICE y datos existentes",
+    "solicita consultar el detalle de la oficina",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-004-FR-0009"
+   ],
+   [
+    "Elemento inexistente",
+    "un responsable de organización autenticado con el permiso OFFICE y un identificador que no existe",
+    "solicita consultar el detalle de la oficina",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-004-FR-0009"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la oficina",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0009"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/offices/{officeId}"
+  ],
+  "component": "OfficesApiResource.retrieveOffice",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "OfficesApiResource.retrieveOffice",
+   "OfficeReadPlatformServiceImpl.retrieveOffice",
+   "OfficeReadPlatformServiceImpl.retrieveAllowedParents",
+   "OfficeReadPlatformServiceImpl.isNotHeadOffice",
+   "OfficeReadPlatformServiceImpl.retrieveAllOfficesForDropdown"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-ERR-0043": "regla",
+   "APP-004-INT-0017": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0017"
+  ],
+  "evidence_ids": [
+   "EVD-001961"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0010",
+  "application_id": "APP-004",
+  "capability": "Gestión de oficinas",
+  "kind": "query",
+  "actor": "Responsable de organización",
+  "operation": "consultar el listado de los traspasos entre oficinas",
+  "statement": "El responsable de organización puede consultar el listado de los traspasos entre oficinas.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «OFFICE» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de organización autenticado con el permiso OFFICE y datos existentes",
+    "solicita consultar el listado de los traspasos entre oficinas",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-004-FR-0010"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los traspasos entre oficinas",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0010"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/officetransactions"
+  ],
+  "component": "OfficeTransactionsApiResource.retrieveOfficeTransactions",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "OfficeTransactionsApiResource.retrieveOfficeTransactions",
+   "OfficeReadPlatformServiceImpl.retrieveAllOfficeTransactions"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-INT-0019": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0019"
+  ],
+  "evidence_ids": [
+   "EVD-001963"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0011",
+  "application_id": "APP-004",
+  "capability": "Gestión de oficinas",
+  "kind": "query",
+  "actor": "Responsable de organización",
+  "operation": "obtener la plantilla (valores por defecto y opciones) para el detalle de traspaso entre oficinas",
+  "statement": "El responsable de organización puede obtener la plantilla (valores por defecto y opciones) para el detalle de traspaso entre oficinas.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «OFFICE» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de organización autenticado con el permiso OFFICE y datos existentes",
+    "solicita obtener la plantilla (valores por defecto y opciones) para el detalle de traspaso entre oficinas",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-004-FR-0011"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita obtener la plantilla (valores por defecto y opciones) para el detalle de traspaso entre oficinas",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0011"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/officetransactions/template"
+  ],
+  "component": "OfficeTransactionsApiResource.newOfficeTransactionDetails",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "OfficeTransactionsApiResource.newOfficeTransactionDetails",
+   "OfficeReadPlatformServiceImpl.retrieveNewOfficeTransactionDetails",
+   "CurrencyReadPlatformServiceImpl.retrieveAllowedCurrencies",
+   "OfficeReadPlatformServiceImpl.retrieveAllOfficesForDropdown"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-INT-0021": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0021"
+  ],
+  "evidence_ids": [
+   "EVD-001964"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0012",
+  "application_id": "APP-004",
+  "capability": "Gestión de personal",
+  "kind": "query",
+  "actor": "Responsable de organización",
+  "operation": "consultar el listado de los empleados",
+  "statement": "El responsable de organización puede consultar el listado de los empleados.",
+  "inputs": [
+   [
+    "loanOfficersOnly",
+    "criterio opcional de consulta"
+   ],
+   [
+    "officeId",
+    "criterio opcional de consulta (oficina)"
+   ],
+   [
+    "staffInOfficeHierarchy",
+    "criterio opcional de consulta"
+   ],
+   [
+    "status",
+    "criterio opcional de consulta (estado)"
+   ]
+  ],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de organización autenticado y datos existentes",
+    "solicita consultar el listado de los empleados",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-004-FR-0012"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los empleados",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0012"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/staff"
+  ],
+  "component": "StaffApiResource.retrieveAll",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "StaffApiResource.retrieveAll",
+   "StaffReadServiceImpl.retrieveAllStaffInOfficeAndItsParentOfficeHierarchy",
+   "StaffReadServiceImpl.retrieveAllStaff",
+   "StaffReadServiceImpl.getStaffCriteria"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-ERR-0048": "error técnico",
+   "APP-004-INT-0023": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0023"
+  ],
+  "evidence_ids": [
+   "EVD-001965"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0013",
+  "application_id": "APP-004",
+  "capability": "Gestión de personal",
+  "kind": "query",
+  "actor": "Responsable de organización",
+  "operation": "descargar la plantilla Excel de carga masiva para el empleado",
+  "statement": "El responsable de organización puede descargar la plantilla Excel de carga masiva para el empleado.",
+  "inputs": [
+   [
+    "dateFormat",
+    "criterio opcional de consulta (formato de fecha)"
+   ],
+   [
+    "officeId",
+    "criterio opcional de consulta (oficina)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-020-BR-0004",
+    "El sistema rechaza la operación cuando se da la situación «The parameter dateFormat is mandatory»."
+   ],
+   [
+    "APP-020-BR-0005",
+    "El sistema rechaza la operación cuando se da la situación «Unable to find requested resource»."
+   ],
+   [
+    "APP-020-BR-0006",
+    "El sistema rechaza la operación cuando se da la situación «Given Entity type is null»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de organización autenticado y datos existentes",
+    "solicita descargar la plantilla Excel de carga masiva para el empleado",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-004-FR-0013"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita descargar la plantilla Excel de carga masiva para el empleado",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0013"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/staff/downloadtemplate"
+  ],
+  "component": "StaffApiResource.getTemplate",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "StaffApiResource.getTemplate",
+   "BulkImportWorkbookPopulatorServiceImpl.getTemplate",
+   "BulkImportWorkbookPopulatorServiceImpl.requiresDateFormat",
+   "BulkImportWorkbookPopulatorServiceImpl.populateClientWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateCenterWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateGroupsWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateLoanWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateLoanRepaymentWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateJournalEntriesWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateGuarantorWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateOfficeWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateChartOfAccountsWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateStaffWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateSharedAccountsWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateSavingsAccountWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateSavingsTransactionWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateRecurringDepositWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateRecurringDepositTransactionWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateFixedDepositWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateFixedDepositTransactionsWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateUserWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.buildResponse"
+  ],
+  "events": [],
+  "linked": {
+   "APP-020-BR-0004": "regla",
+   "APP-020-BR-0005": "regla",
+   "APP-020-BR-0006": "regla",
+   "APP-004-INT-0025": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0025"
+  ],
+  "evidence_ids": [
+   "EVD-001967"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0014",
+  "application_id": "APP-004",
+  "capability": "Gestión de personal",
+  "kind": "query",
+  "actor": "Responsable de organización",
+  "operation": "consultar el detalle del empleado",
+  "statement": "El responsable de organización puede consultar el detalle del empleado.",
+  "inputs": [
+   [
+    "template",
+    "criterio opcional de consulta (incluir datos de plantilla)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-004-ERR-0047",
+    "Si no se encuentra el empleado indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de organización autenticado y datos existentes",
+    "solicita consultar el detalle del empleado",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-004-FR-0014"
+   ],
+   [
+    "Elemento inexistente",
+    "un responsable de organización autenticado y un identificador que no existe",
+    "solicita consultar el detalle del empleado",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-004-FR-0014"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle del empleado",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0014"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/staff/{staffId}"
+  ],
+  "component": "StaffApiResource.retrieveOne",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "StaffApiResource.retrieveOne",
+   "StaffReadServiceImpl.retrieveStaff",
+   "OfficeReadPlatformServiceImpl.retrieveAllOfficesForDropdown"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-ERR-0047": "regla",
+   "APP-004-INT-0027": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0027"
+  ],
+  "evidence_ids": [
+   "EVD-001969"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0015",
+  "application_id": "APP-004",
+  "capability": "Gestión de cajas (tellers)",
+  "kind": "query",
+  "actor": "Responsable de organización",
+  "operation": "consultar el listado de los datos de caja",
+  "statement": "El responsable de organización puede consultar el listado de los datos de caja.",
+  "inputs": [
+   [
+    "officeId",
+    "criterio opcional de consulta (oficina)"
+   ]
+  ],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de organización autenticado y datos existentes",
+    "solicita consultar el listado de los datos de caja",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-004-FR-0015"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los datos de caja",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0015"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/tellers"
+  ],
+  "component": "TellerApiResource.getTellerData",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "TellerApiResource.getTellerData",
+   "TellerManagementReadPlatformServiceImpl.getTellers",
+   "TellerManagementReadPlatformServiceImpl.retrieveAllTellers"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-INT-0029": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0029"
+  ],
+  "evidence_ids": [
+   "EVD-001971"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0016",
+  "application_id": "APP-004",
+  "capability": "Gestión de cajas (tellers)",
+  "kind": "query",
+  "actor": "Responsable de organización",
+  "operation": "buscar la caja",
+  "statement": "El responsable de organización puede buscar la caja.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-004-ERR-0052",
+    "Si no se encuentra el empleado indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de organización autenticado y datos existentes",
+    "solicita buscar la caja",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-004-FR-0016"
+   ],
+   [
+    "Elemento inexistente",
+    "un responsable de organización autenticado y un identificador que no existe",
+    "solicita buscar la caja",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-004-FR-0016"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita buscar la caja",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0016"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/tellers/{tellerId}"
+  ],
+  "component": "TellerApiResource.findTeller",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "TellerApiResource.findTeller",
+   "TellerManagementReadPlatformServiceImpl.findTeller"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-ERR-0052": "regla",
+   "APP-004-INT-0032": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0032"
+  ],
+  "evidence_ids": [
+   "EVD-001972"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0017",
+  "application_id": "APP-004",
+  "capability": "Gestión de cajas (tellers)",
+  "kind": "query",
+  "actor": "Responsable de organización",
+  "operation": "consultar el listado de los datos de cajero",
+  "statement": "El responsable de organización puede consultar el listado de los datos de cajero.",
+  "inputs": [
+   [
+    "fromdate",
+    "criterio opcional de consulta"
+   ],
+   [
+    "todate",
+    "criterio opcional de consulta"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-004-ERR-0052",
+    "Si no se encuentra el empleado indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de organización autenticado y datos existentes",
+    "solicita consultar el listado de los datos de cajero",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-004-FR-0017"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los datos de cajero",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0017"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/tellers/{tellerId}/cashiers"
+  ],
+  "component": "TellerApiResource.getCashierData",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "TellerApiResource.getCashierData",
+   "TellerManagementReadPlatformServiceImpl.findTeller",
+   "TellerManagementReadPlatformServiceImpl.getCashiersForTeller",
+   "TellerManagementReadPlatformServiceImpl.retrieveCashiersForTellers"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-ERR-0052": "regla",
+   "APP-004-INT-0034": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0034"
+  ],
+  "evidence_ids": [
+   "EVD-001973"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0018",
+  "application_id": "APP-004",
+  "capability": "Gestión de cajas (tellers)",
+  "kind": "query",
+  "actor": "Responsable de organización",
+  "operation": "obtener la plantilla (valores por defecto y opciones) para el cajero",
+  "statement": "El responsable de organización puede obtener la plantilla (valores por defecto y opciones) para el cajero.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-004-ERR-0052",
+    "Si no se encuentra el empleado indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-004-ERR-0043",
+    "Si no se encuentra la oficina indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de organización autenticado y datos existentes",
+    "solicita obtener la plantilla (valores por defecto y opciones) para el cajero",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-004-FR-0018"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita obtener la plantilla (valores por defecto y opciones) para el cajero",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0018"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/tellers/{tellerId}/cashiers/template"
+  ],
+  "component": "TellerApiResource.getCashierTemplate",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "TellerApiResource.getCashierTemplate",
+   "TellerManagementReadPlatformServiceImpl.findTeller",
+   "TellerManagementReadPlatformServiceImpl.retrieveCashierTemplate",
+   "OfficeReadPlatformServiceImpl.retrieveOffice",
+   "StaffReadServiceImpl.retrieveAllStaffForDropdown",
+   "StaffReadServiceImpl.retrieveAllStaffInOfficeAndItsParentOfficeHierarchy",
+   "TellerManagementReadPlatformServiceImpl.defaultToUsersOfficeIfNull"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-ERR-0052": "regla",
+   "APP-004-ERR-0043": "regla",
+   "APP-004-INT-0036": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0036"
+  ],
+  "evidence_ids": [
+   "EVD-001974"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0019",
+  "application_id": "APP-004",
+  "capability": "Gestión de cajas (tellers)",
+  "kind": "query",
+  "actor": "Responsable de organización",
+  "operation": "buscar el datos de cajero",
+  "statement": "El responsable de organización puede buscar el datos de cajero.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-004-ERR-0001",
+    "Si no se encuentra el cajero indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de organización autenticado y datos existentes",
+    "solicita buscar el datos de cajero",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-004-FR-0019"
+   ],
+   [
+    "Elemento inexistente",
+    "un responsable de organización autenticado y un identificador que no existe",
+    "solicita buscar el datos de cajero",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-004-FR-0019"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita buscar el datos de cajero",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0019"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/tellers/{tellerId}/cashiers/{cashierId}"
+  ],
+  "component": "TellerApiResource.findCashierData",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "TellerApiResource.findCashierData",
+   "TellerApiResource.findCashierOfTeller",
+   "TellerManagementReadPlatformServiceImpl.findCashier"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-ERR-0001": "regla",
+   "APP-004-ERR-0053": "regla",
+   "APP-004-INT-0038": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0038"
+  ],
+  "evidence_ids": [
+   "EVD-001975"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0020",
+  "application_id": "APP-004",
+  "capability": "Gestión de cajas (tellers)",
+  "kind": "query",
+  "actor": "Responsable de organización",
+  "operation": "consultar el listado de las transacciones con el resumen para el cajero",
+  "statement": "El responsable de organización puede consultar el listado de las transacciones con el resumen para el cajero.",
+  "inputs": [
+   [
+    "currencyCode",
+    "criterio opcional de consulta (moneda)"
+   ],
+   [
+    "limit",
+    "criterio opcional de consulta (número máximo de resultados)"
+   ],
+   [
+    "offset",
+    "criterio opcional de consulta (desplazamiento de paginación)"
+   ],
+   [
+    "orderBy",
+    "criterio opcional de consulta (campo de ordenación)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-004-ERR-0001",
+    "Si no se encuentra el cajero indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-002-BR-0003",
+    "El sistema rechaza la operación cuando se da la situación «invalid SQL statement (detected '…' pattern)»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de organización autenticado y datos existentes",
+    "solicita consultar el listado de las transacciones con el resumen para el cajero",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-004-FR-0020"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las transacciones con el resumen para el cajero",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0020"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/tellers/{tellerId}/cashiers/{cashierId}/summaryandtransactions"
+  ],
+  "component": "TellerApiResource.getTransactionsWithSummaryForCashier",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "TellerApiResource.getTransactionsWithSummaryForCashier",
+   "TellerManagementReadPlatformServiceImpl.retrieveCashierTransactionsWithSummary",
+   "TellerApiResource.findCashierOfTeller",
+   "DefaultSqlValidator.validate",
+   "DatabaseSpecificSQLGenerator.incrementDateByOneDay",
+   "TellerManagementReadPlatformServiceImpl.retrieveCashierTransactions",
+   "TellerManagementReadPlatformServiceImpl.retrieveCashierTxnTemplate",
+   "TellerManagementReadPlatformServiceImpl.findCashier"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-ERR-0001": "regla",
+   "APP-002-BR-0003": "regla",
+   "APP-004-ERR-0053": "regla",
+   "APP-004-INT-0042": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0042"
+  ],
+  "evidence_ids": [
+   "EVD-001976"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0021",
+  "application_id": "APP-004",
+  "capability": "Gestión de cajas (tellers)",
+  "kind": "query",
+  "actor": "Responsable de organización",
+  "operation": "consultar el listado de las transacciones para el cajero",
+  "statement": "El responsable de organización puede consultar el listado de las transacciones para el cajero.",
+  "inputs": [
+   [
+    "currencyCode",
+    "criterio opcional de consulta (moneda)"
+   ],
+   [
+    "limit",
+    "criterio opcional de consulta (número máximo de resultados)"
+   ],
+   [
+    "offset",
+    "criterio opcional de consulta (desplazamiento de paginación)"
+   ],
+   [
+    "orderBy",
+    "criterio opcional de consulta (campo de ordenación)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-004-ERR-0001",
+    "Si no se encuentra el cajero indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-002-BR-0003",
+    "El sistema rechaza la operación cuando se da la situación «invalid SQL statement (detected '…' pattern)»."
+   ],
+   [
+    "APP-001-ERR-0061",
+    "El sistema rechaza la operación cuando se da la situación «Database type is not supported for limit»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de organización autenticado y datos existentes",
+    "solicita consultar el listado de las transacciones para el cajero",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-004-FR-0021"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las transacciones para el cajero",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0021"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/tellers/{tellerId}/cashiers/{cashierId}/transactions"
+  ],
+  "component": "TellerApiResource.getTransactionsForCashier",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "TellerApiResource.getTransactionsForCashier",
+   "TellerManagementReadPlatformServiceImpl.retrieveCashierTransactions",
+   "TellerApiResource.findCashierOfTeller",
+   "DefaultSqlValidator.validate",
+   "DatabaseSpecificSQLGenerator.incrementDateByOneDay",
+   "DatabaseSpecificSQLGenerator.limit",
+   "PaginationHelper.fetchPage",
+   "TellerManagementReadPlatformServiceImpl.findCashier"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-ERR-0001": "regla",
+   "APP-002-BR-0003": "regla",
+   "APP-001-ERR-0061": "regla",
+   "APP-004-ERR-0053": "regla",
+   "APP-004-INT-0043": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0043"
+  ],
+  "evidence_ids": [
+   "EVD-001977"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0022",
+  "application_id": "APP-004",
+  "capability": "Gestión de cajas (tellers)",
+  "kind": "query",
+  "actor": "Responsable de organización",
+  "operation": "obtener la plantilla (valores por defecto y opciones) para la transacción de cajero",
+  "statement": "El responsable de organización puede obtener la plantilla (valores por defecto y opciones) para la transacción de cajero.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-004-ERR-0001",
+    "Si no se encuentra el cajero indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-004-ERR-0052",
+    "Si no se encuentra el empleado indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de organización autenticado y datos existentes",
+    "solicita obtener la plantilla (valores por defecto y opciones) para la transacción de cajero",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-004-FR-0022"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita obtener la plantilla (valores por defecto y opciones) para la transacción de cajero",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0022"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/tellers/{tellerId}/cashiers/{cashierId}/transactions/template"
+  ],
+  "component": "TellerApiResource.getCashierTxnTemplate",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "TellerApiResource.getCashierTxnTemplate",
+   "TellerManagementReadPlatformServiceImpl.retrieveCashierTxnTemplate",
+   "TellerApiResource.findCashierOfTeller",
+   "CurrencyReadPlatformServiceImpl.retrieveAllowedCurrencies",
+   "TellerManagementReadPlatformServiceImpl.findCashier",
+   "TellerManagementReadPlatformServiceImpl.findTeller"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-ERR-0001": "regla",
+   "APP-004-ERR-0053": "regla",
+   "APP-004-ERR-0052": "regla",
+   "APP-004-INT-0044": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0044"
+  ],
+  "evidence_ids": [
+   "EVD-001978"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0023",
+  "application_id": "APP-004",
+  "capability": "Días laborables",
+  "kind": "query",
+  "actor": "Responsable de organización",
+  "operation": "consultar el listado de los días laborables",
+  "statement": "El responsable de organización puede consultar el listado de los días laborables.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-004-ERR-0063",
+    "Si no se encuentra los días laborables indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de organización autenticado y datos existentes",
+    "solicita consultar el listado de los días laborables",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-004-FR-0023"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los días laborables",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0023"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/workingdays"
+  ],
+  "component": "WorkingDaysApiResource.retrieveAll",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "WorkingDaysApiResource.retrieveAll",
+   "WorkingDaysReadPlatformServiceImpl.retrieve",
+   "WorkingDaysReadPlatformServiceImpl.repaymentRescheduleTypeOptions"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-ERR-0063": "regla",
+   "APP-004-INT-0045": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0045"
+  ],
+  "evidence_ids": [
+   "EVD-001979"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0024",
+  "application_id": "APP-004",
+  "capability": "Días laborables",
+  "kind": "query",
+  "actor": "Responsable de organización",
+  "operation": "obtener la plantilla (valores por defecto y opciones) para el días laborables",
+  "statement": "El responsable de organización puede obtener la plantilla (valores por defecto y opciones) para el días laborables.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de organización autenticado y datos existentes",
+    "solicita obtener la plantilla (valores por defecto y opciones) para el días laborables",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-004-FR-0024"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita obtener la plantilla (valores por defecto y opciones) para el días laborables",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0024"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/workingdays/template"
+  ],
+  "component": "WorkingDaysApiResource.template",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "WorkingDaysApiResource.template",
+   "WorkingDaysReadPlatformServiceImpl.repaymentRescheduleType",
+   "WorkingDaysReadPlatformServiceImpl.repaymentRescheduleTypeOptions"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-INT-0047": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0047"
+  ],
+  "evidence_ids": [
+   "EVD-001981"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0025",
+  "application_id": "APP-004",
+  "capability": "Gestión de cajas (tellers)",
+  "kind": "command",
+  "actor": "Responsable de organización",
+  "operation": "entregar efectivo a un cajero de la caja",
+  "statement": "El responsable de organización puede entregar efectivo a un cajero de la caja.",
+  "inputs": [
+   [
+    "txnAmount",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "txnDate",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "txnNote",
+    "longitud máxima 200"
+   ],
+   [
+    "currencyCode",
+    "longitud máxima 3"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-004-ERR-0055",
+    "El sistema rechaza la operación cuando se da la situación «teller duplicate name»."
+   ],
+   [
+    "APP-004-ERR-0007",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-004-ERR-0058",
+    "Si no se encuentra el cajero indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-004-AUTH-0005",
+    "Solo los usuarios cuyo rol incluye el permiso «ALLOCATECASHTOCASHIER_TELLER» (o ALL_FUNCTIONS) pueden entregar efectivo a un cajero de la caja. La operación admite aprobación por un segundo usuario (maker-checker) si se activa para este permiso."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de organización autenticado con el permiso ALLOCATECASHTOCASHIER_TELLER y datos de entrada válidos",
+    "solicita entregar efectivo a un cajero de la caja",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-004-FR-0025"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un responsable de organización autenticado con el permiso ALLOCATECASHTOCASHIER_TELLER que no informa «txnAmount», «txnDate»",
+    "solicita entregar efectivo a un cajero de la caja",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-004-VAL-0017"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso ALLOCATECASHTOCASHIER_TELLER y la situación descrita en la regla APP-004-ERR-0055",
+    "solicita entregar efectivo a un cajero de la caja",
+    "el sistema rechaza la operación cuando se da la situación «teller duplicate name»; no se guarda ningún cambio",
+    "APP-004-ERR-0055"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso ALLOCATECASHTOCASHIER_TELLER y la situación descrita en la regla APP-004-ERR-0058",
+    "solicita entregar efectivo a un cajero de la caja",
+    "si no se encuentra el cajero indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-004-ERR-0058"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso ALLOCATECASHTOCASHIER_TELLER",
+    "un usuario solicita entregar efectivo a un cajero de la caja",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-004-FR-0025"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita entregar efectivo a un cajero de la caja",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-AUTH-0005"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/tellers/{tellerId}/cashiers/{cashierId}/allocate"
+  ],
+  "component": "AllocateCashToCashierCommandHandler",
+  "service": "TellerWritePlatformServiceJpaImpl.allocateCashToCashier",
+  "validators": [
+   "TellerCommandFromApiJsonDeserializer.validateForCashTxnForCashier"
+  ],
+  "call_chain": [
+   "TellerWritePlatformServiceJpaImpl.allocateCashToCashier",
+   "TellerWritePlatformServiceJpaImpl.doTransactionForCashier",
+   "TellerCommandFromApiJsonDeserializer.validateForCashTxnForCashier",
+   "TellerWritePlatformServiceJpaImpl.findCashierOfTellerInUserScope",
+   "TellerWritePlatformServiceJpaImpl.handleTellerDataIntegrityIssues",
+   "TellerCommandFromApiJsonDeserializer.throwExceptionIfValidationWarningsExist",
+   "TellerWritePlatformServiceJpaImpl.findCashierOfTeller"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-VAL-0017": "dato",
+   "APP-004-VAL-0018": "dato",
+   "APP-004-VAL-0019": "dato",
+   "APP-004-VAL-0020": "dato",
+   "APP-004-ERR-0009": "error técnico",
+   "APP-004-ERR-0055": "regla",
+   "APP-004-ERR-0007": "regla",
+   "APP-004-ERR-0058": "regla",
+   "APP-004-ERR-0059": "regla",
+   "APP-004-AUTH-0005": "permiso",
+   "APP-004-INT-0040": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0040"
+  ],
+  "evidence_ids": [
+   "EVD-000144",
+   "EVD-000145",
+   "EVD-000146",
+   "EVD-000147",
+   "EVD-000148"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0026",
+  "application_id": "APP-004",
+  "capability": "Gestión de cajas (tellers)",
+  "kind": "command",
+  "actor": "Responsable de organización",
+  "operation": "asignar un cajero a la caja",
+  "statement": "El responsable de organización puede asignar un cajero a la caja.",
+  "inputs": [
+   [
+    "hourEndTime",
+    "regla «The end time of a part-day cashier must be after its start time.»; obligatorio y no vacío"
+   ],
+   [
+    "staffId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "description",
+    "longitud máxima 100"
+   ],
+   [
+    "startDate",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "endDate",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "isFullDay",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "startTime",
+    "obligatorio y no vacío"
+   ],
+   [
+    "minEndTime",
+    "obligatorio y no vacío"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-004-ERR-0056",
+    "Si no se encuentra el empleado indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-004-BR-0002",
+    "El sistema rechaza la operación cuando se da la situación «cashier date range out of teller date range exception»."
+   ],
+   [
+    "APP-004-ERR-0002",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-004-ERR-0055",
+    "El sistema rechaza la operación cuando se da la situación «teller duplicate name»."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-004-AUTH-0003",
+    "Solo los usuarios cuyo rol incluye el permiso «ALLOCATECASHIER_TELLER» (o ALL_FUNCTIONS) pueden asignar un cajero a la caja. La operación admite aprobación por un segundo usuario (maker-checker) si se activa para este permiso."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de organización autenticado con el permiso ALLOCATECASHIER_TELLER y datos de entrada válidos",
+    "solicita asignar un cajero a la caja",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-004-FR-0026"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un responsable de organización autenticado con el permiso ALLOCATECASHIER_TELLER que no informa «hourEndTime», «staffId», «startDate», «endDate», «isFullDay», «startTime»",
+    "solicita asignar un cajero a la caja",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-004-VAL-0001"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso ALLOCATECASHIER_TELLER y la situación descrita en la regla APP-004-ERR-0056",
+    "solicita asignar un cajero a la caja",
+    "si no se encuentra el empleado indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-004-ERR-0056"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso ALLOCATECASHIER_TELLER y la situación descrita en la regla APP-004-BR-0002",
+    "solicita asignar un cajero a la caja",
+    "el sistema rechaza la operación cuando se da la situación «cashier date range out of teller date range exception»; no se guarda ningún cambio",
+    "APP-004-BR-0002"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso ALLOCATECASHIER_TELLER y la situación descrita en la regla APP-004-ERR-0055",
+    "solicita asignar un cajero a la caja",
+    "el sistema rechaza la operación cuando se da la situación «teller duplicate name»; no se guarda ningún cambio",
+    "APP-004-ERR-0055"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso ALLOCATECASHIER_TELLER",
+    "un usuario solicita asignar un cajero a la caja",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-004-FR-0026"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita asignar un cajero a la caja",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-AUTH-0003"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/tellers/{tellerId}/cashiers"
+  ],
+  "component": "AllocateCashierToTellerCommandHandler",
+  "service": "TellerWritePlatformServiceJpaImpl.allocateCashierToTeller",
+  "validators": [
+   "CashierTransactionDataValidator.validateCashierAllowedDateAndTime",
+   "TellerCommandFromApiJsonDeserializer.validateForAllocateCashier"
+  ],
+  "call_chain": [
+   "TellerWritePlatformServiceJpaImpl.allocateCashierToTeller",
+   "CashierTransactionDataValidator.validateCashierAllowedDateAndTime",
+   "TellerCommandFromApiJsonDeserializer.validateForAllocateCashier",
+   "TellerWritePlatformServiceJpaImpl.handleTellerDataIntegrityIssues",
+   "CashierTransactionDataValidator.isFullDay",
+   "CashierTransactionDataValidator.startTimeOf",
+   "CashierTransactionDataValidator.endTimeOf",
+   "CashierTransactionDataValidator.findCashiersOfStaff",
+   "CashierTransactionDataValidator.hoursOverlap",
+   "TellerCommandFromApiJsonDeserializer.throwExceptionIfValidationWarningsExist",
+   "CashierTransactionDataValidator.timeOf"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-VAL-0001": "dato",
+   "APP-004-VAL-0008": "dato",
+   "APP-004-VAL-0009": "dato",
+   "APP-004-VAL-0010": "dato",
+   "APP-004-VAL-0011": "dato",
+   "APP-004-VAL-0012": "dato",
+   "APP-004-VAL-0013": "dato",
+   "APP-004-VAL-0014": "dato",
+   "APP-004-VAL-0015": "dato",
+   "APP-004-VAL-0016": "dato",
+   "APP-004-ERR-0056": "regla",
+   "APP-004-BR-0002": "regla",
+   "APP-004-ERR-0002": "regla",
+   "APP-004-ERR-0003": "error técnico",
+   "APP-004-ERR-0008": "error técnico",
+   "APP-004-ERR-0055": "regla",
+   "APP-004-ERR-0007": "regla",
+   "APP-004-AUTH-0003": "permiso",
+   "APP-004-INT-0035": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0035"
+  ],
+  "evidence_ids": [
+   "EVD-000149",
+   "EVD-000150",
+   "EVD-000151",
+   "EVD-000152",
+   "EVD-000153"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0027",
+  "application_id": "APP-004",
+  "capability": "Gestión de cajas (tellers)",
+  "kind": "command",
+  "actor": "Responsable de organización",
+  "operation": "dar de alta la caja",
+  "statement": "El responsable de organización puede dar de alta la caja.",
+  "inputs": [
+   [
+    "officeId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "name",
+    "obligatorio y no vacío, longitud máxima 50"
+   ],
+   [
+    "description",
+    "longitud máxima 100"
+   ],
+   [
+    "startDate",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "endDate",
+    "opcional (se valida sólo si se informa)"
+   ],
+   [
+    "status",
+    "obligatorio y no vacío, longitud máxima 50"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-004-ERR-0006",
+    "Si no se encuentra la entrada de fecha de invalid indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-004-ERR-0055",
+    "El sistema rechaza la operación cuando se da la situación «teller duplicate name»."
+   ],
+   [
+    "APP-004-ERR-0007",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-004-AUTH-0017",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_TELLER» (o ALL_FUNCTIONS) pueden dar de alta la caja. La operación admite aprobación por un segundo usuario (maker-checker) si se activa para este permiso."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de organización autenticado con el permiso CREATE_TELLER y datos de entrada válidos",
+    "solicita dar de alta la caja",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-004-FR-0027"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un responsable de organización autenticado con el permiso CREATE_TELLER que no informa «officeId», «name», «startDate», «status»",
+    "solicita dar de alta la caja",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-004-VAL-0002"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso CREATE_TELLER y la situación descrita en la regla APP-004-ERR-0006",
+    "solicita dar de alta la caja",
+    "si no se encuentra la entrada de fecha de invalid indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-004-ERR-0006"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso CREATE_TELLER y la situación descrita en la regla APP-004-ERR-0055",
+    "solicita dar de alta la caja",
+    "el sistema rechaza la operación cuando se da la situación «teller duplicate name»; no se guarda ningún cambio",
+    "APP-004-ERR-0055"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_TELLER",
+    "un usuario solicita dar de alta la caja",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-004-FR-0027"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta la caja",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-AUTH-0017"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/tellers"
+  ],
+  "component": "CreateTellerCommandHandler",
+  "service": "TellerWritePlatformServiceJpaImpl.createTeller",
+  "validators": [
+   "TellerCommandFromApiJsonDeserializer.validateForCreateAndUpdateTeller"
+  ],
+  "call_chain": [
+   "TellerWritePlatformServiceJpaImpl.createTeller",
+   "TellerCommandFromApiJsonDeserializer.validateForCreateAndUpdateTeller",
+   "TellerWritePlatformServiceJpaImpl.handleTellerDataIntegrityIssues",
+   "TellerCommandFromApiJsonDeserializer.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-VAL-0002": "dato",
+   "APP-004-VAL-0003": "dato",
+   "APP-004-VAL-0004": "dato",
+   "APP-004-VAL-0005": "dato",
+   "APP-004-VAL-0006": "dato",
+   "APP-004-VAL-0007": "dato",
+   "APP-004-ERR-0006": "regla",
+   "APP-004-ERR-0010": "error técnico",
+   "APP-004-ERR-0055": "regla",
+   "APP-004-ERR-0007": "regla",
+   "APP-004-AUTH-0017": "permiso",
+   "APP-004-INT-0030": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0030"
+  ],
+  "evidence_ids": [
+   "EVD-000154",
+   "EVD-000155",
+   "EVD-000156",
+   "EVD-000157",
+   "EVD-000158"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0028",
+  "application_id": "APP-004",
+  "capability": "Gestión de cajas (tellers)",
+  "kind": "command",
+  "actor": "Responsable de organización",
+  "operation": "eliminar la asignación de cajero de la caja",
+  "statement": "El responsable de organización puede eliminar la asignación de cajero de la caja.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-004-ERR-0055",
+    "El sistema rechaza la operación cuando se da la situación «teller duplicate name»."
+   ],
+   [
+    "APP-004-ERR-0054",
+    "El sistema deniega el acceso cuando se da la situación «User does not have sufficient priviledges to act on the provided office»."
+   ],
+   [
+    "APP-004-ERR-0058",
+    "Si no se encuentra el cajero indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-004-AUTH-0020",
+    "Solo los usuarios cuyo rol incluye el permiso «DELETECASHIERALLOCATION_TELLER» (o ALL_FUNCTIONS) pueden eliminar la asignación de cajero de la caja. La operación admite aprobación por un segundo usuario (maker-checker) si se activa para este permiso."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de organización autenticado con el permiso DELETECASHIERALLOCATION_TELLER y datos de entrada válidos",
+    "solicita eliminar la asignación de cajero de la caja",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-004-FR-0028"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso DELETECASHIERALLOCATION_TELLER y la situación descrita en la regla APP-004-ERR-0055",
+    "solicita eliminar la asignación de cajero de la caja",
+    "el sistema rechaza la operación cuando se da la situación «teller duplicate name»; no se guarda ningún cambio",
+    "APP-004-ERR-0055"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso DELETECASHIERALLOCATION_TELLER y la situación descrita en la regla APP-004-ERR-0054",
+    "solicita eliminar la asignación de cajero de la caja",
+    "el sistema deniega el acceso cuando se da la situación «User does not have sufficient priviledges to act on the provided office»; no se guarda ningún cambio",
+    "APP-004-ERR-0054"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso DELETECASHIERALLOCATION_TELLER y la situación descrita en la regla APP-004-ERR-0058",
+    "solicita eliminar la asignación de cajero de la caja",
+    "si no se encuentra el cajero indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-004-ERR-0058"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso DELETECASHIERALLOCATION_TELLER",
+    "un usuario solicita eliminar la asignación de cajero de la caja",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-004-FR-0028"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar la asignación de cajero de la caja",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-AUTH-0020"
+   ]
+  ],
+  "endpoints": [
+   "DELETE /api/v1/tellers/{tellerId}/cashiers/{cashierId}"
+  ],
+  "component": "DeleteCashierAllocationCommandHandler",
+  "service": "TellerWritePlatformServiceJpaImpl.deleteCashierAllocation",
+  "validators": [],
+  "call_chain": [
+   "TellerWritePlatformServiceJpaImpl.deleteCashierAllocation",
+   "TellerWritePlatformServiceJpaImpl.validateUserPriviledgeOnCashierAndRetrieve",
+   "TellerWritePlatformServiceJpaImpl.handleTellerDataIntegrityIssues",
+   "TellerWritePlatformServiceJpaImpl.validateUserPriviledgeOnTellerAndRetrieve",
+   "TellerWritePlatformServiceJpaImpl.findCashierOfTeller"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-ERR-0055": "regla",
+   "APP-004-ERR-0054": "regla",
+   "APP-004-ERR-0058": "regla",
+   "APP-004-ERR-0059": "regla",
+   "APP-004-AUTH-0020": "permiso",
+   "APP-004-INT-0037": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0037"
+  ],
+  "evidence_ids": [
+   "EVD-000159",
+   "EVD-000160",
+   "EVD-000161",
+   "EVD-000162",
+   "EVD-000163"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0029",
+  "application_id": "APP-004",
+  "capability": "Gestión de cajas (tellers)",
+  "kind": "command",
+  "actor": "Responsable de organización",
+  "operation": "eliminar la caja",
+  "statement": "El responsable de organización puede eliminar la caja.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-004-BR-0012",
+    "El sistema rechaza la operación por la regla «cashier exist for teller» (CashierExistForTellerException)."
+   ]
+  ],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "APP-004-AUTH-0031",
+    "Solo los usuarios cuyo rol incluye el permiso «DELETE_TELLER» (o ALL_FUNCTIONS) pueden eliminar la caja. La operación admite aprobación por un segundo usuario (maker-checker) si se activa para este permiso."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de organización autenticado con el permiso DELETE_TELLER y datos de entrada válidos",
+    "solicita eliminar la caja",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-004-FR-0029"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso DELETE_TELLER y la situación descrita en la regla APP-004-BR-0012",
+    "solicita eliminar la caja",
+    "el sistema rechaza la operación por la regla «cashier exist for teller» (CashierExistForTellerException); no se guarda ningún cambio",
+    "APP-004-BR-0012"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso DELETE_TELLER",
+    "un usuario solicita eliminar la caja",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-004-FR-0029"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar la caja",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-AUTH-0031"
+   ]
+  ],
+  "endpoints": [
+   "DELETE /api/v1/tellers/{tellerId}"
+  ],
+  "component": "DeleteTellerCommandHandler",
+  "service": "TellerWritePlatformServiceJpaImpl.deleteTeller",
+  "validators": [],
+  "call_chain": [
+   "TellerWritePlatformServiceJpaImpl.deleteTeller"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-BR-0012": "regla",
+   "APP-004-AUTH-0031": "permiso",
+   "APP-004-INT-0031": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0031"
+  ],
+  "evidence_ids": [
+   "EVD-000164",
+   "EVD-000165",
+   "EVD-000166",
+   "EVD-000167",
+   "EVD-000168"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0030",
+  "application_id": "APP-004",
+  "capability": "Gestión de cajas (tellers)",
+  "kind": "command",
+  "actor": "Responsable de organización",
+  "operation": "liquidar el efectivo de un cajero de la caja",
+  "statement": "El responsable de organización puede liquidar el efectivo de un cajero de la caja.",
+  "inputs": [
+   [
+    "hourEndTime",
+    "regla «The end time of a part-day cashier must be after its start time.»"
+   ],
+   [
+    "txnAmount",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "txnDate",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "txnNote",
+    "longitud máxima 200"
+   ],
+   [
+    "currencyCode",
+    "longitud máxima 3"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-004-BR-0001",
+    "El sistema rechaza la operación cuando se da la situación «cashier insufficient amount exception»."
+   ],
+   [
+    "APP-004-ERR-0058",
+    "Si no se encuentra el cajero indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-004-ERR-0055",
+    "El sistema rechaza la operación cuando se da la situación «teller duplicate name»."
+   ],
+   [
+    "APP-004-ERR-0007",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-004-AUTH-0044",
+    "Solo los usuarios cuyo rol incluye el permiso «SETTLECASHFROMCASHIER_TELLER» (o ALL_FUNCTIONS) pueden liquidar el efectivo de un cajero de la caja. La operación admite aprobación por un segundo usuario (maker-checker) si se activa para este permiso."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de organización autenticado con el permiso SETTLECASHFROMCASHIER_TELLER y datos de entrada válidos",
+    "solicita liquidar el efectivo de un cajero de la caja",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-004-FR-0030"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un responsable de organización autenticado con el permiso SETTLECASHFROMCASHIER_TELLER que no informa «txnAmount», «txnDate»",
+    "solicita liquidar el efectivo de un cajero de la caja",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-004-FLD-0001"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso SETTLECASHFROMCASHIER_TELLER y la situación descrita en la regla APP-004-BR-0001",
+    "solicita liquidar el efectivo de un cajero de la caja",
+    "el sistema rechaza la operación cuando se da la situación «cashier insufficient amount exception»; no se guarda ningún cambio",
+    "APP-004-BR-0001"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso SETTLECASHFROMCASHIER_TELLER y la situación descrita en la regla APP-004-ERR-0058",
+    "solicita liquidar el efectivo de un cajero de la caja",
+    "si no se encuentra el cajero indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-004-ERR-0058"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso SETTLECASHFROMCASHIER_TELLER y la situación descrita en la regla APP-004-ERR-0055",
+    "solicita liquidar el efectivo de un cajero de la caja",
+    "el sistema rechaza la operación cuando se da la situación «teller duplicate name»; no se guarda ningún cambio",
+    "APP-004-ERR-0055"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso SETTLECASHFROMCASHIER_TELLER",
+    "un usuario solicita liquidar el efectivo de un cajero de la caja",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-004-FR-0030"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita liquidar el efectivo de un cajero de la caja",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-AUTH-0044"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/tellers/{tellerId}/cashiers/{cashierId}/settle"
+  ],
+  "component": "SettleCashFromCashierCommandHandler",
+  "service": "TellerWritePlatformServiceJpaImpl.settleCashFromCashier",
+  "validators": [
+   "CashierTransactionDataValidator.validateSettleCashAndCashOutTransactions",
+   "TellerCommandFromApiJsonDeserializer.validateForCashTxnForCashier"
+  ],
+  "call_chain": [
+   "TellerWritePlatformServiceJpaImpl.settleCashFromCashier",
+   "CashierTransactionDataValidator.validateSettleCashAndCashOutTransactions",
+   "TellerWritePlatformServiceJpaImpl.findCashierOfTellerInUserScope",
+   "TellerWritePlatformServiceJpaImpl.doTransactionForCashier",
+   "TellerWritePlatformServiceJpaImpl.findCashierOfTeller",
+   "TellerCommandFromApiJsonDeserializer.validateForCashTxnForCashier",
+   "TellerWritePlatformServiceJpaImpl.handleTellerDataIntegrityIssues",
+   "TellerCommandFromApiJsonDeserializer.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-FLD-0001": "dato",
+   "APP-004-VAL-0017": "dato",
+   "APP-004-VAL-0018": "dato",
+   "APP-004-VAL-0019": "dato",
+   "APP-004-VAL-0020": "dato",
+   "APP-004-BR-0001": "regla",
+   "APP-004-ERR-0009": "error técnico",
+   "APP-004-ERR-0058": "regla",
+   "APP-004-ERR-0059": "regla",
+   "APP-004-ERR-0055": "regla",
+   "APP-004-ERR-0007": "regla",
+   "APP-004-AUTH-0044": "permiso",
+   "APP-004-INT-0041": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0041"
+  ],
+  "evidence_ids": [
+   "EVD-000169",
+   "EVD-000170",
+   "EVD-000171",
+   "EVD-000172",
+   "EVD-000173"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0031",
+  "application_id": "APP-004",
+  "capability": "Gestión de cajas (tellers)",
+  "kind": "command",
+  "actor": "Responsable de organización",
+  "operation": "modificar la asignación de cajero de la caja",
+  "statement": "El responsable de organización puede modificar la asignación de cajero de la caja.",
+  "inputs": [
+   [
+    "hourEndTime",
+    "regla «The end time of a part-day cashier must be after its start time.»; obligatorio y no vacío"
+   ],
+   [
+    "staffId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "description",
+    "longitud máxima 100"
+   ],
+   [
+    "startDate",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "endDate",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "isFullDay",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "startTime",
+    "obligatorio y no vacío"
+   ],
+   [
+    "minEndTime",
+    "obligatorio y no vacío"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-004-ERR-0057",
+    "Si no se encuentra el empleado indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-004-BR-0002",
+    "El sistema rechaza la operación cuando se da la situación «cashier date range out of teller date range exception»."
+   ],
+   [
+    "APP-004-ERR-0002",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-004-ERR-0055",
+    "El sistema rechaza la operación cuando se da la situación «teller duplicate name»."
+   ],
+   [
+    "APP-004-ERR-0054",
+    "El sistema deniega el acceso cuando se da la situación «User does not have sufficient priviledges to act on the provided office»."
+   ],
+   [
+    "APP-004-ERR-0058",
+    "Si no se encuentra el cajero indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-004-AUTH-0046",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATECASHIERALLOCATION_TELLER» (o ALL_FUNCTIONS) pueden modificar la asignación de cajero de la caja. La operación admite aprobación por un segundo usuario (maker-checker) si se activa para este permiso."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de organización autenticado con el permiso UPDATECASHIERALLOCATION_TELLER y datos de entrada válidos",
+    "solicita modificar la asignación de cajero de la caja",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-004-FR-0031"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un responsable de organización autenticado con el permiso UPDATECASHIERALLOCATION_TELLER que no informa «hourEndTime», «staffId», «startDate», «endDate», «isFullDay», «startTime»",
+    "solicita modificar la asignación de cajero de la caja",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-004-VAL-0001"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso UPDATECASHIERALLOCATION_TELLER y la situación descrita en la regla APP-004-ERR-0057",
+    "solicita modificar la asignación de cajero de la caja",
+    "si no se encuentra el empleado indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-004-ERR-0057"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso UPDATECASHIERALLOCATION_TELLER y la situación descrita en la regla APP-004-BR-0002",
+    "solicita modificar la asignación de cajero de la caja",
+    "el sistema rechaza la operación cuando se da la situación «cashier date range out of teller date range exception»; no se guarda ningún cambio",
+    "APP-004-BR-0002"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso UPDATECASHIERALLOCATION_TELLER y la situación descrita en la regla APP-004-ERR-0055",
+    "solicita modificar la asignación de cajero de la caja",
+    "el sistema rechaza la operación cuando se da la situación «teller duplicate name»; no se guarda ningún cambio",
+    "APP-004-ERR-0055"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso UPDATECASHIERALLOCATION_TELLER y la situación descrita en la regla APP-004-ERR-0054",
+    "solicita modificar la asignación de cajero de la caja",
+    "el sistema deniega el acceso cuando se da la situación «User does not have sufficient priviledges to act on the provided office»; no se guarda ningún cambio",
+    "APP-004-ERR-0054"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso UPDATECASHIERALLOCATION_TELLER y la situación descrita en la regla APP-004-ERR-0058",
+    "solicita modificar la asignación de cajero de la caja",
+    "si no se encuentra el cajero indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-004-ERR-0058"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATECASHIERALLOCATION_TELLER",
+    "un usuario solicita modificar la asignación de cajero de la caja",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-004-FR-0031"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar la asignación de cajero de la caja",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-AUTH-0046"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/tellers/{tellerId}/cashiers/{cashierId}"
+  ],
+  "component": "UpdateCashierAllocationCommandHandler",
+  "service": "TellerWritePlatformServiceJpaImpl.updateCashierAllocation",
+  "validators": [
+   "CashierTransactionDataValidator.validateCashierAllowedDateAndTime",
+   "TellerCommandFromApiJsonDeserializer.validateForAllocateCashier"
+  ],
+  "call_chain": [
+   "TellerWritePlatformServiceJpaImpl.updateCashierAllocation",
+   "CashierTransactionDataValidator.validateCashierAllowedDateAndTime",
+   "TellerCommandFromApiJsonDeserializer.validateForAllocateCashier",
+   "TellerWritePlatformServiceJpaImpl.validateUserPriviledgeOnCashierAndRetrieve",
+   "TellerWritePlatformServiceJpaImpl.handleTellerDataIntegrityIssues",
+   "CashierTransactionDataValidator.isFullDay",
+   "CashierTransactionDataValidator.startTimeOf",
+   "CashierTransactionDataValidator.endTimeOf",
+   "CashierTransactionDataValidator.findCashiersOfStaff",
+   "CashierTransactionDataValidator.hoursOverlap",
+   "TellerCommandFromApiJsonDeserializer.throwExceptionIfValidationWarningsExist",
+   "TellerWritePlatformServiceJpaImpl.validateUserPriviledgeOnTellerAndRetrieve",
+   "TellerWritePlatformServiceJpaImpl.findCashierOfTeller",
+   "CashierTransactionDataValidator.timeOf"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-VAL-0001": "dato",
+   "APP-004-VAL-0008": "dato",
+   "APP-004-VAL-0009": "dato",
+   "APP-004-VAL-0010": "dato",
+   "APP-004-VAL-0011": "dato",
+   "APP-004-VAL-0012": "dato",
+   "APP-004-VAL-0013": "dato",
+   "APP-004-VAL-0014": "dato",
+   "APP-004-VAL-0015": "dato",
+   "APP-004-VAL-0016": "dato",
+   "APP-004-ERR-0057": "regla",
+   "APP-004-BR-0002": "regla",
+   "APP-004-ERR-0002": "regla",
+   "APP-004-ERR-0003": "error técnico",
+   "APP-004-ERR-0008": "error técnico",
+   "APP-004-ERR-0055": "regla",
+   "APP-004-ERR-0007": "regla",
+   "APP-004-ERR-0054": "regla",
+   "APP-004-ERR-0058": "regla",
+   "APP-004-ERR-0059": "regla",
+   "APP-004-AUTH-0046": "permiso",
+   "APP-004-INT-0039": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0039"
+  ],
+  "evidence_ids": [
+   "EVD-000174",
+   "EVD-000175",
+   "EVD-000176",
+   "EVD-000177",
+   "EVD-000178"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0032",
+  "application_id": "APP-004",
+  "capability": "Gestión de cajas (tellers)",
+  "kind": "command",
+  "actor": "Responsable de organización",
+  "operation": "modificar la caja",
+  "statement": "El responsable de organización puede modificar la caja.",
+  "inputs": [
+   [
+    "officeId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "name",
+    "obligatorio y no vacío, longitud máxima 50"
+   ],
+   [
+    "description",
+    "longitud máxima 100"
+   ],
+   [
+    "startDate",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "endDate",
+    "opcional (se valida sólo si se informa)"
+   ],
+   [
+    "status",
+    "obligatorio y no vacío, longitud máxima 50"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-004-ERR-0006",
+    "Si no se encuentra la entrada de fecha de invalid indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-004-ERR-0054",
+    "El sistema deniega el acceso cuando se da la situación «User does not have sufficient priviledges to act on the provided office»."
+   ],
+   [
+    "APP-004-ERR-0055",
+    "El sistema rechaza la operación cuando se da la situación «teller duplicate name»."
+   ],
+   [
+    "APP-004-ERR-0007",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-004-AUTH-0058",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_TELLER» (o ALL_FUNCTIONS) pueden modificar la caja. La operación admite aprobación por un segundo usuario (maker-checker) si se activa para este permiso."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de organización autenticado con el permiso UPDATE_TELLER y datos de entrada válidos",
+    "solicita modificar la caja",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-004-FR-0032"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un responsable de organización autenticado con el permiso UPDATE_TELLER que no informa «officeId», «name», «startDate», «status»",
+    "solicita modificar la caja",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-004-VAL-0002"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso UPDATE_TELLER y la situación descrita en la regla APP-004-ERR-0006",
+    "solicita modificar la caja",
+    "si no se encuentra la entrada de fecha de invalid indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-004-ERR-0006"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso UPDATE_TELLER y la situación descrita en la regla APP-004-ERR-0054",
+    "solicita modificar la caja",
+    "el sistema deniega el acceso cuando se da la situación «User does not have sufficient priviledges to act on the provided office»; no se guarda ningún cambio",
+    "APP-004-ERR-0054"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso UPDATE_TELLER y la situación descrita en la regla APP-004-ERR-0055",
+    "solicita modificar la caja",
+    "el sistema rechaza la operación cuando se da la situación «teller duplicate name»; no se guarda ningún cambio",
+    "APP-004-ERR-0055"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_TELLER",
+    "un usuario solicita modificar la caja",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-004-FR-0032"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar la caja",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-AUTH-0058"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/tellers/{tellerId}"
+  ],
+  "component": "UpdateTellerCommandHandler",
+  "service": "TellerWritePlatformServiceJpaImpl.modifyTeller",
+  "validators": [
+   "TellerCommandFromApiJsonDeserializer.validateForCreateAndUpdateTeller"
+  ],
+  "call_chain": [
+   "TellerWritePlatformServiceJpaImpl.modifyTeller",
+   "TellerCommandFromApiJsonDeserializer.validateForCreateAndUpdateTeller",
+   "TellerWritePlatformServiceJpaImpl.validateUserPriviledgeOnTellerAndRetrieve",
+   "TellerWritePlatformServiceJpaImpl.handleTellerDataIntegrityIssues",
+   "TellerCommandFromApiJsonDeserializer.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-VAL-0002": "dato",
+   "APP-004-VAL-0003": "dato",
+   "APP-004-VAL-0004": "dato",
+   "APP-004-VAL-0005": "dato",
+   "APP-004-VAL-0006": "dato",
+   "APP-004-VAL-0007": "dato",
+   "APP-004-ERR-0006": "regla",
+   "APP-004-ERR-0010": "error técnico",
+   "APP-004-ERR-0054": "regla",
+   "APP-004-ERR-0055": "regla",
+   "APP-004-ERR-0007": "regla",
+   "APP-004-AUTH-0058": "permiso",
+   "APP-004-INT-0033": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0033"
+  ],
+  "evidence_ids": [
+   "EVD-000179",
+   "EVD-000180",
+   "EVD-000181",
+   "EVD-000182",
+   "EVD-000183"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0033",
+  "application_id": "APP-004",
+  "capability": "Monedas",
+  "kind": "typed",
+  "actor": "Responsable de organización",
+  "operation": "modificar la moneda",
+  "statement": "El responsable de organización puede modificar la moneda.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-004-BR-0010",
+    "El sistema rechaza la operación cuando se da la situación «currency currency code in use»."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-004-TRX-0001",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de organización autenticado y datos de entrada válidos",
+    "solicita modificar la moneda",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-004-FR-0033"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado y la situación descrita en la regla APP-004-BR-0010",
+    "solicita modificar la moneda",
+    "el sistema rechaza la operación cuando se da la situación «currency currency code in use»; no se guarda ningún cambio",
+    "APP-004-BR-0010"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar la moneda",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0033"
+   ]
+  ],
+  "endpoints": [],
+  "component": "CurrencyUpdateCommandHandler",
+  "service": "CurrencyWritePlatformServiceJpaRepositoryImpl.updateAllowedCurrencies",
+  "validators": [],
+  "call_chain": [
+   "CurrencyWritePlatformServiceJpaRepositoryImpl.updateAllowedCurrencies",
+   "CurrencyUpdateCommandHandler",
+   "CurrencyWritePlatformServiceJpaRepositoryImpl.isCurrencyUsedInExistingData",
+   "CurrencyUpdateCommandHandler.handle",
+   "CurrencyUpdateCommandHandler.fallback",
+   "CurrencyWritePlatformServiceJpaRepositoryImpl.hasCurrencyUsage"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-BR-0010": "regla",
+   "APP-004-TRX-0001": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-000184",
+   "EVD-000185"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0034",
+  "application_id": "APP-004",
+  "capability": "Festivos",
+  "kind": "command",
+  "actor": "Responsable de organización",
+  "operation": "activar el festivo",
+  "statement": "El responsable de organización puede activar el festivo.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-004-AUTH-0001",
+    "Solo los usuarios cuyo rol incluye el permiso «ACTIVATE_HOLIDAY» (o ALL_FUNCTIONS) pueden activar el festivo."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-004-TRX-0002",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de organización autenticado con el permiso ACTIVATE_HOLIDAY y datos de entrada válidos",
+    "solicita activar el festivo",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-004-FR-0034"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso ACTIVATE_HOLIDAY",
+    "un usuario solicita activar el festivo",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-004-FR-0034"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita activar el festivo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-AUTH-0001"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/holidays/{holidayId}"
+  ],
+  "component": "ActivateHolidayCommandHandler",
+  "service": "HolidayWritePlatformServiceJpaRepositoryImpl.activateHoliday",
+  "validators": [],
+  "call_chain": [
+   "HolidayWritePlatformServiceJpaRepositoryImpl.activateHoliday"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-AUTH-0001": "permiso",
+   "APP-004-TRX-0002": "atomicidad",
+   "APP-004-INT-0008": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0008"
+  ],
+  "evidence_ids": [
+   "EVD-000186",
+   "EVD-000187",
+   "EVD-000188",
+   "EVD-000189",
+   "EVD-000190"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0035",
+  "application_id": "APP-004",
+  "capability": "Festivos",
+  "kind": "command",
+  "actor": "Responsable de organización",
+  "operation": "dar de alta el festivo",
+  "statement": "El responsable de organización puede dar de alta el festivo.",
+  "inputs": [
+   [
+    "offices",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "name",
+    "obligatorio (no nulo), longitud máxima 100"
+   ],
+   [
+    "fromDate",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "toDate",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "repaymentsRescheduledTo",
+    "obligatorio (no nulo)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-004-BR-0006",
+    "El sistema rechaza la operación cuando se da la situación «to.date.cannot.be.before.from.date»."
+   ],
+   [
+    "APP-004-BR-0007",
+    "El sistema rechaza la operación cuando se da la situación «repayments.rescheduled.date.should.be.before.from.date.or.after.to.date»."
+   ],
+   [
+    "APP-004-BR-0008",
+    "El sistema rechaza la operación cuando se da la situación «repayments.rescheduled.date.should.not.fall.on.non.working.day»."
+   ],
+   [
+    "APP-004-BR-0009",
+    "El sistema rechaza la operación cuando se da la situación «repayments.rescheduled.to.must.be.within.range»."
+   ],
+   [
+    "APP-004-ERR-0039",
+    "Si no se encuentra la oficina indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-004-ERR-0040",
+    "El sistema rechaza la operación cuando se da la situación «holiday duplicate name»."
+   ],
+   [
+    "APP-004-ERR-0036",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-004-AUTH-0009",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_HOLIDAY» (o ALL_FUNCTIONS) pueden dar de alta el festivo."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-004-TRX-0003",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de organización autenticado con el permiso CREATE_HOLIDAY y datos de entrada válidos",
+    "solicita dar de alta el festivo",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-004-FR-0035"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un responsable de organización autenticado con el permiso CREATE_HOLIDAY que no informa «offices», «name», «fromDate», «toDate», «repaymentsRescheduledTo»",
+    "solicita dar de alta el festivo",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-004-VAL-0031"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso CREATE_HOLIDAY y la situación descrita en la regla APP-004-BR-0006",
+    "solicita dar de alta el festivo",
+    "el sistema rechaza la operación cuando se da la situación «to.date.cannot.be.before.from.date»; no se guarda ningún cambio",
+    "APP-004-BR-0006"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso CREATE_HOLIDAY y la situación descrita en la regla APP-004-BR-0007",
+    "solicita dar de alta el festivo",
+    "el sistema rechaza la operación cuando se da la situación «repayments.rescheduled.date.should.be.before.from.date.or.after.to.date»; no se guarda ningún cambio",
+    "APP-004-BR-0007"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso CREATE_HOLIDAY y la situación descrita en la regla APP-004-BR-0008",
+    "solicita dar de alta el festivo",
+    "el sistema rechaza la operación cuando se da la situación «repayments.rescheduled.date.should.not.fall.on.non.working.day»; no se guarda ningún cambio",
+    "APP-004-BR-0008"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso CREATE_HOLIDAY y la situación descrita en la regla APP-004-BR-0009",
+    "solicita dar de alta el festivo",
+    "el sistema rechaza la operación cuando se da la situación «repayments.rescheduled.to.must.be.within.range»; no se guarda ningún cambio",
+    "APP-004-BR-0009"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso CREATE_HOLIDAY y la situación descrita en la regla APP-004-ERR-0039",
+    "solicita dar de alta el festivo",
+    "si no se encuentra la oficina indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-004-ERR-0039"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso CREATE_HOLIDAY y la situación descrita en la regla APP-004-ERR-0040",
+    "solicita dar de alta el festivo",
+    "el sistema rechaza la operación cuando se da la situación «holiday duplicate name»; no se guarda ningún cambio",
+    "APP-004-ERR-0040"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_HOLIDAY",
+    "un usuario solicita dar de alta el festivo",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-004-FR-0035"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta el festivo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-AUTH-0009"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/holidays"
+  ],
+  "component": "CreateHolidayCommandHandler",
+  "service": "HolidayWritePlatformServiceJpaRepositoryImpl.createHoliday",
+  "validators": [
+   "HolidayDataValidator.validateForCreate"
+  ],
+  "call_chain": [
+   "HolidayWritePlatformServiceJpaRepositoryImpl.createHoliday",
+   "HolidayDataValidator.validateForCreate",
+   "HolidayWritePlatformServiceJpaRepositoryImpl.validateInputDates",
+   "HolidayWritePlatformServiceJpaRepositoryImpl.getSelectedOffices",
+   "HolidayWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues",
+   "HolidayDataValidator.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-VAL-0031": "dato",
+   "APP-004-VAL-0032": "dato",
+   "APP-004-VAL-0039": "dato",
+   "APP-004-VAL-0040": "dato",
+   "APP-004-VAL-0041": "dato",
+   "APP-004-VAL-0042": "dato",
+   "APP-004-ERR-0037": "error técnico",
+   "APP-004-BR-0006": "regla",
+   "APP-004-BR-0007": "regla",
+   "APP-004-BR-0008": "regla",
+   "APP-004-BR-0009": "regla",
+   "APP-004-ERR-0039": "regla",
+   "APP-004-ERR-0040": "regla",
+   "APP-004-ERR-0036": "regla",
+   "APP-004-AUTH-0009": "permiso",
+   "APP-004-TRX-0003": "atomicidad",
+   "APP-004-INT-0004": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0004"
+  ],
+  "evidence_ids": [
+   "EVD-000191",
+   "EVD-000192",
+   "EVD-000193",
+   "EVD-000194",
+   "EVD-000195"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0036",
+  "application_id": "APP-004",
+  "capability": "Festivos",
+  "kind": "command",
+  "actor": "Responsable de organización",
+  "operation": "eliminar el festivo",
+  "statement": "El responsable de organización puede eliminar el festivo.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "APP-004-AUTH-0024",
+    "Solo los usuarios cuyo rol incluye el permiso «DELETE_HOLIDAY» (o ALL_FUNCTIONS) pueden eliminar el festivo."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-004-TRX-0004",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de organización autenticado con el permiso DELETE_HOLIDAY y datos de entrada válidos",
+    "solicita eliminar el festivo",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-004-FR-0036"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso DELETE_HOLIDAY",
+    "un usuario solicita eliminar el festivo",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-004-FR-0036"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar el festivo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-AUTH-0024"
+   ]
+  ],
+  "endpoints": [
+   "DELETE /api/v1/holidays/{holidayId}"
+  ],
+  "component": "DeleteHolidayCommandHandler",
+  "service": "HolidayWritePlatformServiceJpaRepositoryImpl.deleteHoliday",
+  "validators": [],
+  "call_chain": [
+   "HolidayWritePlatformServiceJpaRepositoryImpl.deleteHoliday"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-AUTH-0024": "permiso",
+   "APP-004-TRX-0004": "atomicidad",
+   "APP-004-INT-0006": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0006"
+  ],
+  "evidence_ids": [
+   "EVD-000196",
+   "EVD-000197",
+   "EVD-000198",
+   "EVD-000199",
+   "EVD-000200"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0037",
+  "application_id": "APP-004",
+  "capability": "Festivos",
+  "kind": "command",
+  "actor": "Responsable de organización",
+  "operation": "modificar el festivo",
+  "statement": "El responsable de organización puede modificar el festivo.",
+  "inputs": [
+   [
+    "name",
+    "obligatorio (no nulo), longitud máxima 100"
+   ],
+   [
+    "fromDate",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "toDate",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "repaymentsRescheduledTo",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "offices",
+    "obligatorio (no nulo)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-004-BR-0006",
+    "El sistema rechaza la operación cuando se da la situación «to.date.cannot.be.before.from.date»."
+   ],
+   [
+    "APP-004-BR-0007",
+    "El sistema rechaza la operación cuando se da la situación «repayments.rescheduled.date.should.be.before.from.date.or.after.to.date»."
+   ],
+   [
+    "APP-004-BR-0008",
+    "El sistema rechaza la operación cuando se da la situación «repayments.rescheduled.date.should.not.fall.on.non.working.day»."
+   ],
+   [
+    "APP-004-BR-0009",
+    "El sistema rechaza la operación cuando se da la situación «repayments.rescheduled.to.must.be.within.range»."
+   ],
+   [
+    "APP-004-ERR-0039",
+    "Si no se encuentra la oficina indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-004-ERR-0040",
+    "El sistema rechaza la operación cuando se da la situación «holiday duplicate name»."
+   ],
+   [
+    "APP-004-ERR-0036",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-004-AUTH-0052",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_HOLIDAY» (o ALL_FUNCTIONS) pueden modificar el festivo."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-004-TRX-0005",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de organización autenticado con el permiso UPDATE_HOLIDAY y datos de entrada válidos",
+    "solicita modificar el festivo",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-004-FR-0037"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un responsable de organización autenticado con el permiso UPDATE_HOLIDAY que no informa «name», «fromDate», «toDate», «repaymentsRescheduledTo», «offices»",
+    "solicita modificar el festivo",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-004-VAL-0033"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso UPDATE_HOLIDAY y la situación descrita en la regla APP-004-BR-0006",
+    "solicita modificar el festivo",
+    "el sistema rechaza la operación cuando se da la situación «to.date.cannot.be.before.from.date»; no se guarda ningún cambio",
+    "APP-004-BR-0006"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso UPDATE_HOLIDAY y la situación descrita en la regla APP-004-BR-0007",
+    "solicita modificar el festivo",
+    "el sistema rechaza la operación cuando se da la situación «repayments.rescheduled.date.should.be.before.from.date.or.after.to.date»; no se guarda ningún cambio",
+    "APP-004-BR-0007"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso UPDATE_HOLIDAY y la situación descrita en la regla APP-004-BR-0008",
+    "solicita modificar el festivo",
+    "el sistema rechaza la operación cuando se da la situación «repayments.rescheduled.date.should.not.fall.on.non.working.day»; no se guarda ningún cambio",
+    "APP-004-BR-0008"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso UPDATE_HOLIDAY y la situación descrita en la regla APP-004-BR-0009",
+    "solicita modificar el festivo",
+    "el sistema rechaza la operación cuando se da la situación «repayments.rescheduled.to.must.be.within.range»; no se guarda ningún cambio",
+    "APP-004-BR-0009"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso UPDATE_HOLIDAY y la situación descrita en la regla APP-004-ERR-0039",
+    "solicita modificar el festivo",
+    "si no se encuentra la oficina indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-004-ERR-0039"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado con el permiso UPDATE_HOLIDAY y la situación descrita en la regla APP-004-ERR-0040",
+    "solicita modificar el festivo",
+    "el sistema rechaza la operación cuando se da la situación «holiday duplicate name»; no se guarda ningún cambio",
+    "APP-004-ERR-0040"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_HOLIDAY",
+    "un usuario solicita modificar el festivo",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-004-FR-0037"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el festivo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-AUTH-0052"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/holidays/{holidayId}"
+  ],
+  "component": "UpdateHolidayCommandHandler",
+  "service": "HolidayWritePlatformServiceJpaRepositoryImpl.updateHoliday",
+  "validators": [
+   "HolidayDataValidator.validateForUpdate"
+  ],
+  "call_chain": [
+   "HolidayWritePlatformServiceJpaRepositoryImpl.updateHoliday",
+   "HolidayDataValidator.validateForUpdate",
+   "HolidayWritePlatformServiceJpaRepositoryImpl.validateInputDates",
+   "HolidayWritePlatformServiceJpaRepositoryImpl.getSelectedOffices",
+   "HolidayWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues",
+   "HolidayDataValidator.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-VAL-0033": "dato",
+   "APP-004-VAL-0034": "dato",
+   "APP-004-VAL-0035": "dato",
+   "APP-004-VAL-0036": "dato",
+   "APP-004-VAL-0037": "dato",
+   "APP-004-VAL-0038": "dato",
+   "APP-004-ERR-0035": "error técnico",
+   "APP-004-BR-0006": "regla",
+   "APP-004-BR-0007": "regla",
+   "APP-004-BR-0008": "regla",
+   "APP-004-BR-0009": "regla",
+   "APP-004-ERR-0039": "regla",
+   "APP-004-ERR-0040": "regla",
+   "APP-004-ERR-0036": "regla",
+   "APP-004-AUTH-0052": "permiso",
+   "APP-004-TRX-0005": "atomicidad",
+   "APP-004-INT-0009": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0009"
+  ],
+  "evidence_ids": [
+   "EVD-000201",
+   "EVD-000202",
+   "EVD-000203",
+   "EVD-000204",
+   "EVD-000205"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0038",
+  "application_id": "APP-004",
+  "capability": "Gestión de oficinas",
+  "kind": "typed",
+  "actor": "Responsable de organización",
+  "operation": "dar de alta la oficina",
+  "statement": "El responsable de organización puede dar de alta la oficina.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-004-ERR-0046",
+    "El sistema deniega el acceso cuando se da la situación «User does not have sufficient privileges to act on the provided office»."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-004-TRX-0008",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de organización autenticado y datos de entrada válidos",
+    "solicita dar de alta la oficina",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-004-FR-0038"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado y la situación descrita en la regla APP-004-ERR-0046",
+    "solicita dar de alta la oficina",
+    "el sistema deniega el acceso cuando se da la situación «User does not have sufficient privileges to act on the provided office»; no se guarda ningún cambio",
+    "APP-004-ERR-0046"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta la oficina",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0038"
+   ]
+  ],
+  "endpoints": [],
+  "component": "CreateOfficeCommandHandler",
+  "service": "OfficeWriteServiceImpl.createOffice",
+  "validators": [],
+  "call_chain": [
+   "OfficeWriteServiceImpl.createOffice",
+   "CreateOfficeCommandHandler",
+   "OfficeWriteServiceImpl.validateUserPriviledgeOnOfficeAndRetrieve",
+   "OfficeWriteServiceImpl.parseOpeningDate",
+   "OfficeWriteServiceImpl.handleOfficeDataIntegrityIssues",
+   "CreateOfficeCommandHandler.handle",
+   "CreateOfficeCommandHandler.fallback"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-ERR-0046": "regla",
+   "APP-004-TRX-0008": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-000206",
+   "EVD-000207"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0039",
+  "application_id": "APP-004",
+  "capability": "Gestión de oficinas",
+  "kind": "command",
+  "actor": "Responsable de organización",
+  "operation": "dar de alta el traspaso entre oficinas",
+  "statement": "El responsable de organización puede dar de alta el traspaso entre oficinas.",
+  "inputs": [
+   [
+    "transactionAmount",
+    "obligatorio (no nulo), importe positivo"
+   ],
+   [
+    "description",
+    "longitud máxima 100"
+   ],
+   [
+    "fromOfficeId",
+    "opcional (se valida sólo si se informa), entero > 0; distinto de «toOfficeId»"
+   ],
+   [
+    "toOfficeId",
+    "opcional (se valida sólo si se informa), entero > 0; obligatorio (no nulo)"
+   ],
+   [
+    "transactionDate",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "currencyCode",
+    "obligatorio y no vacío, longitud máxima 3"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-004-ERR-0041",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-004-AUTH-0012",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_OFFICETRANSACTION» (o ALL_FUNCTIONS) pueden dar de alta el traspaso entre oficinas."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-004-TRX-0009",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de organización autenticado con el permiso CREATE_OFFICETRANSACTION y datos de entrada válidos",
+    "solicita dar de alta el traspaso entre oficinas",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-004-FR-0039"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un responsable de organización autenticado con el permiso CREATE_OFFICETRANSACTION que no informa «transactionAmount», «toOfficeId», «transactionDate», «currencyCode»",
+    "solicita dar de alta el traspaso entre oficinas",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-004-VAL-0043"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_OFFICETRANSACTION",
+    "un usuario solicita dar de alta el traspaso entre oficinas",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-004-FR-0039"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta el traspaso entre oficinas",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-AUTH-0012"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/officetransactions"
+  ],
+  "component": "CreateOfficeTransactionCommandHandler",
+  "service": "OfficeWritePlatformServiceJpaRepositoryImpl.officeTransaction",
+  "validators": [
+   "OfficeTransactionCommandFromApiJsonDeserializer.validateOfficeTransfer"
+  ],
+  "call_chain": [
+   "OfficeWritePlatformServiceJpaRepositoryImpl.officeTransaction",
+   "OfficeTransactionCommandFromApiJsonDeserializer.validateOfficeTransfer",
+   "OfficeTransactionCommandFromApiJsonDeserializer.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-VAL-0043": "dato",
+   "APP-004-VAL-0044": "dato",
+   "APP-004-VAL-0045": "dato",
+   "APP-004-VAL-0046": "dato",
+   "APP-004-VAL-0047": "dato",
+   "APP-004-VAL-0048": "dato",
+   "APP-004-VAL-0049": "dato",
+   "APP-004-VAL-0050": "dato",
+   "APP-004-ERR-0042": "error técnico",
+   "APP-004-ERR-0041": "regla",
+   "APP-004-AUTH-0012": "permiso",
+   "APP-004-TRX-0009": "atomicidad",
+   "APP-004-INT-0020": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0020"
+  ],
+  "evidence_ids": [
+   "EVD-000208",
+   "EVD-000209",
+   "EVD-000210",
+   "EVD-000211",
+   "EVD-000212"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0040",
+  "application_id": "APP-004",
+  "capability": "Gestión de oficinas",
+  "kind": "command",
+  "actor": "Responsable de organización",
+  "operation": "eliminar el traspaso entre oficinas",
+  "statement": "El responsable de organización puede eliminar el traspaso entre oficinas.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "APP-004-AUTH-0026",
+    "Solo los usuarios cuyo rol incluye el permiso «DELETE_OFFICETRANSACTION» (o ALL_FUNCTIONS) pueden eliminar el traspaso entre oficinas."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-004-TRX-0010",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de organización autenticado con el permiso DELETE_OFFICETRANSACTION y datos de entrada válidos",
+    "solicita eliminar el traspaso entre oficinas",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-004-FR-0040"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso DELETE_OFFICETRANSACTION",
+    "un usuario solicita eliminar el traspaso entre oficinas",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-004-FR-0040"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar el traspaso entre oficinas",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-AUTH-0026"
+   ]
+  ],
+  "endpoints": [
+   "DELETE /api/v1/officetransactions/{transactionId}"
+  ],
+  "component": "DeleteOfficeTransactionCommandHandler",
+  "service": "OfficeWritePlatformServiceJpaRepositoryImpl.deleteOfficeTransaction",
+  "validators": [],
+  "call_chain": [
+   "OfficeWritePlatformServiceJpaRepositoryImpl.deleteOfficeTransaction"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-AUTH-0026": "permiso",
+   "APP-004-TRX-0010": "atomicidad",
+   "APP-004-INT-0022": "contrato"
+  },
+  "contract_ids": [
+   "APP-004-INT-0022"
+  ],
+  "evidence_ids": [
+   "EVD-000213",
+   "EVD-000214",
+   "EVD-000215",
+   "EVD-000216",
+   "EVD-000217"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0041",
+  "application_id": "APP-004",
+  "capability": "Gestión de oficinas",
+  "kind": "typed",
+  "actor": "Responsable de organización",
+  "operation": "modificar la oficina",
+  "statement": "El responsable de organización puede modificar la oficina.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-004-ERR-0046",
+    "El sistema deniega el acceso cuando se da la situación «User does not have sufficient privileges to act on the provided office»."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-004-TRX-0011",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de organización autenticado y datos de entrada válidos",
+    "solicita modificar la oficina",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-004-FR-0041"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado y la situación descrita en la regla APP-004-ERR-0046",
+    "solicita modificar la oficina",
+    "el sistema deniega el acceso cuando se da la situación «User does not have sufficient privileges to act on the provided office»; no se guarda ningún cambio",
+    "APP-004-ERR-0046"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar la oficina",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0041"
+   ]
+  ],
+  "endpoints": [],
+  "component": "UpdateOfficeCommandHandler",
+  "service": "OfficeWriteServiceImpl.updateOffice",
+  "validators": [],
+  "call_chain": [
+   "OfficeWriteServiceImpl.updateOffice",
+   "UpdateOfficeCommandHandler",
+   "OfficeWriteServiceImpl.validateUserPriviledgeOnOfficeAndRetrieve",
+   "OfficeWriteServiceImpl.parseOpeningDate",
+   "OfficeWriteServiceImpl.handleOfficeDataIntegrityIssues",
+   "UpdateOfficeCommandHandler.handle",
+   "UpdateOfficeCommandHandler.fallback"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-ERR-0045": "error técnico",
+   "APP-004-ERR-0046": "regla",
+   "APP-004-TRX-0011": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-000218",
+   "EVD-000219"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0042",
+  "application_id": "APP-004",
+  "capability": "Gestión de personal",
+  "kind": "typed",
+  "actor": "Responsable de organización",
+  "operation": "dar de alta el empleado",
+  "statement": "El responsable de organización puede dar de alta el empleado.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-004-ERR-0049",
+    "Si no se encuentra la oficina indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-004-TRX-0014",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de organización autenticado y datos de entrada válidos",
+    "solicita dar de alta el empleado",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-004-FR-0042"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado y la situación descrita en la regla APP-004-ERR-0049",
+    "solicita dar de alta el empleado",
+    "si no se encuentra la oficina indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-004-ERR-0049"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta el empleado",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0042"
+   ]
+  ],
+  "endpoints": [],
+  "component": "StaffCreateCommandHandler",
+  "service": "StaffWriteServiceImpl.createStaff",
+  "validators": [],
+  "call_chain": [
+   "StaffWriteServiceImpl.createStaff",
+   "StaffCreateCommandHandler",
+   "StaffWriteServiceImpl.handleStaffDataIntegrityIssues",
+   "StaffCreateCommandHandler.handle",
+   "StaffCreateCommandHandler.fallback"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-ERR-0049": "regla",
+   "APP-004-TRX-0014": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-000220",
+   "EVD-000221"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0043",
+  "application_id": "APP-004",
+  "capability": "Gestión de personal",
+  "kind": "typed",
+  "actor": "Responsable de organización",
+  "operation": "modificar el empleado",
+  "statement": "El responsable de organización puede modificar el empleado.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-004-ERR-0050",
+    "Si no se encuentra el empleado indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-004-ERR-0051",
+    "Si no se encuentra la oficina indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-004-TRX-0015",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de organización autenticado y datos de entrada válidos",
+    "solicita modificar el empleado",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-004-FR-0043"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado y la situación descrita en la regla APP-004-ERR-0050",
+    "solicita modificar el empleado",
+    "si no se encuentra el empleado indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-004-ERR-0050"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado y la situación descrita en la regla APP-004-ERR-0051",
+    "solicita modificar el empleado",
+    "si no se encuentra la oficina indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-004-ERR-0051"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el empleado",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0043"
+   ]
+  ],
+  "endpoints": [],
+  "component": "StaffUpdateCommandHandler",
+  "service": "StaffWriteServiceImpl.updateStaff",
+  "validators": [],
+  "call_chain": [
+   "StaffWriteServiceImpl.updateStaff",
+   "StaffUpdateCommandHandler",
+   "StaffWriteServiceImpl.handleStaffDataIntegrityIssues",
+   "StaffUpdateCommandHandler.handle",
+   "StaffUpdateCommandHandler.fallback"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-ERR-0050": "regla",
+   "APP-004-ERR-0051": "regla",
+   "APP-004-TRX-0015": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-000222",
+   "EVD-000223"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0044",
+  "application_id": "APP-004",
+  "capability": "Gestión de personal",
+  "kind": "typed",
+  "actor": "Responsable de organización",
+  "operation": "cargar el empleado",
+  "statement": "El responsable de organización puede cargar el empleado.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-020-BR-0007",
+    "El sistema rechaza la operación cuando se da la situación «Unable to find requested resource»."
+   ],
+   [
+    "APP-020-BR-0008",
+    "El sistema rechaza la operación cuando se da la situación «One or more of the given parameters not found»."
+   ],
+   [
+    "APP-020-BR-0009",
+    "El sistema rechaza la operación cuando se da la situación «IO exception occurred with»."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-004-TRX-0016",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de organización autenticado y datos de entrada válidos",
+    "solicita cargar el empleado",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-004-FR-0044"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado y la situación descrita en la regla APP-020-BR-0007",
+    "solicita cargar el empleado",
+    "el sistema rechaza la operación cuando se da la situación «Unable to find requested resource»; no se guarda ningún cambio",
+    "APP-020-BR-0007"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado y la situación descrita en la regla APP-020-BR-0008",
+    "solicita cargar el empleado",
+    "el sistema rechaza la operación cuando se da la situación «One or more of the given parameters not found»; no se guarda ningún cambio",
+    "APP-020-BR-0008"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado y la situación descrita en la regla APP-020-BR-0009",
+    "solicita cargar el empleado",
+    "el sistema rechaza la operación cuando se da la situación «IO exception occurred with»; no se guarda ningún cambio",
+    "APP-020-BR-0009"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita cargar el empleado",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0044"
+   ]
+  ],
+  "endpoints": [],
+  "component": "StaffUploadCommandHandler",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "StaffUploadCommandHandler",
+   "BulkImportWorkbookServiceImpl.importWorkbook",
+   "StaffUploadCommandHandler.handle",
+   "StaffUploadCommandHandler.fallback",
+   "BulkImportWorkbookServiceImpl.validateFileName",
+   "BulkImportWorkbookServiceImpl.invalidFile",
+   "BulkImportWorkbookServiceImpl.unreadableWorkbook",
+   "BulkImportWorkbookServiceImpl.readWorkbook",
+   "BulkImportWorkbookServiceImpl.publishEvent",
+   "TransactionBoundApplicationEventPublisher.publishEvent",
+   "BulkImportWorkbookServiceImpl.createDocument"
+  ],
+  "events": [],
+  "linked": {
+   "APP-020-BR-0007": "regla",
+   "APP-020-BR-0008": "regla",
+   "APP-020-BR-0009": "regla",
+   "APP-004-TRX-0016": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-000224"
+  ]
+ },
+ {
+  "requirement_id": "APP-004-FR-0045",
+  "application_id": "APP-004",
+  "capability": "Días laborables",
+  "kind": "typed",
+  "actor": "Responsable de organización",
+  "operation": "modificar los días laborables",
+  "statement": "El responsable de organización puede modificar los días laborables.",
+  "inputs": [
+   [
+    "recurrence",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "repaymentRescheduleType",
+    "opcional (se valida sólo si se informa), rango [1, 4]"
+   ],
+   [
+    "extendTermForDailyRepayments",
+    "opcional (se valida sólo si se informa), booleano válido"
+   ],
+   [
+    "extendTermForRepaymentsOnHolidays",
+    "opcional (se valida sólo si se informa), booleano válido"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-004-ERR-0064",
+    "El sistema rechaza la operación cuando se da la situación «The Recurring Rule value»."
+   ],
+   [
+    "APP-004-ERR-0065",
+    "El sistema rechaza la operación cuando se da la situación «Error in passing the Recurring Rule value»."
+   ],
+   [
+    "APP-004-ERR-0062",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-004-TRX-0019",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de organización autenticado y datos de entrada válidos",
+    "solicita modificar los días laborables",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-004-FR-0045"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un responsable de organización autenticado que no informa «recurrence»",
+    "solicita modificar los días laborables",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-004-VAL-0055"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado y la situación descrita en la regla APP-004-ERR-0064",
+    "solicita modificar los días laborables",
+    "el sistema rechaza la operación cuando se da la situación «The Recurring Rule value»; no se guarda ningún cambio",
+    "APP-004-ERR-0064"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de organización autenticado y la situación descrita en la regla APP-004-ERR-0065",
+    "solicita modificar los días laborables",
+    "el sistema rechaza la operación cuando se da la situación «Error in passing the Recurring Rule value»; no se guarda ningún cambio",
+    "APP-004-ERR-0065"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar los días laborables",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-004-FR-0045"
+   ]
+  ],
+  "endpoints": [],
+  "component": "UpdateWorkingDaysCommandHandler",
+  "service": null,
+  "validators": [
+   "WorkingDaysUpdateRequestValidator.validateForUpdate"
+  ],
+  "call_chain": [
+   "UpdateWorkingDaysCommandHandler",
+   "WorkingDaysWritePlatformServiceJpaRepositoryImpl.updateWorkingDays",
+   "UpdateWorkingDaysCommandHandler.handle",
+   "UpdateWorkingDaysCommandHandler.fallback",
+   "WorkingDaysUpdateRequestValidator.validateForUpdate",
+   "WorkingDaysWritePlatformServiceJpaRepositoryImpl.update",
+   "WorkingDaysUpdateRequestValidator.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-004-VAL-0055": "dato",
+   "APP-004-VAL-0056": "dato",
+   "APP-004-VAL-0057": "dato",
+   "APP-004-VAL-0058": "dato",
+   "APP-004-ERR-0064": "regla",
+   "APP-004-ERR-0065": "regla",
+   "APP-004-ERR-0062": "regla",
+   "APP-004-TRX-0019": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-000225"
+  ]
+ }
+]

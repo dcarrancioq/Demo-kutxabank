@@ -1,0 +1,1176 @@
+[
+ {
+  "requirement_id": "APP-024-FR-0001",
+  "application_id": "APP-024",
+  "capability": "Encuestas",
+  "kind": "query",
+  "actor": "Oficial de campo",
+  "operation": "consultar el detalle de la probabilidad",
+  "statement": "El oficial de campo puede consultar el detalle de la probabilidad.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un oficial de campo autenticado y datos existentes",
+    "solicita consultar el detalle de la probabilidad",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-024-FR-0001"
+   ],
+   [
+    "Elemento inexistente",
+    "un oficial de campo autenticado y un identificador que no existe",
+    "solicita consultar el detalle de la probabilidad",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-024-FR-0001"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la probabilidad",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-024-FR-0001"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/likelihood/{ppiName}"
+  ],
+  "component": "LikelihoodApiResource.retrieveAll",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "LikelihoodApiResource.retrieveAll",
+   "ReadLikelihoodServiceImpl.retrieveAll"
+  ],
+  "events": [],
+  "linked": {
+   "APP-024-INT-0001": "contrato"
+  },
+  "contract_ids": [
+   "APP-024-INT-0001"
+  ],
+  "evidence_ids": [
+   "EVD-002489"
+  ]
+ },
+ {
+  "requirement_id": "APP-024-FR-0002",
+  "application_id": "APP-024",
+  "capability": "Encuestas",
+  "kind": "query",
+  "actor": "Oficial de campo",
+  "operation": "consultar el detalle de la probabilidad",
+  "statement": "El oficial de campo puede consultar el detalle de la probabilidad.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un oficial de campo autenticado y datos existentes",
+    "solicita consultar el detalle de la probabilidad",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-024-FR-0002"
+   ],
+   [
+    "Elemento inexistente",
+    "un oficial de campo autenticado y un identificador que no existe",
+    "solicita consultar el detalle de la probabilidad",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-024-FR-0002"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la probabilidad",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-024-FR-0002"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/likelihood/{ppiName}/{likelihoodId}"
+  ],
+  "component": "LikelihoodApiResource.retrieve",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "LikelihoodApiResource.retrieve",
+   "ReadLikelihoodServiceImpl.retrieve"
+  ],
+  "events": [],
+  "linked": {
+   "APP-024-INT-0002": "contrato"
+  },
+  "contract_ids": [
+   "APP-024-INT-0002"
+  ],
+  "evidence_ids": [
+   "EVD-002490"
+  ]
+ },
+ {
+  "requirement_id": "APP-024-FR-0003",
+  "application_id": "APP-024",
+  "capability": "Encuestas",
+  "kind": "query",
+  "actor": "Oficial de campo",
+  "operation": "consultar el detalle de la línea de pobreza",
+  "statement": "El oficial de campo puede consultar el detalle de la línea de pobreza.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un oficial de campo autenticado y datos existentes",
+    "solicita consultar el detalle de la línea de pobreza",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-024-FR-0003"
+   ],
+   [
+    "Elemento inexistente",
+    "un oficial de campo autenticado y un identificador que no existe",
+    "solicita consultar el detalle de la línea de pobreza",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-024-FR-0003"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la línea de pobreza",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-024-FR-0003"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/povertyLine/{ppiName}"
+  ],
+  "component": "PovertyLineApiResource.retrieveAll",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "PovertyLineApiResource.retrieveAll",
+   "PovertyLineServiceImpl.retrieveAll",
+   "PovertyLineServiceImpl.retrieveForLikelihood"
+  ],
+  "events": [],
+  "linked": {
+   "APP-024-INT-0004": "contrato"
+  },
+  "contract_ids": [
+   "APP-024-INT-0004"
+  ],
+  "evidence_ids": [
+   "EVD-002491"
+  ]
+ },
+ {
+  "requirement_id": "APP-024-FR-0004",
+  "application_id": "APP-024",
+  "capability": "Encuestas",
+  "kind": "query",
+  "actor": "Oficial de campo",
+  "operation": "consultar el detalle de la línea de pobreza",
+  "statement": "El oficial de campo puede consultar el detalle de la línea de pobreza.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un oficial de campo autenticado y datos existentes",
+    "solicita consultar el detalle de la línea de pobreza",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-024-FR-0004"
+   ],
+   [
+    "Elemento inexistente",
+    "un oficial de campo autenticado y un identificador que no existe",
+    "solicita consultar el detalle de la línea de pobreza",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-024-FR-0004"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la línea de pobreza",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-024-FR-0004"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/povertyLine/{ppiName}/{likelihoodId}"
+  ],
+  "component": "PovertyLineApiResource.retrieveAll",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "PovertyLineApiResource.retrieveAll",
+   "PovertyLineServiceImpl.retrieveAll",
+   "PovertyLineServiceImpl.retrieveForLikelihood"
+  ],
+  "events": [],
+  "linked": {
+   "APP-024-INT-0005": "contrato"
+  },
+  "contract_ids": [
+   "APP-024-INT-0005"
+  ],
+  "evidence_ids": [
+   "EVD-002492"
+  ]
+ },
+ {
+  "requirement_id": "APP-024-FR-0005",
+  "application_id": "APP-024",
+  "capability": "Encuestas",
+  "kind": "query",
+  "actor": "Oficial de campo",
+  "operation": "consultar el listado de las encuestas",
+  "statement": "El oficial de campo puede consultar el listado de las encuestas.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un oficial de campo autenticado y datos existentes",
+    "solicita consultar el listado de las encuestas",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-024-FR-0005"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las encuestas",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-024-FR-0005"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/survey"
+  ],
+  "component": "SurveyApiResource.retrieveSurveys",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "SurveyApiResource.retrieveSurveys",
+   "ReadSurveyServiceImpl.retrieveAllSurveys"
+  ],
+  "events": [],
+  "linked": {
+   "APP-024-INT-0006": "contrato"
+  },
+  "contract_ids": [
+   "APP-024-INT-0006"
+  ],
+  "evidence_ids": [
+   "EVD-002493"
+  ]
+ },
+ {
+  "requirement_id": "APP-024-FR-0006",
+  "application_id": "APP-024",
+  "capability": "Encuestas",
+  "kind": "query",
+  "actor": "Oficial de campo",
+  "operation": "consultar el detalle de la encuesta",
+  "statement": "El oficial de campo puede consultar el detalle de la encuesta.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-002-BR-0003",
+    "El sistema rechaza la operación cuando se da la situación «invalid SQL statement (detected '…' pattern)»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un oficial de campo autenticado y datos existentes",
+    "solicita consultar el detalle de la encuesta",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-024-FR-0006"
+   ],
+   [
+    "Elemento inexistente",
+    "un oficial de campo autenticado y un identificador que no existe",
+    "solicita consultar el detalle de la encuesta",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-024-FR-0006"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la encuesta",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-024-FR-0006"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/survey/{surveyName}"
+  ],
+  "component": "SurveyApiResource.retrieveSurvey",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "SurveyApiResource.retrieveSurvey",
+   "ReadSurveyServiceImpl.retrieveSurvey",
+   "DefaultSqlValidator.validate"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-BR-0003": "regla",
+   "APP-024-INT-0008": "contrato"
+  },
+  "contract_ids": [
+   "APP-024-INT-0008"
+  ],
+  "evidence_ids": [
+   "EVD-002495"
+  ]
+ },
+ {
+  "requirement_id": "APP-024-FR-0007",
+  "application_id": "APP-024",
+  "capability": "Encuestas",
+  "kind": "query",
+  "actor": "Oficial de campo",
+  "operation": "consultar el detalle de la vista general de encuesta de cliente",
+  "statement": "El oficial de campo puede consultar el detalle de la vista general de encuesta de cliente.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-002-BR-0003",
+    "El sistema rechaza la operación cuando se da la situación «invalid SQL statement (detected '…' pattern)»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un oficial de campo autenticado y datos existentes",
+    "solicita consultar el detalle de la vista general de encuesta de cliente",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-024-FR-0007"
+   ],
+   [
+    "Elemento inexistente",
+    "un oficial de campo autenticado y un identificador que no existe",
+    "solicita consultar el detalle de la vista general de encuesta de cliente",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-024-FR-0007"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la vista general de encuesta de cliente",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-024-FR-0007"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/survey/{surveyName}/{clientId}"
+  ],
+  "component": "SurveyApiResource.getClientSurveyOverview",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "SurveyApiResource.getClientSurveyOverview",
+   "ReadSurveyServiceImpl.retrieveClientSurveyScoreOverview",
+   "DefaultSqlValidator.validate",
+   "DatabaseSpecificSQLGenerator.escape",
+   "ReadSurveyServiceImpl.retrievePermittedSurveyName",
+   "ReadSurveyServiceImpl.retrieveAllSurveyNameSQL"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-BR-0003": "regla",
+   "APP-024-INT-0010": "contrato"
+  },
+  "contract_ids": [
+   "APP-024-INT-0010"
+  ],
+  "evidence_ids": [
+   "EVD-002497"
+  ]
+ },
+ {
+  "requirement_id": "APP-024-FR-0008",
+  "application_id": "APP-024",
+  "capability": "Encuestas",
+  "kind": "query",
+  "actor": "Oficial de campo",
+  "operation": "consultar el detalle del asiento de encuesta",
+  "statement": "El oficial de campo puede consultar el detalle del asiento de encuesta.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un oficial de campo autenticado y datos existentes",
+    "solicita consultar el detalle del asiento de encuesta",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-024-FR-0008"
+   ],
+   [
+    "Elemento inexistente",
+    "un oficial de campo autenticado y un identificador que no existe",
+    "solicita consultar el detalle del asiento de encuesta",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-024-FR-0008"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle del asiento de encuesta",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-024-FR-0008"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/survey/{surveyName}/{clientId}/{entryId}"
+  ],
+  "component": "SurveyApiResource.getSurveyEntry",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "SurveyApiResource.getSurveyEntry",
+   "ReadSurveyServiceImpl.retrieveSurveyEntry",
+   "GenericDataServiceImpl.generateJsonFromGenericResultsetData",
+   "DatatableReadServiceImpl.retrieveDataTableGenericResultSet",
+   "GenericDataServiceImpl.replace"
+  ],
+  "events": [],
+  "linked": {
+   "APP-024-INT-0011": "contrato"
+  },
+  "contract_ids": [
+   "APP-024-INT-0011"
+  ],
+  "evidence_ids": [
+   "EVD-002498"
+  ]
+ },
+ {
+  "requirement_id": "APP-024-FR-0009",
+  "application_id": "APP-024",
+  "capability": "Encuestas SPM",
+  "kind": "query",
+  "actor": "Oficial de campo",
+  "operation": "consultar el listado de las encuestas",
+  "statement": "El oficial de campo puede consultar el listado de las encuestas.",
+  "inputs": [
+   [
+    "isActive",
+    "criterio opcional de consulta"
+   ]
+  ],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un oficial de campo autenticado y datos existentes",
+    "solicita consultar el listado de las encuestas",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-024-FR-0009"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las encuestas",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-024-FR-0009"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/surveys"
+  ],
+  "component": "SpmApiResource.fetchAllSurveys",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "SpmApiResource.fetchAllSurveys",
+   "SpmService.fetchValidSurveys",
+   "SpmService.fetchAllSurveys"
+  ],
+  "events": [],
+  "linked": {
+   "APP-024-INT-0013": "contrato"
+  },
+  "contract_ids": [
+   "APP-024-INT-0013"
+  ],
+  "evidence_ids": [
+   "EVD-002500"
+  ]
+ },
+ {
+  "requirement_id": "APP-024-FR-0010",
+  "application_id": "APP-024",
+  "capability": "Encuestas SPM",
+  "kind": "query",
+  "actor": "Oficial de campo",
+  "operation": "consultar el detalle de la tarjeta de puntuación",
+  "statement": "El oficial de campo puede consultar el detalle de la tarjeta de puntuación.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un oficial de campo autenticado y datos existentes",
+    "solicita consultar el detalle de la tarjeta de puntuación",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-024-FR-0010"
+   ],
+   [
+    "Elemento inexistente",
+    "un oficial de campo autenticado y un identificador que no existe",
+    "solicita consultar el detalle de la tarjeta de puntuación",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-024-FR-0010"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la tarjeta de puntuación",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-024-FR-0010"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/surveys/scorecards/clients/{clientId}"
+  ],
+  "component": "ScorecardApiResource.findByClient",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ScorecardApiResource.findByClient",
+   "ScorecardReadPlatformServiceImpl.retrieveScorecardByClient"
+  ],
+  "events": [],
+  "linked": {
+   "APP-024-INT-0015": "contrato"
+  },
+  "contract_ids": [
+   "APP-024-INT-0015"
+  ],
+  "evidence_ids": [
+   "EVD-002502"
+  ]
+ },
+ {
+  "requirement_id": "APP-024-FR-0011",
+  "application_id": "APP-024",
+  "capability": "Encuestas SPM",
+  "kind": "query",
+  "actor": "Oficial de campo",
+  "operation": "consultar el detalle de la tarjeta de puntuación",
+  "statement": "El oficial de campo puede consultar el detalle de la tarjeta de puntuación.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-024-ERR-0009",
+    "Si no se encuentra la encuesta indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un oficial de campo autenticado y datos existentes",
+    "solicita consultar el detalle de la tarjeta de puntuación",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-024-FR-0011"
+   ],
+   [
+    "Elemento inexistente",
+    "un oficial de campo autenticado y un identificador que no existe",
+    "solicita consultar el detalle de la tarjeta de puntuación",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-024-FR-0011"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la tarjeta de puntuación",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-024-FR-0011"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/surveys/scorecards/{surveyId}"
+  ],
+  "component": "ScorecardApiResource.findBySurvey",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ScorecardApiResource.findBySurvey",
+   "SpmService.findById",
+   "ScorecardReadPlatformServiceImpl.retrieveScorecardBySurvey"
+  ],
+  "events": [],
+  "linked": {
+   "APP-024-ERR-0009": "regla",
+   "APP-024-INT-0016": "contrato"
+  },
+  "contract_ids": [
+   "APP-024-INT-0016"
+  ],
+  "evidence_ids": [
+   "EVD-002503"
+  ]
+ },
+ {
+  "requirement_id": "APP-024-FR-0012",
+  "application_id": "APP-024",
+  "capability": "Encuestas SPM",
+  "kind": "query",
+  "actor": "Oficial de campo",
+  "operation": "consultar el detalle de la tarjeta de puntuación",
+  "statement": "El oficial de campo puede consultar el detalle de la tarjeta de puntuación.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-024-ERR-0009",
+    "Si no se encuentra la encuesta indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un oficial de campo autenticado y datos existentes",
+    "solicita consultar el detalle de la tarjeta de puntuación",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-024-FR-0012"
+   ],
+   [
+    "Elemento inexistente",
+    "un oficial de campo autenticado y un identificador que no existe",
+    "solicita consultar el detalle de la tarjeta de puntuación",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-024-FR-0012"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la tarjeta de puntuación",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-024-FR-0012"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/surveys/scorecards/{surveyId}/clients/{clientId}"
+  ],
+  "component": "ScorecardApiResource.findBySurveyAndClient",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ScorecardApiResource.findBySurveyAndClient",
+   "SpmService.findById",
+   "ScorecardReadPlatformServiceImpl.retrieveScorecardBySurveyAndClient"
+  ],
+  "events": [],
+  "linked": {
+   "APP-024-ERR-0009": "regla",
+   "APP-024-INT-0018": "contrato"
+  },
+  "contract_ids": [
+   "APP-024-INT-0018"
+  ],
+  "evidence_ids": [
+   "EVD-002505"
+  ]
+ },
+ {
+  "requirement_id": "APP-024-FR-0013",
+  "application_id": "APP-024",
+  "capability": "Encuestas SPM",
+  "kind": "query",
+  "actor": "Oficial de campo",
+  "operation": "buscar la encuesta",
+  "statement": "El oficial de campo puede buscar la encuesta.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-024-ERR-0009",
+    "Si no se encuentra la encuesta indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un oficial de campo autenticado y datos existentes",
+    "solicita buscar la encuesta",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-024-FR-0013"
+   ],
+   [
+    "Elemento inexistente",
+    "un oficial de campo autenticado y un identificador que no existe",
+    "solicita buscar la encuesta",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-024-FR-0013"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita buscar la encuesta",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-024-FR-0013"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/surveys/{id}"
+  ],
+  "component": "SpmApiResource.findSurvey",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "SpmApiResource.findSurvey",
+   "SpmService.findById"
+  ],
+  "events": [],
+  "linked": {
+   "APP-024-ERR-0009": "regla",
+   "APP-024-INT-0019": "contrato"
+  },
+  "contract_ids": [
+   "APP-024-INT-0019"
+  ],
+  "evidence_ids": [
+   "EVD-002506"
+  ]
+ },
+ {
+  "requirement_id": "APP-024-FR-0014",
+  "application_id": "APP-024",
+  "capability": "Encuestas SPM",
+  "kind": "query",
+  "actor": "Oficial de campo",
+  "operation": "consultar el listado de las tablas de consulta de referencia",
+  "statement": "El oficial de campo puede consultar el listado de las tablas de consulta de referencia.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-024-ERR-0003",
+    "Si no se encuentra la encuesta indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un oficial de campo autenticado y datos existentes",
+    "solicita consultar el listado de las tablas de consulta de referencia",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-024-FR-0014"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las tablas de consulta de referencia",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-024-FR-0014"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/surveys/{surveyId}/lookuptables"
+  ],
+  "component": "LookupTableApiResource.fetchLookupTables",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "LookupTableApiResource.fetchLookupTables",
+   "LookupTableService.findBySurvey",
+   "LookupTableApiResource.findSurvey",
+   "SpmService.findById"
+  ],
+  "events": [],
+  "linked": {
+   "APP-024-ERR-0003": "regla",
+   "APP-024-ERR-0009": "regla",
+   "APP-024-INT-0022": "contrato"
+  },
+  "contract_ids": [
+   "APP-024-INT-0022"
+  ],
+  "evidence_ids": [
+   "EVD-002509"
+  ]
+ },
+ {
+  "requirement_id": "APP-024-FR-0015",
+  "application_id": "APP-024",
+  "capability": "Encuestas SPM",
+  "kind": "query",
+  "actor": "Oficial de campo",
+  "operation": "buscar la tabla de consulta de referencia",
+  "statement": "El oficial de campo puede buscar la tabla de consulta de referencia.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-024-ERR-0004",
+    "Si no se encuentra la tabla de consulta de referencia indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-024-ERR-0003",
+    "Si no se encuentra la encuesta indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un oficial de campo autenticado y datos existentes",
+    "solicita buscar la tabla de consulta de referencia",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-024-FR-0015"
+   ],
+   [
+    "Elemento inexistente",
+    "un oficial de campo autenticado y un identificador que no existe",
+    "solicita buscar la tabla de consulta de referencia",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-024-FR-0015"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita buscar la tabla de consulta de referencia",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-024-FR-0015"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/surveys/{surveyId}/lookuptables/{key}"
+  ],
+  "component": "LookupTableApiResource.findLookupTable",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "LookupTableApiResource.findLookupTable",
+   "LookupTableService.findByKey",
+   "LookupTableApiResource.findSurvey",
+   "SpmService.findById"
+  ],
+  "events": [],
+  "linked": {
+   "APP-024-ERR-0004": "regla",
+   "APP-024-ERR-0003": "regla",
+   "APP-024-ERR-0009": "regla",
+   "APP-024-INT-0024": "contrato"
+  },
+  "contract_ids": [
+   "APP-024-INT-0024"
+  ],
+  "evidence_ids": [
+   "EVD-002511"
+  ]
+ },
+ {
+  "requirement_id": "APP-024-FR-0016",
+  "application_id": "APP-024",
+  "capability": "Encuestas",
+  "kind": "command",
+  "actor": "Oficial de campo",
+  "operation": "modificar la probabilidad",
+  "statement": "El oficial de campo puede modificar la probabilidad.",
+  "inputs": [
+   [
+    "active",
+    "booleano válido"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-024-ERR-0002",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-018-AUTH-0096",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_LIKELIHOOD» (o ALL_FUNCTIONS) pueden ejecutar la operación asociada."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-024-TRX-0003",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un oficial de campo autenticado con el permiso UPDATE_LIKELIHOOD y datos de entrada válidos",
+    "solicita modificar la probabilidad",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-024-FR-0016"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_LIKELIHOOD",
+    "un usuario solicita modificar la probabilidad",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-024-FR-0016"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar la probabilidad",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-018-AUTH-0096"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/likelihood/{ppiName}/{likelihoodId}"
+  ],
+  "component": "UpdateLikelihoodCommandHandler",
+  "service": "WriteLikelihoodServiceImpl.update",
+  "validators": [
+   "LikelihoodDataValidator.validateForUpdate"
+  ],
+  "call_chain": [
+   "WriteLikelihoodServiceImpl.update",
+   "LikelihoodDataValidator.validateForUpdate",
+   "WriteLikelihoodServiceImpl.handleDataIntegrityIssues"
+  ],
+  "events": [],
+  "linked": {
+   "APP-024-VAL-0001": "dato",
+   "APP-024-ERR-0001": "error técnico",
+   "APP-024-ERR-0002": "regla",
+   "APP-018-AUTH-0096": "permiso",
+   "APP-024-TRX-0003": "atomicidad",
+   "APP-024-INT-0003": "contrato"
+  },
+  "contract_ids": [
+   "APP-024-INT-0003"
+  ],
+  "evidence_ids": [
+   "EVD-001882",
+   "EVD-001883",
+   "EVD-001884",
+   "EVD-001885",
+   "EVD-001886"
+  ]
+ }
+]

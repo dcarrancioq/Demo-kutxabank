@@ -1,0 +1,228 @@
+[
+ {
+  "requirement_id": "APP-020-FR-0001",
+  "application_id": "APP-020",
+  "capability": "Importación masiva",
+  "kind": "query",
+  "actor": "Operador de carga masiva",
+  "operation": "consultar el listado de los documentos de importación",
+  "statement": "El operador de carga masiva puede consultar el listado de los documentos de importación.",
+  "inputs": [
+   [
+    "entityType",
+    "criterio opcional de consulta"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-020-ERR-0003",
+    "Si no se encuentra el tipo de importación indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un operador de carga masiva autenticado y datos existentes",
+    "solicita consultar el listado de los documentos de importación",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-020-FR-0001"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los documentos de importación",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-020-FR-0001"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/imports"
+  ],
+  "component": "BulkImportApiResource.retrieveImportDocuments",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "BulkImportApiResource.retrieveImportDocuments",
+   "BulkImportWorkbookServiceImpl.getImports"
+  ],
+  "events": [],
+  "linked": {
+   "APP-020-ERR-0003": "regla",
+   "APP-020-INT-0001": "contrato"
+  },
+  "contract_ids": [
+   "APP-020-INT-0001"
+  ],
+  "evidence_ids": [
+   "EVD-002444"
+  ]
+ },
+ {
+  "requirement_id": "APP-020-FR-0002",
+  "application_id": "APP-020",
+  "capability": "Importación masiva",
+  "kind": "query",
+  "actor": "Operador de carga masiva",
+  "operation": "consultar el listado de las plantillas de salida",
+  "statement": "El operador de carga masiva puede consultar el listado de las plantillas de salida.",
+  "inputs": [
+   [
+    "importDocumentId",
+    "criterio opcional de consulta"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-020-ERR-0001",
+    "Si no se encuentra el documento indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un operador de carga masiva autenticado y datos existentes",
+    "solicita consultar el listado de las plantillas de salida",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-020-FR-0002"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las plantillas de salida",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-020-FR-0002"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/imports/downloadOutputTemplate"
+  ],
+  "component": "BulkImportApiResource.getOutputTemplate",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "BulkImportApiResource.getOutputTemplate",
+   "BulkImportWorkbookServiceImpl.getImport",
+   "DocumentReadPlatformServiceImpl.retrieveDocument",
+   "DocumentReadPlatformServiceImpl.retrieveDocumentContent",
+   "FileContentStoreService.download"
+  ],
+  "events": [],
+  "linked": {
+   "APP-020-ERR-0001": "regla",
+   "APP-020-ERR-0002": "regla",
+   "APP-019-ERR-0029": "regla",
+   "APP-019-ERR-0031": "regla",
+   "APP-019-ERR-0030": "regla",
+   "APP-019-ERR-0015": "error técnico",
+   "APP-020-INT-0002": "contrato"
+  },
+  "contract_ids": [
+   "APP-020-INT-0002"
+  ],
+  "evidence_ids": [
+   "EVD-002445"
+  ]
+ },
+ {
+  "requirement_id": "APP-020-FR-0003",
+  "application_id": "APP-020",
+  "capability": "Importación masiva",
+  "kind": "query",
+  "actor": "Operador de carga masiva",
+  "operation": "consultar el listado de las ubicaciones de plantilla de salida",
+  "statement": "El operador de carga masiva puede consultar el listado de las ubicaciones de plantilla de salida.",
+  "inputs": [
+   [
+    "importDocumentId",
+    "criterio opcional de consulta"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-019-ERR-0029",
+    "Si no se encuentra el documento indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un operador de carga masiva autenticado y datos existentes",
+    "solicita consultar el listado de las ubicaciones de plantilla de salida",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-020-FR-0003"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las ubicaciones de plantilla de salida",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-020-FR-0003"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/imports/getOutputTemplateLocation"
+  ],
+  "component": "BulkImportApiResource.retriveOutputTemplateLocation",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "BulkImportApiResource.retriveOutputTemplateLocation",
+   "BulkImportWorkbookServiceImpl.getImport",
+   "DocumentReadPlatformServiceImpl.retrieveDocument"
+  ],
+  "events": [],
+  "linked": {
+   "APP-019-ERR-0029": "regla",
+   "APP-019-ERR-0031": "regla",
+   "APP-020-INT-0003": "contrato"
+  },
+  "contract_ids": [
+   "APP-020-INT-0003"
+  ],
+  "evidence_ids": [
+   "EVD-002446"
+  ]
+ }
+]

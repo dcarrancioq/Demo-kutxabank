@@ -1,0 +1,3336 @@
+[
+ {
+  "requirement_id": "APP-013-FR-0001",
+  "application_id": "APP-013",
+  "capability": "Tipos de interés flotantes",
+  "kind": "query",
+  "actor": "Administrador de producto",
+  "operation": "consultar el listado de los tipos flotantes",
+  "statement": "El administrador de producto puede consultar el listado de los tipos flotantes.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de producto autenticado y datos existentes",
+    "solicita consultar el listado de los tipos flotantes",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-013-FR-0001"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los tipos flotantes",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-FR-0001"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/floatingrates"
+  ],
+  "component": "FloatingRatesApiResource.retrieveAll",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "FloatingRatesApiResource.retrieveAll",
+   "FloatingRatesReadServiceImpl.retrieveAll"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-INT-0001": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0001"
+  ],
+  "evidence_ids": [
+   "EVD-002340"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0002",
+  "application_id": "APP-013",
+  "capability": "Tipos de interés flotantes",
+  "kind": "query",
+  "actor": "Administrador de producto",
+  "operation": "consultar el detalle del tipo flotante",
+  "statement": "El administrador de producto puede consultar el detalle del tipo flotante.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-013-ERR-0048",
+    "Si no se encuentra el tipo flotante indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de producto autenticado y datos existentes",
+    "solicita consultar el detalle del tipo flotante",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-013-FR-0002"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador de producto autenticado y un identificador que no existe",
+    "solicita consultar el detalle del tipo flotante",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-013-FR-0002"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle del tipo flotante",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-FR-0002"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/floatingrates/{floatingRateId}"
+  ],
+  "component": "FloatingRatesApiResource.retrieveOne",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "FloatingRatesApiResource.retrieveOne",
+   "FloatingRatesReadServiceImpl.retrieveOne"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-ERR-0048": "regla",
+   "APP-013-INT-0003": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0003"
+  ],
+  "evidence_ids": [
+   "EVD-002341"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0003",
+  "application_id": "APP-013",
+  "capability": "Fondos",
+  "kind": "query",
+  "actor": "Administrador de producto",
+  "operation": "consultar el listado de los fondos",
+  "statement": "El administrador de producto puede consultar el listado de los fondos.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «FUND» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de producto autenticado con el permiso FUND y datos existentes",
+    "solicita consultar el listado de los fondos",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-013-FR-0003"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los fondos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-FR-0003"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/funds"
+  ],
+  "component": "FundsApiResource.retrieveFunds",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "FundsApiResource.retrieveFunds",
+   "FundReadPlatformServiceImpl.retrieveAllFunds"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-INT-0005": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0005"
+  ],
+  "evidence_ids": [
+   "EVD-002342"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0004",
+  "application_id": "APP-013",
+  "capability": "Fondos",
+  "kind": "query",
+  "actor": "Administrador de producto",
+  "operation": "consultar el detalle del fondo",
+  "statement": "El administrador de producto puede consultar el detalle del fondo.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-013-ERR-0025",
+    "Si no se encuentra el fondo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «FUND» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de producto autenticado con el permiso FUND y datos existentes",
+    "solicita consultar el detalle del fondo",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-013-FR-0004"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador de producto autenticado con el permiso FUND y un identificador que no existe",
+    "solicita consultar el detalle del fondo",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-013-FR-0004"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle del fondo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-FR-0004"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/funds/{fundId}"
+  ],
+  "component": "FundsApiResource.retrieveFund",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "FundsApiResource.retrieveFund",
+   "FundReadPlatformServiceImpl.retrieveFund"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-ERR-0025": "regla",
+   "APP-013-INT-0007": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0007"
+  ],
+  "evidence_ids": [
+   "EVD-002343"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0005",
+  "application_id": "APP-013",
+  "capability": "Tipos de pago",
+  "kind": "query",
+  "actor": "Administrador de producto",
+  "operation": "consultar el listado de los tipos de pago",
+  "statement": "El administrador de producto puede consultar el listado de los tipos de pago.",
+  "inputs": [
+   [
+    "onlyWithCode",
+    "criterio opcional de consulta"
+   ]
+  ],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de producto autenticado y datos existentes",
+    "solicita consultar el listado de los tipos de pago",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-013-FR-0005"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los tipos de pago",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-FR-0005"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/paymenttypes"
+  ],
+  "component": "PaymentTypeApiResource.getAllPaymentTypes",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "PaymentTypeApiResource.getAllPaymentTypes",
+   "PaymentTypeReadServiceImpl.retrieveAllPaymentTypesWithCode",
+   "PaymentTypeReadServiceImpl.retrieveAllPaymentTypes"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-INT-0009": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0009"
+  ],
+  "evidence_ids": [
+   "EVD-002344"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0006",
+  "application_id": "APP-013",
+  "capability": "Tipos de pago",
+  "kind": "query",
+  "actor": "Administrador de producto",
+  "operation": "consultar el detalle del tipo de pago",
+  "statement": "El administrador de producto puede consultar el detalle del tipo de pago.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-013-BR-0012",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-013-ERR-0017",
+    "Si no se encuentra el tipo de pago indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de producto autenticado y datos existentes",
+    "solicita consultar el detalle del tipo de pago",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-013-FR-0006"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador de producto autenticado y un identificador que no existe",
+    "solicita consultar el detalle del tipo de pago",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-013-FR-0006"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle del tipo de pago",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-FR-0006"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/paymenttypes/{paymentTypeId}"
+  ],
+  "component": "PaymentTypeApiResource.retrieveOnePaymentType",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "PaymentTypeApiResource.retrieveOnePaymentType",
+   "PaymentTypeReadServiceImpl.retrieveOne"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-BR-0012": "regla",
+   "APP-013-ERR-0017": "regla",
+   "APP-013-INT-0012": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0012"
+  ],
+  "evidence_ids": [
+   "EVD-002347"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0007",
+  "application_id": "APP-013",
+  "capability": "Parametrización financiera: cargos, impuestos, tipos, fondos y medios de pago",
+  "kind": "query",
+  "actor": "Administrador de producto",
+  "operation": "consultar el detalle del producto",
+  "statement": "El administrador de producto puede consultar el detalle del producto.",
+  "inputs": [
+   [
+    "limit",
+    "criterio opcional de consulta (número máximo de resultados)"
+   ],
+   [
+    "offset",
+    "criterio opcional de consulta (desplazamiento de paginación)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-013-ERR-0030",
+    "Si no se encuentra el elemento indicado indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de producto autenticado y datos existentes",
+    "solicita consultar el detalle del producto",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-013-FR-0007"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador de producto autenticado y un identificador que no existe",
+    "solicita consultar el detalle del producto",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-013-FR-0007"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle del producto",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-FR-0007"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/products/{type}"
+  ],
+  "component": "ProductsApiResource.retrieveAllProducts",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ProductsApiResource.retrieveAllProducts"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-ERR-0030": "regla",
+   "APP-013-INT-0014": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0014"
+  ],
+  "evidence_ids": [
+   "EVD-002349"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0008",
+  "application_id": "APP-013",
+  "capability": "Parametrización financiera: cargos, impuestos, tipos, fondos y medios de pago",
+  "kind": "query",
+  "actor": "Administrador de producto",
+  "operation": "obtener la plantilla (valores por defecto y opciones) para el producto",
+  "statement": "El administrador de producto puede obtener la plantilla (valores por defecto y opciones) para el producto.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-013-ERR-0031",
+    "Si no se encuentra el elemento indicado indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de producto autenticado y datos existentes",
+    "solicita obtener la plantilla (valores por defecto y opciones) para el producto",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-013-FR-0008"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita obtener la plantilla (valores por defecto y opciones) para el producto",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-FR-0008"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/products/{type}/template"
+  ],
+  "component": "ProductsApiResource.retrieveTemplate",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ProductsApiResource.retrieveTemplate"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-ERR-0031": "regla",
+   "APP-013-INT-0016": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0016"
+  ],
+  "evidence_ids": [
+   "EVD-002351"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0009",
+  "application_id": "APP-013",
+  "capability": "Parametrización financiera: cargos, impuestos, tipos, fondos y medios de pago",
+  "kind": "query",
+  "actor": "Administrador de producto",
+  "operation": "consultar el detalle del producto",
+  "statement": "El administrador de producto puede consultar el detalle del producto.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-013-ERR-0029",
+    "Si no se encuentra el elemento indicado indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de producto autenticado y datos existentes",
+    "solicita consultar el detalle del producto",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-013-FR-0009"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador de producto autenticado y un identificador que no existe",
+    "solicita consultar el detalle del producto",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-013-FR-0009"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle del producto",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-FR-0009"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/products/{type}/{productId}"
+  ],
+  "component": "ProductsApiResource.retrieveProduct",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ProductsApiResource.retrieveProduct"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-ERR-0029": "regla",
+   "APP-013-INT-0017": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0017"
+  ],
+  "evidence_ids": [
+   "EVD-002352"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0010",
+  "application_id": "APP-013",
+  "capability": "Tipos (rates)",
+  "kind": "query",
+  "actor": "Administrador de producto",
+  "operation": "consultar el listado de los tipos",
+  "statement": "El administrador de producto puede consultar el listado de los tipos.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «RATE» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de producto autenticado con el permiso RATE y datos existentes",
+    "solicita consultar el listado de los tipos",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-013-FR-0010"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los tipos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-FR-0010"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/rates"
+  ],
+  "component": "RateApiResource.getAllRates",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "RateApiResource.getAllRates",
+   "RateReadServiceImpl.retrieveAllRates"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-INT-0020": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0020"
+  ],
+  "evidence_ids": [
+   "EVD-002355"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0011",
+  "application_id": "APP-013",
+  "capability": "Tipos (rates)",
+  "kind": "query",
+  "actor": "Administrador de producto",
+  "operation": "consultar el detalle del tipo",
+  "statement": "El administrador de producto puede consultar el detalle del tipo.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-013-ERR-0037",
+    "Si no se encuentra el tipo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «RATE» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de producto autenticado con el permiso RATE y datos existentes",
+    "solicita consultar el detalle del tipo",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-013-FR-0011"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador de producto autenticado con el permiso RATE y un identificador que no existe",
+    "solicita consultar el detalle del tipo",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-013-FR-0011"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle del tipo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-FR-0011"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/rates/{rateId}"
+  ],
+  "component": "RateApiResource.retrieveRate",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "RateApiResource.retrieveRate",
+   "RateReadServiceImpl.retrieveOne"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-ERR-0037": "regla",
+   "APP-013-INT-0022": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0022"
+  ],
+  "evidence_ids": [
+   "EVD-002356"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0012",
+  "application_id": "APP-013",
+  "capability": "Impuestos",
+  "kind": "query",
+  "actor": "Administrador de producto",
+  "operation": "consultar el listado de los componentes fiscales",
+  "statement": "El administrador de producto puede consultar el listado de los componentes fiscales.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «TAXCOMPONENT» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de producto autenticado con el permiso TAXCOMPONENT y datos existentes",
+    "solicita consultar el listado de los componentes fiscales",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-013-FR-0012"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los componentes fiscales",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-FR-0012"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/taxes/component"
+  ],
+  "component": "TaxComponentApiResource.retrieveAllTaxComponents",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "TaxComponentApiResource.retrieveAllTaxComponents",
+   "TaxReadPlatformServiceImpl.retrieveAllTaxComponents"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-INT-0024": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0024"
+  ],
+  "evidence_ids": [
+   "EVD-002357"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0013",
+  "application_id": "APP-013",
+  "capability": "Impuestos",
+  "kind": "query",
+  "actor": "Administrador de producto",
+  "operation": "obtener la plantilla (valores por defecto y opciones) para el componente fiscal",
+  "statement": "El administrador de producto puede obtener la plantilla (valores por defecto y opciones) para el componente fiscal.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «TAXCOMPONENT» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de producto autenticado con el permiso TAXCOMPONENT y datos existentes",
+    "solicita obtener la plantilla (valores por defecto y opciones) para el componente fiscal",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-013-FR-0013"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita obtener la plantilla (valores por defecto y opciones) para el componente fiscal",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-FR-0013"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/taxes/component/template"
+  ],
+  "component": "TaxComponentApiResource.retrieveTemplate",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "TaxComponentApiResource.retrieveTemplate",
+   "TaxReadPlatformServiceImpl.retrieveTaxComponentTemplate",
+   "AccountingDropdownReadPlatformServiceImpl.retrieveAccountMappingOptions",
+   "AccountingDropdownReadPlatformServiceImpl.retrieveGLAccountTypeOptions"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-INT-0026": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0026"
+  ],
+  "evidence_ids": [
+   "EVD-002358"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0014",
+  "application_id": "APP-013",
+  "capability": "Impuestos",
+  "kind": "query",
+  "actor": "Administrador de producto",
+  "operation": "consultar el detalle del componente fiscal",
+  "statement": "El administrador de producto puede consultar el detalle del componente fiscal.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «TAXCOMPONENT» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de producto autenticado con el permiso TAXCOMPONENT y datos existentes",
+    "solicita consultar el detalle del componente fiscal",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-013-FR-0014"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador de producto autenticado con el permiso TAXCOMPONENT y un identificador que no existe",
+    "solicita consultar el detalle del componente fiscal",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-013-FR-0014"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle del componente fiscal",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-FR-0014"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/taxes/component/{taxComponentId}"
+  ],
+  "component": "TaxComponentApiResource.retrieveTaxComponent",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "TaxComponentApiResource.retrieveTaxComponent",
+   "TaxReadPlatformServiceImpl.retrieveTaxComponentData",
+   "TaxReadPlatformServiceImpl.withEditable"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-INT-0027": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0027"
+  ],
+  "evidence_ids": [
+   "EVD-002359"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0015",
+  "application_id": "APP-013",
+  "capability": "Impuestos",
+  "kind": "query",
+  "actor": "Administrador de producto",
+  "operation": "consultar el listado de los grupos fiscales",
+  "statement": "El administrador de producto puede consultar el listado de los grupos fiscales.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «TAXGROUP» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de producto autenticado con el permiso TAXGROUP y datos existentes",
+    "solicita consultar el listado de los grupos fiscales",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-013-FR-0015"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los grupos fiscales",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-FR-0015"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/taxes/group"
+  ],
+  "component": "TaxGroupApiResource.retrieveAllTaxGroups",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "TaxGroupApiResource.retrieveAllTaxGroups",
+   "TaxReadPlatformServiceImpl.retrieveAllTaxGroups"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-INT-0029": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0029"
+  ],
+  "evidence_ids": [
+   "EVD-002360"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0016",
+  "application_id": "APP-013",
+  "capability": "Impuestos",
+  "kind": "query",
+  "actor": "Administrador de producto",
+  "operation": "obtener la plantilla (valores por defecto y opciones) para el grupo fiscal",
+  "statement": "El administrador de producto puede obtener la plantilla (valores por defecto y opciones) para el grupo fiscal.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «TAXGROUP» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de producto autenticado con el permiso TAXGROUP y datos existentes",
+    "solicita obtener la plantilla (valores por defecto y opciones) para el grupo fiscal",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-013-FR-0016"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita obtener la plantilla (valores por defecto y opciones) para el grupo fiscal",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-FR-0016"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/taxes/group/template"
+  ],
+  "component": "TaxGroupApiResource.retrieveTemplate",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "TaxGroupApiResource.retrieveTemplate",
+   "TaxReadPlatformServiceImpl.retrieveTaxGroupTemplate",
+   "TaxReadPlatformServiceImpl.retrieveTaxComponentsForLookUp"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-INT-0031": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0031"
+  ],
+  "evidence_ids": [
+   "EVD-002361"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0017",
+  "application_id": "APP-013",
+  "capability": "Impuestos",
+  "kind": "query",
+  "actor": "Administrador de producto",
+  "operation": "consultar el detalle del grupo fiscal",
+  "statement": "El administrador de producto puede consultar el detalle del grupo fiscal.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «TAXGROUP» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de producto autenticado con el permiso TAXGROUP y datos existentes",
+    "solicita consultar el detalle del grupo fiscal",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-013-FR-0017"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador de producto autenticado con el permiso TAXGROUP y un identificador que no existe",
+    "solicita consultar el detalle del grupo fiscal",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-013-FR-0017"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle del grupo fiscal",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-FR-0017"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/taxes/group/{taxGroupId}"
+  ],
+  "component": "TaxGroupApiResource.retrieveTaxGroup",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "TaxGroupApiResource.retrieveTaxGroup",
+   "TaxReadPlatformServiceImpl.retrieveTaxGroupWithTemplate",
+   "TaxReadPlatformServiceImpl.retrieveTaxGroupData",
+   "TaxReadPlatformServiceImpl.retrieveTaxComponentsForLookUp"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-INT-0032": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0032"
+  ],
+  "evidence_ids": [
+   "EVD-002362"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0018",
+  "application_id": "APP-013",
+  "capability": "Cargos y comisiones",
+  "kind": "typed",
+  "actor": "Administrador de producto",
+  "operation": "dar de alta el cargo",
+  "statement": "El administrador de producto puede dar de alta el cargo.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-013-ERR-0010",
+    "Si no se encuentra el tipo de pago indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-013-ERR-0009",
+    "El sistema rechaza la operación cuando se da la situación «charge duplicate name»."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-013-TRX-0001",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de producto autenticado y datos de entrada válidos",
+    "solicita dar de alta el cargo",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-013-FR-0018"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado y la situación descrita en la regla APP-013-ERR-0010",
+    "solicita dar de alta el cargo",
+    "si no se encuentra el tipo de pago indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-013-ERR-0010"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado y la situación descrita en la regla APP-013-ERR-0009",
+    "solicita dar de alta el cargo",
+    "el sistema rechaza la operación cuando se da la situación «charge duplicate name»; no se guarda ningún cambio",
+    "APP-013-ERR-0009"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta el cargo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-FR-0018"
+   ]
+  ],
+  "endpoints": [],
+  "component": "ChargeCreateCommandHandler",
+  "service": "ChargeWriteServiceImpl.create",
+  "validators": [],
+  "call_chain": [
+   "ChargeWriteServiceImpl.create",
+   "ChargeCreateCommandHandler",
+   "FineractEntityAccessUtil.checkConfigurationAndAddProductRestrictionsForUserOffice",
+   "ChargeWriteServiceImpl.validate",
+   "ChargeWriteServiceImpl.findPaymentTypeWithNotFoundDetection",
+   "ChargeWriteServiceImpl.buildCharge",
+   "ChargeWriteServiceImpl.handleDataIntegrityIssues",
+   "ChargeCreateCommandHandler.handle",
+   "ChargeCreateCommandHandler.fallback"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-ERR-0008": "error técnico",
+   "APP-013-ERR-0010": "regla",
+   "APP-013-ERR-0009": "regla",
+   "APP-013-TRX-0001": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001557",
+   "EVD-001558"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0019",
+  "application_id": "APP-013",
+  "capability": "Cargos y comisiones",
+  "kind": "typed",
+  "actor": "Administrador de producto",
+  "operation": "eliminar el cargo",
+  "statement": "El administrador de producto puede eliminar el cargo.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-013-BR-0004",
+    "El sistema rechaza la operación cuando se da la situación «This charge cannot be deleted, it is already used in loan»."
+   ],
+   [
+    "APP-013-ERR-0006",
+    "Si no se encuentra el cargo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-013-TRX-0002",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de producto autenticado y datos de entrada válidos",
+    "solicita eliminar el cargo",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-013-FR-0019"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado y la situación descrita en la regla APP-013-BR-0004",
+    "solicita eliminar el cargo",
+    "el sistema rechaza la operación cuando se da la situación «This charge cannot be deleted, it is already used in loan»; no se guarda ningún cambio",
+    "APP-013-BR-0004"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado y la situación descrita en la regla APP-013-ERR-0006",
+    "solicita eliminar el cargo",
+    "si no se encuentra el cargo indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-013-ERR-0006"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar el cargo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-FR-0019"
+   ]
+  ],
+  "endpoints": [],
+  "component": "ChargeDeleteCommandHandler",
+  "service": "ChargeWriteServiceImpl.delete",
+  "validators": [],
+  "call_chain": [
+   "ChargeWriteServiceImpl.delete",
+   "ChargeDeleteCommandHandler",
+   "LoanProductChargeUsageCheckerImpl.isChargeAttachedToAnyLoanProduct",
+   "ChargeDeleteCommandHandler.handle",
+   "ChargeDeleteCommandHandler.fallback"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-BR-0004": "regla",
+   "APP-013-ERR-0006": "regla",
+   "APP-013-ERR-0007": "regla",
+   "APP-013-TRX-0002": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001559",
+   "EVD-001560"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0020",
+  "application_id": "APP-013",
+  "capability": "Cargos y comisiones",
+  "kind": "typed",
+  "actor": "Administrador de producto",
+  "operation": "modificar el cargo",
+  "statement": "El administrador de producto puede modificar el cargo.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-013-BR-0002",
+    "El sistema rechaza la operación cuando se da la situación «This charge cannot be updated, it is used in loan»."
+   ],
+   [
+    "APP-013-BR-0003",
+    "El sistema rechaza la operación cuando se da la situación «This charge frequency cannot be updated, it is used in loan»."
+   ],
+   [
+    "APP-013-ERR-0005",
+    "Si no se encuentra el cargo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-013-BR-0005",
+    "El sistema rechaza la operación cuando se da la situación «Update of Charge applies to is not supported»."
+   ],
+   [
+    "APP-013-BR-0006",
+    "El sistema rechaza la operación cuando se da la situación «charge due at disbursement cannot be penalty»."
+   ],
+   [
+    "APP-013-BR-0007",
+    "El sistema rechaza la operación cuando se da la situación «charge must be penalty»."
+   ],
+   [
+    "APP-013-BR-0008",
+    "El sistema rechaza la operación cuando se da la situación «Charge cannot be changed to a down payment charge, it is attached to a loan product that is not progressive or has no down payment enabled»."
+   ],
+   [
+    "APP-013-BR-0009",
+    "El sistema rechaza la operación cuando se da la situación «Charge cannot be amortized, it is attached to a loan product that does not have charge amortization enabled»."
+   ],
+   [
+    "APP-013-ERR-0010",
+    "Si no se encuentra el tipo de pago indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-013-ERR-0009",
+    "El sistema rechaza la operación cuando se da la situación «charge duplicate name»."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-013-TRX-0003",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de producto autenticado y datos de entrada válidos",
+    "solicita modificar el cargo",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-013-FR-0020"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado y la situación descrita en la regla APP-013-BR-0002",
+    "solicita modificar el cargo",
+    "el sistema rechaza la operación cuando se da la situación «This charge cannot be updated, it is used in loan»; no se guarda ningún cambio",
+    "APP-013-BR-0002"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado y la situación descrita en la regla APP-013-BR-0003",
+    "solicita modificar el cargo",
+    "el sistema rechaza la operación cuando se da la situación «This charge frequency cannot be updated, it is used in loan»; no se guarda ningún cambio",
+    "APP-013-BR-0003"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado y la situación descrita en la regla APP-013-ERR-0005",
+    "solicita modificar el cargo",
+    "si no se encuentra el cargo indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-013-ERR-0005"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado y la situación descrita en la regla APP-013-BR-0005",
+    "solicita modificar el cargo",
+    "el sistema rechaza la operación cuando se da la situación «Update of Charge applies to is not supported»; no se guarda ningún cambio",
+    "APP-013-BR-0005"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado y la situación descrita en la regla APP-013-BR-0006",
+    "solicita modificar el cargo",
+    "el sistema rechaza la operación cuando se da la situación «charge due at disbursement cannot be penalty»; no se guarda ningún cambio",
+    "APP-013-BR-0006"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado y la situación descrita en la regla APP-013-BR-0007",
+    "solicita modificar el cargo",
+    "el sistema rechaza la operación cuando se da la situación «charge must be penalty»; no se guarda ningún cambio",
+    "APP-013-BR-0007"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado y la situación descrita en la regla APP-013-BR-0008",
+    "solicita modificar el cargo",
+    "el sistema rechaza la operación cuando se da la situación «Charge cannot be changed to a down payment charge, it is attached to a loan product that is not progressive or has no down payment enabled»; no se guarda ningún cambio",
+    "APP-013-BR-0008"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado y la situación descrita en la regla APP-013-BR-0009",
+    "solicita modificar el cargo",
+    "el sistema rechaza la operación cuando se da la situación «Charge cannot be amortized, it is attached to a loan product that does not have charge amortization enabled»; no se guarda ningún cambio",
+    "APP-013-BR-0009"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado y la situación descrita en la regla APP-013-ERR-0010",
+    "solicita modificar el cargo",
+    "si no se encuentra el tipo de pago indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-013-ERR-0010"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado y la situación descrita en la regla APP-013-ERR-0009",
+    "solicita modificar el cargo",
+    "el sistema rechaza la operación cuando se da la situación «charge duplicate name»; no se guarda ningún cambio",
+    "APP-013-ERR-0009"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el cargo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-FR-0020"
+   ]
+  ],
+  "endpoints": [],
+  "component": "ChargeUpdateCommandHandler",
+  "service": "ChargeWriteServiceImpl.update",
+  "validators": [],
+  "call_chain": [
+   "ChargeWriteServiceImpl.update",
+   "ChargeUpdateCommandHandler",
+   "ChargeWriteServiceImpl.validate",
+   "ChargeWriteServiceImpl.applyChanges",
+   "ChargeWriteServiceImpl.validateLoanProductsSupportDownPaymentCharges",
+   "ChargeWriteServiceImpl.validateLoanProductsSupportChargeAmortization",
+   "ChargeWriteServiceImpl.findPaymentTypeWithNotFoundDetection",
+   "ChargeWriteServiceImpl.handleDataIntegrityIssues",
+   "ChargeUpdateCommandHandler.handle",
+   "ChargeUpdateCommandHandler.fallback",
+   "ChargeWriteServiceImpl.localeLanguage",
+   "ChargeWriteServiceImpl.isChanged",
+   "ChargeWriteServiceImpl.isChangedAmount",
+   "ChargeWriteServiceImpl.putLocale",
+   "ChargeWriteServiceImpl.applyFeeOnMonthDayChange",
+   "ChargeWriteServiceImpl.applyAmortizationChanges"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-BR-0002": "regla",
+   "APP-013-BR-0003": "regla",
+   "APP-013-ERR-0005": "regla",
+   "APP-013-ERR-0008": "error técnico",
+   "APP-013-BR-0005": "regla",
+   "APP-013-BR-0006": "regla",
+   "APP-013-BR-0007": "regla",
+   "APP-013-BR-0008": "regla",
+   "APP-013-BR-0009": "regla",
+   "APP-013-ERR-0010": "regla",
+   "APP-013-ERR-0009": "regla",
+   "APP-013-TRX-0003": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001561",
+   "EVD-001562"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0021",
+  "application_id": "APP-013",
+  "capability": "Tipos de pago",
+  "kind": "typed",
+  "actor": "Administrador de producto",
+  "operation": "dar de alta el tipo de pago",
+  "statement": "El administrador de producto puede dar de alta el tipo de pago.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-013-TRX-0006",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de producto autenticado y datos de entrada válidos",
+    "solicita dar de alta el tipo de pago",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-013-FR-0021"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta el tipo de pago",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-FR-0021"
+   ]
+  ],
+  "endpoints": [],
+  "component": "PaymentTypeCreateCommandHandler",
+  "service": "PaymentTypeWriteServiceImpl.createPaymentType",
+  "validators": [],
+  "call_chain": [
+   "PaymentTypeWriteServiceImpl.createPaymentType",
+   "PaymentTypeCreateCommandHandler",
+   "PaymentTypeCreateCommandHandler.handle",
+   "PaymentTypeCreateCommandHandler.fallback"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-TRX-0006": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001563",
+   "EVD-001564"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0022",
+  "application_id": "APP-013",
+  "capability": "Tipos de pago",
+  "kind": "typed",
+  "actor": "Administrador de producto",
+  "operation": "eliminar el tipo de pago",
+  "statement": "El administrador de producto puede eliminar el tipo de pago.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-013-ERR-0021",
+    "Si no se encuentra el tipo de pago indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-013-TRX-0007",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de producto autenticado y datos de entrada válidos",
+    "solicita eliminar el tipo de pago",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-013-FR-0022"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado y la situación descrita en la regla APP-013-ERR-0021",
+    "solicita eliminar el tipo de pago",
+    "si no se encuentra el tipo de pago indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-013-ERR-0021"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar el tipo de pago",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-FR-0022"
+   ]
+  ],
+  "endpoints": [],
+  "component": "PaymentTypeDeleteCommandHandler",
+  "service": "PaymentTypeWriteServiceImpl.deletePaymentType",
+  "validators": [],
+  "call_chain": [
+   "PaymentTypeWriteServiceImpl.deletePaymentType",
+   "PaymentTypeDeleteCommandHandler",
+   "PaymentTypeWriteServiceImpl.handleDataIntegrityIssues",
+   "PaymentTypeDeleteCommandHandler.handle",
+   "PaymentTypeDeleteCommandHandler.fallback"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-ERR-0021": "regla",
+   "APP-013-ERR-0018": "error técnico",
+   "APP-013-ERR-0019": "error técnico",
+   "APP-013-TRX-0007": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001565",
+   "EVD-001566"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0023",
+  "application_id": "APP-013",
+  "capability": "Tipos de pago",
+  "kind": "typed",
+  "actor": "Administrador de producto",
+  "operation": "modificar el tipo de pago",
+  "statement": "El administrador de producto puede modificar el tipo de pago.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-013-ERR-0020",
+    "Si no se encuentra el tipo de pago indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-013-TRX-0008",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de producto autenticado y datos de entrada válidos",
+    "solicita modificar el tipo de pago",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-013-FR-0023"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado y la situación descrita en la regla APP-013-ERR-0020",
+    "solicita modificar el tipo de pago",
+    "si no se encuentra el tipo de pago indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-013-ERR-0020"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el tipo de pago",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-FR-0023"
+   ]
+  ],
+  "endpoints": [],
+  "component": "PaymentTypeUpdateCommandHandler",
+  "service": "PaymentTypeWriteServiceImpl.updatePaymentType",
+  "validators": [],
+  "call_chain": [
+   "PaymentTypeWriteServiceImpl.updatePaymentType",
+   "PaymentTypeUpdateCommandHandler",
+   "PaymentTypeUpdateCommandHandler.handle",
+   "PaymentTypeUpdateCommandHandler.fallback"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-ERR-0020": "regla",
+   "APP-013-TRX-0008": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001567",
+   "EVD-001568"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0024",
+  "application_id": "APP-013",
+  "capability": "Fondos",
+  "kind": "command",
+  "actor": "Administrador de producto",
+  "operation": "dar de alta el fondo",
+  "statement": "El administrador de producto puede dar de alta el fondo.",
+  "inputs": [
+   [
+    "name",
+    "obligatorio y no vacío, longitud máxima 100"
+   ],
+   [
+    "externalId",
+    "longitud máxima 100"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-013-ERR-0026",
+    "El sistema rechaza la operación cuando se da la situación «A fund with external id '»."
+   ],
+   [
+    "APP-013-ERR-0027",
+    "El sistema rechaza la operación cuando se da la situación «fund duplicate name»."
+   ],
+   [
+    "APP-013-ERR-0022",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-013-AUTH-0001",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_FUND» (o ALL_FUNCTIONS) pueden dar de alta el fondo."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-013-TRX-0009",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de producto autenticado con el permiso CREATE_FUND y datos de entrada válidos",
+    "solicita dar de alta el fondo",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-013-FR-0024"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador de producto autenticado con el permiso CREATE_FUND que no informa «name»",
+    "solicita dar de alta el fondo",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-013-VAL-0012"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado con el permiso CREATE_FUND y la situación descrita en la regla APP-013-ERR-0026",
+    "solicita dar de alta el fondo",
+    "el sistema rechaza la operación cuando se da la situación «A fund with external id '»; no se guarda ningún cambio",
+    "APP-013-ERR-0026"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado con el permiso CREATE_FUND y la situación descrita en la regla APP-013-ERR-0027",
+    "solicita dar de alta el fondo",
+    "el sistema rechaza la operación cuando se da la situación «fund duplicate name»; no se guarda ningún cambio",
+    "APP-013-ERR-0027"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_FUND",
+    "un usuario solicita dar de alta el fondo",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-013-FR-0024"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta el fondo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-AUTH-0001"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/funds"
+  ],
+  "component": "CreateFundCommandHandler",
+  "service": "FundWritePlatformServiceJpaRepositoryImpl.createFund",
+  "validators": [
+   "FundCommandFromApiJsonDeserializer.validateForCreate"
+  ],
+  "call_chain": [
+   "FundWritePlatformServiceJpaRepositoryImpl.createFund",
+   "FundCommandFromApiJsonDeserializer.validateForCreate",
+   "FundWritePlatformServiceJpaRepositoryImpl.handleFundDataIntegrityIssues",
+   "FundCommandFromApiJsonDeserializer.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-VAL-0012": "dato",
+   "APP-013-VAL-0013": "dato",
+   "APP-013-ERR-0023": "error técnico",
+   "APP-013-ERR-0026": "regla",
+   "APP-013-ERR-0027": "regla",
+   "APP-013-ERR-0022": "regla",
+   "APP-013-AUTH-0001": "permiso",
+   "APP-013-TRX-0009": "atomicidad",
+   "APP-013-INT-0006": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0006"
+  ],
+  "evidence_ids": [
+   "EVD-001569",
+   "EVD-001570",
+   "EVD-001571",
+   "EVD-001572",
+   "EVD-001573"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0025",
+  "application_id": "APP-013",
+  "capability": "Fondos",
+  "kind": "command",
+  "actor": "Administrador de producto",
+  "operation": "modificar el fondo",
+  "statement": "El administrador de producto puede modificar el fondo.",
+  "inputs": [
+   [
+    "name",
+    "obligatorio y no vacío, longitud máxima 100"
+   ],
+   [
+    "externalId",
+    "longitud máxima 100"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-013-ERR-0028",
+    "Si no se encuentra el fondo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-013-ERR-0026",
+    "El sistema rechaza la operación cuando se da la situación «A fund with external id '»."
+   ],
+   [
+    "APP-013-ERR-0027",
+    "El sistema rechaza la operación cuando se da la situación «fund duplicate name»."
+   ],
+   [
+    "APP-013-ERR-0022",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-013-AUTH-0016",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_FUND» (o ALL_FUNCTIONS) pueden modificar el fondo."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-013-TRX-0010",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de producto autenticado con el permiso UPDATE_FUND y datos de entrada válidos",
+    "solicita modificar el fondo",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-013-FR-0025"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador de producto autenticado con el permiso UPDATE_FUND que no informa «name»",
+    "solicita modificar el fondo",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-013-VAL-0014"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado con el permiso UPDATE_FUND y la situación descrita en la regla APP-013-ERR-0028",
+    "solicita modificar el fondo",
+    "si no se encuentra el fondo indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-013-ERR-0028"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado con el permiso UPDATE_FUND y la situación descrita en la regla APP-013-ERR-0026",
+    "solicita modificar el fondo",
+    "el sistema rechaza la operación cuando se da la situación «A fund with external id '»; no se guarda ningún cambio",
+    "APP-013-ERR-0026"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado con el permiso UPDATE_FUND y la situación descrita en la regla APP-013-ERR-0027",
+    "solicita modificar el fondo",
+    "el sistema rechaza la operación cuando se da la situación «fund duplicate name»; no se guarda ningún cambio",
+    "APP-013-ERR-0027"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_FUND",
+    "un usuario solicita modificar el fondo",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-013-FR-0025"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el fondo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-AUTH-0016"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/funds/{fundId}"
+  ],
+  "component": "UpdateFundCommandHandler",
+  "service": "FundWritePlatformServiceJpaRepositoryImpl.updateFund",
+  "validators": [
+   "FundCommandFromApiJsonDeserializer.validateForUpdate"
+  ],
+  "call_chain": [
+   "FundWritePlatformServiceJpaRepositoryImpl.updateFund",
+   "FundCommandFromApiJsonDeserializer.validateForUpdate",
+   "FundWritePlatformServiceJpaRepositoryImpl.handleFundDataIntegrityIssues",
+   "FundCommandFromApiJsonDeserializer.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-VAL-0014": "dato",
+   "APP-013-VAL-0015": "dato",
+   "APP-013-ERR-0028": "regla",
+   "APP-013-ERR-0024": "error técnico",
+   "APP-013-ERR-0026": "regla",
+   "APP-013-ERR-0027": "regla",
+   "APP-013-ERR-0022": "regla",
+   "APP-013-AUTH-0016": "permiso",
+   "APP-013-TRX-0010": "atomicidad",
+   "APP-013-INT-0008": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0008"
+  ],
+  "evidence_ids": [
+   "EVD-001574",
+   "EVD-001575",
+   "EVD-001576",
+   "EVD-001577",
+   "EVD-001578"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0026",
+  "application_id": "APP-013",
+  "capability": "Tipos (rates)",
+  "kind": "command",
+  "actor": "Administrador de producto",
+  "operation": "dar de alta el tipo",
+  "statement": "El administrador de producto puede dar de alta el tipo.",
+  "inputs": [
+   [
+    "name",
+    "obligatorio y no vacío, longitud máxima 250"
+   ],
+   [
+    "percentage",
+    "obligatorio y no vacío"
+   ],
+   [
+    "productApply",
+    "obligatorio y no vacío, longitud máxima 100"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-013-ERR-0041",
+    "Si no se encuentra el usuario indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-013-ERR-0040",
+    "El sistema rechaza la operación cuando se da la situación «fund duplicate external id»."
+   ],
+   [
+    "APP-013-ERR-0034",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-013-AUTH-0003",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_RATE» (o ALL_FUNCTIONS) pueden dar de alta el tipo. La operación admite aprobación por un segundo usuario (maker-checker) si se activa para este permiso."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de producto autenticado con el permiso CREATE_RATE y datos de entrada válidos",
+    "solicita dar de alta el tipo",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-013-FR-0026"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador de producto autenticado con el permiso CREATE_RATE que no informa «name», «percentage», «productApply»",
+    "solicita dar de alta el tipo",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-013-VAL-0018"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado con el permiso CREATE_RATE y la situación descrita en la regla APP-013-ERR-0041",
+    "solicita dar de alta el tipo",
+    "si no se encuentra el usuario indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-013-ERR-0041"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado con el permiso CREATE_RATE y la situación descrita en la regla APP-013-ERR-0040",
+    "solicita dar de alta el tipo",
+    "el sistema rechaza la operación cuando se da la situación «fund duplicate external id»; no se guarda ningún cambio",
+    "APP-013-ERR-0040"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_RATE",
+    "un usuario solicita dar de alta el tipo",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-013-FR-0026"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta el tipo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-AUTH-0003"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/rates"
+  ],
+  "component": "CreateRateCommandHandler",
+  "service": "RateWriteServiceImpl.createRate",
+  "validators": [
+   "RateDefinitionCommandFromApiJsonDeserializer.validateForCreate"
+  ],
+  "call_chain": [
+   "RateWriteServiceImpl.createRate",
+   "RateDefinitionCommandFromApiJsonDeserializer.validateForCreate",
+   "RateWriteServiceImpl.handleRateDataIntegrityIssues",
+   "RateDefinitionCommandFromApiJsonDeserializer.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-VAL-0018": "dato",
+   "APP-013-VAL-0019": "dato",
+   "APP-013-VAL-0020": "dato",
+   "APP-013-ERR-0041": "regla",
+   "APP-013-ERR-0035": "error técnico",
+   "APP-013-ERR-0040": "regla",
+   "APP-013-ERR-0034": "regla",
+   "APP-013-AUTH-0003": "permiso",
+   "APP-013-INT-0021": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0021"
+  ],
+  "evidence_ids": [
+   "EVD-001579",
+   "EVD-001580",
+   "EVD-001581",
+   "EVD-001582",
+   "EVD-001583"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0027",
+  "application_id": "APP-013",
+  "capability": "Tipos (rates)",
+  "kind": "command",
+  "actor": "Administrador de producto",
+  "operation": "modificar el tipo",
+  "statement": "El administrador de producto puede modificar el tipo.",
+  "inputs": [
+   [
+    "percentage",
+    "obligatorio y no vacío"
+   ],
+   [
+    "productApply",
+    "obligatorio y no vacío"
+   ],
+   [
+    "name",
+    "obligatorio y no vacío, longitud máxima 250"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-013-ERR-0039",
+    "Si no se encuentra el usuario indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-013-ERR-0042",
+    "Si no se encuentra el tipo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-013-ERR-0040",
+    "El sistema rechaza la operación cuando se da la situación «fund duplicate external id»."
+   ],
+   [
+    "APP-013-ERR-0034",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-013-AUTH-0018",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_RATE» (o ALL_FUNCTIONS) pueden modificar el tipo. La operación admite aprobación por un segundo usuario (maker-checker) si se activa para este permiso."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-013-TRX-0012",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de producto autenticado con el permiso UPDATE_RATE y datos de entrada válidos",
+    "solicita modificar el tipo",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-013-FR-0027"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador de producto autenticado con el permiso UPDATE_RATE que no informa «percentage», «productApply», «name»",
+    "solicita modificar el tipo",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-013-VAL-0016"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado con el permiso UPDATE_RATE y la situación descrita en la regla APP-013-ERR-0039",
+    "solicita modificar el tipo",
+    "si no se encuentra el usuario indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-013-ERR-0039"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado con el permiso UPDATE_RATE y la situación descrita en la regla APP-013-ERR-0042",
+    "solicita modificar el tipo",
+    "si no se encuentra el tipo indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-013-ERR-0042"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado con el permiso UPDATE_RATE y la situación descrita en la regla APP-013-ERR-0040",
+    "solicita modificar el tipo",
+    "el sistema rechaza la operación cuando se da la situación «fund duplicate external id»; no se guarda ningún cambio",
+    "APP-013-ERR-0040"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_RATE",
+    "un usuario solicita modificar el tipo",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-013-FR-0027"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el tipo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-AUTH-0018"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/rates/{rateId}"
+  ],
+  "component": "UpdateRateCommandHandler",
+  "service": "RateWriteServiceImpl.updateRate",
+  "validators": [
+   "RateDefinitionCommandFromApiJsonDeserializer.validateForUpdate"
+  ],
+  "call_chain": [
+   "RateWriteServiceImpl.updateRate",
+   "RateDefinitionCommandFromApiJsonDeserializer.validateForUpdate",
+   "RateWriteServiceImpl.handleRateDataIntegrityIssues",
+   "RateDefinitionCommandFromApiJsonDeserializer.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-VAL-0016": "dato",
+   "APP-013-VAL-0017": "dato",
+   "APP-013-VAL-0021": "dato",
+   "APP-013-ERR-0039": "regla",
+   "APP-013-ERR-0042": "regla",
+   "APP-013-ERR-0036": "error técnico",
+   "APP-013-ERR-0040": "regla",
+   "APP-013-ERR-0034": "regla",
+   "APP-013-AUTH-0018": "permiso",
+   "APP-013-TRX-0012": "atomicidad",
+   "APP-013-INT-0023": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0023"
+  ],
+  "evidence_ids": [
+   "EVD-001584",
+   "EVD-001585",
+   "EVD-001586",
+   "EVD-001587",
+   "EVD-001588"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0028",
+  "application_id": "APP-013",
+  "capability": "Tipos de interés flotantes",
+  "kind": "typed",
+  "actor": "Administrador de producto",
+  "operation": "dar de alta el tipo flotante",
+  "statement": "El administrador de producto puede dar de alta el tipo flotante.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-013-ERR-0046",
+    "El sistema rechaza la operación cuando se da la situación «Floating Rate with name `»."
+   ],
+   [
+    "APP-013-ERR-0047",
+    "El sistema rechaza la operación cuando se da la situación «Attempt to add multiple floating rate periods with same fromdate»."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-013-TRX-0014",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de producto autenticado y datos de entrada válidos",
+    "solicita dar de alta el tipo flotante",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-013-FR-0028"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado y la situación descrita en la regla APP-013-ERR-0046",
+    "solicita dar de alta el tipo flotante",
+    "el sistema rechaza la operación cuando se da la situación «Floating Rate with name `»; no se guarda ningún cambio",
+    "APP-013-ERR-0046"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado y la situación descrita en la regla APP-013-ERR-0047",
+    "solicita dar de alta el tipo flotante",
+    "el sistema rechaza la operación cuando se da la situación «Attempt to add multiple floating rate periods with same fromdate»; no se guarda ningún cambio",
+    "APP-013-ERR-0047"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta el tipo flotante",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-FR-0028"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/floatingrates;",
+   "PUT /api/v1/floatingrates/{floatingRateId}"
+  ],
+  "component": "FloatingRateCreateCommandHandler",
+  "service": "FloatingRateWriteServiceImpl.create",
+  "validators": [],
+  "call_chain": [
+   "FloatingRateWriteServiceImpl.create",
+   "FloatingRateCreateCommandHandler",
+   "FloatingRateWriteServiceImpl.validate",
+   "FloatingRateWriteServiceImpl.buildRatePeriods",
+   "FloatingRateWriteServiceImpl.handleDataIntegrityIssues",
+   "FloatingRateCreateCommandHandler.handle",
+   "FloatingRateCreateCommandHandler.fallback"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-ERR-0045": "error técnico",
+   "APP-013-ERR-0046": "regla",
+   "APP-013-ERR-0047": "regla",
+   "APP-013-TRX-0014": "atomicidad",
+   "APP-013-INT-0004": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0004"
+  ],
+  "evidence_ids": [
+   "EVD-001589",
+   "EVD-001590",
+   "EVD-001591",
+   "EVD-001592"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0029",
+  "application_id": "APP-013",
+  "capability": "Tipos de interés flotantes",
+  "kind": "typed",
+  "actor": "Administrador de producto",
+  "operation": "modificar el tipo flotante",
+  "statement": "El administrador de producto puede modificar el tipo flotante.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-013-ERR-0046",
+    "El sistema rechaza la operación cuando se da la situación «Floating Rate with name `»."
+   ],
+   [
+    "APP-013-ERR-0047",
+    "El sistema rechaza la operación cuando se da la situación «Attempt to add multiple floating rate periods with same fromdate»."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-013-TRX-0015",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de producto autenticado y datos de entrada válidos",
+    "solicita modificar el tipo flotante",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-013-FR-0029"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado y la situación descrita en la regla APP-013-ERR-0046",
+    "solicita modificar el tipo flotante",
+    "el sistema rechaza la operación cuando se da la situación «Floating Rate with name `»; no se guarda ningún cambio",
+    "APP-013-ERR-0046"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado y la situación descrita en la regla APP-013-ERR-0047",
+    "solicita modificar el tipo flotante",
+    "el sistema rechaza la operación cuando se da la situación «Attempt to add multiple floating rate periods with same fromdate»; no se guarda ningún cambio",
+    "APP-013-ERR-0047"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el tipo flotante",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-FR-0029"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/floatingrates;",
+   "PUT /api/v1/floatingrates/{floatingRateId}"
+  ],
+  "component": "FloatingRateUpdateCommandHandler",
+  "service": "FloatingRateWriteServiceImpl.update",
+  "validators": [],
+  "call_chain": [
+   "FloatingRateWriteServiceImpl.update",
+   "FloatingRateUpdateCommandHandler",
+   "FloatingRateWriteServiceImpl.validate",
+   "FloatingRateWriteServiceImpl.applyChanges",
+   "FloatingRateWriteServiceImpl.handleDataIntegrityIssues",
+   "FloatingRateUpdateCommandHandler.handle",
+   "FloatingRateUpdateCommandHandler.fallback",
+   "FloatingRateWriteServiceImpl.buildRatePeriods"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-ERR-0045": "error técnico",
+   "APP-013-ERR-0046": "regla",
+   "APP-013-ERR-0047": "regla",
+   "APP-013-TRX-0015": "atomicidad",
+   "APP-013-INT-0004": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0004"
+  ],
+  "evidence_ids": [
+   "EVD-001593",
+   "EVD-001590",
+   "EVD-001591",
+   "EVD-001594"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0030",
+  "application_id": "APP-013",
+  "capability": "Impuestos",
+  "kind": "command",
+  "actor": "Administrador de producto",
+  "operation": "dar de alta el componente fiscal",
+  "statement": "El administrador de producto puede dar de alta el componente fiscal.",
+  "inputs": [
+   [
+    "name",
+    "obligatorio y no vacío"
+   ],
+   [
+    "percentage",
+    "obligatorio y no vacío, importe positivo, ≤ BigDecimal.valueOf(100)"
+   ],
+   [
+    "accountType",
+    "opcional (se valida sólo si se informa), valor en {ASSET, LIABILITY, G; obligatorio y no vacío"
+   ],
+   [
+    "accountId",
+    "entero largo > 0; obligatorio y no vacío; regla «not.a.valid.account»; se rechaza con «not.a.valid.account»"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-013-ERR-0057",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-013-AUTH-0005",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_TAXCOMPONENT» (o ALL_FUNCTIONS) pueden dar de alta el componente fiscal."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de producto autenticado con el permiso CREATE_TAXCOMPONENT y datos de entrada válidos",
+    "solicita dar de alta el componente fiscal",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-013-FR-0030"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador de producto autenticado con el permiso CREATE_TAXCOMPONENT que no informa «name», «percentage», «accountType», «accountId»",
+    "solicita dar de alta el componente fiscal",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-013-VAL-0024"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_TAXCOMPONENT",
+    "un usuario solicita dar de alta el componente fiscal",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-013-FR-0030"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta el componente fiscal",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-AUTH-0005"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/taxes/component"
+  ],
+  "component": "CreateTaxComponentCommandHandler",
+  "service": "TaxWritePlatformServiceImpl.createTaxComponent",
+  "validators": [
+   "TaxValidator.validateForTaxComponentCreate",
+   "TaxValidator.validateGlAccount",
+   "TaxAssembler.assembleGlAccount"
+  ],
+  "call_chain": [
+   "TaxWritePlatformServiceImpl.createTaxComponent",
+   "TaxValidator.validateForTaxComponentCreate",
+   "TaxAssembler.assembleTaxComponentFrom",
+   "TaxWritePlatformServiceImpl.saveAndFlushTaxComponent",
+   "TaxValidator.validateGlAccount",
+   "TaxValidator.throwExceptionIfValidationWarningsExist",
+   "TaxAssembler.assembleGlAccount",
+   "TaxAssembler.throwExceptionIfValidationWarningsExist",
+   "TaxWritePlatformServiceImpl.handleDataIntegrityIssues"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-VAL-0024": "dato",
+   "APP-013-VAL-0025": "dato",
+   "APP-013-VAL-0026": "dato",
+   "APP-013-VAL-0027": "dato",
+   "APP-013-VAL-0028": "dato",
+   "APP-013-VAL-0029": "dato",
+   "APP-013-VAL-0022": "dato",
+   "APP-013-VAL-0023": "dato",
+   "APP-013-ERR-0058": "error técnico",
+   "APP-013-ERR-0057": "regla",
+   "APP-013-BR-0014": "regla",
+   "APP-013-ERR-0043": "error técnico",
+   "APP-013-AUTH-0005": "permiso",
+   "APP-013-INT-0025": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0025"
+  ],
+  "evidence_ids": [
+   "EVD-001595",
+   "EVD-001596",
+   "EVD-001597",
+   "EVD-001598",
+   "EVD-001599"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0031",
+  "application_id": "APP-013",
+  "capability": "Impuestos",
+  "kind": "command",
+  "actor": "Administrador de producto",
+  "operation": "dar de alta el grupo fiscal",
+  "statement": "El administrador de producto puede dar de alta el grupo fiscal.",
+  "inputs": [
+   [
+    "name",
+    "obligatorio y no vacío"
+   ],
+   [
+    "taxComponents",
+    "obligatorio y no vacío; entero > 0; obligatorio (no nulo), entero largo > 0; obligatorio y no vacío, entero > 0, obligatorio (no nulo), entero largo > 0"
+   ],
+   [
+    "taxComponents + AT_INDEX + i",
+    "regla «start.date.end.date.both.should.not.be.present»"
+   ],
+   [
+    "endDate + AT_INDEX + i",
+    "opcional (se valida sólo si se informa), fecha posterior a la fecha de negocio"
+   ],
+   [
+    "id + AT_INDEX + i",
+    "entero largo > 0"
+   ],
+   [
+    "taxComponentId + AT_INDEX + i",
+    "obligatorio (no nulo), entero largo > 0"
+   ],
+   [
+    "accountId",
+    "entero largo > 0, obligatorio y no vacío"
+   ],
+   [
+    "accountType",
+    "opcional (se valida sólo si se informa), valor en {ASSET, LIABILITY, EQUITY, INCOME, EXPENSE}, obligatorio y no vacío"
+   ],
+   [
+    "component",
+    "regla «dates.are.overlapping»"
+   ],
+   [
+    "date",
+    "fecha posterior a groupMappings.endDate(), fecha posterior a groupMappingsOne.endDate(); fecha posterior a groupMappings.endDate(); fecha posterior a groupMappingsOne.endDate()"
+   ],
+   [
+    "endDate",
+    "opcional (se valida sólo si se informa), fecha posterior a effectiveStartDate, regla «not.supported.for.new.association»"
+   ],
+   [
+    "paramenter",
+    "≤ BigDecimal.valueOf(100)"
+   ],
+   [
+    "parameterName",
+    "regla «cannot.be.modified.for.linked.tax.component»"
+   ],
+   [
+    "percentage",
+    "obligatorio y no vacío, importe positivo, ≤ BigDecimal.valueOf(100)"
+   ],
+   [
+    "startDate",
+    "regla «cannot.be.modified.for.linked.tax.group», regla «cannot.be.modified.after.activation», fecha ≥ today, regla «must.be.before.end.date», fecha posterior a la fecha de negocio, fecha posterior a taxComponent.getStartDate(), obligatorio (no nulo), fecha posterior a today, regla «must.be.after.previous.rate.start.date»)"
+   ],
+   [
+    "taxComponentId",
+    "regla «update.not.supported»"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-013-ERR-0057",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-013-AUTH-0007",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_TAXGROUP» (o ALL_FUNCTIONS) pueden dar de alta el grupo fiscal."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de producto autenticado con el permiso CREATE_TAXGROUP y datos de entrada válidos",
+    "solicita dar de alta el grupo fiscal",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-013-FR-0031"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador de producto autenticado con el permiso CREATE_TAXGROUP que no informa «name», «taxComponents», «taxComponentId + AT_INDEX + i», «accountId», «accountType», «percentage»",
+    "solicita dar de alta el grupo fiscal",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-013-VAL-0032"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_TAXGROUP",
+    "un usuario solicita dar de alta el grupo fiscal",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-013-FR-0031"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta el grupo fiscal",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-AUTH-0007"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/taxes/group"
+  ],
+  "component": "CreateTaxGroupCommandHandler",
+  "service": "TaxWritePlatformServiceImpl.createTaxGroup",
+  "validators": [
+   "TaxValidator.validateForTaxGroupCreate",
+   "TaxValidator.validateTaxGroup",
+   "TaxValidator.validateGroupTotal",
+   "TaxValidator.validateOverlappingComponents"
+  ],
+  "call_chain": [
+   "TaxWritePlatformServiceImpl.createTaxGroup",
+   "TaxValidator.validateForTaxGroupCreate",
+   "TaxValidator.validateTaxGroup",
+   "TaxAssembler.assembleTaxGroupFrom",
+   "TaxWritePlatformServiceImpl.saveAndFlushTaxGroup",
+   "TaxValidator.throwExceptionIfValidationWarningsExist",
+   "TaxValidator.validateGroupTotal",
+   "TaxValidator.validateOverlappingComponents",
+   "TaxAssembler.assembleTaxGroupMappingsFrom",
+   "TaxWritePlatformServiceImpl.handleDataIntegrityIssues"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-VAL-0032": "dato",
+   "APP-013-VAL-0033": "dato",
+   "APP-013-VAL-0034": "dato",
+   "APP-013-VAL-0035": "dato",
+   "APP-013-FLD-0013": "dato",
+   "APP-013-FLD-0014": "dato",
+   "APP-013-FLD-0015": "dato",
+   "APP-013-FLD-0016": "dato",
+   "APP-013-FLD-0017": "dato",
+   "APP-013-FLD-0018": "dato",
+   "APP-013-FLD-0019": "dato",
+   "APP-013-FLD-0020": "dato",
+   "APP-013-FLD-0021": "dato",
+   "APP-013-FLD-0022": "dato",
+   "APP-013-FLD-0023": "dato",
+   "APP-013-FLD-0024": "dato",
+   "APP-013-FLD-0025": "dato",
+   "APP-013-FLD-0026": "dato",
+   "APP-013-FLD-0027": "dato",
+   "APP-013-FLD-0028": "dato",
+   "APP-013-VAL-0068": "dato",
+   "APP-013-VAL-0065": "dato",
+   "APP-013-VAL-0066": "dato",
+   "APP-013-VAL-0067": "dato",
+   "APP-013-ERR-0055": "error técnico",
+   "APP-013-ERR-0057": "regla",
+   "APP-013-ERR-0043": "error técnico",
+   "APP-013-AUTH-0007": "permiso",
+   "APP-013-INT-0030": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0030"
+  ],
+  "evidence_ids": [
+   "EVD-001600",
+   "EVD-001601",
+   "EVD-001602",
+   "EVD-001603",
+   "EVD-001604"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0032",
+  "application_id": "APP-013",
+  "capability": "Impuestos",
+  "kind": "command",
+  "actor": "Administrador de producto",
+  "operation": "modificar el componente fiscal",
+  "statement": "El administrador de producto puede modificar el componente fiscal.",
+  "inputs": [
+   [
+    "name",
+    "obligatorio y no vacío"
+   ],
+   [
+    "percentage",
+    "obligatorio y no vacío, importe positivo, ≤ BigDecimal.valueOf(100)"
+   ],
+   [
+    "parameterName",
+    "regla «cannot.be.modified.for.linked.tax.component»; se rechaza con «cannot.be.modified.for.linked.tax.component»"
+   ],
+   [
+    "startDate",
+    "fecha posterior a la fecha de negocio; fecha posterior a taxComponent.getStartDate(); regla «cannot.be.modified.for.linked.tax.group», regla «cannot.be.modified.after.activation», fecha ≥ today, regla «must.be.before.end.date», fecha posterior a la fecha de negocio, fecha posterior a taxComponent.getStartDate(), obligatorio (no nulo), fecha posterior a today, regla «must.be.after.previous.rate.start.date»); regla «cannot.be.modified.after.activation»; se rechaza con «cannot.be.modified.after.activation»; obligatorio (no nulo), fecha posterior a today; regla «must.be.after.previous.rate.start.date»); se rechaza con «must.be.after.previous.rate.start.date»"
+   ],
+   [
+    "taxComponents + AT_INDEX + i",
+    "regla «start.date.end.date.both.should.not.be.present»"
+   ],
+   [
+    "endDate + AT_INDEX + i",
+    "opcional (se valida sólo si se informa), fecha posterior a la fecha de negocio"
+   ],
+   [
+    "id + AT_INDEX + i",
+    "entero largo > 0"
+   ],
+   [
+    "taxComponentId + AT_INDEX + i",
+    "obligatorio (no nulo), entero largo > 0"
+   ],
+   [
+    "accountId",
+    "entero largo > 0, obligatorio y no vacío; entero largo > 0; obligatorio y no vacío; regla «not.a.valid.account»; se rechaza con «not.a.valid.account»"
+   ],
+   [
+    "accountType",
+    "opcional (se valida sólo si se informa), valor en {ASSET, LIABILITY, EQUITY, INCOME, EXPENSE}, obligatorio y no vacío; opcional (se valida sólo si se informa), valor en {ASSET, LIABILITY, G; obligatorio y no vacío"
+   ],
+   [
+    "component",
+    "regla «dates.are.overlapping»"
+   ],
+   [
+    "date",
+    "fecha posterior a groupMappings.endDate(), fecha posterior a groupMappingsOne.endDate()"
+   ],
+   [
+    "endDate",
+    "opcional (se valida sólo si se informa), fecha posterior a effectiveStartDate, regla «not.supported.for.new.association»"
+   ],
+   [
+    "paramenter",
+    "≤ BigDecimal.valueOf(100)"
+   ],
+   [
+    "taxComponentId",
+    "regla «update.not.supported»"
+   ],
+   [
+    "taxComponents",
+    "obligatorio y no vacío, entero > 0, obligatorio (no nulo), entero largo > 0"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-013-ERR-0057",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-013-AUTH-0020",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_TAXCOMPONENT» (o ALL_FUNCTIONS) pueden modificar el componente fiscal."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de producto autenticado con el permiso UPDATE_TAXCOMPONENT y datos de entrada válidos",
+    "solicita modificar el componente fiscal",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-013-FR-0032"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador de producto autenticado con el permiso UPDATE_TAXCOMPONENT que no informa «name», «percentage», «startDate», «taxComponentId + AT_INDEX + i», «accountId», «accountType»",
+    "solicita modificar el componente fiscal",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-013-VAL-0030"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_TAXCOMPONENT",
+    "un usuario solicita modificar el componente fiscal",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-013-FR-0032"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el componente fiscal",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-AUTH-0020"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/taxes/component/{taxComponentId}"
+  ],
+  "component": "UpdateTaxComponentCommandHandler",
+  "service": "TaxWritePlatformServiceImpl.updateTaxComponent",
+  "validators": [
+   "TaxValidator.validateForTaxComponentUpdate",
+   "TaxValidator.validateTaxComponentChanges",
+   "TaxValidator.validateTaxComponentForUpdate",
+   "TaxValidator.validateGlAccount",
+   "TaxValidator.validateStartDateMove",
+   "TaxValidator.validateGroupTotal",
+   "TaxAssembler.assembleGlAccount"
+  ],
+  "call_chain": [
+   "TaxWritePlatformServiceImpl.updateTaxComponent",
+   "TaxValidator.validateForTaxComponentUpdate",
+   "TaxValidator.validateTaxComponentChanges",
+   "TaxValidator.validateTaxComponentForUpdate",
+   "TaxAssembler.assembleGlAccountFrom",
+   "TaxWritePlatformServiceImpl.saveAndFlushTaxComponent",
+   "TaxValidator.validateGlAccount",
+   "TaxValidator.throwExceptionIfValidationWarningsExist",
+   "TaxValidator.lockedParametersChangedBy",
+   "TaxValidator.validateStartDateMove",
+   "TaxValidator.validateGroupTotal",
+   "TaxAssembler.assembleGlAccount",
+   "TaxAssembler.throwExceptionIfValidationWarningsExist",
+   "TaxWritePlatformServiceImpl.handleDataIntegrityIssues",
+   "TaxValidator.accountId"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-VAL-0030": "dato",
+   "APP-013-VAL-0031": "dato",
+   "APP-013-VAL-0056": "dato",
+   "APP-013-VAL-0057": "dato",
+   "APP-013-VAL-0058": "dato",
+   "APP-013-VAL-0059": "dato",
+   "APP-013-FLD-0013": "dato",
+   "APP-013-FLD-0014": "dato",
+   "APP-013-FLD-0015": "dato",
+   "APP-013-FLD-0016": "dato",
+   "APP-013-FLD-0017": "dato",
+   "APP-013-FLD-0018": "dato",
+   "APP-013-FLD-0019": "dato",
+   "APP-013-FLD-0020": "dato",
+   "APP-013-FLD-0021": "dato",
+   "APP-013-FLD-0022": "dato",
+   "APP-013-FLD-0023": "dato",
+   "APP-013-FLD-0024": "dato",
+   "APP-013-FLD-0025": "dato",
+   "APP-013-FLD-0026": "dato",
+   "APP-013-FLD-0027": "dato",
+   "APP-013-FLD-0028": "dato",
+   "APP-013-VAL-0026": "dato",
+   "APP-013-VAL-0027": "dato",
+   "APP-013-VAL-0028": "dato",
+   "APP-013-VAL-0029": "dato",
+   "APP-013-VAL-0060": "dato",
+   "APP-013-VAL-0061": "dato",
+   "APP-013-VAL-0062": "dato",
+   "APP-013-VAL-0063": "dato",
+   "APP-013-VAL-0064": "dato",
+   "APP-013-VAL-0068": "dato",
+   "APP-013-VAL-0022": "dato",
+   "APP-013-VAL-0023": "dato",
+   "APP-013-ERR-0054": "error técnico",
+   "APP-013-ERR-0057": "regla",
+   "APP-013-BR-0014": "regla",
+   "APP-013-ERR-0043": "error técnico",
+   "APP-013-AUTH-0020": "permiso",
+   "APP-013-INT-0028": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0028"
+  ],
+  "evidence_ids": [
+   "EVD-001605",
+   "EVD-001606",
+   "EVD-001607",
+   "EVD-001608",
+   "EVD-001609"
+  ]
+ },
+ {
+  "requirement_id": "APP-013-FR-0033",
+  "application_id": "APP-013",
+  "capability": "Impuestos",
+  "kind": "command",
+  "actor": "Administrador de producto",
+  "operation": "modificar el grupo fiscal",
+  "statement": "El administrador de producto puede modificar el grupo fiscal.",
+  "inputs": [
+   [
+    "name",
+    "obligatorio y no vacío"
+   ],
+   [
+    "taxComponents",
+    "obligatorio y no vacío; obligatorio y no vacío, entero > 0, obligatorio (no nulo), entero largo > 0"
+   ],
+   [
+    "taxComponentId + AT_INDEX + i",
+    "obligatorio (no nulo), entero largo > 0; entero largo > 0"
+   ],
+   [
+    "id + AT_INDEX + i",
+    "entero largo > 0"
+   ],
+   [
+    "endDate + AT_INDEX + i",
+    "opcional (se valida sólo si se informa), fecha posterior a la fecha de negocio"
+   ],
+   [
+    "taxComponents + AT_INDEX + i",
+    "regla «start.date.end.date.both.should.not.be.present»"
+   ],
+   [
+    "TaxApiConstants.taxComponentsParamName + AT_INDEX + i",
+    "se rechaza con «start.date.end.date.both.should.not.be.present»"
+   ],
+   [
+    "accountId",
+    "entero largo > 0, obligatorio y no vacío"
+   ],
+   [
+    "accountType",
+    "opcional (se valida sólo si se informa), valor en {ASSET, LIABILITY, EQUITY, INCOME, EXPENSE}, obligatorio y no vacío"
+   ],
+   [
+    "component",
+    "regla «dates.are.overlapping»"
+   ],
+   [
+    "date",
+    "fecha posterior a groupMappings.endDate(), fecha posterior a groupMappingsOne.endDate(); fecha posterior a groupMappings.endDate(); fecha posterior a groupMappingsOne.endDate()"
+   ],
+   [
+    "endDate",
+    "opcional (se valida sólo si se informa), fecha posterior a effectiveStartDate, regla «not.supported.for.new.association»; opcional (se valida sólo si se informa), fecha posterior a effectiveStartDate; regla «not.supported.for.new.association»"
+   ],
+   [
+    "paramenter",
+    "≤ BigDecimal.valueOf(100)"
+   ],
+   [
+    "parameterName",
+    "regla «cannot.be.modified.for.linked.tax.component»"
+   ],
+   [
+    "percentage",
+    "obligatorio y no vacío, importe positivo, ≤ BigDecimal.valueOf(100)"
+   ],
+   [
+    "startDate",
+    "regla «cannot.be.modified.for.linked.tax.group», regla «cannot.be.modified.after.activation», fecha ≥ today, regla «must.be.before.end.date», fecha posterior a la fecha de negocio, fecha posterior a taxComponent.getStartDate(), obligatorio (no nulo), fecha posterior a today, regla «must.be.after.previous.rate.start.date»); regla «cannot.be.modified.for.linked.tax.group»; se rechaza con «cannot.be.modified.for.linked.tax.group»; regla «cannot.be.modified.after.activation»; se rechaza con «cannot.be.modified.after.activation»; fecha ≥ today; regla «must.be.before.end.date»; se rechaza con «must.be.before.end.date»"
+   ],
+   [
+    "taxComponentId",
+    "regla «update.not.supported»; se rechaza con «update.not.supported»; se rechaza con «not.supported.for.new.association»"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-013-ERR-0057",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-013-AUTH-0022",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_TAXGROUP» (o ALL_FUNCTIONS) pueden modificar el grupo fiscal."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de producto autenticado con el permiso UPDATE_TAXGROUP y datos de entrada válidos",
+    "solicita modificar el grupo fiscal",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-013-FR-0033"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador de producto autenticado con el permiso UPDATE_TAXGROUP que no informa «name», «taxComponents», «taxComponentId + AT_INDEX + i», «accountId», «accountType», «percentage»",
+    "solicita modificar el grupo fiscal",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-013-VAL-0036"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_TAXGROUP",
+    "un usuario solicita modificar el grupo fiscal",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-013-FR-0033"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el grupo fiscal",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-013-AUTH-0022"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/taxes/group/{taxGroupId}"
+  ],
+  "component": "UpdateTaxGroupCommandHandler",
+  "service": "TaxWritePlatformServiceImpl.updateTaxGroup",
+  "validators": [
+   "TaxValidator.validateForTaxGroupUpdate",
+   "TaxValidator.validateTaxGroup",
+   "TaxValidator.validateTaxGroupEndDateAndTaxComponent",
+   "TaxValidator.validateGroupTotal",
+   "TaxValidator.validateOverlappingComponents"
+  ],
+  "call_chain": [
+   "TaxWritePlatformServiceImpl.updateTaxGroup",
+   "TaxValidator.validateForTaxGroupUpdate",
+   "TaxValidator.validateTaxGroup",
+   "TaxValidator.validateTaxGroupEndDateAndTaxComponent",
+   "TaxAssembler.assembleTaxGroupMappingsFrom",
+   "TaxWritePlatformServiceImpl.saveAndFlushTaxGroup",
+   "TaxValidator.throwExceptionIfValidationWarningsExist",
+   "TaxValidator.validateGroupTotal",
+   "TaxValidator.validateOverlappingComponents",
+   "TaxWritePlatformServiceImpl.handleDataIntegrityIssues"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-VAL-0036": "dato",
+   "APP-013-VAL-0037": "dato",
+   "APP-013-VAL-0038": "dato",
+   "APP-013-VAL-0039": "dato",
+   "APP-013-VAL-0040": "dato",
+   "APP-013-VAL-0041": "dato",
+   "APP-013-VAL-0042": "dato",
+   "APP-013-VAL-0043": "dato",
+   "APP-013-FLD-0013": "dato",
+   "APP-013-FLD-0014": "dato",
+   "APP-013-FLD-0015": "dato",
+   "APP-013-FLD-0016": "dato",
+   "APP-013-FLD-0017": "dato",
+   "APP-013-FLD-0018": "dato",
+   "APP-013-FLD-0019": "dato",
+   "APP-013-FLD-0020": "dato",
+   "APP-013-FLD-0021": "dato",
+   "APP-013-FLD-0022": "dato",
+   "APP-013-FLD-0023": "dato",
+   "APP-013-FLD-0024": "dato",
+   "APP-013-FLD-0025": "dato",
+   "APP-013-FLD-0026": "dato",
+   "APP-013-FLD-0027": "dato",
+   "APP-013-FLD-0028": "dato",
+   "APP-013-VAL-0044": "dato",
+   "APP-013-VAL-0045": "dato",
+   "APP-013-VAL-0046": "dato",
+   "APP-013-VAL-0047": "dato",
+   "APP-013-VAL-0048": "dato",
+   "APP-013-VAL-0049": "dato",
+   "APP-013-VAL-0050": "dato",
+   "APP-013-VAL-0051": "dato",
+   "APP-013-VAL-0052": "dato",
+   "APP-013-VAL-0053": "dato",
+   "APP-013-VAL-0054": "dato",
+   "APP-013-VAL-0055": "dato",
+   "APP-013-VAL-0068": "dato",
+   "APP-013-VAL-0065": "dato",
+   "APP-013-VAL-0066": "dato",
+   "APP-013-VAL-0067": "dato",
+   "APP-013-ERR-0056": "error técnico",
+   "APP-013-ERR-0057": "regla",
+   "APP-013-ERR-0043": "error técnico",
+   "APP-013-AUTH-0022": "permiso",
+   "APP-013-INT-0033": "contrato"
+  },
+  "contract_ids": [
+   "APP-013-INT-0033"
+  ],
+  "evidence_ids": [
+   "EVD-001610",
+   "EVD-001611",
+   "EVD-001612",
+   "EVD-001613",
+   "EVD-001614"
+  ]
+ }
+]

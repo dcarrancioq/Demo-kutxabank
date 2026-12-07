@@ -1,0 +1,2113 @@
+[
+ {
+  "requirement_id": "APP-010-FR-0001",
+  "application_id": "APP-010",
+  "capability": "Cuentas de acciones",
+  "kind": "query",
+  "actor": "Gestor de socios",
+  "operation": "consultar el detalle de la cuenta",
+  "statement": "El gestor de socios puede consultar el detalle de la cuenta.",
+  "inputs": [
+   [
+    "limit",
+    "criterio opcional de consulta (número máximo de resultados)"
+   ],
+   [
+    "offset",
+    "criterio opcional de consulta (desplazamiento de paginación)"
+   ]
+  ],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un gestor de socios autenticado y datos existentes",
+    "solicita consultar el detalle de la cuenta",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-010-FR-0001"
+   ],
+   [
+    "Elemento inexistente",
+    "un gestor de socios autenticado y un identificador que no existe",
+    "solicita consultar el detalle de la cuenta",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-010-FR-0001"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la cuenta",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-010-FR-0001"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/accounts/{type}"
+  ],
+  "component": "AccountsApiResource.retrieveAllAccounts",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "AccountsApiResource.retrieveAllAccounts",
+   "ShareAccountReadPlatformServiceImpl.retrieveAll",
+   "DatabaseSpecificSQLGenerator.calcFoundRows",
+   "PaginationHelper.fetchPage"
+  ],
+  "events": [],
+  "linked": {
+   "APP-010-INT-0001": "contrato"
+  },
+  "contract_ids": [
+   "APP-010-INT-0001"
+  ],
+  "evidence_ids": [
+   "EVD-002316"
+  ]
+ },
+ {
+  "requirement_id": "APP-010-FR-0002",
+  "application_id": "APP-010",
+  "capability": "Cuentas de acciones",
+  "kind": "query",
+  "actor": "Gestor de socios",
+  "operation": "descargar la plantilla Excel de carga masiva para las cuentas",
+  "statement": "El gestor de socios puede descargar la plantilla Excel de carga masiva para las cuentas.",
+  "inputs": [
+   [
+    "dateFormat",
+    "criterio opcional de consulta (formato de fecha)"
+   ],
+   [
+    "officeId",
+    "criterio opcional de consulta (oficina)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-020-BR-0004",
+    "El sistema rechaza la operación cuando se da la situación «The parameter dateFormat is mandatory»."
+   ],
+   [
+    "APP-020-BR-0005",
+    "El sistema rechaza la operación cuando se da la situación «Unable to find requested resource»."
+   ],
+   [
+    "APP-020-BR-0006",
+    "El sistema rechaza la operación cuando se da la situación «Given Entity type is null»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un gestor de socios autenticado y datos existentes",
+    "solicita descargar la plantilla Excel de carga masiva para las cuentas",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-010-FR-0002"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita descargar la plantilla Excel de carga masiva para las cuentas",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-010-FR-0002"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/accounts/{type}/downloadtemplate"
+  ],
+  "component": "AccountsApiResource.getSharedAccountsTemplate",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "AccountsApiResource.getSharedAccountsTemplate",
+   "BulkImportWorkbookPopulatorServiceImpl.getTemplate",
+   "BulkImportWorkbookPopulatorServiceImpl.requiresDateFormat",
+   "BulkImportWorkbookPopulatorServiceImpl.populateClientWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateCenterWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateGroupsWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateLoanWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateLoanRepaymentWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateJournalEntriesWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateGuarantorWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateOfficeWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateChartOfAccountsWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateStaffWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateSharedAccountsWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateSavingsAccountWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateSavingsTransactionWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateRecurringDepositWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateRecurringDepositTransactionWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateFixedDepositWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateFixedDepositTransactionsWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateUserWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.buildResponse"
+  ],
+  "events": [],
+  "linked": {
+   "APP-020-BR-0004": "regla",
+   "APP-020-BR-0005": "regla",
+   "APP-020-BR-0006": "regla",
+   "APP-010-INT-0003": "contrato"
+  },
+  "contract_ids": [
+   "APP-010-INT-0003"
+  ],
+  "evidence_ids": [
+   "EVD-002318"
+  ]
+ },
+ {
+  "requirement_id": "APP-010-FR-0003",
+  "application_id": "APP-010",
+  "capability": "Cuentas de acciones",
+  "kind": "query",
+  "actor": "Gestor de socios",
+  "operation": "obtener la plantilla (valores por defecto y opciones) para la cuenta",
+  "statement": "El gestor de socios puede obtener la plantilla (valores por defecto y opciones) para la cuenta.",
+  "inputs": [
+   [
+    "clientId",
+    "criterio opcional de consulta (cliente)"
+   ],
+   [
+    "productId",
+    "criterio opcional de consulta (producto)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-005-ERR-0078",
+    "Si no se encuentra el cliente indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un gestor de socios autenticado y datos existentes",
+    "solicita obtener la plantilla (valores por defecto y opciones) para la cuenta",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-010-FR-0003"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita obtener la plantilla (valores por defecto y opciones) para la cuenta",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-010-FR-0003"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/accounts/{type}/template"
+  ],
+  "component": "AccountsApiResource.template",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "AccountsApiResource.template",
+   "ShareAccountReadPlatformServiceImpl.retrieveTemplate",
+   "ClientReadPlatformServiceImpl.retrieveOne",
+   "ChargeReadServiceImpl.retrieveShareProductCharges",
+   "ChargeReadServiceImpl.retrieveSharesApplicableCharges",
+   "ShareAccountReadPlatformServiceImpl.deriveMarketPrice",
+   "ShareAccountReadPlatformServiceImpl.convertChargesToShareAccountCharges"
+  ],
+  "events": [],
+  "linked": {
+   "APP-005-ERR-0078": "regla",
+   "APP-010-INT-0004": "contrato"
+  },
+  "contract_ids": [
+   "APP-010-INT-0004"
+  ],
+  "evidence_ids": [
+   "EVD-002319"
+  ]
+ },
+ {
+  "requirement_id": "APP-010-FR-0004",
+  "application_id": "APP-010",
+  "capability": "Cuentas de acciones",
+  "kind": "query",
+  "actor": "Gestor de socios",
+  "operation": "consultar el detalle de la cuenta",
+  "statement": "El gestor de socios puede consultar el detalle de la cuenta.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-005-ERR-0078",
+    "Si no se encuentra el cliente indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un gestor de socios autenticado y datos existentes",
+    "solicita consultar el detalle de la cuenta",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-010-FR-0004"
+   ],
+   [
+    "Elemento inexistente",
+    "un gestor de socios autenticado y un identificador que no existe",
+    "solicita consultar el detalle de la cuenta",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-010-FR-0004"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la cuenta",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-010-FR-0004"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/accounts/{type}/{accountId}"
+  ],
+  "component": "AccountsApiResource.retrieveAccount",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "AccountsApiResource.retrieveAccount",
+   "ShareAccountReadPlatformServiceImpl.retrieveOne",
+   "ShareAccountChargeReadPlatformServiceImpl.retrieveAccountCharges",
+   "PurchasedSharesReadPlatformServiceImpl.retrievePurchasedShares",
+   "ClientReadPlatformServiceImpl.retrieveOne",
+   "ChargeReadServiceImpl.retrieveSharesApplicableCharges",
+   "ShareAccountReadPlatformServiceImpl.deriveMarketPrice"
+  ],
+  "events": [],
+  "linked": {
+   "APP-005-ERR-0078": "regla",
+   "APP-010-INT-0006": "contrato"
+  },
+  "contract_ids": [
+   "APP-010-INT-0006"
+  ],
+  "evidence_ids": [
+   "EVD-002321"
+  ]
+ },
+ {
+  "requirement_id": "APP-010-FR-0005",
+  "application_id": "APP-010",
+  "capability": "Productos de acciones",
+  "kind": "query",
+  "actor": "Gestor de socios",
+  "operation": "consultar el listado de los dividendos de acciones",
+  "statement": "El gestor de socios puede consultar el listado de los dividendos de acciones.",
+  "inputs": [
+   [
+    "limit",
+    "criterio opcional de consulta (número máximo de resultados)"
+   ],
+   [
+    "offset",
+    "criterio opcional de consulta (desplazamiento de paginación)"
+   ],
+   [
+    "orderBy",
+    "criterio opcional de consulta (campo de ordenación)"
+   ],
+   [
+    "sortOrder",
+    "criterio opcional de consulta (sentido de ordenación)"
+   ],
+   [
+    "status",
+    "criterio opcional de consulta (estado)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-002-BR-0003",
+    "El sistema rechaza la operación cuando se da la situación «invalid SQL statement (detected '…' pattern)»."
+   ],
+   [
+    "APP-001-ERR-0061",
+    "El sistema rechaza la operación cuando se da la situación «Database type is not supported for limit»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «DIVIDEND_SHAREPRODUCT» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un gestor de socios autenticado con el permiso DIVIDEND_SHAREPRODUCT y datos existentes",
+    "solicita consultar el listado de los dividendos de acciones",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-010-FR-0005"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los dividendos de acciones",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-010-FR-0005"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/shareproduct/{productId}/dividend"
+  ],
+  "component": "ShareDividendApiResource.retrieveAll",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ShareDividendApiResource.retrieveAll",
+   "DefaultSqlValidator.validate",
+   "ShareProductDividendReadPlatformServiceImpl.retriveAll",
+   "DatabaseSpecificSQLGenerator.calcFoundRows",
+   "ColumnValidator.validateSqlInjection",
+   "DatabaseSpecificSQLGenerator.limit",
+   "PaginationHelper.fetchPage"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-BR-0003": "regla",
+   "APP-001-ERR-0061": "regla",
+   "APP-010-INT-0009": "contrato"
+  },
+  "contract_ids": [
+   "APP-010-INT-0009"
+  ],
+  "evidence_ids": [
+   "EVD-002324"
+  ]
+ },
+ {
+  "requirement_id": "APP-010-FR-0006",
+  "application_id": "APP-010",
+  "capability": "Productos de acciones",
+  "kind": "query",
+  "actor": "Gestor de socios",
+  "operation": "consultar el detalle del detalle de dividendo",
+  "statement": "El gestor de socios puede consultar el detalle del detalle de dividendo.",
+  "inputs": [
+   [
+    "accountNo",
+    "criterio opcional de consulta (número de cuenta)"
+   ],
+   [
+    "limit",
+    "criterio opcional de consulta (número máximo de resultados)"
+   ],
+   [
+    "offset",
+    "criterio opcional de consulta (desplazamiento de paginación)"
+   ],
+   [
+    "orderBy",
+    "criterio opcional de consulta (campo de ordenación)"
+   ],
+   [
+    "sortOrder",
+    "criterio opcional de consulta (sentido de ordenación)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-002-BR-0003",
+    "El sistema rechaza la operación cuando se da la situación «invalid SQL statement (detected '…' pattern)»."
+   ],
+   [
+    "APP-001-ERR-0061",
+    "El sistema rechaza la operación cuando se da la situación «Database type is not supported for limit»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «DIVIDEND_SHAREPRODUCT» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un gestor de socios autenticado con el permiso DIVIDEND_SHAREPRODUCT y datos existentes",
+    "solicita consultar el detalle del detalle de dividendo",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-010-FR-0006"
+   ],
+   [
+    "Elemento inexistente",
+    "un gestor de socios autenticado con el permiso DIVIDEND_SHAREPRODUCT y un identificador que no existe",
+    "solicita consultar el detalle del detalle de dividendo",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-010-FR-0006"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle del detalle de dividendo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-010-FR-0006"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/shareproduct/{productId}/dividend/{dividendId}"
+  ],
+  "component": "ShareDividendApiResource.retrieveDividendDetails",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ShareDividendApiResource.retrieveDividendDetails",
+   "DefaultSqlValidator.validate",
+   "ShareAccountDividendReadPlatformServiceImpl.retriveAll",
+   "DatabaseSpecificSQLGenerator.calcFoundRows",
+   "ColumnValidator.validateSqlInjection",
+   "DatabaseSpecificSQLGenerator.limit",
+   "PaginationHelper.fetchPage"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-BR-0003": "regla",
+   "APP-001-ERR-0061": "regla",
+   "APP-010-INT-0012": "contrato"
+  },
+  "contract_ids": [
+   "APP-010-INT-0012"
+  ],
+  "evidence_ids": [
+   "EVD-002325"
+  ]
+ },
+ {
+  "requirement_id": "APP-010-FR-0007",
+  "application_id": "APP-010",
+  "capability": "Cuentas de acciones",
+  "kind": "command",
+  "actor": "Gestor de socios",
+  "operation": "activar la cuenta de acciones",
+  "statement": "El gestor de socios puede activar la cuenta de acciones.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-010-AUTH-0001",
+    "Solo los usuarios cuyo rol incluye el permiso «ACTIVATE_SHAREACCOUNT» (o ALL_FUNCTIONS) pueden activar la cuenta de acciones."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-010-TRX-0002",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un gestor de socios autenticado con el permiso ACTIVATE_SHAREACCOUNT y datos de entrada válidos",
+    "solicita activar la cuenta de acciones",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-010-FR-0007"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso ACTIVATE_SHAREACCOUNT",
+    "un usuario solicita activar la cuenta de acciones",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-010-FR-0007"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita activar la cuenta de acciones",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-010-AUTH-0001"
+   ]
+  ],
+  "endpoints": [],
+  "component": "ActivateShareAccountCommandHandler",
+  "service": "ShareAccountWritePlatformServiceJpaRepositoryImpl.activateShareAccount",
+  "validators": [],
+  "call_chain": [
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.activateShareAccount",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.populateJournalEntries",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues"
+  ],
+  "events": [],
+  "linked": {
+   "APP-010-AUTH-0001": "permiso",
+   "APP-010-TRX-0002": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001354",
+   "EVD-001355",
+   "EVD-001356"
+  ]
+ },
+ {
+  "requirement_id": "APP-010-FR-0008",
+  "application_id": "APP-010",
+  "capability": "Cuentas de acciones",
+  "kind": "command",
+  "actor": "Gestor de socios",
+  "operation": "solicitar acciones adicionales en la cuenta de acciones",
+  "statement": "El gestor de socios puede solicitar acciones adicionales en la cuenta de acciones.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-013-ERR-0016",
+    "Si no se encuentra el tipo de pago indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-010-AUTH-0002",
+    "Solo los usuarios cuyo rol incluye el permiso «APPLYADDITIONALSHARES_SHAREACCOUNT» (o ALL_FUNCTIONS) pueden solicitar acciones adicionales en la cuenta de acciones."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-010-TRX-0003",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un gestor de socios autenticado con el permiso APPLYADDITIONALSHARES_SHAREACCOUNT y datos de entrada válidos",
+    "solicita solicitar acciones adicionales en la cuenta de acciones",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-010-FR-0008"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de socios autenticado con el permiso APPLYADDITIONALSHARES_SHAREACCOUNT y la situación descrita en la regla APP-013-ERR-0016",
+    "solicita solicitar acciones adicionales en la cuenta de acciones",
+    "si no se encuentra el tipo de pago indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-013-ERR-0016"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso APPLYADDITIONALSHARES_SHAREACCOUNT",
+    "un usuario solicita solicitar acciones adicionales en la cuenta de acciones",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-010-FR-0008"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita solicitar acciones adicionales en la cuenta de acciones",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-010-AUTH-0002"
+   ]
+  ],
+  "endpoints": [],
+  "component": "ApplyAddtionalSharesCommandHandler",
+  "service": "ShareAccountWritePlatformServiceJpaRepositoryImpl.applyAddtionalShares",
+  "validators": [],
+  "call_chain": [
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.applyAddtionalShares",
+   "JournalEntryWritePlatformServiceImpl.createJournalEntriesForShares",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.attachPaymentDetail",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.populateJournalEntries",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues",
+   "AccountingProcessorHelperImpl.populateSharesDtoFromMap",
+   "PaymentDetailWritePlatformServiceJpaRepositoryImpl.createAndPersistPaymentDetail",
+   "PaymentDetailWritePlatformServiceJpaRepositoryImpl.createPaymentDetail",
+   "PaymentDetailWritePlatformServiceJpaRepositoryImpl.persistPaymentDetail"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-ERR-0016": "regla",
+   "APP-010-AUTH-0002": "permiso",
+   "APP-010-TRX-0003": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001357",
+   "EVD-001358",
+   "EVD-001359"
+  ]
+ },
+ {
+  "requirement_id": "APP-010-FR-0009",
+  "application_id": "APP-010",
+  "capability": "Cuentas de acciones",
+  "kind": "command",
+  "actor": "Gestor de socios",
+  "operation": "aprobar acciones adicionales en la cuenta de acciones",
+  "statement": "El gestor de socios puede aprobar acciones adicionales en la cuenta de acciones.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-010-AUTH-0003",
+    "Solo los usuarios cuyo rol incluye el permiso «APPROVEADDITIONALSHARES_SHAREACCOUNT» (o ALL_FUNCTIONS) pueden aprobar acciones adicionales en la cuenta de acciones."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-010-TRX-0004",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un gestor de socios autenticado con el permiso APPROVEADDITIONALSHARES_SHAREACCOUNT y datos de entrada válidos",
+    "solicita aprobar acciones adicionales en la cuenta de acciones",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-010-FR-0009"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso APPROVEADDITIONALSHARES_SHAREACCOUNT",
+    "un usuario solicita aprobar acciones adicionales en la cuenta de acciones",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-010-FR-0009"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita aprobar acciones adicionales en la cuenta de acciones",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-010-AUTH-0003"
+   ]
+  ],
+  "endpoints": [],
+  "component": "ApproveAddtionalSharesCommandHandler",
+  "service": "ShareAccountWritePlatformServiceJpaRepositoryImpl.approveAdditionalShares",
+  "validators": [],
+  "call_chain": [
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.approveAdditionalShares",
+   "JournalEntryWritePlatformServiceImpl.createJournalEntriesForShares",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.populateJournalEntries",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues",
+   "AccountingProcessorHelperImpl.populateSharesDtoFromMap"
+  ],
+  "events": [],
+  "linked": {
+   "APP-010-AUTH-0003": "permiso",
+   "APP-010-TRX-0004": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001360",
+   "EVD-001361",
+   "EVD-001362"
+  ]
+ },
+ {
+  "requirement_id": "APP-010-FR-0010",
+  "application_id": "APP-010",
+  "capability": "Cuentas de acciones",
+  "kind": "command",
+  "actor": "Gestor de socios",
+  "operation": "aprobar la cuenta de acciones",
+  "statement": "El gestor de socios puede aprobar la cuenta de acciones.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados.",
+   "Publica el evento de negocio ShareAccountApproveBusinessEvent (cuenta de acciones aprobada) para los sistemas suscritos."
+  ],
+  "access": [
+   [
+    "APP-010-AUTH-0006",
+    "Solo los usuarios cuyo rol incluye el permiso «APPROVE_SHAREACCOUNT» (o ALL_FUNCTIONS) pueden aprobar la cuenta de acciones."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-010-TRX-0005",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un gestor de socios autenticado con el permiso APPROVE_SHAREACCOUNT y datos de entrada válidos",
+    "solicita aprobar la cuenta de acciones",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados; publica el evento de negocio ShareAccountApproveBusinessEvent (cuenta de acciones aprobada) para los sistemas suscritos",
+    "APP-010-FR-0010"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso APPROVE_SHAREACCOUNT",
+    "un usuario solicita aprobar la cuenta de acciones",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-010-FR-0010"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita aprobar la cuenta de acciones",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-010-AUTH-0006"
+   ]
+  ],
+  "endpoints": [],
+  "component": "ApproveShareAccountCommandHandler",
+  "service": "ShareAccountWritePlatformServiceJpaRepositoryImpl.approveShareAccount",
+  "validators": [],
+  "call_chain": [
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.approveShareAccount",
+   "JournalEntryWritePlatformServiceImpl.createJournalEntriesForShares",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.populateJournalEntries",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues",
+   "AccountingProcessorHelperImpl.populateSharesDtoFromMap"
+  ],
+  "events": [
+   "ShareAccountApproveBusinessEvent"
+  ],
+  "linked": {
+   "APP-010-AUTH-0006": "permiso",
+   "APP-010-TRX-0005": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001363",
+   "EVD-001364",
+   "EVD-001365"
+  ]
+ },
+ {
+  "requirement_id": "APP-010-FR-0011",
+  "application_id": "APP-010",
+  "capability": "Cuentas de acciones",
+  "kind": "command",
+  "actor": "Gestor de socios",
+  "operation": "cerrar la cuenta de acciones",
+  "statement": "El gestor de socios puede cerrar la cuenta de acciones.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-013-ERR-0016",
+    "Si no se encuentra el tipo de pago indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-010-AUTH-0007",
+    "Solo los usuarios cuyo rol incluye el permiso «CLOSE_SHAREACCOUNT» (o ALL_FUNCTIONS) pueden cerrar la cuenta de acciones."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-010-TRX-0006",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un gestor de socios autenticado con el permiso CLOSE_SHAREACCOUNT y datos de entrada válidos",
+    "solicita cerrar la cuenta de acciones",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-010-FR-0011"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de socios autenticado con el permiso CLOSE_SHAREACCOUNT y la situación descrita en la regla APP-013-ERR-0016",
+    "solicita cerrar la cuenta de acciones",
+    "si no se encuentra el tipo de pago indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-013-ERR-0016"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CLOSE_SHAREACCOUNT",
+    "un usuario solicita cerrar la cuenta de acciones",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-010-FR-0011"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita cerrar la cuenta de acciones",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-010-AUTH-0007"
+   ]
+  ],
+  "endpoints": [],
+  "component": "CloseShareAccountCommandHandler",
+  "service": "ShareAccountWritePlatformServiceJpaRepositoryImpl.closeShareAccount",
+  "validators": [],
+  "call_chain": [
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.closeShareAccount",
+   "JournalEntryWritePlatformServiceImpl.createJournalEntriesForShares",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.attachPaymentDetail",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.populateJournalEntries",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues",
+   "AccountingProcessorHelperImpl.populateSharesDtoFromMap",
+   "PaymentDetailWritePlatformServiceJpaRepositoryImpl.createAndPersistPaymentDetail",
+   "PaymentDetailWritePlatformServiceJpaRepositoryImpl.createPaymentDetail",
+   "PaymentDetailWritePlatformServiceJpaRepositoryImpl.persistPaymentDetail"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-ERR-0016": "regla",
+   "APP-010-AUTH-0007": "permiso",
+   "APP-010-TRX-0006": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001366",
+   "EVD-001367",
+   "EVD-001368"
+  ]
+ },
+ {
+  "requirement_id": "APP-010-FR-0012",
+  "application_id": "APP-010",
+  "capability": "Cuentas de acciones",
+  "kind": "command",
+  "actor": "Gestor de socios",
+  "operation": "dar de alta la cuenta de acciones",
+  "statement": "El gestor de socios puede dar de alta la cuenta de acciones.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-012-ERR-0012",
+    "El sistema rechaza la operación cuando se da la situación «Use generateCenterAccountNumber / generateGroupAccountNumber for»."
+   ],
+   [
+    "APP-013-ERR-0016",
+    "Si no se encuentra el tipo de pago indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó).",
+   "Publica el evento de negocio ShareAccountCreateBusinessEvent (cuenta de acciones dada de alta) para los sistemas suscritos."
+  ],
+  "access": [
+   [
+    "APP-010-AUTH-0010",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_SHAREACCOUNT» (o ALL_FUNCTIONS) pueden dar de alta la cuenta de acciones."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-010-TRX-0007",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un gestor de socios autenticado con el permiso CREATE_SHAREACCOUNT y datos de entrada válidos",
+    "solicita dar de alta la cuenta de acciones",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó); publica el evento de negocio ShareAccountCreateBusinessEvent (cuenta de acciones dada de alta) para los sistemas suscritos",
+    "APP-010-FR-0012"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de socios autenticado con el permiso CREATE_SHAREACCOUNT y la situación descrita en la regla APP-012-ERR-0012",
+    "solicita dar de alta la cuenta de acciones",
+    "el sistema rechaza la operación cuando se da la situación «Use generateCenterAccountNumber / generateGroupAccountNumber for»; no se guarda ningún cambio",
+    "APP-012-ERR-0012"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de socios autenticado con el permiso CREATE_SHAREACCOUNT y la situación descrita en la regla APP-013-ERR-0016",
+    "solicita dar de alta la cuenta de acciones",
+    "si no se encuentra el tipo de pago indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-013-ERR-0016"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_SHAREACCOUNT",
+    "un usuario solicita dar de alta la cuenta de acciones",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-010-FR-0012"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta la cuenta de acciones",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-010-AUTH-0010"
+   ]
+  ],
+  "endpoints": [],
+  "component": "CreateShareAccountCommandHandler",
+  "service": "ShareAccountWritePlatformServiceJpaRepositoryImpl.createShareAccount",
+  "validators": [],
+  "call_chain": [
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.createShareAccount",
+   "JournalEntryWritePlatformServiceImpl.createJournalEntriesForShares",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.attachPaymentDetail",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.generateAccountNumber",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.populateJournalEntries",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues",
+   "AccountingProcessorHelperImpl.populateSharesDtoFromMap",
+   "PaymentDetailWritePlatformServiceJpaRepositoryImpl.createAndPersistPaymentDetail",
+   "AccountNumberGenerator.generate",
+   "PaymentDetailWritePlatformServiceJpaRepositoryImpl.createPaymentDetail",
+   "PaymentDetailWritePlatformServiceJpaRepositoryImpl.persistPaymentDetail",
+   "AccountNumberGenerator.generateAccountNumber"
+  ],
+  "events": [
+   "ShareAccountCreateBusinessEvent"
+  ],
+  "linked": {
+   "APP-012-ERR-0012": "regla",
+   "APP-013-ERR-0016": "regla",
+   "APP-010-AUTH-0010": "permiso",
+   "APP-010-TRX-0007": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001369",
+   "EVD-001370",
+   "EVD-001371"
+  ]
+ },
+ {
+  "requirement_id": "APP-010-FR-0013",
+  "application_id": "APP-010",
+  "capability": "Cuentas de acciones",
+  "kind": "command",
+  "actor": "Gestor de socios",
+  "operation": "reembolsar acciones de la cuenta de acciones",
+  "statement": "El gestor de socios puede reembolsar acciones de la cuenta de acciones.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-013-ERR-0016",
+    "Si no se encuentra el tipo de pago indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-010-AUTH-0017",
+    "Solo los usuarios cuyo rol incluye el permiso «REDEEMSHARES_SHAREACCOUNT» (o ALL_FUNCTIONS) pueden reembolsar acciones de la cuenta de acciones."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-010-TRX-0008",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un gestor de socios autenticado con el permiso REDEEMSHARES_SHAREACCOUNT y datos de entrada válidos",
+    "solicita reembolsar acciones de la cuenta de acciones",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-010-FR-0013"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de socios autenticado con el permiso REDEEMSHARES_SHAREACCOUNT y la situación descrita en la regla APP-013-ERR-0016",
+    "solicita reembolsar acciones de la cuenta de acciones",
+    "si no se encuentra el tipo de pago indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-013-ERR-0016"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso REDEEMSHARES_SHAREACCOUNT",
+    "un usuario solicita reembolsar acciones de la cuenta de acciones",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-010-FR-0013"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita reembolsar acciones de la cuenta de acciones",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-010-AUTH-0017"
+   ]
+  ],
+  "endpoints": [],
+  "component": "RedeemSharesCommandHandler",
+  "service": "ShareAccountWritePlatformServiceJpaRepositoryImpl.redeemShares",
+  "validators": [],
+  "call_chain": [
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.redeemShares",
+   "JournalEntryWritePlatformServiceImpl.createJournalEntriesForShares",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.attachPaymentDetail",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.populateJournalEntries",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues",
+   "AccountingProcessorHelperImpl.populateSharesDtoFromMap",
+   "PaymentDetailWritePlatformServiceJpaRepositoryImpl.createAndPersistPaymentDetail",
+   "PaymentDetailWritePlatformServiceJpaRepositoryImpl.createPaymentDetail",
+   "PaymentDetailWritePlatformServiceJpaRepositoryImpl.persistPaymentDetail"
+  ],
+  "events": [],
+  "linked": {
+   "APP-013-ERR-0016": "regla",
+   "APP-010-AUTH-0017": "permiso",
+   "APP-010-TRX-0008": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001372",
+   "EVD-001373",
+   "EVD-001374"
+  ]
+ },
+ {
+  "requirement_id": "APP-010-FR-0014",
+  "application_id": "APP-010",
+  "capability": "Cuentas de acciones",
+  "kind": "command",
+  "actor": "Gestor de socios",
+  "operation": "rechazar acciones adicionales en la cuenta de acciones",
+  "statement": "El gestor de socios puede rechazar acciones adicionales en la cuenta de acciones.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-010-AUTH-0018",
+    "Solo los usuarios cuyo rol incluye el permiso «REJECTADDITIONALSHARES_SHAREACCOUNT» (o ALL_FUNCTIONS) pueden rechazar acciones adicionales en la cuenta de acciones."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-010-TRX-0009",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un gestor de socios autenticado con el permiso REJECTADDITIONALSHARES_SHAREACCOUNT y datos de entrada válidos",
+    "solicita rechazar acciones adicionales en la cuenta de acciones",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-010-FR-0014"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso REJECTADDITIONALSHARES_SHAREACCOUNT",
+    "un usuario solicita rechazar acciones adicionales en la cuenta de acciones",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-010-FR-0014"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita rechazar acciones adicionales en la cuenta de acciones",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-010-AUTH-0018"
+   ]
+  ],
+  "endpoints": [],
+  "component": "RejectAddtionalSharesCommandHandler",
+  "service": "ShareAccountWritePlatformServiceJpaRepositoryImpl.rejectAdditionalShares",
+  "validators": [],
+  "call_chain": [
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.rejectAdditionalShares",
+   "JournalEntryWritePlatformServiceImpl.createJournalEntriesForShares",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.populateJournalEntries",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues",
+   "AccountingProcessorHelperImpl.populateSharesDtoFromMap"
+  ],
+  "events": [],
+  "linked": {
+   "APP-010-AUTH-0018": "permiso",
+   "APP-010-TRX-0009": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001375",
+   "EVD-001376",
+   "EVD-001377"
+  ]
+ },
+ {
+  "requirement_id": "APP-010-FR-0015",
+  "application_id": "APP-010",
+  "capability": "Cuentas de acciones",
+  "kind": "command",
+  "actor": "Gestor de socios",
+  "operation": "rechazar la cuenta de acciones",
+  "statement": "El gestor de socios puede rechazar la cuenta de acciones.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-010-AUTH-0019",
+    "Solo los usuarios cuyo rol incluye el permiso «REJECT_SHAREACCOUNT» (o ALL_FUNCTIONS) pueden rechazar la cuenta de acciones."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-010-TRX-0010",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un gestor de socios autenticado con el permiso REJECT_SHAREACCOUNT y datos de entrada válidos",
+    "solicita rechazar la cuenta de acciones",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-010-FR-0015"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso REJECT_SHAREACCOUNT",
+    "un usuario solicita rechazar la cuenta de acciones",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-010-FR-0015"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita rechazar la cuenta de acciones",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-010-AUTH-0019"
+   ]
+  ],
+  "endpoints": [],
+  "component": "RejectShareAccountCommandHandler",
+  "service": "ShareAccountWritePlatformServiceJpaRepositoryImpl.rejectShareAccount",
+  "validators": [],
+  "call_chain": [
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.rejectShareAccount",
+   "JournalEntryWritePlatformServiceImpl.createJournalEntriesForShares",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.populateJournalEntries",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues",
+   "AccountingProcessorHelperImpl.populateSharesDtoFromMap"
+  ],
+  "events": [],
+  "linked": {
+   "APP-010-AUTH-0019": "permiso",
+   "APP-010-TRX-0010": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001378",
+   "EVD-001379",
+   "EVD-001380"
+  ]
+ },
+ {
+  "requirement_id": "APP-010-FR-0016",
+  "application_id": "APP-010",
+  "capability": "Cuentas de acciones",
+  "kind": "command",
+  "actor": "Gestor de socios",
+  "operation": "deshacer la aprobación de la cuenta de acciones",
+  "statement": "El gestor de socios puede deshacer la aprobación de la cuenta de acciones.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-010-AUTH-0020",
+    "Solo los usuarios cuyo rol incluye el permiso «UNDOAPPROVAL_SHAREACCOUNT» (o ALL_FUNCTIONS) pueden deshacer la aprobación de la cuenta de acciones."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-010-TRX-0011",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un gestor de socios autenticado con el permiso UNDOAPPROVAL_SHAREACCOUNT y datos de entrada válidos",
+    "solicita deshacer la aprobación de la cuenta de acciones",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-010-FR-0016"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UNDOAPPROVAL_SHAREACCOUNT",
+    "un usuario solicita deshacer la aprobación de la cuenta de acciones",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-010-FR-0016"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita deshacer la aprobación de la cuenta de acciones",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-010-AUTH-0020"
+   ]
+  ],
+  "endpoints": [],
+  "component": "UndoApproveShareAccountCommandHandler",
+  "service": "ShareAccountWritePlatformServiceJpaRepositoryImpl.undoApproveShareAccount",
+  "validators": [],
+  "call_chain": [
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.undoApproveShareAccount",
+   "JournalEntryWritePlatformServiceImpl.revertShareAccountJournalEntries",
+   "JournalEntryWritePlatformServiceImpl.createJournalEntriesForShares",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.populateJournalEntries",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues",
+   "AccountingProcessorHelperImpl.persistJournalEntry",
+   "JournalEntryWritePlatformServiceImpl.generateTransactionId",
+   "AccountingProcessorHelperImpl.populateSharesDtoFromMap"
+  ],
+  "events": [],
+  "linked": {
+   "APP-010-AUTH-0020": "permiso",
+   "APP-010-TRX-0011": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001381",
+   "EVD-001382",
+   "EVD-001383"
+  ]
+ },
+ {
+  "requirement_id": "APP-010-FR-0017",
+  "application_id": "APP-010",
+  "capability": "Cuentas de acciones",
+  "kind": "command",
+  "actor": "Gestor de socios",
+  "operation": "modificar la cuenta de acciones",
+  "statement": "El gestor de socios puede modificar la cuenta de acciones.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-010-AUTH-0021",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_SHAREACCOUNT» (o ALL_FUNCTIONS) pueden dar de alta la cuenta de acciones."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-010-TRX-0012",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un gestor de socios autenticado con el permiso UPDATE_SHAREACCOUNT y datos de entrada válidos",
+    "solicita modificar la cuenta de acciones",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-010-FR-0017"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_SHAREACCOUNT",
+    "un usuario solicita modificar la cuenta de acciones",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-010-FR-0017"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar la cuenta de acciones",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-010-AUTH-0021"
+   ]
+  ],
+  "endpoints": [],
+  "component": "UpdateShareAccountCommandHandler",
+  "service": "ShareAccountWritePlatformServiceJpaRepositoryImpl.updateShareAccount",
+  "validators": [],
+  "call_chain": [
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.updateShareAccount",
+   "JournalEntryWritePlatformServiceImpl.revertShareAccountJournalEntries",
+   "JournalEntryWritePlatformServiceImpl.createJournalEntriesForShares",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.populateJournalEntries",
+   "ShareAccountWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues",
+   "AccountingProcessorHelperImpl.persistJournalEntry",
+   "JournalEntryWritePlatformServiceImpl.generateTransactionId",
+   "AccountingProcessorHelperImpl.populateSharesDtoFromMap"
+  ],
+  "events": [],
+  "linked": {
+   "APP-010-AUTH-0021": "permiso",
+   "APP-010-TRX-0012": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001384",
+   "EVD-001385",
+   "EVD-001386"
+  ]
+ },
+ {
+  "requirement_id": "APP-010-FR-0018",
+  "application_id": "APP-010",
+  "capability": "Productos de acciones",
+  "kind": "command",
+  "actor": "Gestor de socios",
+  "operation": "aprobar el dividendo del producto de acciones",
+  "statement": "El gestor de socios puede aprobar el dividendo del producto de acciones.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-010-BR-0018",
+    "El sistema rechaza la operación cuando se da la situación «Can't approve already appoved  dividends»."
+   ],
+   [
+    "APP-010-ERR-0018",
+    "El sistema rechaza la operación cuando se da la situación «Share Product with name `»."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-010-AUTH-0004",
+    "Solo los usuarios cuyo rol incluye el permiso «APPROVE_DIVIDEND_SHAREPRODUCT» (o ALL_FUNCTIONS) pueden aprobar el dividendo del producto de acciones."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-010-TRX-0013",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un gestor de socios autenticado con el permiso APPROVE_DIVIDEND_SHAREPRODUCT y datos de entrada válidos",
+    "solicita aprobar el dividendo del producto de acciones",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-010-FR-0018"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de socios autenticado con el permiso APPROVE_DIVIDEND_SHAREPRODUCT y la situación descrita en la regla APP-010-BR-0018",
+    "solicita aprobar el dividendo del producto de acciones",
+    "el sistema rechaza la operación cuando se da la situación «Can't approve already appoved  dividends»; no se guarda ningún cambio",
+    "APP-010-BR-0018"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de socios autenticado con el permiso APPROVE_DIVIDEND_SHAREPRODUCT y la situación descrita en la regla APP-010-ERR-0018",
+    "solicita aprobar el dividendo del producto de acciones",
+    "el sistema rechaza la operación cuando se da la situación «Share Product with name `»; no se guarda ningún cambio",
+    "APP-010-ERR-0018"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso APPROVE_DIVIDEND_SHAREPRODUCT",
+    "un usuario solicita aprobar el dividendo del producto de acciones",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-010-FR-0018"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita aprobar el dividendo del producto de acciones",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-010-AUTH-0004"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/shareproduct/{productId}/dividend/{dividendId}"
+  ],
+  "component": "ApproveShareProductDividendCommandHandler",
+  "service": "ShareProductWritePlatformServiceJpaRepositoryImpl.approveShareProductDividend",
+  "validators": [],
+  "call_chain": [
+   "ShareProductWritePlatformServiceJpaRepositoryImpl.approveShareProductDividend",
+   "ShareProductWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues"
+  ],
+  "events": [],
+  "linked": {
+   "APP-010-BR-0018": "regla",
+   "APP-010-ERR-0018": "regla",
+   "APP-010-AUTH-0004": "permiso",
+   "APP-010-TRX-0013": "atomicidad",
+   "APP-010-INT-0013": "contrato"
+  },
+  "contract_ids": [
+   "APP-010-INT-0013"
+  ],
+  "evidence_ids": [
+   "EVD-001387",
+   "EVD-001388",
+   "EVD-001389",
+   "EVD-001390",
+   "EVD-001391"
+  ]
+ },
+ {
+  "requirement_id": "APP-010-FR-0019",
+  "application_id": "APP-010",
+  "capability": "Productos de acciones",
+  "kind": "command",
+  "actor": "Gestor de socios",
+  "operation": "dar de alta el producto de acciones",
+  "statement": "El gestor de socios puede dar de alta el producto de acciones.",
+  "inputs": [
+   [
+    "accountingRule",
+    "obligatorio (no nulo), rango [1, 3]"
+   ],
+   [
+    "sharesReference",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "sharesSuspense",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "incomeFromFees",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "sharesEquity",
+    "obligatorio (no nulo), entero > 0"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-010-ERR-0018",
+    "El sistema rechaza la operación cuando se da la situación «Share Product with name `»."
+   ],
+   [
+    "APP-011-ERR-0022",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-010-AUTH-0011",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_SHAREPRODUCT» (o ALL_FUNCTIONS) pueden dar de alta el producto de acciones."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-010-TRX-0014",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un gestor de socios autenticado con el permiso CREATE_SHAREPRODUCT y datos de entrada válidos",
+    "solicita dar de alta el producto de acciones",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-010-FR-0019"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un gestor de socios autenticado con el permiso CREATE_SHAREPRODUCT que no informa «accountingRule», «sharesReference», «sharesSuspense», «incomeFromFees», «sharesEquity»",
+    "solicita dar de alta el producto de acciones",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-011-VAL-0058"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de socios autenticado con el permiso CREATE_SHAREPRODUCT y la situación descrita en la regla APP-010-ERR-0018",
+    "solicita dar de alta el producto de acciones",
+    "el sistema rechaza la operación cuando se da la situación «Share Product with name `»; no se guarda ningún cambio",
+    "APP-010-ERR-0018"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_SHAREPRODUCT",
+    "un usuario solicita dar de alta el producto de acciones",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-010-FR-0019"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta el producto de acciones",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-010-AUTH-0011"
+   ]
+  ],
+  "endpoints": [],
+  "component": "CreateShareProductCommandHandler",
+  "service": "ShareProductWritePlatformServiceJpaRepositoryImpl.createShareProduct",
+  "validators": [
+   "ProductToGLAccountMappingFromApiJsonDeserializer.validateForShareProductCreate"
+  ],
+  "call_chain": [
+   "ShareProductWritePlatformServiceJpaRepositoryImpl.createShareProduct",
+   "ProductToGLAccountMappingWritePlatformServiceImpl.createShareProductToGLAccountMapping",
+   "ShareProductWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues",
+   "ProductToGLAccountMappingFromApiJsonDeserializer.validateForShareProductCreate",
+   "ShareProductToGLAccountMappingHelper.saveSharesToAssetAccountMapping",
+   "ShareProductToGLAccountMappingHelper.saveSharesToIncomeAccountMapping",
+   "ShareProductToGLAccountMappingHelper.saveSharesToEquityAccountMapping",
+   "ShareProductToGLAccountMappingHelper.saveSharesToLiabilityAccountMapping",
+   "ShareProductToGLAccountMappingHelper.savePaymentChannelToFundSourceMappings",
+   "ShareProductToGLAccountMappingHelper.saveChargesToIncomeAccountMappings",
+   "ProductToGLAccountMappingFromApiJsonDeserializer.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-VAL-0058": "dato",
+   "APP-011-VAL-0059": "dato",
+   "APP-011-VAL-0060": "dato",
+   "APP-011-VAL-0061": "dato",
+   "APP-011-VAL-0062": "dato",
+   "APP-011-ERR-0021": "error técnico",
+   "APP-010-ERR-0018": "regla",
+   "APP-011-ERR-0022": "regla",
+   "APP-010-AUTH-0011": "permiso",
+   "APP-010-TRX-0014": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001392",
+   "EVD-001393",
+   "EVD-001394"
+  ]
+ },
+ {
+  "requirement_id": "APP-010-FR-0020",
+  "application_id": "APP-010",
+  "capability": "Productos de acciones",
+  "kind": "command",
+  "actor": "Gestor de socios",
+  "operation": "calcular el dividendo del producto de acciones",
+  "statement": "El gestor de socios puede calcular el dividendo del producto de acciones.",
+  "inputs": [
+   [
+    "dividendAmount",
+    "regla «not.in.multiples.of»); se rechaza con «not.in.multiples.of»"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-010-BR-0017",
+    "Si no se informa «dividendPayOutDetails», el sistema rechaza la operación con el aviso «No eligible shares for creating dividends»."
+   ],
+   [
+    "APP-010-BR-0016",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-010-ERR-0016",
+    "Si no se encuentra las cuentas de acciones indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-010-ERR-0018",
+    "El sistema rechaza la operación cuando se da la situación «Share Product with name `»."
+   ],
+   [
+    "APP-010-ERR-0017",
+    "Si no se encuentra el producto indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados.",
+   "Publica el evento de negocio ShareProductDividentsCreateBusinessEvent (dividendos de producto de acciones dado de alta) para los sistemas suscritos."
+  ],
+  "access": [
+   [
+    "APP-010-AUTH-0008",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_DIVIDEND_SHAREPRODUCT» (o ALL_FUNCTIONS) pueden calcular el dividendo del producto de acciones."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-010-TRX-0015",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un gestor de socios autenticado con el permiso CREATE_DIVIDEND_SHAREPRODUCT y datos de entrada válidos",
+    "solicita calcular el dividendo del producto de acciones",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados; publica el evento de negocio ShareProductDividentsCreateBusinessEvent (dividendos de producto de acciones dado de alta) para los sistemas suscritos",
+    "APP-010-FR-0020"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de socios autenticado con el permiso CREATE_DIVIDEND_SHAREPRODUCT y la situación descrita en la regla APP-010-BR-0017",
+    "solicita calcular el dividendo del producto de acciones",
+    "si no se informa «dividendPayOutDetails», el sistema rechaza la operación con el aviso «No eligible shares for creating dividends»; no se guarda ningún cambio",
+    "APP-010-BR-0017"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de socios autenticado con el permiso CREATE_DIVIDEND_SHAREPRODUCT y la situación descrita en la regla APP-010-ERR-0016",
+    "solicita calcular el dividendo del producto de acciones",
+    "si no se encuentra las cuentas de acciones indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-010-ERR-0016"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de socios autenticado con el permiso CREATE_DIVIDEND_SHAREPRODUCT y la situación descrita en la regla APP-010-ERR-0018",
+    "solicita calcular el dividendo del producto de acciones",
+    "el sistema rechaza la operación cuando se da la situación «Share Product with name `»; no se guarda ningún cambio",
+    "APP-010-ERR-0018"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de socios autenticado con el permiso CREATE_DIVIDEND_SHAREPRODUCT y la situación descrita en la regla APP-010-ERR-0017",
+    "solicita calcular el dividendo del producto de acciones",
+    "si no se encuentra el producto indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-010-ERR-0017"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_DIVIDEND_SHAREPRODUCT",
+    "un usuario solicita calcular el dividendo del producto de acciones",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-010-FR-0020"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita calcular el dividendo del producto de acciones",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-010-AUTH-0008"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/shareproduct/{productId}/dividend"
+  ],
+  "component": "CreateShareProductDividendCommandHandler",
+  "service": "ShareProductWritePlatformServiceJpaRepositoryImpl.createShareProductDividend",
+  "validators": [
+   "ShareProductDividendAssembler.validateAmountInMultiplesOf"
+  ],
+  "call_chain": [
+   "ShareProductWritePlatformServiceJpaRepositoryImpl.createShareProductDividend",
+   "ShareProductDividendAssembler.calculateDividends",
+   "ShareProductWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues",
+   "ShareProductReadPlatformServiceImpl.retrieveOne",
+   "ShareAccountReadPlatformServiceImpl.retrieveAllShareAccountDataForDividends",
+   "ShareProductDividendAssembler.validateAmountInMultiplesOf",
+   "ShareProductDividendAssembler.calculateNumberOfShareDays",
+   "ShareProductDividendAssembler.allocate",
+   "ChargeReadServiceImpl.retrieveShareProductCharges",
+   "ChargeReadServiceImpl.retrieveSharesApplicableCharges",
+   "CurrencyReadPlatformServiceImpl.retrieveAllowedCurrencies",
+   "ShareProductDividendAssembler.usesMultiples",
+   "ShareProductDividendAssembler.smallestUnit"
+  ],
+  "events": [
+   "ShareProductDividentsCreateBusinessEvent"
+  ],
+  "linked": {
+   "APP-010-VAL-0054": "dato",
+   "APP-010-VAL-0055": "dato",
+   "APP-010-BR-0017": "regla",
+   "APP-010-BR-0016": "regla",
+   "APP-010-ERR-0016": "regla",
+   "APP-010-ERR-0018": "regla",
+   "APP-010-ERR-0017": "regla",
+   "APP-010-AUTH-0008": "permiso",
+   "APP-010-TRX-0015": "atomicidad",
+   "APP-010-INT-0010": "contrato"
+  },
+  "contract_ids": [
+   "APP-010-INT-0010"
+  ],
+  "evidence_ids": [
+   "EVD-001395",
+   "EVD-001396",
+   "EVD-001397",
+   "EVD-001398",
+   "EVD-001399"
+  ]
+ },
+ {
+  "requirement_id": "APP-010-FR-0021",
+  "application_id": "APP-010",
+  "capability": "Productos de acciones",
+  "kind": "command",
+  "actor": "Gestor de socios",
+  "operation": "eliminar el dividendo del producto de acciones",
+  "statement": "El gestor de socios puede eliminar el dividendo del producto de acciones.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-010-BR-0019",
+    "El sistema rechaza la operación cuando se da la situación «Can't delete already appoved  dividends»."
+   ],
+   [
+    "APP-010-ERR-0018",
+    "El sistema rechaza la operación cuando se da la situación «Share Product with name `»."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-010-AUTH-0012",
+    "Solo los usuarios cuyo rol incluye el permiso «DELETE_DIVIDEND_SHAREPRODUCT» (o ALL_FUNCTIONS) pueden eliminar el dividendo del producto de acciones."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-010-TRX-0016",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un gestor de socios autenticado con el permiso DELETE_DIVIDEND_SHAREPRODUCT y datos de entrada válidos",
+    "solicita eliminar el dividendo del producto de acciones",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-010-FR-0021"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de socios autenticado con el permiso DELETE_DIVIDEND_SHAREPRODUCT y la situación descrita en la regla APP-010-BR-0019",
+    "solicita eliminar el dividendo del producto de acciones",
+    "el sistema rechaza la operación cuando se da la situación «Can't delete already appoved  dividends»; no se guarda ningún cambio",
+    "APP-010-BR-0019"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de socios autenticado con el permiso DELETE_DIVIDEND_SHAREPRODUCT y la situación descrita en la regla APP-010-ERR-0018",
+    "solicita eliminar el dividendo del producto de acciones",
+    "el sistema rechaza la operación cuando se da la situación «Share Product with name `»; no se guarda ningún cambio",
+    "APP-010-ERR-0018"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso DELETE_DIVIDEND_SHAREPRODUCT",
+    "un usuario solicita eliminar el dividendo del producto de acciones",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-010-FR-0021"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar el dividendo del producto de acciones",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-010-AUTH-0012"
+   ]
+  ],
+  "endpoints": [
+   "DELETE /api/v1/shareproduct/{productId}/dividend/{dividendId}"
+  ],
+  "component": "DeleteShareProductDividendCommandHandler",
+  "service": "ShareProductWritePlatformServiceJpaRepositoryImpl.deleteShareProductDividend",
+  "validators": [],
+  "call_chain": [
+   "ShareProductWritePlatformServiceJpaRepositoryImpl.deleteShareProductDividend",
+   "ShareProductWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues"
+  ],
+  "events": [],
+  "linked": {
+   "APP-010-BR-0019": "regla",
+   "APP-010-ERR-0018": "regla",
+   "APP-010-AUTH-0012": "permiso",
+   "APP-010-TRX-0016": "atomicidad",
+   "APP-010-INT-0011": "contrato"
+  },
+  "contract_ids": [
+   "APP-010-INT-0011"
+  ],
+  "evidence_ids": [
+   "EVD-001400",
+   "EVD-001401",
+   "EVD-001402",
+   "EVD-001403",
+   "EVD-001404"
+  ]
+ },
+ {
+  "requirement_id": "APP-010-FR-0022",
+  "application_id": "APP-010",
+  "capability": "Productos de acciones",
+  "kind": "command",
+  "actor": "Gestor de socios",
+  "operation": "modificar el producto de acciones",
+  "statement": "El gestor de socios puede modificar el producto de acciones.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-010-ERR-0018",
+    "El sistema rechaza la operación cuando se da la situación «Share Product with name `»."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-010-AUTH-0022",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_SHAREPRODUCT» (o ALL_FUNCTIONS) pueden dar de alta el producto de acciones."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-010-TRX-0017",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un gestor de socios autenticado con el permiso UPDATE_SHAREPRODUCT y datos de entrada válidos",
+    "solicita modificar el producto de acciones",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-010-FR-0022"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de socios autenticado con el permiso UPDATE_SHAREPRODUCT y la situación descrita en la regla APP-010-ERR-0018",
+    "solicita modificar el producto de acciones",
+    "el sistema rechaza la operación cuando se da la situación «Share Product with name `»; no se guarda ningún cambio",
+    "APP-010-ERR-0018"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_SHAREPRODUCT",
+    "un usuario solicita modificar el producto de acciones",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-010-FR-0022"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el producto de acciones",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-010-AUTH-0022"
+   ]
+  ],
+  "endpoints": [],
+  "component": "UpdateShareProductCommandHandler",
+  "service": "ShareProductWritePlatformServiceJpaRepositoryImpl.updateProduct",
+  "validators": [],
+  "call_chain": [
+   "ShareProductWritePlatformServiceJpaRepositoryImpl.updateProduct",
+   "ShareProductWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues"
+  ],
+  "events": [],
+  "linked": {
+   "APP-010-ERR-0018": "regla",
+   "APP-010-AUTH-0022": "permiso",
+   "APP-010-TRX-0017": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001405",
+   "EVD-001406",
+   "EVD-001407"
+  ]
+ }
+]

@@ -1,0 +1,2823 @@
+[
+ {
+  "requirement_id": "APP-002-FR-0001",
+  "application_id": "APP-002",
+  "capability": "Usuarios, roles y permisos",
+  "kind": "query",
+  "actor": "Administrador de seguridad",
+  "operation": "consultar el listado de las políticas de contraseñas",
+  "statement": "El administrador de seguridad puede consultar el listado de las políticas de contraseñas.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «PASSWORD_PREFERENCES» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de seguridad autenticado con el permiso PASSWORD_PREFERENCES y datos existentes",
+    "solicita consultar el listado de las políticas de contraseñas",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-002-FR-0001"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las políticas de contraseñas",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-FR-0001"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/passwordpreferences"
+  ],
+  "component": "PasswordPreferencesApiResource.retrieve",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "PasswordPreferencesApiResource.retrieve"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-INT-0003": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0003"
+  ],
+  "evidence_ids": [
+   "EVD-001921"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0002",
+  "application_id": "APP-002",
+  "capability": "Usuarios, roles y permisos",
+  "kind": "query",
+  "actor": "Administrador de seguridad",
+  "operation": "obtener la plantilla (valores por defecto y opciones) para la política de contraseñas",
+  "statement": "El administrador de seguridad puede obtener la plantilla (valores por defecto y opciones) para la política de contraseñas.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «PASSWORD_PREFERENCES» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de seguridad autenticado con el permiso PASSWORD_PREFERENCES y datos existentes",
+    "solicita obtener la plantilla (valores por defecto y opciones) para la política de contraseñas",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-002-FR-0002"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita obtener la plantilla (valores por defecto y opciones) para la política de contraseñas",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-FR-0002"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/passwordpreferences/template"
+  ],
+  "component": "PasswordPreferencesApiResource.template",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "PasswordPreferencesApiResource.template",
+   "PasswordValidationPolicyReadPlatformServiceImpl.retrieveAll"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-INT-0005": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0005"
+  ],
+  "evidence_ids": [
+   "EVD-001922"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0003",
+  "application_id": "APP-002",
+  "capability": "Usuarios, roles y permisos",
+  "kind": "query",
+  "actor": "Administrador de seguridad",
+  "operation": "consultar el listado de los permisos",
+  "statement": "El administrador de seguridad puede consultar el listado de los permisos.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «PERMISSION» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de seguridad autenticado con el permiso PERMISSION y datos existentes",
+    "solicita consultar el listado de los permisos",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-002-FR-0003"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los permisos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-FR-0003"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/permissions"
+  ],
+  "component": "PermissionsApiResource.retrieveAllPermissions",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "PermissionsApiResource.retrieveAllPermissions",
+   "PermissionReadPlatformServiceImpl.retrieveAllMakerCheckerablePermissions",
+   "PermissionReadPlatformServiceImpl.retrieveAllPermissions"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-INT-0006": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0006"
+  ],
+  "evidence_ids": [
+   "EVD-001923"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0004",
+  "application_id": "APP-002",
+  "capability": "Usuarios, roles y permisos",
+  "kind": "query",
+  "actor": "Administrador de seguridad",
+  "operation": "consultar el listado de los roles",
+  "statement": "El administrador de seguridad puede consultar el listado de los roles.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «ROLE» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de seguridad autenticado con el permiso ROLE y datos existentes",
+    "solicita consultar el listado de los roles",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-002-FR-0004"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los roles",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-FR-0004"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/roles"
+  ],
+  "component": "RolesApiResource.retrieveAllRoles",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "RolesApiResource.retrieveAllRoles",
+   "RoleReadPlatformServiceImpl.retrieveAll"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-INT-0008": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0008"
+  ],
+  "evidence_ids": [
+   "EVD-001924"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0005",
+  "application_id": "APP-002",
+  "capability": "Usuarios, roles y permisos",
+  "kind": "query",
+  "actor": "Administrador de seguridad",
+  "operation": "consultar el detalle del rol",
+  "statement": "El administrador de seguridad puede consultar el detalle del rol.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-002-ERR-0055",
+    "Si no se encuentra el rol indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «ROLE» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de seguridad autenticado con el permiso ROLE y datos existentes",
+    "solicita consultar el detalle del rol",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-002-FR-0005"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador de seguridad autenticado con el permiso ROLE y un identificador que no existe",
+    "solicita consultar el detalle del rol",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-002-FR-0005"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle del rol",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-FR-0005"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/roles/{roleId}"
+  ],
+  "component": "RolesApiResource.retrieveRole",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "RolesApiResource.retrieveRole",
+   "RoleReadPlatformServiceImpl.retrieveOne"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-ERR-0055": "regla",
+   "APP-002-INT-0011": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0011"
+  ],
+  "evidence_ids": [
+   "EVD-001925"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0006",
+  "application_id": "APP-002",
+  "capability": "Usuarios, roles y permisos",
+  "kind": "query",
+  "actor": "Administrador de seguridad",
+  "operation": "consultar el listado de los permisos de rol",
+  "statement": "El administrador de seguridad puede consultar el listado de los permisos de rol.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-002-ERR-0055",
+    "Si no se encuentra el rol indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «ROLE» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de seguridad autenticado con el permiso ROLE y datos existentes",
+    "solicita consultar el listado de los permisos de rol",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-002-FR-0006"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los permisos de rol",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-FR-0006"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/roles/{roleId}/permissions"
+  ],
+  "component": "RolesApiResource.retrieveRolePermissions",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "RolesApiResource.retrieveRolePermissions",
+   "RoleReadPlatformServiceImpl.retrieveOne",
+   "PermissionReadPlatformServiceImpl.retrieveAllRolePermissions"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-ERR-0055": "regla",
+   "APP-002-INT-0014": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0014"
+  ],
+  "evidence_ids": [
+   "EVD-001926"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0007",
+  "application_id": "APP-002",
+  "capability": "Autenticación y seguridad",
+  "kind": "query",
+  "actor": "Administrador de seguridad",
+  "operation": "consultar el listado de las configuraciones de OIDC de tenant",
+  "statement": "El administrador de seguridad puede consultar el listado de las configuraciones de OIDC de tenant.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-002-ERR-0078",
+    "Si no se encuentra el elemento indicado indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «MANAGE_TENANT_OIDC_CONFIG» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de seguridad autenticado con el permiso MANAGE_TENANT_OIDC_CONFIG y datos existentes",
+    "solicita consultar el listado de las configuraciones de OIDC de tenant",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-002-FR-0007"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las configuraciones de OIDC de tenant",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-FR-0007"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/tenants/{tenantId}/oidc-config"
+  ],
+  "component": "TenantOidcConfigApiResource.retrieve",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "TenantOidcConfigApiResource.retrieve",
+   "TenantOidcConfigService.findByTenantId",
+   "TenantOidcConfigApiResource.assertCurrentTenant"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-ERR-0078": "regla",
+   "APP-002-ERR-0077": "regla",
+   "APP-002-INT-0017": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0017"
+  ],
+  "evidence_ids": [
+   "EVD-001928"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0008",
+  "application_id": "APP-002",
+  "capability": "Autenticación y seguridad",
+  "kind": "query",
+  "actor": "Administrador de seguridad",
+  "operation": "consultar el listado de los métodos de entrega de código OTP",
+  "statement": "El administrador de seguridad puede consultar el listado de los métodos de entrega de código OTP.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de seguridad autenticado y datos existentes",
+    "solicita consultar el listado de los métodos de entrega de código OTP",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-002-FR-0008"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los métodos de entrega de código OTP",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-FR-0008"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/twofactor"
+  ],
+  "component": "TwoFactorApiResource.getOTPDeliveryMethods",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "TwoFactorApiResource.getOTPDeliveryMethods",
+   "TwoFactorServiceImpl.getDeliveryMethodsForUser",
+   "TwoFactorServiceImpl.getSMSDeliveryMethodForUser",
+   "TwoFactorServiceImpl.getEmailDeliveryMethodForUser"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-INT-0020": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0020"
+  ],
+  "evidence_ids": [
+   "EVD-001931"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0009",
+  "application_id": "APP-002",
+  "capability": "Autenticación y seguridad",
+  "kind": "query",
+  "actor": "Administrador de seguridad",
+  "operation": "consultar el listado de las configuraciones de doble factor",
+  "statement": "El administrador de seguridad puede consultar el listado de las configuraciones de doble factor.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «TWOFACTOR_CONFIGURATION» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de seguridad autenticado con el permiso TWOFACTOR_CONFIGURATION y datos existentes",
+    "solicita consultar el listado de las configuraciones de doble factor",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-002-FR-0009"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las configuraciones de doble factor",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-FR-0009"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/twofactor/configure"
+  ],
+  "component": "TwoFactorConfigurationApiResource.retrieveAll",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "TwoFactorConfigurationApiResource.retrieveAll",
+   "TwoFactorConfigurationServiceImpl.retrieveAll"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-INT-0022": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0022"
+  ],
+  "evidence_ids": [
+   "EVD-001933"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0010",
+  "application_id": "APP-002",
+  "capability": "Autenticación y seguridad",
+  "kind": "query",
+  "actor": "Administrador de seguridad",
+  "operation": "consultar el listado de los datos autenticados de usuario",
+  "statement": "El administrador de seguridad puede consultar el listado de los datos autenticados de usuario.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de seguridad autenticado y datos existentes",
+    "solicita consultar el listado de los datos autenticados de usuario",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-002-FR-0010"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los datos autenticados de usuario",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-FR-0010"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/userdetails"
+  ],
+  "component": "UserDetailsApiResource.fetchAuthenticatedUserData",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "UserDetailsApiResource.fetchAuthenticatedUserData"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-INT-0026": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0026"
+  ],
+  "evidence_ids": [
+   "EVD-001935"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0011",
+  "application_id": "APP-002",
+  "capability": "Usuarios, roles y permisos",
+  "kind": "query",
+  "actor": "Administrador de seguridad",
+  "operation": "consultar el listado de los usuarios",
+  "statement": "El administrador de seguridad puede consultar el listado de los usuarios.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «USER» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de seguridad autenticado con el permiso USER y datos existentes",
+    "solicita consultar el listado de los usuarios",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-002-FR-0011"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los usuarios",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-FR-0011"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/users"
+  ],
+  "component": "UsersApiResource.retrieveAll",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "UsersApiResource.retrieveAll",
+   "AppUserReadPlatformServiceImpl.retrieveAllUsers"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-INT-0027": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0027"
+  ],
+  "evidence_ids": [
+   "EVD-001936"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0012",
+  "application_id": "APP-002",
+  "capability": "Usuarios, roles y permisos",
+  "kind": "query",
+  "actor": "Administrador de seguridad",
+  "operation": "descargar la plantilla Excel de carga masiva para los usuarios",
+  "statement": "El administrador de seguridad puede descargar la plantilla Excel de carga masiva para los usuarios.",
+  "inputs": [
+   [
+    "dateFormat",
+    "criterio opcional de consulta (formato de fecha)"
+   ],
+   [
+    "officeId",
+    "criterio opcional de consulta (oficina)"
+   ],
+   [
+    "staffId",
+    "criterio opcional de consulta (empleado)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-020-BR-0004",
+    "El sistema rechaza la operación cuando se da la situación «The parameter dateFormat is mandatory»."
+   ],
+   [
+    "APP-020-BR-0005",
+    "El sistema rechaza la operación cuando se da la situación «Unable to find requested resource»."
+   ],
+   [
+    "APP-020-BR-0006",
+    "El sistema rechaza la operación cuando se da la situación «Given Entity type is null»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de seguridad autenticado y datos existentes",
+    "solicita descargar la plantilla Excel de carga masiva para los usuarios",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-002-FR-0012"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita descargar la plantilla Excel de carga masiva para los usuarios",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-FR-0012"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/users/downloadtemplate"
+  ],
+  "component": "UsersApiResource.getUserTemplate",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "UsersApiResource.getUserTemplate",
+   "BulkImportWorkbookPopulatorServiceImpl.getTemplate",
+   "BulkImportWorkbookPopulatorServiceImpl.requiresDateFormat",
+   "BulkImportWorkbookPopulatorServiceImpl.populateClientWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateCenterWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateGroupsWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateLoanWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateLoanRepaymentWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateJournalEntriesWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateGuarantorWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateOfficeWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateChartOfAccountsWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateStaffWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateSharedAccountsWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateSavingsAccountWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateSavingsTransactionWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateRecurringDepositWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateRecurringDepositTransactionWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateFixedDepositWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateFixedDepositTransactionsWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateUserWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.buildResponse"
+  ],
+  "events": [],
+  "linked": {
+   "APP-020-BR-0004": "regla",
+   "APP-020-BR-0005": "regla",
+   "APP-020-BR-0006": "regla",
+   "APP-002-INT-0029": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0029"
+  ],
+  "evidence_ids": [
+   "EVD-001937"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0013",
+  "application_id": "APP-002",
+  "capability": "Usuarios, roles y permisos",
+  "kind": "query",
+  "actor": "Administrador de seguridad",
+  "operation": "obtener la plantilla (valores por defecto y opciones) para el usuario",
+  "statement": "El administrador de seguridad puede obtener la plantilla (valores por defecto y opciones) para el usuario.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «USER» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de seguridad autenticado con el permiso USER y datos existentes",
+    "solicita obtener la plantilla (valores por defecto y opciones) para el usuario",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-002-FR-0013"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita obtener la plantilla (valores por defecto y opciones) para el usuario",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-FR-0013"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/users/template"
+  ],
+  "component": "UsersApiResource.template",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "UsersApiResource.template",
+   "AppUserReadPlatformServiceImpl.retrieveNewUserDetails",
+   "OfficeReadPlatformServiceImpl.retrieveAllOfficesForDropdown",
+   "RoleReadPlatformServiceImpl.retrieveAllActiveRoles"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-INT-0030": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0030"
+  ],
+  "evidence_ids": [
+   "EVD-001938"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0014",
+  "application_id": "APP-002",
+  "capability": "Usuarios, roles y permisos",
+  "kind": "query",
+  "actor": "Administrador de seguridad",
+  "operation": "consultar el detalle del usuario",
+  "statement": "El administrador de seguridad puede consultar el detalle del usuario.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-002-ERR-0036",
+    "Si no se encuentra el usuario indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «USER» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de seguridad autenticado con el permiso USER y datos existentes",
+    "solicita consultar el detalle del usuario",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-002-FR-0014"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador de seguridad autenticado con el permiso USER y un identificador que no existe",
+    "solicita consultar el detalle del usuario",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-002-FR-0014"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle del usuario",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-FR-0014"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/users/{userId}"
+  ],
+  "component": "UsersApiResource.retrieveOne",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "UsersApiResource.retrieveOne",
+   "AppUserReadPlatformServiceImpl.retrieveUser",
+   "OfficeReadPlatformServiceImpl.retrieveAllOfficesForDropdown",
+   "RoleReadPlatformServiceImpl.retrieveAll"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-ERR-0036": "regla",
+   "APP-002-ERR-0037": "regla",
+   "APP-002-ERR-0038": "regla",
+   "APP-002-INT-0033": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0033"
+  ],
+  "evidence_ids": [
+   "EVD-001940"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0015",
+  "application_id": "APP-002",
+  "capability": "Usuarios, roles y permisos",
+  "kind": "command",
+  "actor": "Administrador de seguridad",
+  "operation": "cambiar la contraseña del usuario",
+  "statement": "El administrador de seguridad puede cambiar la contraseña del usuario.",
+  "inputs": [
+   [
+    "password",
+    "cumple expresión regular regex, description"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-002-BR-0014",
+    "El sistema rechaza la operación cuando se da la situación «password must be different»."
+   ],
+   [
+    "APP-002-ERR-0040",
+    "Si no se encuentra el usuario indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-002-BR-0015",
+    "El sistema rechaza la operación cuando se da la situación «password already used»."
+   ],
+   [
+    "APP-002-ERR-0067",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-002-AUTH-0010",
+    "Solo los usuarios cuyo rol incluye el permiso «CHANGEPWD_USER» (o ALL_FUNCTIONS) pueden cambiar la contraseña del usuario."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-002-TRX-0004",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de seguridad autenticado con el permiso CHANGEPWD_USER y datos de entrada válidos",
+    "solicita cambiar la contraseña del usuario",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-002-FR-0015"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso CHANGEPWD_USER y la situación descrita en la regla APP-002-BR-0014",
+    "solicita cambiar la contraseña del usuario",
+    "el sistema rechaza la operación cuando se da la situación «password must be different»; no se guarda ningún cambio",
+    "APP-002-BR-0014"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso CHANGEPWD_USER y la situación descrita en la regla APP-002-ERR-0040",
+    "solicita cambiar la contraseña del usuario",
+    "si no se encuentra el usuario indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-002-ERR-0040"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso CHANGEPWD_USER y la situación descrita en la regla APP-002-BR-0015",
+    "solicita cambiar la contraseña del usuario",
+    "el sistema rechaza la operación cuando se da la situación «password already used»; no se guarda ningún cambio",
+    "APP-002-BR-0015"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CHANGEPWD_USER",
+    "un usuario solicita cambiar la contraseña del usuario",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-002-FR-0015"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita cambiar la contraseña del usuario",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-AUTH-0010"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/users/{userId}/pwd"
+  ],
+  "component": "ChangeUserPasswordCommandHandler",
+  "service": null,
+  "validators": [
+   "UserDataValidator.validatePassword"
+  ],
+  "call_chain": [
+   "ChangeUserPasswordCommandHandler",
+   "AppUserWritePlatformServiceJpaRepositoryImpl.changeUserPassword",
+   "ChangeUserPasswordCommandHandler.processCommand",
+   "UserDataValidator.validateForChangePassword",
+   "AppUserWritePlatformServiceJpaRepositoryImpl.getEncodedPassword",
+   "AppUserWritePlatformServiceJpaRepositoryImpl.getCurrentPasswordToSaveAsPreview",
+   "AppUserWritePlatformServiceJpaRepositoryImpl.applyPasswordChange",
+   "AppUserWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues",
+   "UserDataValidator.validatePassword",
+   "UserDataValidator.throwExceptionIfValidationWarningsExist",
+   "DefaultPlatformPasswordEncoder.matches"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-VAL-0026": "dato",
+   "APP-002-BR-0014": "regla",
+   "APP-002-ERR-0040": "regla",
+   "APP-002-ERR-0069": "error técnico",
+   "APP-002-BR-0015": "regla",
+   "APP-002-ERR-0067": "regla",
+   "APP-002-AUTH-0010": "permiso",
+   "APP-002-TRX-0004": "atomicidad",
+   "APP-002-INT-0035": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0035"
+  ],
+  "evidence_ids": [
+   "EVD-000078",
+   "EVD-000079",
+   "EVD-000080",
+   "EVD-000081"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0016",
+  "application_id": "APP-002",
+  "capability": "Usuarios, roles y permisos",
+  "kind": "command",
+  "actor": "Administrador de seguridad",
+  "operation": "dar de alta el rol",
+  "statement": "El administrador de seguridad puede dar de alta el rol.",
+  "inputs": [
+   [
+    "name",
+    "obligatorio y no vacío, longitud máxima 100"
+   ],
+   [
+    "description",
+    "obligatorio y no vacío, longitud máxima 500"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-002-ERR-0056",
+    "El sistema rechaza la operación cuando se da la situación «role duplicate name»."
+   ],
+   [
+    "APP-002-ERR-0052",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-002-AUTH-0025",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_ROLE» (o ALL_FUNCTIONS) pueden dar de alta el rol."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-002-TRX-0005",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de seguridad autenticado con el permiso CREATE_ROLE y datos de entrada válidos",
+    "solicita dar de alta el rol",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-002-FR-0016"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador de seguridad autenticado con el permiso CREATE_ROLE que no informa «name», «description»",
+    "solicita dar de alta el rol",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-002-VAL-0003"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso CREATE_ROLE y la situación descrita en la regla APP-002-ERR-0056",
+    "solicita dar de alta el rol",
+    "el sistema rechaza la operación cuando se da la situación «role duplicate name»; no se guarda ningún cambio",
+    "APP-002-ERR-0056"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_ROLE",
+    "un usuario solicita dar de alta el rol",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-002-FR-0016"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta el rol",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-AUTH-0025"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/roles"
+  ],
+  "component": "CreateRoleCommandHandler",
+  "service": "RoleWritePlatformServiceJpaRepositoryImpl.createRole",
+  "validators": [
+   "RoleDataValidator.validateForCreate"
+  ],
+  "call_chain": [
+   "RoleWritePlatformServiceJpaRepositoryImpl.createRole",
+   "RoleDataValidator.validateForCreate",
+   "RoleWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues",
+   "RoleDataValidator.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-VAL-0003": "dato",
+   "APP-002-VAL-0004": "dato",
+   "APP-002-ERR-0053": "error técnico",
+   "APP-002-ERR-0056": "regla",
+   "APP-002-ERR-0052": "regla",
+   "APP-002-AUTH-0025": "permiso",
+   "APP-002-TRX-0005": "atomicidad",
+   "APP-002-INT-0009": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0009"
+  ],
+  "evidence_ids": [
+   "EVD-000082",
+   "EVD-000083",
+   "EVD-000084",
+   "EVD-000085",
+   "EVD-000086"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0017",
+  "application_id": "APP-002",
+  "capability": "Usuarios, roles y permisos",
+  "kind": "command",
+  "actor": "Administrador de seguridad",
+  "operation": "dar de alta el usuario",
+  "statement": "El administrador de seguridad puede dar de alta el usuario.",
+  "inputs": [
+   [
+    "firstname",
+    "obligatorio y no vacío, longitud máxima 100"
+   ],
+   [
+    "lastname",
+    "obligatorio y no vacío, longitud máxima 100"
+   ],
+   [
+    "email",
+    "obligatorio y no vacío, longitud máxima 254"
+   ],
+   [
+    "sendPasswordToEmail",
+    "booleano obligatorio"
+   ],
+   [
+    "officeId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "staffId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "passwordNeverExpire",
+    "booleano válido"
+   ],
+   [
+    "isLoginRetriesEnabled",
+    "booleano válido"
+   ],
+   [
+    "isPasswordResetAllowed",
+    "booleano válido"
+   ],
+   [
+    "roles",
+    "lista no vacía"
+   ],
+   [
+    "username",
+    "obligatorio y no vacío, longitud máxima 100"
+   ],
+   [
+    "password",
+    "cumple expresión regular regex, description"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-002-BR-0013",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-002-ERR-0039",
+    "Si no se encuentra el empleado indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-002-ERR-0045",
+    "Si no se encuentra el rol indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-002-AUTH-0032",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_USER» (o ALL_FUNCTIONS) pueden dar de alta el usuario."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-002-TRX-0006",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de seguridad autenticado con el permiso CREATE_USER y datos de entrada válidos",
+    "solicita dar de alta el usuario",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-002-FR-0017"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador de seguridad autenticado con el permiso CREATE_USER que no informa «firstname», «lastname», «email», «sendPasswordToEmail», «officeId», «staffId»",
+    "solicita dar de alta el usuario",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-002-VAL-0006"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso CREATE_USER y la situación descrita en la regla APP-002-ERR-0039",
+    "solicita dar de alta el usuario",
+    "si no se encuentra el empleado indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-002-ERR-0039"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso CREATE_USER y la situación descrita en la regla APP-002-ERR-0045",
+    "solicita dar de alta el usuario",
+    "si no se encuentra el rol indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-002-ERR-0045"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_USER",
+    "un usuario solicita dar de alta el usuario",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-002-FR-0017"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta el usuario",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-AUTH-0032"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/users"
+  ],
+  "component": "CreateUserCommandHandler",
+  "service": "AppUserWritePlatformServiceJpaRepositoryImpl.createUser",
+  "validators": [
+   "UserDataValidator.validateForCreate",
+   "UserDataValidator.validatePassword"
+  ],
+  "call_chain": [
+   "AppUserWritePlatformServiceJpaRepositoryImpl.createUser",
+   "UserDataValidator.validateForCreate",
+   "JpaUserDomainService.create",
+   "AppUserWritePlatformServiceJpaRepositoryImpl.assembleSetOfRoles",
+   "AppUserWritePlatformServiceJpaRepositoryImpl.newAppUser",
+   "AppUserWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues",
+   "UserDataValidator.validatePassword",
+   "UserDataValidator.throwExceptionIfValidationWarningsExist",
+   "DefaultPlatformPasswordEncoder.encode",
+   "GmailBackedPlatformEmailService.sendToUserAccount",
+   "JpaUserDomainService.generateKeyUsedForPasswordSalting",
+   "GmailBackedPlatformEmailService.sendDefinedEmail"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-VAL-0006": "dato",
+   "APP-002-VAL-0007": "dato",
+   "APP-002-VAL-0008": "dato",
+   "APP-002-VAL-0009": "dato",
+   "APP-002-VAL-0010": "dato",
+   "APP-002-VAL-0011": "dato",
+   "APP-002-VAL-0012": "dato",
+   "APP-002-VAL-0013": "dato",
+   "APP-002-VAL-0014": "dato",
+   "APP-002-VAL-0015": "dato",
+   "APP-002-VAL-0027": "dato",
+   "APP-002-VAL-0026": "dato",
+   "APP-002-BR-0013": "regla",
+   "APP-002-ERR-0039": "regla",
+   "APP-002-ERR-0071": "error técnico",
+   "APP-002-ERR-0045": "regla",
+   "APP-002-ERR-0067": "regla",
+   "APP-001-ERR-0118": "error técnico",
+   "APP-002-AUTH-0032": "permiso",
+   "APP-002-TRX-0006": "atomicidad",
+   "APP-002-INT-0028": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0028"
+  ],
+  "evidence_ids": [
+   "EVD-000087",
+   "EVD-000088",
+   "EVD-000089",
+   "EVD-000090",
+   "EVD-000091"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0018",
+  "application_id": "APP-002",
+  "capability": "Usuarios, roles y permisos",
+  "kind": "command",
+  "actor": "Administrador de seguridad",
+  "operation": "eliminar el rol",
+  "statement": "El administrador de seguridad puede eliminar el rol.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-002-BR-0016",
+    "El sistema rechaza la operación cuando se da la situación «role associated with users deleted»."
+   ],
+   [
+    "APP-002-ERR-0062",
+    "Si no se encuentra el rol indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-002-ERR-0059",
+    "El sistema deniega el acceso cuando se da la situación «User has no authority to modify a role that holds»."
+   ]
+  ],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "APP-002-AUTH-0042",
+    "Solo los usuarios cuyo rol incluye el permiso «DELETE_ROLE» (o ALL_FUNCTIONS) pueden eliminar el rol."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-002-TRX-0007",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de seguridad autenticado con el permiso DELETE_ROLE y datos de entrada válidos",
+    "solicita eliminar el rol",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-002-FR-0018"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso DELETE_ROLE y la situación descrita en la regla APP-002-BR-0016",
+    "solicita eliminar el rol",
+    "el sistema rechaza la operación cuando se da la situación «role associated with users deleted»; no se guarda ningún cambio",
+    "APP-002-BR-0016"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso DELETE_ROLE y la situación descrita en la regla APP-002-ERR-0062",
+    "solicita eliminar el rol",
+    "si no se encuentra el rol indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-002-ERR-0062"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso DELETE_ROLE y la situación descrita en la regla APP-002-ERR-0059",
+    "solicita eliminar el rol",
+    "el sistema deniega el acceso cuando se da la situación «User has no authority to modify a role that holds»; no se guarda ningún cambio",
+    "APP-002-ERR-0059"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso DELETE_ROLE",
+    "un usuario solicita eliminar el rol",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-002-FR-0018"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar el rol",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-AUTH-0042"
+   ]
+  ],
+  "endpoints": [
+   "DELETE /api/v1/roles/{roleId}"
+  ],
+  "component": "DeleteRoleCommandHandler",
+  "service": "RoleWritePlatformServiceJpaRepositoryImpl.deleteRole",
+  "validators": [],
+  "call_chain": [
+   "RoleWritePlatformServiceJpaRepositoryImpl.deleteRole",
+   "RoleWritePlatformServiceJpaRepositoryImpl.validateMayManage"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-BR-0016": "regla",
+   "APP-002-ERR-0062": "regla",
+   "APP-002-ERR-0059": "regla",
+   "APP-002-AUTH-0042": "permiso",
+   "APP-002-TRX-0007": "atomicidad",
+   "APP-002-INT-0010": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0010"
+  ],
+  "evidence_ids": [
+   "EVD-000092",
+   "EVD-000093",
+   "EVD-000094",
+   "EVD-000095",
+   "EVD-000096"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0019",
+  "application_id": "APP-002",
+  "capability": "Usuarios, roles y permisos",
+  "kind": "command",
+  "actor": "Administrador de seguridad",
+  "operation": "eliminar el usuario",
+  "statement": "El administrador de seguridad puede eliminar el usuario.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-002-ERR-0046",
+    "Si no se encuentra el usuario indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "APP-002-AUTH-0047",
+    "Solo los usuarios cuyo rol incluye el permiso «DELETE_USER» (o ALL_FUNCTIONS) pueden eliminar el usuario."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-002-TRX-0008",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de seguridad autenticado con el permiso DELETE_USER y datos de entrada válidos",
+    "solicita eliminar el usuario",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-002-FR-0019"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso DELETE_USER y la situación descrita en la regla APP-002-ERR-0046",
+    "solicita eliminar el usuario",
+    "si no se encuentra el usuario indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-002-ERR-0046"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso DELETE_USER",
+    "un usuario solicita eliminar el usuario",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-002-FR-0019"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar el usuario",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-AUTH-0047"
+   ]
+  ],
+  "endpoints": [
+   "DELETE /api/v1/users/{userId}"
+  ],
+  "component": "DeleteUserCommandHandler",
+  "service": "AppUserWritePlatformServiceJpaRepositoryImpl.deleteUser",
+  "validators": [],
+  "call_chain": [
+   "AppUserWritePlatformServiceJpaRepositoryImpl.deleteUser"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-ERR-0046": "regla",
+   "APP-002-ERR-0047": "regla",
+   "APP-002-AUTH-0047": "permiso",
+   "APP-002-TRX-0008": "atomicidad",
+   "APP-002-INT-0032": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0032"
+  ],
+  "evidence_ids": [
+   "EVD-000097",
+   "EVD-000098",
+   "EVD-000099",
+   "EVD-000100",
+   "EVD-000101"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0020",
+  "application_id": "APP-002",
+  "capability": "Usuarios, roles y permisos",
+  "kind": "command",
+  "actor": "Administrador de seguridad",
+  "operation": "deshabilitar el rol",
+  "statement": "El administrador de seguridad puede deshabilitar el rol.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-002-BR-0017",
+    "El sistema rechaza la operación cuando se da la situación «role associated with users disabled»."
+   ],
+   [
+    "APP-002-ERR-0063",
+    "Si no se encuentra el rol indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-002-ERR-0059",
+    "El sistema deniega el acceso cuando se da la situación «User has no authority to modify a role that holds»."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-002-AUTH-0049",
+    "Solo los usuarios cuyo rol incluye el permiso «DISABLE_ROLE» (o ALL_FUNCTIONS) pueden deshabilitar el rol."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de seguridad autenticado con el permiso DISABLE_ROLE y datos de entrada válidos",
+    "solicita deshabilitar el rol",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-002-FR-0020"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso DISABLE_ROLE y la situación descrita en la regla APP-002-BR-0017",
+    "solicita deshabilitar el rol",
+    "el sistema rechaza la operación cuando se da la situación «role associated with users disabled»; no se guarda ningún cambio",
+    "APP-002-BR-0017"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso DISABLE_ROLE y la situación descrita en la regla APP-002-ERR-0063",
+    "solicita deshabilitar el rol",
+    "si no se encuentra el rol indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-002-ERR-0063"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso DISABLE_ROLE y la situación descrita en la regla APP-002-ERR-0059",
+    "solicita deshabilitar el rol",
+    "el sistema deniega el acceso cuando se da la situación «User has no authority to modify a role that holds»; no se guarda ningún cambio",
+    "APP-002-ERR-0059"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso DISABLE_ROLE",
+    "un usuario solicita deshabilitar el rol",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-002-FR-0020"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita deshabilitar el rol",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-AUTH-0049"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/roles/{roleId}"
+  ],
+  "component": "DisableRoleCommandHandler",
+  "service": "RoleWritePlatformServiceJpaRepositoryImpl.disableRole",
+  "validators": [],
+  "call_chain": [
+   "RoleWritePlatformServiceJpaRepositoryImpl.disableRole",
+   "RoleWritePlatformServiceJpaRepositoryImpl.validateMayManage"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-BR-0017": "regla",
+   "APP-002-ERR-0063": "regla",
+   "APP-002-ERR-0064": "regla",
+   "APP-002-ERR-0059": "regla",
+   "APP-002-AUTH-0049": "permiso",
+   "APP-002-INT-0012": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0012"
+  ],
+  "evidence_ids": [
+   "EVD-000102",
+   "EVD-000103",
+   "EVD-000104",
+   "EVD-000105",
+   "EVD-000106"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0021",
+  "application_id": "APP-002",
+  "capability": "Usuarios, roles y permisos",
+  "kind": "command",
+  "actor": "Administrador de seguridad",
+  "operation": "habilitar el rol",
+  "statement": "El administrador de seguridad puede habilitar el rol.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-002-ERR-0065",
+    "Si no se encuentra el rol indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-002-ERR-0059",
+    "El sistema deniega el acceso cuando se da la situación «User has no authority to modify a role that holds»."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-002-AUTH-0054",
+    "Solo los usuarios cuyo rol incluye el permiso «ENABLE_ROLE» (o ALL_FUNCTIONS) pueden habilitar el rol."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-002-TRX-0009",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de seguridad autenticado con el permiso ENABLE_ROLE y datos de entrada válidos",
+    "solicita habilitar el rol",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-002-FR-0021"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso ENABLE_ROLE y la situación descrita en la regla APP-002-ERR-0065",
+    "solicita habilitar el rol",
+    "si no se encuentra el rol indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-002-ERR-0065"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso ENABLE_ROLE y la situación descrita en la regla APP-002-ERR-0059",
+    "solicita habilitar el rol",
+    "el sistema deniega el acceso cuando se da la situación «User has no authority to modify a role that holds»; no se guarda ningún cambio",
+    "APP-002-ERR-0059"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso ENABLE_ROLE",
+    "un usuario solicita habilitar el rol",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-002-FR-0021"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita habilitar el rol",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-AUTH-0054"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/roles/{roleId}"
+  ],
+  "component": "EnableRoleCommandHandler",
+  "service": "RoleWritePlatformServiceJpaRepositoryImpl.enableRole",
+  "validators": [],
+  "call_chain": [
+   "RoleWritePlatformServiceJpaRepositoryImpl.enableRole",
+   "RoleWritePlatformServiceJpaRepositoryImpl.validateMayManage"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-ERR-0065": "regla",
+   "APP-002-ERR-0066": "regla",
+   "APP-002-ERR-0059": "regla",
+   "APP-002-AUTH-0054": "permiso",
+   "APP-002-TRX-0009": "atomicidad",
+   "APP-002-INT-0012": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0012"
+  ],
+  "evidence_ids": [
+   "EVD-000107",
+   "EVD-000108",
+   "EVD-000104",
+   "EVD-000109",
+   "EVD-000110"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0022",
+  "application_id": "APP-002",
+  "capability": "Usuarios, roles y permisos",
+  "kind": "command",
+  "actor": "Administrador de seguridad",
+  "operation": "modificar el permiso",
+  "statement": "El administrador de seguridad puede modificar el permiso.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-002-ERR-0051",
+    "Si no se encuentra el permiso indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-002-AUTH-0098",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_PERMISSION» (o ALL_FUNCTIONS) pueden modificar el permiso."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-002-TRX-0010",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de seguridad autenticado con el permiso UPDATE_PERMISSION y datos de entrada válidos",
+    "solicita modificar el permiso",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-002-FR-0022"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso UPDATE_PERMISSION y la situación descrita en la regla APP-002-ERR-0051",
+    "solicita modificar el permiso",
+    "si no se encuentra el permiso indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-002-ERR-0051"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_PERMISSION",
+    "un usuario solicita modificar el permiso",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-002-FR-0022"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el permiso",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-AUTH-0098"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/permissions"
+  ],
+  "component": "UpdateMakerCheckerPermissionsCommandHandler",
+  "service": "PermissionWritePlatformServiceJpaRepositoryImpl.updateMakerCheckerPermissions",
+  "validators": [
+   "PermissionsCommandFromApiJsonDeserializer.commandFromApiJson"
+  ],
+  "call_chain": [
+   "PermissionWritePlatformServiceJpaRepositoryImpl.updateMakerCheckerPermissions",
+   "PermissionsCommandFromApiJsonDeserializer.commandFromApiJson",
+   "PermissionWritePlatformServiceJpaRepositoryImpl.findPermissionInCollectionByCode"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-ERR-0051": "regla",
+   "APP-002-ERR-0035": "error técnico",
+   "APP-002-ERR-0050": "regla",
+   "APP-002-AUTH-0098": "permiso",
+   "APP-002-TRX-0010": "atomicidad",
+   "APP-002-INT-0007": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0007"
+  ],
+  "evidence_ids": [
+   "EVD-000111",
+   "EVD-000112",
+   "EVD-000113",
+   "EVD-000114",
+   "EVD-000115"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0023",
+  "application_id": "APP-002",
+  "capability": "Usuarios, roles y permisos",
+  "kind": "command",
+  "actor": "Administrador de seguridad",
+  "operation": "modificar la política de contraseñas",
+  "statement": "El administrador de seguridad puede modificar la política de contraseñas.",
+  "inputs": [
+   [
+    "validationPolicyId",
+    "obligatorio (no nulo), entero > 0"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-002-ERR-0048",
+    "Si no se encuentra el policy de validation de contraseña indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-002-ERR-0034",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-002-AUTH-0096",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_PASSWORD_PREFERENCES» (o ALL_FUNCTIONS) pueden modificar las políticas de contraseñas."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-002-TRX-0011",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de seguridad autenticado con el permiso UPDATE_PASSWORD_PREFERENCES y datos de entrada válidos",
+    "solicita modificar la política de contraseñas",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-002-FR-0023"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador de seguridad autenticado con el permiso UPDATE_PASSWORD_PREFERENCES que no informa «validationPolicyId»",
+    "solicita modificar la política de contraseñas",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-002-VAL-0001"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso UPDATE_PASSWORD_PREFERENCES y la situación descrita en la regla APP-002-ERR-0048",
+    "solicita modificar la política de contraseñas",
+    "si no se encuentra el policy de validation de contraseña indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-002-ERR-0048"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_PASSWORD_PREFERENCES",
+    "un usuario solicita modificar la política de contraseñas",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-002-FR-0023"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar la política de contraseñas",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-AUTH-0096"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/passwordpreferences"
+  ],
+  "component": "UpdatePasswordPreferencesCommandHandler",
+  "service": "PasswordPreferencesWritePlatformServiceJpaRepositoryImpl.updatePreferences",
+  "validators": [
+   "PasswordPreferencesDataValidator.validateForUpdate"
+  ],
+  "call_chain": [
+   "PasswordPreferencesWritePlatformServiceJpaRepositoryImpl.updatePreferences",
+   "PasswordPreferencesDataValidator.validateForUpdate",
+   "PasswordPreferencesDataValidator.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-VAL-0001": "dato",
+   "APP-002-ERR-0048": "regla",
+   "APP-002-ERR-0033": "error técnico",
+   "APP-002-ERR-0034": "regla",
+   "APP-002-AUTH-0096": "permiso",
+   "APP-002-TRX-0011": "atomicidad",
+   "APP-002-INT-0004": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0004"
+  ],
+  "evidence_ids": [
+   "EVD-000116",
+   "EVD-000117",
+   "EVD-000118",
+   "EVD-000119",
+   "EVD-000120"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0024",
+  "application_id": "APP-002",
+  "capability": "Usuarios, roles y permisos",
+  "kind": "command",
+  "actor": "Administrador de seguridad",
+  "operation": "modificar el rol",
+  "statement": "El administrador de seguridad puede modificar el rol.",
+  "inputs": [
+   [
+    "description",
+    "obligatorio y no vacío, longitud máxima 500"
+   ],
+   [
+    "name",
+    "obligatorio y no vacío, longitud máxima 100"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-002-ERR-0057",
+    "Si no se encuentra el rol indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-002-ERR-0059",
+    "El sistema deniega el acceso cuando se da la situación «User has no authority to modify a role that holds»."
+   ],
+   [
+    "APP-002-ERR-0056",
+    "El sistema rechaza la operación cuando se da la situación «role duplicate name»."
+   ],
+   [
+    "APP-002-ERR-0052",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-002-AUTH-0101",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_ROLE» (o ALL_FUNCTIONS) pueden modificar el rol."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-002-TRX-0012",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de seguridad autenticado con el permiso UPDATE_ROLE y datos de entrada válidos",
+    "solicita modificar el rol",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-002-FR-0024"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador de seguridad autenticado con el permiso UPDATE_ROLE que no informa «description», «name»",
+    "solicita modificar el rol",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-002-VAL-0002"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso UPDATE_ROLE y la situación descrita en la regla APP-002-ERR-0057",
+    "solicita modificar el rol",
+    "si no se encuentra el rol indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-002-ERR-0057"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso UPDATE_ROLE y la situación descrita en la regla APP-002-ERR-0059",
+    "solicita modificar el rol",
+    "el sistema deniega el acceso cuando se da la situación «User has no authority to modify a role that holds»; no se guarda ningún cambio",
+    "APP-002-ERR-0059"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso UPDATE_ROLE y la situación descrita en la regla APP-002-ERR-0056",
+    "solicita modificar el rol",
+    "el sistema rechaza la operación cuando se da la situación «role duplicate name»; no se guarda ningún cambio",
+    "APP-002-ERR-0056"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_ROLE",
+    "un usuario solicita modificar el rol",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-002-FR-0024"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el rol",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-AUTH-0101"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/roles/{roleId}"
+  ],
+  "component": "UpdateRoleCommandHandler",
+  "service": "RoleWritePlatformServiceJpaRepositoryImpl.updateRole",
+  "validators": [
+   "RoleDataValidator.validateForUpdate"
+  ],
+  "call_chain": [
+   "RoleWritePlatformServiceJpaRepositoryImpl.updateRole",
+   "RoleDataValidator.validateForUpdate",
+   "RoleWritePlatformServiceJpaRepositoryImpl.validateMayManage",
+   "RoleWritePlatformServiceJpaRepositoryImpl.applyChanges",
+   "RoleWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues",
+   "RoleDataValidator.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-VAL-0002": "dato",
+   "APP-002-VAL-0005": "dato",
+   "APP-002-ERR-0057": "regla",
+   "APP-002-ERR-0054": "error técnico",
+   "APP-002-ERR-0059": "regla",
+   "APP-002-ERR-0056": "regla",
+   "APP-002-ERR-0052": "regla",
+   "APP-002-AUTH-0101": "permiso",
+   "APP-002-TRX-0012": "atomicidad",
+   "APP-002-INT-0013": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0013"
+  ],
+  "evidence_ids": [
+   "EVD-000121",
+   "EVD-000122",
+   "EVD-000123",
+   "EVD-000124",
+   "EVD-000125"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0025",
+  "application_id": "APP-002",
+  "capability": "Usuarios, roles y permisos",
+  "kind": "command",
+  "actor": "Administrador de seguridad",
+  "operation": "asignar permisos al rol",
+  "statement": "El administrador de seguridad puede asignar permisos al rol.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-002-ERR-0058",
+    "Si no se encuentra el rol indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-002-ERR-0059",
+    "El sistema deniega el acceso cuando se da la situación «User has no authority to modify a role that holds»."
+   ],
+   [
+    "APP-002-ERR-0061",
+    "Si no se encuentra el permiso indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-002-ERR-0060",
+    "El sistema deniega el acceso cuando se da la situación «User has no authority to grant permission»."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-002-AUTH-0057",
+    "Solo los usuarios cuyo rol incluye el permiso «PERMISSIONS_ROLE» (o ALL_FUNCTIONS) pueden asignar permisos al rol."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-002-TRX-0013",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de seguridad autenticado con el permiso PERMISSIONS_ROLE y datos de entrada válidos",
+    "solicita asignar permisos al rol",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-002-FR-0025"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso PERMISSIONS_ROLE y la situación descrita en la regla APP-002-ERR-0058",
+    "solicita asignar permisos al rol",
+    "si no se encuentra el rol indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-002-ERR-0058"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso PERMISSIONS_ROLE y la situación descrita en la regla APP-002-ERR-0059",
+    "solicita asignar permisos al rol",
+    "el sistema deniega el acceso cuando se da la situación «User has no authority to modify a role that holds»; no se guarda ningún cambio",
+    "APP-002-ERR-0059"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso PERMISSIONS_ROLE y la situación descrita en la regla APP-002-ERR-0061",
+    "solicita asignar permisos al rol",
+    "si no se encuentra el permiso indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-002-ERR-0061"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso PERMISSIONS_ROLE y la situación descrita en la regla APP-002-ERR-0060",
+    "solicita asignar permisos al rol",
+    "el sistema deniega el acceso cuando se da la situación «User has no authority to grant permission»; no se guarda ningún cambio",
+    "APP-002-ERR-0060"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso PERMISSIONS_ROLE",
+    "un usuario solicita asignar permisos al rol",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-002-FR-0025"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita asignar permisos al rol",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-AUTH-0057"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/roles/{roleId}/permissions"
+  ],
+  "component": "UpdateRolePermissionsCommandHandler",
+  "service": "RoleWritePlatformServiceJpaRepositoryImpl.updateRolePermissions",
+  "validators": [
+   "PermissionsCommandFromApiJsonDeserializer.commandFromApiJson"
+  ],
+  "call_chain": [
+   "RoleWritePlatformServiceJpaRepositoryImpl.updateRolePermissions",
+   "PermissionsCommandFromApiJsonDeserializer.commandFromApiJson",
+   "RoleWritePlatformServiceJpaRepositoryImpl.validateMayManage",
+   "RoleWritePlatformServiceJpaRepositoryImpl.findPermissionByCode",
+   "RoleWritePlatformServiceJpaRepositoryImpl.validateMayGrant"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-ERR-0058": "regla",
+   "APP-002-ERR-0035": "error técnico",
+   "APP-002-ERR-0059": "regla",
+   "APP-002-ERR-0061": "regla",
+   "APP-002-ERR-0060": "regla",
+   "APP-002-AUTH-0057": "permiso",
+   "APP-002-TRX-0013": "atomicidad",
+   "APP-002-INT-0015": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0015"
+  ],
+  "evidence_ids": [
+   "EVD-000126",
+   "EVD-000127",
+   "EVD-000128",
+   "EVD-000129",
+   "EVD-000130"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0026",
+  "application_id": "APP-002",
+  "capability": "Usuarios, roles y permisos",
+  "kind": "command",
+  "actor": "Administrador de seguridad",
+  "operation": "modificar el usuario",
+  "statement": "El administrador de seguridad puede modificar el usuario.",
+  "inputs": [
+   [
+    "officeId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "staffId",
+    "opcional (se valida sólo si se informa), entero > 0"
+   ],
+   [
+    "username",
+    "obligatorio y no vacío, longitud máxima 100"
+   ],
+   [
+    "firstname",
+    "obligatorio y no vacío, longitud máxima 100"
+   ],
+   [
+    "lastname",
+    "obligatorio y no vacío, longitud máxima 100"
+   ],
+   [
+    "email",
+    "obligatorio y no vacío, longitud máxima 254"
+   ],
+   [
+    "roles",
+    "lista no vacía"
+   ],
+   [
+    "passwordNeverExpire",
+    "booleano válido"
+   ],
+   [
+    "isLoginRetriesEnabled",
+    "booleano válido"
+   ],
+   [
+    "isPasswordResetAllowed",
+    "booleano válido"
+   ],
+   [
+    "password",
+    "cumple expresión regular regex, description"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-002-ERR-0041",
+    "Si no se encuentra el usuario indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-002-ERR-0042",
+    "El sistema deniega el acceso cuando se da la situación «User has no authority to change their own roles or office»."
+   ],
+   [
+    "APP-002-ERR-0043",
+    "Si no se encuentra el empleado indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-002-BR-0015",
+    "El sistema rechaza la operación cuando se da la situación «password already used»."
+   ],
+   [
+    "APP-002-ERR-0045",
+    "Si no se encuentra el rol indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-002-ERR-0067",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-002-AUTH-0108",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_USER» (o ALL_FUNCTIONS) pueden modificar el usuario."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-002-TRX-0014",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de seguridad autenticado con el permiso UPDATE_USER y datos de entrada válidos",
+    "solicita modificar el usuario",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-002-FR-0026"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador de seguridad autenticado con el permiso UPDATE_USER que no informa «officeId», «username», «firstname», «lastname», «email»",
+    "solicita modificar el usuario",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-002-VAL-0016"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso UPDATE_USER y la situación descrita en la regla APP-002-ERR-0041",
+    "solicita modificar el usuario",
+    "si no se encuentra el usuario indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-002-ERR-0041"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso UPDATE_USER y la situación descrita en la regla APP-002-ERR-0042",
+    "solicita modificar el usuario",
+    "el sistema deniega el acceso cuando se da la situación «User has no authority to change their own roles or office»; no se guarda ningún cambio",
+    "APP-002-ERR-0042"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso UPDATE_USER y la situación descrita en la regla APP-002-ERR-0043",
+    "solicita modificar el usuario",
+    "si no se encuentra el empleado indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-002-ERR-0043"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso UPDATE_USER y la situación descrita en la regla APP-002-BR-0015",
+    "solicita modificar el usuario",
+    "el sistema rechaza la operación cuando se da la situación «password already used»; no se guarda ningún cambio",
+    "APP-002-BR-0015"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso UPDATE_USER y la situación descrita en la regla APP-002-ERR-0045",
+    "solicita modificar el usuario",
+    "si no se encuentra el rol indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-002-ERR-0045"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_USER",
+    "un usuario solicita modificar el usuario",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-002-FR-0026"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el usuario",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-AUTH-0108"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/users/{userId}"
+  ],
+  "component": "UpdateUserCommandHandler",
+  "service": null,
+  "validators": [
+   "UserDataValidator.validateForUpdate",
+   "UserDataValidator.validatePassword"
+  ],
+  "call_chain": [
+   "UpdateUserCommandHandler",
+   "AppUserWritePlatformServiceJpaRepositoryImpl.updateUser",
+   "UpdateUserCommandHandler.processCommand",
+   "UserDataValidator.validateForUpdate",
+   "AppUserWritePlatformServiceJpaRepositoryImpl.getEncodedPassword",
+   "AppUserWritePlatformServiceJpaRepositoryImpl.getCurrentPasswordToSaveAsPreview",
+   "AppUserWritePlatformServiceJpaRepositoryImpl.applyChanges",
+   "AppUserWritePlatformServiceJpaRepositoryImpl.assembleSetOfRoles",
+   "AppUserWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues",
+   "UserDataValidator.validatePassword",
+   "UserDataValidator.throwExceptionIfValidationWarningsExist",
+   "DefaultPlatformPasswordEncoder.matches",
+   "AppUserWritePlatformServiceJpaRepositoryImpl.applyPasswordChange",
+   "AppUserWritePlatformServiceJpaRepositoryImpl.getRolesAsIdStringArray"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-VAL-0016": "dato",
+   "APP-002-VAL-0017": "dato",
+   "APP-002-VAL-0018": "dato",
+   "APP-002-VAL-0019": "dato",
+   "APP-002-VAL-0020": "dato",
+   "APP-002-VAL-0021": "dato",
+   "APP-002-VAL-0022": "dato",
+   "APP-002-VAL-0023": "dato",
+   "APP-002-VAL-0024": "dato",
+   "APP-002-VAL-0025": "dato",
+   "APP-002-VAL-0026": "dato",
+   "APP-002-ERR-0070": "error técnico",
+   "APP-002-ERR-0041": "regla",
+   "APP-002-ERR-0042": "regla",
+   "APP-002-ERR-0043": "regla",
+   "APP-002-ERR-0044": "regla",
+   "APP-002-BR-0015": "regla",
+   "APP-002-ERR-0045": "regla",
+   "APP-002-ERR-0067": "regla",
+   "APP-002-AUTH-0108": "permiso",
+   "APP-002-TRX-0014": "atomicidad",
+   "APP-002-INT-0034": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0034"
+  ],
+  "evidence_ids": [
+   "EVD-000131",
+   "EVD-000132",
+   "EVD-000133",
+   "EVD-000134"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0027",
+  "application_id": "APP-002",
+  "capability": "Autenticación y seguridad",
+  "kind": "command",
+  "actor": "Administrador de seguridad",
+  "operation": "invalidar el token de acceso de doble factor",
+  "statement": "El administrador de seguridad puede invalidar el token de acceso de doble factor.",
+  "inputs": [
+   [
+    "token",
+    "obligatorio (no nulo), obligatorio y no vacío"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-002-BR-0018",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-002-BR-0011",
+    "El sistema rechaza la operación cuando se da la situación «twofactor access token invalid»."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-002-AUTH-0056",
+    "Solo los usuarios cuyo rol incluye el permiso «INVALIDATE_TWOFACTOR_ACCESSTOKEN» (o ALL_FUNCTIONS) pueden ejecutar la operación asociada."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-002-TRX-0020",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de seguridad autenticado con el permiso INVALIDATE_TWOFACTOR_ACCESSTOKEN y datos de entrada válidos",
+    "solicita invalidar el token de acceso de doble factor",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-002-FR-0027"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador de seguridad autenticado con el permiso INVALIDATE_TWOFACTOR_ACCESSTOKEN que no informa «token»",
+    "solicita invalidar el token de acceso de doble factor",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-002-VAL-0028"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de seguridad autenticado con el permiso INVALIDATE_TWOFACTOR_ACCESSTOKEN y la situación descrita en la regla APP-002-BR-0011",
+    "solicita invalidar el token de acceso de doble factor",
+    "el sistema rechaza la operación cuando se da la situación «twofactor access token invalid»; no se guarda ningún cambio",
+    "APP-002-BR-0011"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso INVALIDATE_TWOFACTOR_ACCESSTOKEN",
+    "un usuario solicita invalidar el token de acceso de doble factor",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-002-FR-0027"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita invalidar el token de acceso de doble factor",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-AUTH-0056"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/twofactor/invalidate"
+  ],
+  "component": "InvalidateTFAccessTokenCommandHandler",
+  "service": null,
+  "validators": [
+   "InvalidateTFAccessTokenCommandHandler.validateJson"
+  ],
+  "call_chain": [
+   "InvalidateTFAccessTokenCommandHandler",
+   "TwoFactorServiceImpl.invalidateAccessToken",
+   "InvalidateTFAccessTokenCommandHandler.processCommand",
+   "InvalidateTFAccessTokenCommandHandler.validateJson",
+   "TwoFactorServiceImpl.fetchAccessTokenForUser"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-VAL-0028": "dato",
+   "APP-002-BR-0018": "regla",
+   "APP-002-ERR-0079": "error técnico",
+   "APP-002-BR-0011": "regla",
+   "APP-002-AUTH-0056": "permiso",
+   "APP-002-TRX-0020": "atomicidad",
+   "APP-002-INT-0024": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0024"
+  ],
+  "evidence_ids": [
+   "EVD-000135",
+   "EVD-000136",
+   "EVD-000137",
+   "EVD-000138"
+  ]
+ },
+ {
+  "requirement_id": "APP-002-FR-0028",
+  "application_id": "APP-002",
+  "capability": "Autenticación y seguridad",
+  "kind": "command",
+  "actor": "Administrador de seguridad",
+  "operation": "modificar la configuración de doble factor",
+  "statement": "El administrador de seguridad puede modificar la configuración de doble factor.",
+  "inputs": [
+   [
+    "name",
+    "obligatorio (no nulo), booleano obligatorio; obligatorio y no vacío, longitud máxima 1000; obligatorio (no nulo), entero > 0"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-002-ERR-0084",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-002-AUTH-0107",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_TWOFACTOR_CONFIGURATION» (o ALL_FUNCTIONS) pueden ejecutar la operación asociada."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-002-TRX-0021",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de seguridad autenticado con el permiso UPDATE_TWOFACTOR_CONFIGURATION y datos de entrada válidos",
+    "solicita modificar la configuración de doble factor",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-002-FR-0028"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador de seguridad autenticado con el permiso UPDATE_TWOFACTOR_CONFIGURATION que no informa «name»",
+    "solicita modificar la configuración de doble factor",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-002-VAL-0029"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_TWOFACTOR_CONFIGURATION",
+    "un usuario solicita modificar la configuración de doble factor",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-002-FR-0028"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar la configuración de doble factor",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-AUTH-0107"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/twofactor/configure"
+  ],
+  "component": "UpdateTwoFactorConfigCommandHandler",
+  "service": "TwoFactorConfigurationValidator.validateForUpdate",
+  "validators": [
+   "TwoFactorConfigurationValidator.validateBooleanParameter",
+   "TwoFactorConfigurationValidator.validateStringParameter",
+   "TwoFactorConfigurationValidator.validateNumberParameter"
+  ],
+  "call_chain": [
+   "TwoFactorConfigurationValidator.validateForUpdate",
+   "TwoFactorConfigurationValidator.validateBooleanParameter",
+   "TwoFactorConfigurationValidator.validateStringParameter",
+   "TwoFactorConfigurationValidator.validateNumberParameter",
+   "TwoFactorConfigurationValidator.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-VAL-0029": "dato",
+   "APP-002-VAL-0030": "dato",
+   "APP-002-VAL-0031": "dato",
+   "APP-002-ERR-0083": "error técnico",
+   "APP-002-ERR-0084": "regla",
+   "APP-002-AUTH-0107": "permiso",
+   "APP-002-TRX-0021": "atomicidad",
+   "APP-002-INT-0023": "contrato"
+  },
+  "contract_ids": [
+   "APP-002-INT-0023"
+  ],
+  "evidence_ids": [
+   "EVD-000139",
+   "EVD-000140",
+   "EVD-000141",
+   "EVD-000142",
+   "EVD-000143"
+  ]
+ }
+]

@@ -1,0 +1,3486 @@
+[
+ {
+  "requirement_id": "APP-012-FR-0001",
+  "application_id": "APP-012",
+  "capability": "Transferencias entre cuentas e instrucciones permanentes",
+  "kind": "query",
+  "actor": "Usuario back-office",
+  "operation": "consultar el listado de las transferencias entre cuentas",
+  "statement": "El usuario back-office puede consultar el listado de las transferencias entre cuentas.",
+  "inputs": [
+   [
+    "accountDetailId",
+    "criterio opcional de consulta"
+   ],
+   [
+    "externalId",
+    "criterio opcional de consulta (identificador externo)"
+   ],
+   [
+    "limit",
+    "criterio opcional de consulta (número máximo de resultados)"
+   ],
+   [
+    "offset",
+    "criterio opcional de consulta (desplazamiento de paginación)"
+   ],
+   [
+    "orderBy",
+    "criterio opcional de consulta (campo de ordenación)"
+   ],
+   [
+    "sortOrder",
+    "criterio opcional de consulta (sentido de ordenación)"
+   ]
+  ],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un usuario back-office autenticado y datos existentes",
+    "solicita consultar el listado de las transferencias entre cuentas",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-012-FR-0001"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las transferencias entre cuentas",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-012-FR-0001"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/accounttransfers"
+  ],
+  "component": "AccountTransfersApiResource.retrieveAll",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "AccountTransfersApiResource.retrieveAll",
+   "AccountTransfersReadPlatformServiceImpl.retrieveAll",
+   "DatabaseSpecificSQLGenerator.calcFoundRows",
+   "ColumnValidator.validateSqlInjection",
+   "PaginationHelper.fetchPage"
+  ],
+  "events": [],
+  "linked": {
+   "APP-012-INT-0001": "contrato"
+  },
+  "contract_ids": [
+   "APP-012-INT-0001"
+  ],
+  "evidence_ids": [
+   "EVD-002335"
+  ]
+ },
+ {
+  "requirement_id": "APP-012-FR-0002",
+  "application_id": "APP-012",
+  "capability": "Transferencias entre cuentas e instrucciones permanentes",
+  "kind": "query",
+  "actor": "Usuario back-office",
+  "operation": "obtener la plantilla (valores por defecto y opciones) para la transferencia entre cuentas",
+  "statement": "El usuario back-office puede obtener la plantilla (valores por defecto y opciones) para la transferencia entre cuentas.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-012-ERR-0010",
+    "Si no se encuentra la transferencia entre cuentas indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-005-ERR-0078",
+    "Si no se encuentra el cliente indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-004-ERR-0043",
+    "Si no se encuentra la oficina indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un usuario back-office autenticado y datos existentes",
+    "solicita obtener la plantilla (valores por defecto y opciones) para la transferencia entre cuentas",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-012-FR-0002"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita obtener la plantilla (valores por defecto y opciones) para la transferencia entre cuentas",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-012-FR-0002"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/accounttransfers/template"
+  ],
+  "component": "AccountTransfersApiResource.template",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "AccountTransfersApiResource.template",
+   "AccountTransfersReadPlatformServiceImpl.retrieveTemplate",
+   "PortfolioAccountReadPlatformServiceImpl.retrieveOne",
+   "ClientReadPlatformServiceImpl.retrieveOne",
+   "PortfolioAccountReadPlatformServiceImpl.retrieveAllForLookup",
+   "OfficeReadPlatformServiceImpl.retrieveOffice",
+   "OfficeReadPlatformServiceImpl.retrieveAllOfficesForDropdown",
+   "ClientReadPlatformServiceImpl.retrieveAllForLookupByOfficeId",
+   "AccountTransfersReadPlatformServiceImpl.retrieveToAccounts"
+  ],
+  "events": [],
+  "linked": {
+   "APP-012-ERR-0010": "regla",
+   "APP-005-ERR-0078": "regla",
+   "APP-004-ERR-0043": "regla",
+   "APP-012-INT-0004": "contrato"
+  },
+  "contract_ids": [
+   "APP-012-INT-0004"
+  ],
+  "evidence_ids": [
+   "EVD-002336"
+  ]
+ },
+ {
+  "requirement_id": "APP-012-FR-0003",
+  "application_id": "APP-012",
+  "capability": "Transferencias entre cuentas e instrucciones permanentes",
+  "kind": "query",
+  "actor": "Usuario back-office",
+  "operation": "obtener la plantilla de las devoluciones por la transferencia",
+  "statement": "El usuario back-office puede obtener la plantilla de las devoluciones por la transferencia.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-012-ERR-0009",
+    "Si no se encuentra la transferencia entre cuentas indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-005-ERR-0078",
+    "Si no se encuentra el cliente indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-004-ERR-0043",
+    "Si no se encuentra la oficina indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un usuario back-office autenticado y datos existentes",
+    "solicita obtener la plantilla de las devoluciones por la transferencia",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-012-FR-0003"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita obtener la plantilla de las devoluciones por la transferencia",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-012-FR-0003"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/accounttransfers/templateRefundByTransfer"
+  ],
+  "component": "AccountTransfersApiResource.templateRefundByTransfer",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "AccountTransfersApiResource.templateRefundByTransfer",
+   "AccountTransfersReadPlatformServiceImpl.retrieveRefundByTransferTemplate",
+   "PortfolioAccountReadPlatformServiceImpl.retrieveOneByPaidInAdvance",
+   "ClientReadPlatformServiceImpl.retrieveOne",
+   "PortfolioAccountReadPlatformServiceImpl.retrieveAllForLookup",
+   "OfficeReadPlatformServiceImpl.retrieveOffice",
+   "OfficeReadPlatformServiceImpl.retrieveAllOfficesForDropdown",
+   "ClientReadPlatformServiceImpl.retrieveAllForLookupByOfficeId",
+   "PortfolioAccountReadPlatformServiceImpl.retrieveOne",
+   "AccountTransfersReadPlatformServiceImpl.retrieveToAccounts"
+  ],
+  "events": [],
+  "linked": {
+   "APP-012-ERR-0009": "regla",
+   "APP-005-ERR-0078": "regla",
+   "APP-004-ERR-0043": "regla",
+   "APP-012-ERR-0010": "regla",
+   "APP-012-INT-0005": "contrato"
+  },
+  "contract_ids": [
+   "APP-012-INT-0005"
+  ],
+  "evidence_ids": [
+   "EVD-002337"
+  ]
+ },
+ {
+  "requirement_id": "APP-012-FR-0004",
+  "application_id": "APP-012",
+  "capability": "Transferencias entre cuentas e instrucciones permanentes",
+  "kind": "query",
+  "actor": "Usuario back-office",
+  "operation": "consultar el detalle de la transferencia entre cuentas",
+  "statement": "El usuario back-office puede consultar el detalle de la transferencia entre cuentas.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-012-ERR-0008",
+    "Si no se encuentra la transferencia entre cuentas indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un usuario back-office autenticado y datos existentes",
+    "solicita consultar el detalle de la transferencia entre cuentas",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-012-FR-0004"
+   ],
+   [
+    "Elemento inexistente",
+    "un usuario back-office autenticado y un identificador que no existe",
+    "solicita consultar el detalle de la transferencia entre cuentas",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-012-FR-0004"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la transferencia entre cuentas",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-012-FR-0004"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/accounttransfers/{transferId}"
+  ],
+  "component": "AccountTransfersApiResource.retrieveOne",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "AccountTransfersApiResource.retrieveOne",
+   "AccountTransfersReadPlatformServiceImpl.retrieveOne"
+  ],
+  "events": [],
+  "linked": {
+   "APP-012-ERR-0008": "regla",
+   "APP-012-INT-0007": "contrato"
+  },
+  "contract_ids": [
+   "APP-012-INT-0007"
+  ],
+  "evidence_ids": [
+   "EVD-002338"
+  ]
+ },
+ {
+  "requirement_id": "APP-012-FR-0005",
+  "application_id": "APP-012",
+  "capability": "Transferencias entre cuentas e instrucciones permanentes",
+  "kind": "query",
+  "actor": "Usuario back-office",
+  "operation": "consultar el listado de los históricos de instrucción permanente",
+  "statement": "El usuario back-office puede consultar el listado de los históricos de instrucción permanente.",
+  "inputs": [
+   [
+    "externalId",
+    "criterio opcional de consulta (identificador externo)"
+   ],
+   [
+    "limit",
+    "criterio opcional de consulta (número máximo de resultados)"
+   ],
+   [
+    "offset",
+    "criterio opcional de consulta (desplazamiento de paginación)"
+   ],
+   [
+    "orderBy",
+    "criterio opcional de consulta (campo de ordenación)"
+   ],
+   [
+    "sortOrder",
+    "criterio opcional de consulta (sentido de ordenación)"
+   ],
+   [
+    "transferType",
+    "criterio opcional de consulta"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-002-BR-0003",
+    "El sistema rechaza la operación cuando se da la situación «invalid SQL statement (detected '…' pattern)»."
+   ],
+   [
+    "APP-001-ERR-0061",
+    "El sistema rechaza la operación cuando se da la situación «Database type is not supported for limit»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un usuario back-office autenticado y datos existentes",
+    "solicita consultar el listado de los históricos de instrucción permanente",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-012-FR-0005"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los históricos de instrucción permanente",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-012-FR-0005"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/standinginstructionrunhistory"
+  ],
+  "component": "StandingInstructionHistoryApiResource.retrieveAll",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "StandingInstructionHistoryApiResource.retrieveAll",
+   "DefaultSqlValidator.validate",
+   "StandingInstructionHistoryReadServiceImpl.retrieveAll",
+   "DatabaseSpecificSQLGenerator.calcFoundRows",
+   "ColumnValidator.validateSqlInjection",
+   "DatabaseSpecificSQLGenerator.limit",
+   "PaginationHelper.fetchPage"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-BR-0003": "regla",
+   "APP-001-ERR-0061": "regla",
+   "APP-012-INT-0008": "contrato"
+  },
+  "contract_ids": [
+   "APP-012-INT-0008"
+  ],
+  "evidence_ids": [
+   "EVD-002339"
+  ]
+ },
+ {
+  "requirement_id": "APP-012-FR-0006",
+  "application_id": "APP-012",
+  "capability": "Transferencias entre cuentas e instrucciones permanentes",
+  "kind": "command",
+  "actor": "Usuario back-office",
+  "operation": "dar de alta la transferencia entre cuentas",
+  "statement": "El usuario back-office puede dar de alta la transferencia entre cuentas.",
+  "inputs": [
+   [
+    "transferDescription",
+    "obligatorio y no vacío, longitud máxima 200"
+   ],
+   [
+    "transferDate",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "transferAmount",
+    "obligatorio (no nulo), importe positivo"
+   ],
+   [
+    "fromOfficeId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "fromClientId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "fromAccountId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "fromAccountType",
+    "obligatorio (no nulo), valor en {Integer.valueOf(1), Integer.valueOf(2)}"
+   ],
+   [
+    "toOfficeId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "toClientId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "toAccountId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "toAccountType",
+    "obligatorio (no nulo), valor en {Integer.valueOf(1), Integer.valueOf(2)}"
+   ],
+   [
+    "paymentTypeId",
+    "opcional (se valida sólo si se informa), entero > 0; obligatorio y no vacío, entero > 0"
+   ],
+   [
+    "paymentDetailParameterName",
+    "opcional (se valida sólo si se informa), longitud máxima 50"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-006-BR-0137",
+    "El sistema rechaza la operación cuando se da la situación «transaction date cannot be earlier than charge off date»."
+   ],
+   [
+    "APP-006-ERR-0173",
+    "El sistema rechaza la operación cuando se da la situación «Not configured loan transaction type: …!»."
+   ],
+   [
+    "APP-012-BR-0005",
+    "El sistema rechaza la operación cuando se da la situación «accounttransfer different currencies»."
+   ],
+   [
+    "APP-012-ERR-0013",
+    "El sistema rechaza la operación cuando se da la situación «A new account transfer must contain exactly one account transfer transaction»."
+   ],
+   [
+    "APP-012-ERR-0014",
+    "Si no se informa identificador de transacción («transactionId»), el sistema rechaza la operación con el aviso «The account transfer transaction must be persisted before returning its id»."
+   ],
+   [
+    "APP-012-ERR-0005",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-013-ERR-0016",
+    "Si no se encuentra el tipo de pago indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-006-BR-0245",
+    "El sistema rechaza la operación cuando se da la situación «Monetary transactions are not allowed on closed or overpaid loan accounts»."
+   ],
+   [
+    "APP-006-BR-0252",
+    "El sistema rechaza la operación cuando se da la situación «repayment.date.on.holiday»."
+   ],
+   [
+    "APP-006-BR-0251",
+    "El sistema rechaza la operación cuando se da la situación «repayment.date.on.non.working.day»."
+   ],
+   [
+    "APP-006-BR-0250",
+    "El sistema rechaza la operación cuando se da la situación «loan»."
+   ],
+   [
+    "APP-006-BR-0135",
+    "El sistema rechaza la operación cuando se da la situación «client not active exception»."
+   ],
+   [
+    "APP-006-BR-0136",
+    "El sistema rechaza la operación cuando se da la situación «group not active exception»."
+   ],
+   [
+    "APP-006-BR-0054",
+    "El sistema rechaza la operación por la regla «loan charge refund» (LoanChargeRefundException)."
+   ],
+   [
+    "APP-006-BR-0078",
+    "El sistema rechaza la operación cuando se da la situación «is.not.a.repayment.or.waiver.or.recovery.transaction»."
+   ],
+   [
+    "APP-006-BR-0079",
+    "El sistema rechaza la operación cuando se da la situación «cannot.be.a.future.date»."
+   ],
+   [
+    "APP-006-BR-0080",
+    "El sistema rechaza la operación cuando se da la situación «amount.exceeds.total.outstanding.interest»."
+   ],
+   [
+    "APP-006-BR-0081",
+    "El sistema rechaza la operación cuando se da la situación «amount.exceeds.threshold»."
+   ],
+   [
+    "APP-006-BR-0082",
+    "El sistema rechaza la operación cuando se da la situación «cannot.be.greater.than.total.written.off»."
+   ],
+   [
+    "APP-006-ERR-0230",
+    "Si no se encuentra el producto de préstamo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-006-ERR-0231",
+    "El sistema rechaza la operación cuando se da la situación «No loan application exists for either a client or group (or both)»."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-012-AUTH-0001",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_ACCOUNTTRANSFER» (o ALL_FUNCTIONS) pueden dar de alta la transferencia entre cuentas. La operación admite aprobación por un segundo usuario (maker-checker) si se activa para este permiso."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-012-TRX-0001",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un usuario back-office autenticado con el permiso CREATE_ACCOUNTTRANSFER y datos de entrada válidos",
+    "solicita dar de alta la transferencia entre cuentas",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-012-FR-0006"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un usuario back-office autenticado con el permiso CREATE_ACCOUNTTRANSFER que no informa «transferDescription», «transferDate», «transferAmount», «fromOfficeId», «fromClientId», «fromAccountId»",
+    "solicita dar de alta la transferencia entre cuentas",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-012-VAL-0001"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso CREATE_ACCOUNTTRANSFER y la situación descrita en la regla APP-006-BR-0137",
+    "solicita dar de alta la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «transaction date cannot be earlier than charge off date»; no se guarda ningún cambio",
+    "APP-006-BR-0137"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso CREATE_ACCOUNTTRANSFER y la situación descrita en la regla APP-006-ERR-0173",
+    "solicita dar de alta la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «Not configured loan transaction type: …!»; no se guarda ningún cambio",
+    "APP-006-ERR-0173"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso CREATE_ACCOUNTTRANSFER y la situación descrita en la regla APP-012-BR-0005",
+    "solicita dar de alta la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «accounttransfer different currencies»; no se guarda ningún cambio",
+    "APP-012-BR-0005"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso CREATE_ACCOUNTTRANSFER y la situación descrita en la regla APP-012-ERR-0013",
+    "solicita dar de alta la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «A new account transfer must contain exactly one account transfer transaction»; no se guarda ningún cambio",
+    "APP-012-ERR-0013"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso CREATE_ACCOUNTTRANSFER y la situación descrita en la regla APP-012-ERR-0014",
+    "solicita dar de alta la transferencia entre cuentas",
+    "si no se informa identificador de transacción («transactionId»), el sistema rechaza la operación con el aviso «The account transfer transaction must be persisted before returning its id»; no se guarda ningún cambio",
+    "APP-012-ERR-0014"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso CREATE_ACCOUNTTRANSFER y la situación descrita en la regla APP-013-ERR-0016",
+    "solicita dar de alta la transferencia entre cuentas",
+    "si no se encuentra el tipo de pago indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-013-ERR-0016"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso CREATE_ACCOUNTTRANSFER y la situación descrita en la regla APP-006-BR-0245",
+    "solicita dar de alta la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «Monetary transactions are not allowed on closed or overpaid loan accounts»; no se guarda ningún cambio",
+    "APP-006-BR-0245"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso CREATE_ACCOUNTTRANSFER y la situación descrita en la regla APP-006-BR-0252",
+    "solicita dar de alta la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «repayment.date.on.holiday»; no se guarda ningún cambio",
+    "APP-006-BR-0252"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso CREATE_ACCOUNTTRANSFER y la situación descrita en la regla APP-006-BR-0251",
+    "solicita dar de alta la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «repayment.date.on.non.working.day»; no se guarda ningún cambio",
+    "APP-006-BR-0251"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso CREATE_ACCOUNTTRANSFER y la situación descrita en la regla APP-006-BR-0250",
+    "solicita dar de alta la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «loan»; no se guarda ningún cambio",
+    "APP-006-BR-0250"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso CREATE_ACCOUNTTRANSFER y la situación descrita en la regla APP-006-BR-0135",
+    "solicita dar de alta la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «client not active exception»; no se guarda ningún cambio",
+    "APP-006-BR-0135"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_ACCOUNTTRANSFER",
+    "un usuario solicita dar de alta la transferencia entre cuentas",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-012-FR-0006"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta la transferencia entre cuentas",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-012-AUTH-0001"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/accounttransfers"
+  ],
+  "component": "CreateAccountTransferCommandHandler",
+  "service": "AccountTransfersWritePlatformServiceImpl.create",
+  "validators": [
+   "AccountTransfersDataValidator.validate",
+   "AccountTransfersDetailDataValidator.validate",
+   "AccountTransfersDataValidator.validatePaymentTypeDetails"
+  ],
+  "call_chain": [
+   "AccountTransfersWritePlatformServiceImpl.create",
+   "AccountTransfersDataValidator.validate",
+   "PaymentDetailWritePlatformServiceJpaRepositoryImpl.createAndPersistPaymentDetail",
+   "SavingsAccountAssembler.lockInIdOrder",
+   "SavingsAccountAssembler.assembleFromInUserScope",
+   "SavingsAccount.getCurrency",
+   "SavingsAccount.isWithdrawalFeeApplicableForTransfer",
+   "SavingsAccountDomainServiceJpa.handleWithdrawal",
+   "SavingsAccountDomainServiceJpa.handleDeposit",
+   "AccountTransferAssembler.assembleSavingsToSavingsTransfer",
+   "LoanAssemblerImpl.assembleFromInUserScope",
+   "LoanAccountDomainServiceJpa.makeRepayment",
+   "AccountTransferAssembler.assembleSavingsToLoanTransfer",
+   "LoanAccountDomainServiceJpa.makeRefund",
+   "AccountTransferAssembler.assembleLoanToSavingsTransfer",
+   "AccountTransfersWritePlatformServiceImpl.isSavingsToSavingsAccountTransfer",
+   "AccountTransfersWritePlatformServiceImpl.validateCurrencies",
+   "AccountTransfersWritePlatformServiceImpl.getCreatedAccountTransferTransactionId",
+   "AccountTransfersWritePlatformServiceImpl.isSavingsToLoanAccountTransfer",
+   "AccountTransfersWritePlatformServiceImpl.isLoanToSavingsAccountTransfer",
+   "AccountTransfersDetailDataValidator.validate",
+   "AccountTransfersDataValidator.validateTransferTime",
+   "AccountTransfersDataValidator.validatePaymentTypeDetails",
+   "AccountTransfersDataValidator.throwExceptionIfValidationWarningsExist",
+   "PaymentDetailWritePlatformServiceJpaRepositoryImpl.createPaymentDetail",
+   "PaymentDetailWritePlatformServiceJpaRepositoryImpl.persistPaymentDetail",
+   "SavingsAccountAssembler.loadTransactionsToSavingsAccount",
+   "SavingsAccountPostInterestServiceImpl.postInterest",
+   "SavingsAccountInterestCalculationServiceImpl.calculateInterestUsing",
+   "SavingsAccountDomainServiceJpa.updateTransactionDetailsWithPivotConfig",
+   "SavingsAccountDomainServiceJpa.updateExistingTransactionsDetails",
+   "SavingsAccountDomainServiceJpa.saveTransactionToGenerateTransactionId",
+   "SavingsAccountDomainServiceJpa.saveUpdatedTransactionsOfSavingsAccount",
+   "SavingsAccountDomainServiceJpa.postJournalEntries",
+   "AccountTransferDetailAssembler.assembleSavingsToSavingsTransfer",
+   "LoanTransactionValidatorImpl.validateLoanNotClosedOrOverpaidForTransactions",
+   "LoanUtilService.buildScheduleGeneratorDTO",
+   "LoanAccountDomainServiceJpaHelper.calculateRecalculateTillDate",
+   "LoanTransactionValidatorImpl.validateRepaymentDateIsOnHoliday",
+   "LoanTransaction.getTransactionDate",
+   "LoanTransactionValidatorImpl.validateRepaymentDateIsOnNonWorkingDay",
+   "LoanTransactionValidatorImpl.validateActivityNotBeforeLastTransactionDate",
+   "LoanDownPaymentTransactionValidator.validateRepaymentTypeAccountStatus",
+   "LoanTransactionValidatorImpl.validateActivityNotBeforeClientOrGroupTransferDate",
+   "LoanAccrualsProcessingServiceImpl.reprocessExistingAccruals",
+   "LoanAccrualsProcessingServiceImpl.processIncomePostingAndAccruals",
+   "LoanAccountServiceImpl.saveLoanTransactionWithDataIntegrityViolationChecks",
+   "LoanAccountServiceImpl.saveAndFlushLoanWithDataIntegrityViolationChecks",
+   "LoanAccrualsProcessingServiceImpl.processAccrualsOnInterestRecalculation",
+   "LoanJournalEntryPosterImpl.postJournalEntriesForLoanTransaction",
+   "LoanAccountDomainServiceJpa.checkClientOrGroupActive",
+   "LoanAccountDomainServiceJpa.getLoanRepaymentTypeBusinessEvent",
+   "LoanAccountDomainServiceJpa.setLoanDelinquencyTag",
+   "LoanAccountDomainServiceJpa.getTransactionRepaymentTypeBusinessEvent",
+   "LoanAccountDomainServiceJpa.disableStandingInstructionsLinkedToClosedLoan",
+   "LoanChargeValidator.validateRepaymentTypeTransactionNotBeforeAChargeRefund",
+   "LoanDownPaymentHandlerServiceImpl.handleRepaymentOrRecoveryOrWaiverTransaction",
+   "AccountTransferDetailAssembler.assembleSavingsToLoanTransfer",
+   "LoanAssemblerImpl.assembleFrom",
+   "LoanRefundService.makeRefund",
+   "LoanTransactionService.isChronologicallyLatestRepaymentOrWaiver",
+   "LoanFeeRefundService.createFeeRefund",
+   "LoanTransactionProcessingServiceImpl.canProcessLatestTransactionOnly",
+   "LoanTransactionProcessingServiceImpl.processLatestTransaction",
+   "LoanScheduleService.regenerateRepaymentScheduleWithInterestRecalculation",
+   "LoanScheduleService.regenerateRepaymentSchedule",
+   "ReprocessLoanTransactionsServiceImpl.reprocessTransactions",
+   "DefaultLoanLifecycleStateMachine.determineAndTransition",
+   "LoanAccountDomainServiceJpa.createInterestRefundLoanTransaction",
+   "AccountTransferDetailAssembler.assembleLoanToSavingsTransfer"
+  ],
+  "events": [],
+  "linked": {
+   "APP-012-VAL-0001": "dato",
+   "APP-012-VAL-0005": "dato",
+   "APP-012-VAL-0006": "dato",
+   "APP-012-VAL-0007": "dato",
+   "APP-012-VAL-0008": "dato",
+   "APP-012-VAL-0009": "dato",
+   "APP-012-VAL-0010": "dato",
+   "APP-012-VAL-0011": "dato",
+   "APP-012-VAL-0012": "dato",
+   "APP-012-VAL-0013": "dato",
+   "APP-012-VAL-0014": "dato",
+   "APP-012-VAL-0002": "dato",
+   "APP-012-VAL-0003": "dato",
+   "APP-012-VAL-0004": "dato",
+   "APP-012-ERR-0006": "error técnico",
+   "APP-009-ERR-0018": "error técnico",
+   "APP-009-ERR-0019": "error técnico",
+   "APP-006-BR-0137": "regla",
+   "APP-006-ERR-0173": "regla",
+   "APP-006-ERR-0174": "regla",
+   "APP-012-BR-0005": "regla",
+   "APP-012-ERR-0013": "regla",
+   "APP-012-ERR-0014": "regla",
+   "APP-012-ERR-0005": "regla",
+   "APP-013-ERR-0016": "regla",
+   "APP-006-BR-0245": "regla",
+   "APP-006-BR-0252": "regla",
+   "APP-006-BR-0251": "regla",
+   "APP-006-BR-0250": "regla",
+   "APP-006-BR-0228": "regla",
+   "APP-006-BR-0257": "regla",
+   "APP-006-BR-0135": "regla",
+   "APP-006-BR-0136": "regla",
+   "APP-006-BR-0054": "regla",
+   "APP-006-BR-0078": "regla",
+   "APP-006-BR-0079": "regla",
+   "APP-006-BR-0080": "regla",
+   "APP-006-BR-0081": "regla",
+   "APP-006-BR-0082": "regla",
+   "APP-006-ERR-0230": "regla",
+   "APP-006-ERR-0231": "regla",
+   "APP-012-AUTH-0001": "permiso",
+   "APP-012-TRX-0001": "atomicidad",
+   "APP-012-INT-0002": "contrato"
+  },
+  "contract_ids": [
+   "APP-012-INT-0002"
+  ],
+  "evidence_ids": [
+   "EVD-001516",
+   "EVD-001517",
+   "EVD-001518",
+   "EVD-001519",
+   "EVD-001520"
+  ]
+ },
+ {
+  "requirement_id": "APP-012-FR-0007",
+  "application_id": "APP-012",
+  "capability": "Transferencias entre cuentas e instrucciones permanentes",
+  "kind": "command",
+  "actor": "Usuario back-office",
+  "operation": "devolver por transferencia la transferencia entre cuentas",
+  "statement": "El usuario back-office puede devolver por transferencia la transferencia entre cuentas.",
+  "inputs": [
+   [
+    "transferDescription",
+    "obligatorio y no vacío, longitud máxima 200"
+   ],
+   [
+    "transferDate",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "transferAmount",
+    "obligatorio (no nulo), importe positivo"
+   ],
+   [
+    "fromOfficeId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "fromClientId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "fromAccountId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "fromAccountType",
+    "obligatorio (no nulo), valor en {Integer.valueOf(1), Integer.valueOf(2)}"
+   ],
+   [
+    "toOfficeId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "toClientId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "toAccountId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "toAccountType",
+    "obligatorio (no nulo), valor en {Integer.valueOf(1), Integer.valueOf(2)}"
+   ],
+   [
+    "paymentTypeId",
+    "opcional (se valida sólo si se informa), entero > 0; obligatorio y no vacío, entero > 0"
+   ],
+   [
+    "paymentDetailParameterName",
+    "opcional (se valida sólo si se informa), longitud máxima 50"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-012-BR-0004",
+    "El sistema rechaza la operación cuando se da la situación «loan refund amount invalid»."
+   ],
+   [
+    "APP-006-BR-0142",
+    "El sistema rechaza la operación cuando se da la situación «transaction date cannot be earlier than charge off date»."
+   ],
+   [
+    "APP-012-BR-0005",
+    "El sistema rechaza la operación cuando se da la situación «accounttransfer different currencies»."
+   ],
+   [
+    "APP-012-ERR-0005",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-013-ERR-0016",
+    "Si no se encuentra el tipo de pago indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-006-ERR-0230",
+    "Si no se encuentra el producto de préstamo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-006-ERR-0231",
+    "El sistema rechaza la operación cuando se da la situación «No loan application exists for either a client or group (or both)»."
+   ],
+   [
+    "APP-006-BR-0256",
+    "El sistema rechaza la operación cuando se da la situación «loan refund failed»."
+   ],
+   [
+    "APP-006-BR-0252",
+    "El sistema rechaza la operación cuando se da la situación «repayment.date.on.holiday»."
+   ],
+   [
+    "APP-006-BR-0251",
+    "El sistema rechaza la operación cuando se da la situación «repayment.date.on.non.working.day»."
+   ],
+   [
+    "APP-006-BR-0228",
+    "El sistema rechaza la operación cuando se da la situación «loan»."
+   ],
+   [
+    "APP-006-BR-0135",
+    "El sistema rechaza la operación cuando se da la situación «client not active exception»."
+   ],
+   [
+    "APP-006-BR-0136",
+    "El sistema rechaza la operación cuando se da la situación «group not active exception»."
+   ],
+   [
+    "APP-001-ERR-0050",
+    "El sistema rechaza la operación cuando se da la situación «Database type is not supported for current date»."
+   ],
+   [
+    "APP-006-ERR-0238",
+    "Si no se encuentra el cargo del préstamo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-006-ERR-0232",
+    "Si no se encuentra el fondo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-006-ERR-0233",
+    "Si no se encuentra el empleado indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-006-ERR-0234",
+    "Si no se encuentra el rol de empleado indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-006-BR-0350",
+    "El sistema rechaza la operación por la regla «general platform domain rule» (GeneralPlatformDomainRuleException)."
+   ],
+   [
+    "APP-009-BR-0008",
+    "Si el cliente no está activo, el sistema rechaza la operación con el aviso «client not active exception»."
+   ],
+   [
+    "APP-009-BR-0009",
+    "El sistema rechaza la operación cuando se da la situación «center not active exception»."
+   ],
+   [
+    "APP-009-BR-0011",
+    "El sistema rechaza la operación por la regla «client not in group» (ClientNotInGroupException)."
+   ],
+   [
+    "APP-009-ERR-0016",
+    "Si no se encuentra el producto de ahorro indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-012-AUTH-0004",
+    "Solo los usuarios cuyo rol incluye el permiso «REFUNDBYTRANSFER_ACCOUNTTRANSFER» (o ALL_FUNCTIONS) pueden devolver por transferencia la transferencia entre cuentas. La operación admite aprobación por un segundo usuario (maker-checker) si se activa para este permiso."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-012-TRX-0002",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un usuario back-office autenticado con el permiso REFUNDBYTRANSFER_ACCOUNTTRANSFER y datos de entrada válidos",
+    "solicita devolver por transferencia la transferencia entre cuentas",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-012-FR-0007"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un usuario back-office autenticado con el permiso REFUNDBYTRANSFER_ACCOUNTTRANSFER que no informa «transferDescription», «transferDate», «transferAmount», «fromOfficeId», «fromClientId», «fromAccountId»",
+    "solicita devolver por transferencia la transferencia entre cuentas",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-012-VAL-0001"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso REFUNDBYTRANSFER_ACCOUNTTRANSFER y la situación descrita en la regla APP-012-BR-0004",
+    "solicita devolver por transferencia la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «loan refund amount invalid»; no se guarda ningún cambio",
+    "APP-012-BR-0004"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso REFUNDBYTRANSFER_ACCOUNTTRANSFER y la situación descrita en la regla APP-006-BR-0142",
+    "solicita devolver por transferencia la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «transaction date cannot be earlier than charge off date»; no se guarda ningún cambio",
+    "APP-006-BR-0142"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso REFUNDBYTRANSFER_ACCOUNTTRANSFER y la situación descrita en la regla APP-012-BR-0005",
+    "solicita devolver por transferencia la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «accounttransfer different currencies»; no se guarda ningún cambio",
+    "APP-012-BR-0005"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso REFUNDBYTRANSFER_ACCOUNTTRANSFER y la situación descrita en la regla APP-013-ERR-0016",
+    "solicita devolver por transferencia la transferencia entre cuentas",
+    "si no se encuentra el tipo de pago indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-013-ERR-0016"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso REFUNDBYTRANSFER_ACCOUNTTRANSFER y la situación descrita en la regla APP-006-ERR-0230",
+    "solicita devolver por transferencia la transferencia entre cuentas",
+    "si no se encuentra el producto de préstamo indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-006-ERR-0230"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso REFUNDBYTRANSFER_ACCOUNTTRANSFER y la situación descrita en la regla APP-006-ERR-0231",
+    "solicita devolver por transferencia la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «No loan application exists for either a client or group (or both)»; no se guarda ningún cambio",
+    "APP-006-ERR-0231"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso REFUNDBYTRANSFER_ACCOUNTTRANSFER y la situación descrita en la regla APP-006-BR-0256",
+    "solicita devolver por transferencia la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «loan refund failed»; no se guarda ningún cambio",
+    "APP-006-BR-0256"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso REFUNDBYTRANSFER_ACCOUNTTRANSFER y la situación descrita en la regla APP-006-BR-0252",
+    "solicita devolver por transferencia la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «repayment.date.on.holiday»; no se guarda ningún cambio",
+    "APP-006-BR-0252"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso REFUNDBYTRANSFER_ACCOUNTTRANSFER y la situación descrita en la regla APP-006-BR-0251",
+    "solicita devolver por transferencia la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «repayment.date.on.non.working.day»; no se guarda ningún cambio",
+    "APP-006-BR-0251"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso REFUNDBYTRANSFER_ACCOUNTTRANSFER y la situación descrita en la regla APP-006-BR-0228",
+    "solicita devolver por transferencia la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «loan»; no se guarda ningún cambio",
+    "APP-006-BR-0228"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso REFUNDBYTRANSFER_ACCOUNTTRANSFER y la situación descrita en la regla APP-006-BR-0135",
+    "solicita devolver por transferencia la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «client not active exception»; no se guarda ningún cambio",
+    "APP-006-BR-0135"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso REFUNDBYTRANSFER_ACCOUNTTRANSFER",
+    "un usuario solicita devolver por transferencia la transferencia entre cuentas",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-012-FR-0007"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita devolver por transferencia la transferencia entre cuentas",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-012-AUTH-0004"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/accounttransfers/refundByTransfer"
+  ],
+  "component": "RefundByTransferCommandHandler",
+  "service": "AccountTransfersWritePlatformServiceImpl.refundByTransfer",
+  "validators": [
+   "AccountTransfersDataValidator.validate",
+   "AccountTransfersDetailDataValidator.validate",
+   "AccountTransfersDataValidator.validatePaymentTypeDetails"
+  ],
+  "call_chain": [
+   "AccountTransfersWritePlatformServiceImpl.refundByTransfer",
+   "AccountTransfersDataValidator.validate",
+   "PaymentDetailWritePlatformServiceJpaRepositoryImpl.createAndPersistPaymentDetail",
+   "LoanAssemblerImpl.assembleFromInUserScope",
+   "LoanReadPlatformServiceImpl.retrieveTotalPaidInAdvance",
+   "SavingsAccountAssembler.assembleFromInUserScope",
+   "SavingsAccount.getCurrency",
+   "LoanAccountDomainServiceJpa.makeRefundForActiveLoan",
+   "SavingsAccountDomainServiceJpa.handleDeposit",
+   "AccountTransferAssembler.assembleLoanToSavingsTransfer",
+   "AccountTransfersWritePlatformServiceImpl.validateCurrencies",
+   "AccountTransfersDetailDataValidator.validate",
+   "AccountTransfersDataValidator.validateTransferTime",
+   "AccountTransfersDataValidator.validatePaymentTypeDetails",
+   "AccountTransfersDataValidator.throwExceptionIfValidationWarningsExist",
+   "PaymentDetailWritePlatformServiceJpaRepositoryImpl.createPaymentDetail",
+   "PaymentDetailWritePlatformServiceJpaRepositoryImpl.persistPaymentDetail",
+   "LoanAccountDataReadServiceImpl.retrieveTotalPaidInAdvance",
+   "SavingsAccountAssembler.loadTransactionsToSavingsAccount",
+   "LoanAssemblerImpl.assembleFrom",
+   "LoanTransactionValidatorImpl.validateRefundDateIsAfterLastRepayment",
+   "LoanDownPaymentTransactionValidator.validateAccountStatus",
+   "LoanTransactionValidatorImpl.validateRepaymentDateIsOnHoliday",
+   "LoanTransactionValidatorImpl.validateRepaymentDateIsOnNonWorkingDay",
+   "LoanTransactionValidatorImpl.validateActivityNotBeforeClientOrGroupTransferDate",
+   "LoanRefundService.makeRefundForActiveLoan",
+   "LoanAccrualsProcessingServiceImpl.processAccrualsOnInterestRecalculation",
+   "LoanJournalEntryPosterImpl.postJournalEntriesForLoanTransaction",
+   "LoanAccountDomainServiceJpa.checkClientOrGroupActive",
+   "SavingsAccountPostInterestServiceImpl.postInterest",
+   "SavingsAccountInterestCalculationServiceImpl.calculateInterestUsing",
+   "SavingsAccountDomainServiceJpa.updateTransactionDetailsWithPivotConfig",
+   "SavingsAccountDomainServiceJpa.updateExistingTransactionsDetails",
+   "SavingsAccountDomainServiceJpa.saveTransactionToGenerateTransactionId",
+   "SavingsAccountDomainServiceJpa.saveUpdatedTransactionsOfSavingsAccount",
+   "SavingsAccountDomainServiceJpa.postJournalEntries",
+   "AccountTransferDetailAssembler.assembleLoanToSavingsTransfer",
+   "DatabaseSpecificSQLGenerator.currentBusinessDate",
+   "SavingsAccountAssembler.isRelaxingDaysConfigForPivotDateEnabled",
+   "LoanProduct.isMultiDisburseLoan",
+   "LoanDisbursementDetailsAssembler.fetchDisbursementData",
+   "LoanCollateralAssembler.fromParsedJsonForLoan",
+   "LoanChargeAssembler.fromParsedJson",
+   "RateAssembler.fromParsedJson",
+   "LoanScheduleAssembler.assembleLoanTerms",
+   "LoanProduct.isAllowFullTermForTranche",
+   "LoanScheduleAssembler.assembleLoanScheduleFrom",
+   "LoanScheduleComponent.updateLoanSchedule",
+   "LoanChargeService.recalculateAllCharges",
+   "LoanAccrualsProcessingServiceImpl.reprocessExistingAccruals",
+   "LoanAssemblerImpl.findFundByIdIfProvided",
+   "LoanAssemblerImpl.findLoanOfficerByIdIfProvided",
+   "LoanAssemblerImpl.copyAdvancedPaymentRulesIfApplicable",
+   "LoanAssemblerImpl.topUpLoanConfiguration",
+   "LoanRefundService.handleRefundTransaction",
+   "LoanPeriodicAccrualServiceImpl.processAccrualsOnInterestRecalculation",
+   "JournalEntryWritePlatformServiceImpl.createJournalEntriesForLoanTransaction",
+   "LoanJournalEntryPosterImpl.createAccountingBridgeDataForSingleTransaction",
+   "SavingsAccountInterestCalculator.calculatePostingPeriods",
+   "SavingsAccountTransfersServiceImpl.findTransferTransactionIds",
+   "JournalEntryWritePlatformServiceImpl.createJournalEntriesForSavings",
+   "SavingsAccountTransfersServiceImpl.updateSavingsTransactionReferences",
+   "SavingsAccountAssembler.assembleFrom"
+  ],
+  "events": [],
+  "linked": {
+   "APP-012-VAL-0001": "dato",
+   "APP-012-VAL-0005": "dato",
+   "APP-012-VAL-0006": "dato",
+   "APP-012-VAL-0007": "dato",
+   "APP-012-VAL-0008": "dato",
+   "APP-012-VAL-0009": "dato",
+   "APP-012-VAL-0010": "dato",
+   "APP-012-VAL-0011": "dato",
+   "APP-012-VAL-0012": "dato",
+   "APP-012-VAL-0013": "dato",
+   "APP-012-VAL-0014": "dato",
+   "APP-012-VAL-0002": "dato",
+   "APP-012-VAL-0003": "dato",
+   "APP-012-VAL-0004": "dato",
+   "APP-012-BR-0004": "regla",
+   "APP-012-ERR-0006": "error técnico",
+   "APP-006-BR-0142": "regla",
+   "APP-009-ERR-0019": "error técnico",
+   "APP-012-BR-0005": "regla",
+   "APP-012-ERR-0005": "regla",
+   "APP-013-ERR-0016": "regla",
+   "APP-006-ERR-0230": "regla",
+   "APP-006-ERR-0231": "regla",
+   "APP-006-BR-0256": "regla",
+   "APP-006-ERR-0054": "regla",
+   "APP-006-BR-0252": "regla",
+   "APP-006-BR-0251": "regla",
+   "APP-006-BR-0228": "regla",
+   "APP-006-BR-0257": "regla",
+   "APP-006-BR-0135": "regla",
+   "APP-006-BR-0136": "regla",
+   "APP-001-ERR-0050": "regla",
+   "APP-006-ERR-0238": "regla",
+   "APP-006-ERR-0239": "regla",
+   "APP-006-ERR-0175": "regla",
+   "APP-006-ERR-0232": "regla",
+   "APP-006-ERR-0233": "regla",
+   "APP-006-ERR-0234": "regla",
+   "APP-006-BR-0350": "regla",
+   "APP-009-BR-0008": "regla",
+   "APP-009-BR-0009": "regla",
+   "APP-009-BR-0010": "regla",
+   "APP-009-BR-0011": "regla",
+   "APP-009-BR-0012": "regla",
+   "APP-009-BR-0013": "regla",
+   "APP-009-BR-0014": "regla",
+   "APP-009-BR-0015": "regla",
+   "APP-009-ERR-0016": "regla",
+   "APP-009-ERR-0017": "error técnico",
+   "APP-012-AUTH-0004": "permiso",
+   "APP-012-TRX-0002": "atomicidad",
+   "APP-012-INT-0003": "contrato"
+  },
+  "contract_ids": [
+   "APP-012-INT-0003"
+  ],
+  "evidence_ids": [
+   "EVD-001521",
+   "EVD-001522",
+   "EVD-001523",
+   "EVD-001524",
+   "EVD-001525"
+  ]
+ },
+ {
+  "requirement_id": "APP-012-FR-0008",
+  "application_id": "APP-012",
+  "capability": "Transferencias entre cuentas e instrucciones permanentes",
+  "kind": "typed",
+  "actor": "Usuario back-office",
+  "operation": "dar de alta la instrucción permanente",
+  "statement": "El usuario back-office puede dar de alta la instrucción permanente.",
+  "inputs": [
+   [
+    "validTill",
+    "fecha posterior a instruction.getValidFrom()"
+   ],
+   [
+    "recurrenceFrequency",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "recurrenceInterval",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "recurrenceOnMonthDay",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "instructionType",
+    "obligatorio (no nulo), rango [1, 1]"
+   ],
+   [
+    "recurrenceType",
+    "obligatorio (no nulo), rango [1, 1]"
+   ],
+   [
+    "amount",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "transferType",
+    "regla «errorCode»"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-012-BR-0007",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-012-ERR-0020",
+    "El sistema rechaza la operación cuando se da la situación «Transfer between the given account types is not supported for standing instructions»."
+   ],
+   [
+    "APP-012-ERR-0021",
+    "El sistema rechaza la operación cuando se da la situación «Standinginstruction with name `»."
+   ],
+   [
+    "APP-009-BR-0008",
+    "Si el cliente no está activo, el sistema rechaza la operación con el aviso «client not active exception»."
+   ],
+   [
+    "APP-009-BR-0009",
+    "El sistema rechaza la operación cuando se da la situación «center not active exception»."
+   ],
+   [
+    "APP-009-BR-0010",
+    "El sistema rechaza la operación cuando se da la situación «group not active exception»."
+   ],
+   [
+    "APP-009-BR-0011",
+    "El sistema rechaza la operación por la regla «client not in group» (ClientNotInGroupException)."
+   ],
+   [
+    "APP-009-ERR-0016",
+    "Si no se encuentra el producto de ahorro indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-006-ERR-0230",
+    "Si no se encuentra el producto de préstamo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-006-ERR-0231",
+    "El sistema rechaza la operación cuando se da la situación «No loan application exists for either a client or group (or both)»."
+   ],
+   [
+    "APP-009-BR-0201",
+    "El sistema rechaza la operación cuando se da la situación «savings.product»."
+   ],
+   [
+    "APP-009-ERR-0140",
+    "Si no se encuentra el cargo de la cuenta de ahorro indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-006-ERR-0238",
+    "Si no se encuentra el cargo del préstamo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-006-ERR-0232",
+    "Si no se encuentra el fondo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-006-ERR-0233",
+    "Si no se encuentra el empleado indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-006-ERR-0234",
+    "Si no se encuentra el rol de empleado indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-012-TRX-0003",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un usuario back-office autenticado y datos de entrada válidos",
+    "solicita dar de alta la instrucción permanente",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-012-FR-0008"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un usuario back-office autenticado que no informa «recurrenceFrequency», «recurrenceInterval», «recurrenceOnMonthDay», «instructionType», «recurrenceType», «amount»",
+    "solicita dar de alta la instrucción permanente",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-012-VAL-0017"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-012-ERR-0020",
+    "solicita dar de alta la instrucción permanente",
+    "el sistema rechaza la operación cuando se da la situación «Transfer between the given account types is not supported for standing instructions»; no se guarda ningún cambio",
+    "APP-012-ERR-0020"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-012-ERR-0021",
+    "solicita dar de alta la instrucción permanente",
+    "el sistema rechaza la operación cuando se da la situación «Standinginstruction with name `»; no se guarda ningún cambio",
+    "APP-012-ERR-0021"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-009-BR-0008",
+    "solicita dar de alta la instrucción permanente",
+    "si el cliente no está activo, el sistema rechaza la operación con el aviso «client not active exception»; no se guarda ningún cambio",
+    "APP-009-BR-0008"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-009-BR-0009",
+    "solicita dar de alta la instrucción permanente",
+    "el sistema rechaza la operación cuando se da la situación «center not active exception»; no se guarda ningún cambio",
+    "APP-009-BR-0009"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-009-BR-0010",
+    "solicita dar de alta la instrucción permanente",
+    "el sistema rechaza la operación cuando se da la situación «group not active exception»; no se guarda ningún cambio",
+    "APP-009-BR-0010"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-009-BR-0011",
+    "solicita dar de alta la instrucción permanente",
+    "el sistema rechaza la operación por la regla «client not in group» (ClientNotInGroupException); no se guarda ningún cambio",
+    "APP-009-BR-0011"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-009-ERR-0016",
+    "solicita dar de alta la instrucción permanente",
+    "si no se encuentra el producto de ahorro indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-009-ERR-0016"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-006-ERR-0230",
+    "solicita dar de alta la instrucción permanente",
+    "si no se encuentra el producto de préstamo indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-006-ERR-0230"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-006-ERR-0231",
+    "solicita dar de alta la instrucción permanente",
+    "el sistema rechaza la operación cuando se da la situación «No loan application exists for either a client or group (or both)»; no se guarda ningún cambio",
+    "APP-006-ERR-0231"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-009-BR-0201",
+    "solicita dar de alta la instrucción permanente",
+    "el sistema rechaza la operación cuando se da la situación «savings.product»; no se guarda ningún cambio",
+    "APP-009-BR-0201"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-009-ERR-0140",
+    "solicita dar de alta la instrucción permanente",
+    "si no se encuentra el cargo de la cuenta de ahorro indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-009-ERR-0140"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta la instrucción permanente",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-012-FR-0008"
+   ]
+  ],
+  "endpoints": [],
+  "component": "StandingInstructionCreateCommandHandler",
+  "service": "StandingInstructionWriteServiceImpl.create",
+  "validators": [
+   "StandingInstructionWriteServiceImpl.validateDependencies"
+  ],
+  "call_chain": [
+   "StandingInstructionWriteServiceImpl.create",
+   "StandingInstructionCreateCommandHandler",
+   "StandingInstructionWriteServiceImpl.assembleAccountTransferDetails",
+   "StandingInstructionWriteServiceImpl.validateDependencies",
+   "StandingInstructionWriteServiceImpl.handleDataIntegrityIssues",
+   "StandingInstructionCreateCommandHandler.handle",
+   "StandingInstructionCreateCommandHandler.fallback",
+   "SavingsAccountAssembler.assembleFrom",
+   "LoanAssemblerImpl.assembleFrom",
+   "StandingInstructionWriteServiceImpl.fromOffice",
+   "StandingInstructionWriteServiceImpl.fromClient",
+   "StandingInstructionWriteServiceImpl.toOffice",
+   "StandingInstructionWriteServiceImpl.toClient",
+   "SavingsAccountChargeAssembler.fromParsedJson",
+   "SavingsAccountAssembler.loadTransactionsToSavingsAccount",
+   "SavingsAccountChargeAssembler.fromSavingsProduct",
+   "LoanProduct.isMultiDisburseLoan",
+   "LoanDisbursementDetailsAssembler.fetchDisbursementData",
+   "LoanCollateralAssembler.fromParsedJsonForLoan",
+   "LoanChargeAssembler.fromParsedJson",
+   "RateAssembler.fromParsedJson",
+   "LoanScheduleAssembler.assembleLoanTerms",
+   "LoanProduct.isAllowFullTermForTranche",
+   "LoanScheduleAssembler.assembleLoanScheduleFrom",
+   "LoanScheduleComponent.updateLoanSchedule",
+   "LoanChargeService.recalculateAllCharges",
+   "LoanAccrualsProcessingServiceImpl.reprocessExistingAccruals",
+   "LoanAssemblerImpl.findFundByIdIfProvided",
+   "LoanAssemblerImpl.findLoanOfficerByIdIfProvided",
+   "LoanAssemblerImpl.copyAdvancedPaymentRulesIfApplicable",
+   "LoanAssemblerImpl.topUpLoanConfiguration"
+  ],
+  "events": [],
+  "linked": {
+   "APP-012-VAL-0017": "dato",
+   "APP-012-VAL-0018": "dato",
+   "APP-012-VAL-0019": "dato",
+   "APP-012-VAL-0020": "dato",
+   "APP-012-VAL-0021": "dato",
+   "APP-012-VAL-0022": "dato",
+   "APP-012-VAL-0023": "dato",
+   "APP-012-VAL-0024": "dato",
+   "APP-012-VAL-0025": "dato",
+   "APP-012-VAL-0026": "dato",
+   "APP-012-BR-0007": "regla",
+   "APP-012-ERR-0020": "regla",
+   "APP-012-ERR-0021": "regla",
+   "APP-009-BR-0008": "regla",
+   "APP-009-BR-0009": "regla",
+   "APP-009-BR-0010": "regla",
+   "APP-009-BR-0011": "regla",
+   "APP-009-BR-0012": "regla",
+   "APP-009-BR-0013": "regla",
+   "APP-009-BR-0014": "regla",
+   "APP-009-BR-0015": "regla",
+   "APP-009-ERR-0016": "regla",
+   "APP-009-ERR-0017": "error técnico",
+   "APP-006-ERR-0230": "regla",
+   "APP-006-ERR-0231": "regla",
+   "APP-009-BR-0201": "regla",
+   "APP-009-ERR-0140": "regla",
+   "APP-006-ERR-0238": "regla",
+   "APP-006-ERR-0239": "regla",
+   "APP-006-ERR-0175": "regla",
+   "APP-006-ERR-0232": "regla",
+   "APP-006-ERR-0233": "regla",
+   "APP-006-ERR-0234": "regla",
+   "APP-012-TRX-0003": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001526",
+   "EVD-001527"
+  ]
+ },
+ {
+  "requirement_id": "APP-012-FR-0009",
+  "application_id": "APP-012",
+  "capability": "Transferencias entre cuentas e instrucciones permanentes",
+  "kind": "typed",
+  "actor": "Usuario back-office",
+  "operation": "eliminar la instrucción permanente",
+  "statement": "El usuario back-office puede eliminar la instrucción permanente.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-012-ERR-0019",
+    "Si no se encuentra la instrucción permanente indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-012-TRX-0004",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un usuario back-office autenticado y datos de entrada válidos",
+    "solicita eliminar la instrucción permanente",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-012-FR-0009"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-012-ERR-0019",
+    "solicita eliminar la instrucción permanente",
+    "si no se encuentra la instrucción permanente indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-012-ERR-0019"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar la instrucción permanente",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-012-FR-0009"
+   ]
+  ],
+  "endpoints": [],
+  "component": "StandingInstructionDeleteCommandHandler",
+  "service": "StandingInstructionWriteServiceImpl.delete",
+  "validators": [],
+  "call_chain": [
+   "StandingInstructionWriteServiceImpl.delete",
+   "StandingInstructionDeleteCommandHandler",
+   "StandingInstructionDeleteCommandHandler.handle",
+   "StandingInstructionDeleteCommandHandler.fallback"
+  ],
+  "events": [],
+  "linked": {
+   "APP-012-ERR-0019": "regla",
+   "APP-012-TRX-0004": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001528",
+   "EVD-001529"
+  ]
+ },
+ {
+  "requirement_id": "APP-012-FR-0010",
+  "application_id": "APP-012",
+  "capability": "Transferencias entre cuentas e instrucciones permanentes",
+  "kind": "typed",
+  "actor": "Usuario back-office",
+  "operation": "modificar la instrucción permanente",
+  "statement": "El usuario back-office puede modificar la instrucción permanente.",
+  "inputs": [
+   [
+    "status",
+    "regla «can.not.modify.once.deleted»; se rechaza con «can.not.modify.once.deleted»"
+   ],
+   [
+    "validTill",
+    "fecha posterior a instruction.getValidFrom()"
+   ],
+   [
+    "recurrenceFrequency",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "recurrenceInterval",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "recurrenceOnMonthDay",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "instructionType",
+    "obligatorio (no nulo), rango [1, 1]"
+   ],
+   [
+    "recurrenceType",
+    "obligatorio (no nulo), rango [1, 1]"
+   ],
+   [
+    "amount",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "transferType",
+    "regla «errorCode»"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-012-ERR-0018",
+    "Si no se encuentra la instrucción permanente indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-012-BR-0006",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-012-TRX-0005",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un usuario back-office autenticado y datos de entrada válidos",
+    "solicita modificar la instrucción permanente",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-012-FR-0010"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un usuario back-office autenticado que no informa «recurrenceFrequency», «recurrenceInterval», «recurrenceOnMonthDay», «instructionType», «recurrenceType», «amount»",
+    "solicita modificar la instrucción permanente",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-012-VAL-0015"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-012-ERR-0018",
+    "solicita modificar la instrucción permanente",
+    "si no se encuentra la instrucción permanente indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-012-ERR-0018"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar la instrucción permanente",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-012-FR-0010"
+   ]
+  ],
+  "endpoints": [],
+  "component": "StandingInstructionUpdateCommandHandler",
+  "service": "StandingInstructionWriteServiceImpl.update",
+  "validators": [
+   "StandingInstructionWriteServiceImpl.applyChanges",
+   "StandingInstructionWriteServiceImpl.validateDependencies"
+  ],
+  "call_chain": [
+   "StandingInstructionWriteServiceImpl.update",
+   "StandingInstructionUpdateCommandHandler",
+   "StandingInstructionWriteServiceImpl.applyChanges",
+   "StandingInstructionWriteServiceImpl.validateDependencies",
+   "StandingInstructionUpdateCommandHandler.handle",
+   "StandingInstructionUpdateCommandHandler.fallback",
+   "StandingInstructionWriteServiceImpl.isChanged"
+  ],
+  "events": [],
+  "linked": {
+   "APP-012-VAL-0015": "dato",
+   "APP-012-VAL-0016": "dato",
+   "APP-012-VAL-0017": "dato",
+   "APP-012-VAL-0018": "dato",
+   "APP-012-VAL-0019": "dato",
+   "APP-012-VAL-0020": "dato",
+   "APP-012-VAL-0021": "dato",
+   "APP-012-VAL-0022": "dato",
+   "APP-012-VAL-0023": "dato",
+   "APP-012-VAL-0024": "dato",
+   "APP-012-VAL-0025": "dato",
+   "APP-012-VAL-0026": "dato",
+   "APP-012-ERR-0018": "regla",
+   "APP-012-BR-0006": "regla",
+   "APP-012-BR-0007": "regla",
+   "APP-012-TRX-0005": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001530",
+   "EVD-001531"
+  ]
+ },
+ {
+  "requirement_id": "APP-012-FR-0011",
+  "application_id": "APP-012",
+  "capability": "Transferencias entre cuentas e instrucciones permanentes",
+  "kind": "command",
+  "actor": "Usuario back-office",
+  "operation": "deshacer la transferencia entre cuentas",
+  "statement": "El usuario back-office puede deshacer la transferencia entre cuentas.",
+  "inputs": [
+   [
+    "externalId",
+    "regla «value.must.be.unique»; se rechaza con «value.must.be.unique»"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-012-BR-0002",
+    "El sistema rechaza la operación cuando se da la situación «Account transfer is already reverted»."
+   ],
+   [
+    "APP-012-BR-0003",
+    "El sistema rechaza la operación cuando se da la situación «Undoing a loan disbursement transferred to a savings account is not supported»."
+   ],
+   [
+    "APP-012-ERR-0015",
+    "Si no se encuentra la transferencia entre cuentas indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-009-BR-0039",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-009-ERR-0054",
+    "Si no se encuentra la transacción de la cuenta de ahorro indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-009-ERR-0055",
+    "El sistema rechaza la operación cuando se da la situación «Savings account transaction»."
+   ],
+   [
+    "APP-006-BR-0387",
+    "El sistema rechaza la operación cuando se da la situación «capitalizedIncome.cannot.be.adjusted»."
+   ],
+   [
+    "APP-006-BR-0388",
+    "El sistema rechaza la operación cuando se da la situación «capitalizedIncome.cannot.be.reversed.when.adjusted»."
+   ],
+   [
+    "APP-006-BR-0389",
+    "El sistema rechaza la operación cuando se da la situación «capitalizedIncomeAdjustment.cannot.be.adjusted»."
+   ],
+   [
+    "APP-006-BR-0390",
+    "El sistema rechaza la operación cuando se da la situación «buy.down.fee.cannot.be.adjusted»."
+   ],
+   [
+    "APP-006-BR-0391",
+    "El sistema rechaza la operación cuando se da la situación «buy.down.fee.cannot.be.reversed.when.adjusted»."
+   ],
+   [
+    "APP-006-BR-0392",
+    "El sistema rechaza la operación cuando se da la situación «buy.down.fee.adjustment.cannot.be.adjusted»."
+   ],
+   [
+    "APP-012-ERR-0016",
+    "El sistema rechaza la operación cuando se da la situación «Undo account transfer only be supported between Loan and Saving accounts»."
+   ],
+   [
+    "APP-009-BR-0008",
+    "Si el cliente no está activo, el sistema rechaza la operación con el aviso «client not active exception»."
+   ],
+   [
+    "APP-009-BR-0009",
+    "El sistema rechaza la operación cuando se da la situación «center not active exception»."
+   ],
+   [
+    "APP-009-BR-0010",
+    "El sistema rechaza la operación cuando se da la situación «group not active exception»."
+   ],
+   [
+    "APP-009-BR-0011",
+    "El sistema rechaza la operación por la regla «client not in group» (ClientNotInGroupException)."
+   ],
+   [
+    "APP-009-ERR-0016",
+    "Si no se encuentra el producto de ahorro indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-009-BR-0041",
+    "Si el grupo no está activo, el sistema rechaza la operación con el aviso «group not active exception»."
+   ],
+   [
+    "APP-006-BR-0250",
+    "El sistema rechaza la operación cuando se da la situación «loan»."
+   ],
+   [
+    "APP-006-BR-0252",
+    "El sistema rechaza la operación cuando se da la situación «repayment.date.on.holiday»."
+   ],
+   [
+    "APP-006-BR-0251",
+    "El sistema rechaza la operación cuando se da la situación «repayment.date.on.non.working.day»."
+   ],
+   [
+    "APP-006-BR-0393",
+    "El sistema rechaza la operación cuando se da la situación «adjustment.is.only.allowed.to.repayment.or.waiver.or.creditbalancerefund.or.capitalizedIncome.or.capitalizedIncomeAdjustment.or.buyDownFee.or.buyDownFeeAdjustment.or.chargeback.or.goodwillCredit.or.payoutRefund.or.merchantIssuedRefund.or.chargeAdjustment.or.refund.transactions»."
+   ],
+   [
+    "APP-009-BR-0201",
+    "El sistema rechaza la operación cuando se da la situación «savings.product»."
+   ],
+   [
+    "APP-009-ERR-0140",
+    "Si no se encuentra el cargo de la cuenta de ahorro indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-001-BR-0003",
+    "El sistema rechaza la operación cuando se da la situación «Backdated transactions are disallowed»."
+   ],
+   [
+    "APP-006-BR-0350",
+    "El sistema rechaza la operación por la regla «general platform domain rule» (GeneralPlatformDomainRuleException)."
+   ],
+   [
+    "APP-006-BR-0060",
+    "El sistema rechaza la operación cuando se da la situación «Charge adjustment transaction»."
+   ],
+   [
+    "APP-006-BR-0058",
+    "El sistema rechaza la operación cuando se da la situación «Adjustment is not supported for the status of»."
+   ],
+   [
+    "APP-006-BR-0059",
+    "Si fecha de transacción («transactionDate») es anterior a fecha efectiva de cargo («chargeEffectiveDate»), el sistema rechaza la operación con el aviso «Charge adjustment date cannot be before the charge date»."
+   ],
+   [
+    "APP-006-BR-0056",
+    "El sistema rechaza la operación cuando se da la situación «Transaction amount cannot be higher than the charge amount»."
+   ],
+   [
+    "APP-006-BR-0057",
+    "El sistema rechaza la operación cuando se da la situación «Transaction amount cannot be higher than the available charge amount for adjustment»."
+   ],
+   [
+    "APP-006-BR-0054",
+    "El sistema rechaza la operación por la regla «loan charge refund» (LoanChargeRefundException)."
+   ],
+   [
+    "APP-006-BR-0078",
+    "El sistema rechaza la operación cuando se da la situación «is.not.a.repayment.or.waiver.or.recovery.transaction»."
+   ],
+   [
+    "APP-006-BR-0079",
+    "El sistema rechaza la operación cuando se da la situación «cannot.be.a.future.date»."
+   ],
+   [
+    "APP-006-BR-0080",
+    "El sistema rechaza la operación cuando se da la situación «amount.exceeds.total.outstanding.interest»."
+   ],
+   [
+    "APP-006-BR-0081",
+    "El sistema rechaza la operación cuando se da la situación «amount.exceeds.threshold»."
+   ],
+   [
+    "APP-006-BR-0082",
+    "El sistema rechaza la operación cuando se da la situación «cannot.be.greater.than.total.written.off»."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-012-AUTH-0006",
+    "Solo los usuarios cuyo rol incluye el permiso «UNDO_ACCOUNTTRANSFER» (o ALL_FUNCTIONS) pueden deshacer la transferencia entre cuentas."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-012-TRX-0006",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un usuario back-office autenticado con el permiso UNDO_ACCOUNTTRANSFER y datos de entrada válidos",
+    "solicita deshacer la transferencia entre cuentas",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-012-FR-0011"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso UNDO_ACCOUNTTRANSFER y la situación descrita en la regla APP-012-BR-0002",
+    "solicita deshacer la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «Account transfer is already reverted»; no se guarda ningún cambio",
+    "APP-012-BR-0002"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso UNDO_ACCOUNTTRANSFER y la situación descrita en la regla APP-012-BR-0003",
+    "solicita deshacer la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «Undoing a loan disbursement transferred to a savings account is not supported»; no se guarda ningún cambio",
+    "APP-012-BR-0003"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso UNDO_ACCOUNTTRANSFER y la situación descrita en la regla APP-012-ERR-0015",
+    "solicita deshacer la transferencia entre cuentas",
+    "si no se encuentra la transferencia entre cuentas indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-012-ERR-0015"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso UNDO_ACCOUNTTRANSFER y la situación descrita en la regla APP-009-ERR-0054",
+    "solicita deshacer la transferencia entre cuentas",
+    "si no se encuentra la transacción de la cuenta de ahorro indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-009-ERR-0054"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso UNDO_ACCOUNTTRANSFER y la situación descrita en la regla APP-009-ERR-0055",
+    "solicita deshacer la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «Savings account transaction»; no se guarda ningún cambio",
+    "APP-009-ERR-0055"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso UNDO_ACCOUNTTRANSFER y la situación descrita en la regla APP-006-BR-0387",
+    "solicita deshacer la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «capitalizedIncome.cannot.be.adjusted»; no se guarda ningún cambio",
+    "APP-006-BR-0387"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso UNDO_ACCOUNTTRANSFER y la situación descrita en la regla APP-006-BR-0388",
+    "solicita deshacer la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «capitalizedIncome.cannot.be.reversed.when.adjusted»; no se guarda ningún cambio",
+    "APP-006-BR-0388"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso UNDO_ACCOUNTTRANSFER y la situación descrita en la regla APP-006-BR-0389",
+    "solicita deshacer la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «capitalizedIncomeAdjustment.cannot.be.adjusted»; no se guarda ningún cambio",
+    "APP-006-BR-0389"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso UNDO_ACCOUNTTRANSFER y la situación descrita en la regla APP-006-BR-0390",
+    "solicita deshacer la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «buy.down.fee.cannot.be.adjusted»; no se guarda ningún cambio",
+    "APP-006-BR-0390"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso UNDO_ACCOUNTTRANSFER y la situación descrita en la regla APP-006-BR-0391",
+    "solicita deshacer la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «buy.down.fee.cannot.be.reversed.when.adjusted»; no se guarda ningún cambio",
+    "APP-006-BR-0391"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso UNDO_ACCOUNTTRANSFER y la situación descrita en la regla APP-006-BR-0392",
+    "solicita deshacer la transferencia entre cuentas",
+    "el sistema rechaza la operación cuando se da la situación «buy.down.fee.adjustment.cannot.be.adjusted»; no se guarda ningún cambio",
+    "APP-006-BR-0392"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UNDO_ACCOUNTTRANSFER",
+    "un usuario solicita deshacer la transferencia entre cuentas",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-012-FR-0011"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita deshacer la transferencia entre cuentas",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-012-AUTH-0006"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/accounttransfers/{accountTransferId}"
+  ],
+  "component": "UndoAccountTransferCommandHandler",
+  "service": "AccountTransfersWritePlatformServiceImpl.undo",
+  "validators": [
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.throwValidationForActiveStatus",
+   "LoanAdjustmentServiceImpl.saveAndFlushLoanWithDataIntegrityViolationChecks"
+  ],
+  "call_chain": [
+   "AccountTransfersWritePlatformServiceImpl.undo",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.undoTransaction",
+   "LoanAdjustmentServiceImpl.adjustLoanTransaction",
+   "AccountTransfersWritePlatformServiceImpl.validateAccessRights",
+   "AccountTransfersWritePlatformServiceImpl.throwUnsupported",
+   "AccountTransfersWritePlatformServiceImpl.isSavingsToSavingsAccountTransfer",
+   "AccountTransfersWritePlatformServiceImpl.isSavingsToLoanAccountTransfer",
+   "AccountTransfersWritePlatformServiceImpl.isLoanToSavingsAccountTransfer",
+   "SavingsAccountAssembler.assembleFrom",
+   "SavingsAccountAssembler.assembleFromInUserScope",
+   "SavingsAccountTransactionDataValidator.validateTransactionWithPivotDate",
+   "AccountTransfersReadPlatformServiceImpl.isAccountTransfer",
+   "SavingsAccountPostInterestServiceImpl.postInterest",
+   "SavingsAccountInterestCalculationServiceImpl.calculateInterestUsing",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.updateExistingTransactionsDetails",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.throwValidationForActiveStatus",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.undoWithdrawalFee",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.checkClientOrGroupActive",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.postJournalEntries",
+   "LoanUtilService.buildScheduleGeneratorDTO",
+   "LoanTransactionValidatorImpl.validateActivityNotBeforeLastTransactionDate",
+   "LoanTransactionValidatorImpl.validateRepaymentDateIsOnHoliday",
+   "LoanTransactionValidatorImpl.validateRepaymentDateIsOnNonWorkingDay",
+   "PaymentDetailWritePlatformServiceJpaRepositoryImpl.persistPaymentDetail",
+   "LoanAccrualsProcessingServiceImpl.reprocessExistingAccruals",
+   "LoanAccrualsProcessingServiceImpl.processIncomePostingAndAccruals",
+   "LoanJournalEntryPosterImpl.postJournalEntriesForLoanTransaction",
+   "DefaultLoanLifecycleStateMachine.determineAndTransition",
+   "LoanAccrualsProcessingServiceImpl.processAccrualsOnInterestRecalculation",
+   "LoanAccountDomainServiceJpa.setLoanDelinquencyTag",
+   "LoanAdjustmentServiceImpl.validateReplacement",
+   "LoanAdjustmentServiceImpl.buildReplacementTransaction",
+   "LoanAdjustmentServiceImpl.adjustExistingTransaction",
+   "LoanAdjustmentServiceImpl.saveAndFlushLoanWithDataIntegrityViolationChecks",
+   "SavingsAccountChargeAssembler.fromParsedJson",
+   "SavingsAccountAssembler.loadTransactionsToSavingsAccount",
+   "SavingsAccountChargeAssembler.fromSavingsProduct",
+   "BackdatedTransactionValidationService.validateTransactionDate",
+   "SavingsAccountInterestCalculator.calculatePostingPeriods",
+   "SavingsAccountDomainServiceJpa.postJournalEntries",
+   "LoanUtilService.constructHolidayDTO",
+   "LoanUtilService.constructFloatingRateDTO",
+   "LoanUtilService.isLoanRepaymentsSyncWithMeeting",
+   "LoanAccrualReprocessingServiceImpl.reprocessExistingAccruals",
+   "LoanIncomePostingServiceImpl.processIncomePostingAndAccruals",
+   "JournalEntryWritePlatformServiceImpl.createJournalEntriesForLoanTransaction",
+   "LoanJournalEntryPosterImpl.createAccountingBridgeDataForSingleTransaction",
+   "LoanBalanceService.updateLoanSummaryDerivedFields",
+   "DefaultLoanLifecycleStateMachine.determineTransition",
+   "DefaultLoanLifecycleStateMachine.internalTransition",
+   "LoanPeriodicAccrualServiceImpl.processAccrualsOnInterestRecalculation",
+   "DelinquencyWritePlatformServiceImpl.calculateDelinquencyData",
+   "DelinquencyWritePlatformServiceImpl.applyDelinquencyTagToLoan",
+   "DelinquencyWritePlatformServiceImpl.removeDelinquencyTagToLoan",
+   "LoanChargeValidator.getAdjustedCharge",
+   "LoanChargeValidator.validateLoanStatusForChargeAdjustment",
+   "LoanChargeValidator.validateChargeAdjustmentDate",
+   "LoanChargeValidator.validateChargeAdjustmentAmount",
+   "LoanAdjustmentServiceImpl.buildInterestWaiverReplacement",
+   "LoanAdjustmentServiceImpl.buildChargeAdjustmentReplacement",
+   "LoanTransactionValidatorImpl.validateActivityNotBeforeClientOrGroupTransferDate",
+   "LoanChargeValidator.validateRepaymentTypeTransactionNotBeforeAChargeRefund",
+   "LoanDownPaymentHandlerServiceImpl.handleRepaymentOrRecoveryOrWaiverTransaction",
+   "LoanScheduleService.regenerateScheduleWithReprocessingTransactions",
+   "LoanScheduleService.regenerateRepaymentSchedule",
+   "ReprocessLoanTransactionsServiceImpl.reprocessTransactions"
+  ],
+  "events": [],
+  "linked": {
+   "APP-006-VAL-0811": "dato",
+   "APP-006-VAL-0812": "dato",
+   "APP-012-BR-0002": "regla",
+   "APP-012-BR-0003": "regla",
+   "APP-012-ERR-0015": "regla",
+   "APP-009-BR-0039": "regla",
+   "APP-006-BR-0394": "regla",
+   "APP-009-ERR-0054": "regla",
+   "APP-009-ERR-0055": "regla",
+   "APP-009-ERR-0056": "regla",
+   "APP-006-BR-0387": "regla",
+   "APP-006-BR-0388": "regla",
+   "APP-006-BR-0389": "regla",
+   "APP-006-BR-0390": "regla",
+   "APP-006-BR-0391": "regla",
+   "APP-006-BR-0392": "regla",
+   "APP-012-ERR-0016": "regla",
+   "APP-009-BR-0008": "regla",
+   "APP-009-BR-0009": "regla",
+   "APP-009-BR-0010": "regla",
+   "APP-009-BR-0011": "regla",
+   "APP-009-BR-0012": "regla",
+   "APP-009-BR-0013": "regla",
+   "APP-009-BR-0014": "regla",
+   "APP-009-BR-0015": "regla",
+   "APP-009-ERR-0016": "regla",
+   "APP-009-ERR-0017": "error técnico",
+   "APP-009-ERR-0125": "error técnico",
+   "APP-009-BR-0040": "regla",
+   "APP-009-BR-0041": "regla",
+   "APP-006-BR-0250": "regla",
+   "APP-006-BR-0252": "regla",
+   "APP-006-BR-0251": "regla",
+   "APP-006-BR-0393": "regla",
+   "APP-009-BR-0201": "regla",
+   "APP-009-ERR-0140": "regla",
+   "APP-001-BR-0003": "regla",
+   "APP-006-BR-0350": "regla",
+   "APP-006-BR-0060": "regla",
+   "APP-006-BR-0058": "regla",
+   "APP-006-BR-0059": "regla",
+   "APP-006-BR-0056": "regla",
+   "APP-006-BR-0057": "regla",
+   "APP-006-BR-0228": "regla",
+   "APP-006-BR-0257": "regla",
+   "APP-006-BR-0054": "regla",
+   "APP-006-BR-0078": "regla",
+   "APP-006-BR-0079": "regla",
+   "APP-006-BR-0080": "regla",
+   "APP-006-BR-0081": "regla",
+   "APP-006-BR-0082": "regla",
+   "APP-012-AUTH-0006": "permiso",
+   "APP-012-TRX-0006": "atomicidad",
+   "APP-012-INT-0006": "contrato"
+  },
+  "contract_ids": [
+   "APP-012-INT-0006"
+  ],
+  "evidence_ids": [
+   "EVD-001532",
+   "EVD-001533",
+   "EVD-001534",
+   "EVD-001535",
+   "EVD-001536"
+  ]
+ },
+ {
+  "requirement_id": "APP-012-FR-0012",
+  "application_id": "APP-012",
+  "capability": "Transferencia de clientes entre oficinas",
+  "kind": "command",
+  "actor": "Usuario back-office",
+  "operation": "aceptar la transferencia de oficina del cliente",
+  "statement": "El usuario back-office puede aceptar la transferencia de oficina del cliente.",
+  "inputs": [
+   [
+    "staffId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "destinationGroupId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "note",
+    "longitud máxima 1000"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-012-BR-0017",
+    "Si el cliente tiene una transferencia en curso, el sistema rechaza la operación con el aviso «client not awaiting transfer approval exception»."
+   ],
+   [
+    "APP-012-BR-0018",
+    "Si el grupo tiene una transferencia en curso, el sistema rechaza la operación con el aviso «client not awaiting transfer approval exception»."
+   ],
+   [
+    "APP-012-BR-0015",
+    "Si no se informa grupo de destino («destinationGroup»), el sistema rechaza la operación."
+   ],
+   [
+    "APP-012-BR-0016",
+    "Si el grupo de destino no está activo, el sistema rechaza la operación con el aviso «group not active exception»."
+   ],
+   [
+    "APP-012-ERR-0026",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-012-BR-0010",
+    "El sistema rechaza la operación por la regla «client not in group» (ClientNotInGroupException)."
+   ],
+   [
+    "APP-012-BR-0011",
+    "Si el cliente no está activo, el sistema rechaza la operación con el aviso «client closed»."
+   ],
+   [
+    "APP-012-BR-0012",
+    "Si no se informa instancia de calendario de grupo de destino («destinationGroupCalendarInstance»), el sistema rechaza la operación."
+   ],
+   [
+    "APP-012-BR-0013",
+    "El sistema rechaza la operación por la regla «transfer not supported» (TransferNotSupportedException)."
+   ],
+   [
+    "APP-009-BR-0054",
+    "El sistema rechaza la operación por la regla «general platform domain rule» (GeneralPlatformDomainRuleException)."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-005-AUTH-0001",
+    "Solo los usuarios cuyo rol incluye el permiso «ACCEPTTRANSFER_CLIENT» (o ALL_FUNCTIONS) pueden aceptar la transferencia de oficina del cliente."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-012-TRX-0012",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un usuario back-office autenticado con el permiso ACCEPTTRANSFER_CLIENT y datos de entrada válidos",
+    "solicita aceptar la transferencia de oficina del cliente",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-012-FR-0012"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un usuario back-office autenticado con el permiso ACCEPTTRANSFER_CLIENT que no informa «staffId», «destinationGroupId»",
+    "solicita aceptar la transferencia de oficina del cliente",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-012-VAL-0027"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso ACCEPTTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0017",
+    "solicita aceptar la transferencia de oficina del cliente",
+    "si el cliente tiene una transferencia en curso, el sistema rechaza la operación con el aviso «client not awaiting transfer approval exception»; no se guarda ningún cambio",
+    "APP-012-BR-0017"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso ACCEPTTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0018",
+    "solicita aceptar la transferencia de oficina del cliente",
+    "si el grupo tiene una transferencia en curso, el sistema rechaza la operación con el aviso «client not awaiting transfer approval exception»; no se guarda ningún cambio",
+    "APP-012-BR-0018"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso ACCEPTTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0015",
+    "solicita aceptar la transferencia de oficina del cliente",
+    "si no se informa grupo de destino («destinationGroup»), el sistema rechaza la operación; no se guarda ningún cambio",
+    "APP-012-BR-0015"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso ACCEPTTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0016",
+    "solicita aceptar la transferencia de oficina del cliente",
+    "si el grupo de destino no está activo, el sistema rechaza la operación con el aviso «group not active exception»; no se guarda ningún cambio",
+    "APP-012-BR-0016"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso ACCEPTTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0010",
+    "solicita aceptar la transferencia de oficina del cliente",
+    "el sistema rechaza la operación por la regla «client not in group» (ClientNotInGroupException); no se guarda ningún cambio",
+    "APP-012-BR-0010"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso ACCEPTTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0011",
+    "solicita aceptar la transferencia de oficina del cliente",
+    "si el cliente no está activo, el sistema rechaza la operación con el aviso «client closed»; no se guarda ningún cambio",
+    "APP-012-BR-0011"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso ACCEPTTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0012",
+    "solicita aceptar la transferencia de oficina del cliente",
+    "si no se informa instancia de calendario de grupo de destino («destinationGroupCalendarInstance»), el sistema rechaza la operación; no se guarda ningún cambio",
+    "APP-012-BR-0012"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso ACCEPTTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0013",
+    "solicita aceptar la transferencia de oficina del cliente",
+    "el sistema rechaza la operación por la regla «transfer not supported» (TransferNotSupportedException); no se guarda ningún cambio",
+    "APP-012-BR-0013"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso ACCEPTTRANSFER_CLIENT y la situación descrita en la regla APP-009-BR-0054",
+    "solicita aceptar la transferencia de oficina del cliente",
+    "el sistema rechaza la operación por la regla «general platform domain rule» (GeneralPlatformDomainRuleException); no se guarda ningún cambio",
+    "APP-009-BR-0054"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso ACCEPTTRANSFER_CLIENT",
+    "un usuario solicita aceptar la transferencia de oficina del cliente",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-012-FR-0012"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita aceptar la transferencia de oficina del cliente",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-005-AUTH-0001"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/clients/{clientId}",
+   "POST /api/v1/clients/external-id/{externalId}"
+  ],
+  "component": "AcceptClientTransferCommandHandler",
+  "service": "TransferWritePlatformServiceJpaRepositoryImpl.acceptClientTransfer",
+  "validators": [
+   "TransfersDataValidator.validateForAcceptClientTransfer",
+   "TransfersDataValidator.validateNote"
+  ],
+  "call_chain": [
+   "TransferWritePlatformServiceJpaRepositoryImpl.acceptClientTransfer",
+   "TransfersDataValidator.validateForAcceptClientTransfer",
+   "TransferWritePlatformServiceJpaRepositoryImpl.validateClientAwaitingTransferAcceptance",
+   "TransferWritePlatformServiceJpaRepositoryImpl.handleClientTransferLifecycleEvent",
+   "TransfersDataValidator.validateNote",
+   "TransfersDataValidator.throwExceptionIfValidationWarningsExist",
+   "LoanWritePlatformServiceJpaRepositoryImpl.acceptLoanTransfer",
+   "LoanWritePlatformServiceJpaRepositoryImpl.initiateLoanTransfer",
+   "LoanWritePlatformServiceJpaRepositoryImpl.rejectLoanTransfer",
+   "LoanWritePlatformServiceJpaRepositoryImpl.withdrawLoanTransfer",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.acceptSavingsTransfer",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.initiateSavingsTransfer",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.rejectSavingsTransfer",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.withdrawSavingsTransfer",
+   "TransactionBoundApplicationEventPublisher.publishEvent",
+   "TransferWritePlatformServiceJpaRepositoryImpl.transferClientBetweenGroups",
+   "LoanTransferWritePlatformServiceImpl.acceptLoanTransfer",
+   "LoanTransferWritePlatformServiceImpl.initiateLoanTransfer",
+   "LoanTransferWritePlatformServiceImpl.rejectLoanTransfer",
+   "LoanTransferWritePlatformServiceImpl.withdrawLoanTransfer",
+   "SavingsAccountInterestCalculationServiceImpl.calculateInterestUsing",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.getAppUserIfPresent",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.updateExistingTransactionsDetails",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.postJournalEntries",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.validateTransactionsForTransfer",
+   "TransactionBoundApplicationEventPublisher.afterCommit",
+   "TransactionBoundApplicationEventPublisher.doPublish",
+   "LoanWritePlatformServiceJpaRepositoryImpl.applyMeetingDateChanges",
+   "LoanOfficerService.reassignLoanOfficer"
+  ],
+  "events": [],
+  "linked": {
+   "APP-012-VAL-0027": "dato",
+   "APP-012-VAL-0028": "dato",
+   "APP-012-VAL-0032": "dato",
+   "APP-012-ERR-0022": "error técnico",
+   "APP-012-BR-0017": "regla",
+   "APP-012-BR-0018": "regla",
+   "APP-012-BR-0015": "regla",
+   "APP-012-BR-0016": "regla",
+   "APP-012-ERR-0026": "regla",
+   "APP-012-BR-0010": "regla",
+   "APP-012-BR-0011": "regla",
+   "APP-012-BR-0012": "regla",
+   "APP-012-BR-0013": "regla",
+   "APP-009-BR-0054": "regla",
+   "APP-005-AUTH-0001": "permiso",
+   "APP-012-TRX-0012": "atomicidad",
+   "APP-005-INT-0034": "contrato",
+   "APP-005-INT-0025": "contrato"
+  },
+  "contract_ids": [
+   "APP-005-INT-0034",
+   "APP-005-INT-0025"
+  ],
+  "evidence_ids": [
+   "EVD-001537",
+   "EVD-001538",
+   "EVD-000238",
+   "EVD-000239",
+   "EVD-001539",
+   "EVD-001540"
+  ]
+ },
+ {
+  "requirement_id": "APP-012-FR-0013",
+  "application_id": "APP-012",
+  "capability": "Transferencia de clientes entre oficinas",
+  "kind": "command",
+  "actor": "Usuario back-office",
+  "operation": "proponer y aceptar la transferencia de oficina del cliente",
+  "statement": "El usuario back-office puede proponer y aceptar la transferencia de oficina del cliente.",
+  "inputs": [
+   [
+    "destinationOfficeId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "staffId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "destinationGroupId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "note",
+    "longitud máxima 1000"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-012-BR-0015",
+    "Si no se informa grupo de destino («destinationGroup»), el sistema rechaza la operación."
+   ],
+   [
+    "APP-012-BR-0016",
+    "Si el grupo de destino no está activo, el sistema rechaza la operación con el aviso «group not active exception»."
+   ],
+   [
+    "APP-012-ERR-0026",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-012-BR-0010",
+    "El sistema rechaza la operación por la regla «client not in group» (ClientNotInGroupException)."
+   ],
+   [
+    "APP-012-BR-0011",
+    "Si el cliente no está activo, el sistema rechaza la operación con el aviso «client closed»."
+   ],
+   [
+    "APP-012-BR-0012",
+    "Si no se informa instancia de calendario de grupo de destino («destinationGroupCalendarInstance»), el sistema rechaza la operación."
+   ],
+   [
+    "APP-012-BR-0013",
+    "El sistema rechaza la operación por la regla «transfer not supported» (TransferNotSupportedException)."
+   ],
+   [
+    "APP-009-BR-0054",
+    "El sistema rechaza la operación por la regla «general platform domain rule» (GeneralPlatformDomainRuleException)."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-005-AUTH-0095",
+    "Solo los usuarios cuyo rol incluye el permiso «PROPOSEANDACCEPTTRANSFER_CLIENT» (o ALL_FUNCTIONS) pueden proponer y aceptar la transferencia de oficina del cliente."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-012-TRX-0013",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un usuario back-office autenticado con el permiso PROPOSEANDACCEPTTRANSFER_CLIENT y datos de entrada válidos",
+    "solicita proponer y aceptar la transferencia de oficina del cliente",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-012-FR-0013"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un usuario back-office autenticado con el permiso PROPOSEANDACCEPTTRANSFER_CLIENT que no informa «destinationOfficeId», «staffId», «destinationGroupId»",
+    "solicita proponer y aceptar la transferencia de oficina del cliente",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-012-VAL-0029"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso PROPOSEANDACCEPTTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0015",
+    "solicita proponer y aceptar la transferencia de oficina del cliente",
+    "si no se informa grupo de destino («destinationGroup»), el sistema rechaza la operación; no se guarda ningún cambio",
+    "APP-012-BR-0015"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso PROPOSEANDACCEPTTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0016",
+    "solicita proponer y aceptar la transferencia de oficina del cliente",
+    "si el grupo de destino no está activo, el sistema rechaza la operación con el aviso «group not active exception»; no se guarda ningún cambio",
+    "APP-012-BR-0016"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso PROPOSEANDACCEPTTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0010",
+    "solicita proponer y aceptar la transferencia de oficina del cliente",
+    "el sistema rechaza la operación por la regla «client not in group» (ClientNotInGroupException); no se guarda ningún cambio",
+    "APP-012-BR-0010"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso PROPOSEANDACCEPTTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0011",
+    "solicita proponer y aceptar la transferencia de oficina del cliente",
+    "si el cliente no está activo, el sistema rechaza la operación con el aviso «client closed»; no se guarda ningún cambio",
+    "APP-012-BR-0011"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso PROPOSEANDACCEPTTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0012",
+    "solicita proponer y aceptar la transferencia de oficina del cliente",
+    "si no se informa instancia de calendario de grupo de destino («destinationGroupCalendarInstance»), el sistema rechaza la operación; no se guarda ningún cambio",
+    "APP-012-BR-0012"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso PROPOSEANDACCEPTTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0013",
+    "solicita proponer y aceptar la transferencia de oficina del cliente",
+    "el sistema rechaza la operación por la regla «transfer not supported» (TransferNotSupportedException); no se guarda ningún cambio",
+    "APP-012-BR-0013"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso PROPOSEANDACCEPTTRANSFER_CLIENT y la situación descrita en la regla APP-009-BR-0054",
+    "solicita proponer y aceptar la transferencia de oficina del cliente",
+    "el sistema rechaza la operación por la regla «general platform domain rule» (GeneralPlatformDomainRuleException); no se guarda ningún cambio",
+    "APP-009-BR-0054"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso PROPOSEANDACCEPTTRANSFER_CLIENT",
+    "un usuario solicita proponer y aceptar la transferencia de oficina del cliente",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-012-FR-0013"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita proponer y aceptar la transferencia de oficina del cliente",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-005-AUTH-0095"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/clients/{clientId}",
+   "POST /api/v1/clients/external-id/{externalId}"
+  ],
+  "component": "ProposeAndAcceptClientTransferCommandHandler",
+  "service": "TransferWritePlatformServiceJpaRepositoryImpl.proposeAndAcceptClientTransfer",
+  "validators": [
+   "TransfersDataValidator.validateForProposeAndAcceptClientTransfer",
+   "TransfersDataValidator.validateNote"
+  ],
+  "call_chain": [
+   "TransferWritePlatformServiceJpaRepositoryImpl.proposeAndAcceptClientTransfer",
+   "TransfersDataValidator.validateForProposeAndAcceptClientTransfer",
+   "TransferWritePlatformServiceJpaRepositoryImpl.handleClientTransferLifecycleEvent",
+   "TransfersDataValidator.validateNote",
+   "TransfersDataValidator.throwExceptionIfValidationWarningsExist",
+   "LoanWritePlatformServiceJpaRepositoryImpl.acceptLoanTransfer",
+   "LoanWritePlatformServiceJpaRepositoryImpl.initiateLoanTransfer",
+   "LoanWritePlatformServiceJpaRepositoryImpl.rejectLoanTransfer",
+   "LoanWritePlatformServiceJpaRepositoryImpl.withdrawLoanTransfer",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.acceptSavingsTransfer",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.initiateSavingsTransfer",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.rejectSavingsTransfer",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.withdrawSavingsTransfer",
+   "TransactionBoundApplicationEventPublisher.publishEvent",
+   "TransferWritePlatformServiceJpaRepositoryImpl.transferClientBetweenGroups",
+   "LoanTransferWritePlatformServiceImpl.acceptLoanTransfer",
+   "LoanTransferWritePlatformServiceImpl.initiateLoanTransfer",
+   "LoanTransferWritePlatformServiceImpl.rejectLoanTransfer",
+   "LoanTransferWritePlatformServiceImpl.withdrawLoanTransfer",
+   "SavingsAccountInterestCalculationServiceImpl.calculateInterestUsing",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.getAppUserIfPresent",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.updateExistingTransactionsDetails",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.postJournalEntries",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.validateTransactionsForTransfer",
+   "TransactionBoundApplicationEventPublisher.afterCommit",
+   "TransactionBoundApplicationEventPublisher.doPublish",
+   "LoanWritePlatformServiceJpaRepositoryImpl.applyMeetingDateChanges",
+   "LoanOfficerService.reassignLoanOfficer"
+  ],
+  "events": [],
+  "linked": {
+   "APP-012-VAL-0029": "dato",
+   "APP-012-VAL-0030": "dato",
+   "APP-012-VAL-0031": "dato",
+   "APP-012-VAL-0032": "dato",
+   "APP-012-ERR-0023": "error técnico",
+   "APP-012-BR-0015": "regla",
+   "APP-012-BR-0016": "regla",
+   "APP-012-ERR-0026": "regla",
+   "APP-012-BR-0010": "regla",
+   "APP-012-BR-0011": "regla",
+   "APP-012-BR-0012": "regla",
+   "APP-012-BR-0013": "regla",
+   "APP-009-BR-0054": "regla",
+   "APP-005-AUTH-0095": "permiso",
+   "APP-012-TRX-0013": "atomicidad",
+   "APP-005-INT-0034": "contrato",
+   "APP-005-INT-0025": "contrato"
+  },
+  "contract_ids": [
+   "APP-005-INT-0034",
+   "APP-005-INT-0025"
+  ],
+  "evidence_ids": [
+   "EVD-001541",
+   "EVD-001542",
+   "EVD-000238",
+   "EVD-000239",
+   "EVD-001543",
+   "EVD-001544"
+  ]
+ },
+ {
+  "requirement_id": "APP-012-FR-0014",
+  "application_id": "APP-012",
+  "capability": "Transferencia de clientes entre oficinas",
+  "kind": "command",
+  "actor": "Usuario back-office",
+  "operation": "proponer la transferencia de oficina del cliente",
+  "statement": "El usuario back-office puede proponer la transferencia de oficina del cliente.",
+  "inputs": [
+   [
+    "destinationOfficeId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "note",
+    "longitud máxima 1000"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-012-BR-0014",
+    "El sistema rechaza la operación por la regla «general platform domain rule» (GeneralPlatformDomainRuleException)."
+   ],
+   [
+    "APP-012-BR-0015",
+    "Si no se informa grupo de destino («destinationGroup»), el sistema rechaza la operación."
+   ],
+   [
+    "APP-012-BR-0016",
+    "Si el grupo de destino no está activo, el sistema rechaza la operación con el aviso «group not active exception»."
+   ],
+   [
+    "APP-012-ERR-0026",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-012-BR-0010",
+    "El sistema rechaza la operación por la regla «client not in group» (ClientNotInGroupException)."
+   ],
+   [
+    "APP-012-BR-0011",
+    "Si el cliente no está activo, el sistema rechaza la operación con el aviso «client closed»."
+   ],
+   [
+    "APP-012-BR-0012",
+    "Si no se informa instancia de calendario de grupo de destino («destinationGroupCalendarInstance»), el sistema rechaza la operación."
+   ],
+   [
+    "APP-012-BR-0013",
+    "El sistema rechaza la operación por la regla «transfer not supported» (TransferNotSupportedException)."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-005-AUTH-0097",
+    "Solo los usuarios cuyo rol incluye el permiso «PROPOSETRANSFER_CLIENT» (o ALL_FUNCTIONS) pueden proponer la transferencia de oficina del cliente."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-012-TRX-0014",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un usuario back-office autenticado con el permiso PROPOSETRANSFER_CLIENT y datos de entrada válidos",
+    "solicita proponer la transferencia de oficina del cliente",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-012-FR-0014"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un usuario back-office autenticado con el permiso PROPOSETRANSFER_CLIENT que no informa «destinationOfficeId»",
+    "solicita proponer la transferencia de oficina del cliente",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-012-VAL-0033"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso PROPOSETRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0014",
+    "solicita proponer la transferencia de oficina del cliente",
+    "el sistema rechaza la operación por la regla «general platform domain rule» (GeneralPlatformDomainRuleException); no se guarda ningún cambio",
+    "APP-012-BR-0014"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso PROPOSETRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0015",
+    "solicita proponer la transferencia de oficina del cliente",
+    "si no se informa grupo de destino («destinationGroup»), el sistema rechaza la operación; no se guarda ningún cambio",
+    "APP-012-BR-0015"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso PROPOSETRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0016",
+    "solicita proponer la transferencia de oficina del cliente",
+    "si el grupo de destino no está activo, el sistema rechaza la operación con el aviso «group not active exception»; no se guarda ningún cambio",
+    "APP-012-BR-0016"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso PROPOSETRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0010",
+    "solicita proponer la transferencia de oficina del cliente",
+    "el sistema rechaza la operación por la regla «client not in group» (ClientNotInGroupException); no se guarda ningún cambio",
+    "APP-012-BR-0010"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso PROPOSETRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0011",
+    "solicita proponer la transferencia de oficina del cliente",
+    "si el cliente no está activo, el sistema rechaza la operación con el aviso «client closed»; no se guarda ningún cambio",
+    "APP-012-BR-0011"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso PROPOSETRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0012",
+    "solicita proponer la transferencia de oficina del cliente",
+    "si no se informa instancia de calendario de grupo de destino («destinationGroupCalendarInstance»), el sistema rechaza la operación; no se guarda ningún cambio",
+    "APP-012-BR-0012"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso PROPOSETRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0013",
+    "solicita proponer la transferencia de oficina del cliente",
+    "el sistema rechaza la operación por la regla «transfer not supported» (TransferNotSupportedException); no se guarda ningún cambio",
+    "APP-012-BR-0013"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso PROPOSETRANSFER_CLIENT",
+    "un usuario solicita proponer la transferencia de oficina del cliente",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-012-FR-0014"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita proponer la transferencia de oficina del cliente",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-005-AUTH-0097"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/clients/{clientId}",
+   "POST /api/v1/clients/external-id/{externalId}"
+  ],
+  "component": "ProposeClientTransferCommandHandler",
+  "service": "TransferWritePlatformServiceJpaRepositoryImpl.proposeClientTransfer",
+  "validators": [
+   "TransfersDataValidator.validateForProposeClientTransfer",
+   "TransfersDataValidator.validateNote"
+  ],
+  "call_chain": [
+   "TransferWritePlatformServiceJpaRepositoryImpl.proposeClientTransfer",
+   "TransfersDataValidator.validateForProposeClientTransfer",
+   "TransferWritePlatformServiceJpaRepositoryImpl.handleClientTransferLifecycleEvent",
+   "TransfersDataValidator.validateNote",
+   "TransfersDataValidator.throwExceptionIfValidationWarningsExist",
+   "LoanWritePlatformServiceJpaRepositoryImpl.acceptLoanTransfer",
+   "LoanWritePlatformServiceJpaRepositoryImpl.initiateLoanTransfer",
+   "LoanWritePlatformServiceJpaRepositoryImpl.rejectLoanTransfer",
+   "LoanWritePlatformServiceJpaRepositoryImpl.withdrawLoanTransfer",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.acceptSavingsTransfer",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.initiateSavingsTransfer",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.rejectSavingsTransfer",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.withdrawSavingsTransfer",
+   "TransactionBoundApplicationEventPublisher.publishEvent",
+   "TransferWritePlatformServiceJpaRepositoryImpl.transferClientBetweenGroups",
+   "LoanTransferWritePlatformServiceImpl.acceptLoanTransfer",
+   "LoanTransferWritePlatformServiceImpl.initiateLoanTransfer",
+   "LoanTransferWritePlatformServiceImpl.rejectLoanTransfer",
+   "LoanTransferWritePlatformServiceImpl.withdrawLoanTransfer",
+   "SavingsAccountInterestCalculationServiceImpl.calculateInterestUsing",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.getAppUserIfPresent",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.updateExistingTransactionsDetails",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.postJournalEntries",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.validateTransactionsForTransfer",
+   "TransactionBoundApplicationEventPublisher.afterCommit",
+   "TransactionBoundApplicationEventPublisher.doPublish",
+   "LoanWritePlatformServiceJpaRepositoryImpl.applyMeetingDateChanges",
+   "LoanOfficerService.reassignLoanOfficer"
+  ],
+  "events": [],
+  "linked": {
+   "APP-012-VAL-0033": "dato",
+   "APP-012-VAL-0032": "dato",
+   "APP-012-BR-0014": "regla",
+   "APP-012-ERR-0027": "error técnico",
+   "APP-012-BR-0015": "regla",
+   "APP-012-BR-0016": "regla",
+   "APP-012-ERR-0026": "regla",
+   "APP-012-BR-0010": "regla",
+   "APP-012-BR-0011": "regla",
+   "APP-012-BR-0012": "regla",
+   "APP-012-BR-0013": "regla",
+   "APP-009-BR-0054": "regla",
+   "APP-005-AUTH-0097": "permiso",
+   "APP-012-TRX-0014": "atomicidad",
+   "APP-005-INT-0034": "contrato",
+   "APP-005-INT-0025": "contrato"
+  },
+  "contract_ids": [
+   "APP-005-INT-0034",
+   "APP-005-INT-0025"
+  ],
+  "evidence_ids": [
+   "EVD-001545",
+   "EVD-001546",
+   "EVD-000238",
+   "EVD-000239",
+   "EVD-001547",
+   "EVD-001548"
+  ]
+ },
+ {
+  "requirement_id": "APP-012-FR-0015",
+  "application_id": "APP-012",
+  "capability": "Transferencia de clientes entre oficinas",
+  "kind": "command",
+  "actor": "Usuario back-office",
+  "operation": "rechazar la transferencia de oficina del cliente",
+  "statement": "El usuario back-office puede rechazar la transferencia de oficina del cliente.",
+  "inputs": [
+   [
+    "destinationGroupId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "destinationOfficeId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "note",
+    "longitud máxima 1000"
+   ],
+   [
+    "staffId",
+    "obligatorio (no nulo), entero > 0"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-012-BR-0015",
+    "Si no se informa grupo de destino («destinationGroup»), el sistema rechaza la operación."
+   ],
+   [
+    "APP-012-BR-0016",
+    "Si el grupo de destino no está activo, el sistema rechaza la operación con el aviso «group not active exception»."
+   ],
+   [
+    "APP-012-ERR-0026",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-012-BR-0010",
+    "El sistema rechaza la operación por la regla «client not in group» (ClientNotInGroupException)."
+   ],
+   [
+    "APP-012-BR-0011",
+    "Si el cliente no está activo, el sistema rechaza la operación con el aviso «client closed»."
+   ],
+   [
+    "APP-012-BR-0012",
+    "Si no se informa instancia de calendario de grupo de destino («destinationGroupCalendarInstance»), el sistema rechaza la operación."
+   ],
+   [
+    "APP-012-BR-0013",
+    "El sistema rechaza la operación por la regla «transfer not supported» (TransferNotSupportedException)."
+   ],
+   [
+    "APP-009-BR-0054",
+    "El sistema rechaza la operación por la regla «general platform domain rule» (GeneralPlatformDomainRuleException)."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-005-AUTH-0125",
+    "Solo los usuarios cuyo rol incluye el permiso «REJECTTRANSFER_CLIENT» (o ALL_FUNCTIONS) pueden rechazar la transferencia de oficina del cliente."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-012-TRX-0015",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un usuario back-office autenticado con el permiso REJECTTRANSFER_CLIENT y datos de entrada válidos",
+    "solicita rechazar la transferencia de oficina del cliente",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-012-FR-0015"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un usuario back-office autenticado con el permiso REJECTTRANSFER_CLIENT que no informa «destinationGroupId», «destinationOfficeId», «staffId»",
+    "solicita rechazar la transferencia de oficina del cliente",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-012-FLD-0023"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso REJECTTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0015",
+    "solicita rechazar la transferencia de oficina del cliente",
+    "si no se informa grupo de destino («destinationGroup»), el sistema rechaza la operación; no se guarda ningún cambio",
+    "APP-012-BR-0015"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso REJECTTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0016",
+    "solicita rechazar la transferencia de oficina del cliente",
+    "si el grupo de destino no está activo, el sistema rechaza la operación con el aviso «group not active exception»; no se guarda ningún cambio",
+    "APP-012-BR-0016"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso REJECTTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0010",
+    "solicita rechazar la transferencia de oficina del cliente",
+    "el sistema rechaza la operación por la regla «client not in group» (ClientNotInGroupException); no se guarda ningún cambio",
+    "APP-012-BR-0010"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso REJECTTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0011",
+    "solicita rechazar la transferencia de oficina del cliente",
+    "si el cliente no está activo, el sistema rechaza la operación con el aviso «client closed»; no se guarda ningún cambio",
+    "APP-012-BR-0011"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso REJECTTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0012",
+    "solicita rechazar la transferencia de oficina del cliente",
+    "si no se informa instancia de calendario de grupo de destino («destinationGroupCalendarInstance»), el sistema rechaza la operación; no se guarda ningún cambio",
+    "APP-012-BR-0012"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso REJECTTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0013",
+    "solicita rechazar la transferencia de oficina del cliente",
+    "el sistema rechaza la operación por la regla «transfer not supported» (TransferNotSupportedException); no se guarda ningún cambio",
+    "APP-012-BR-0013"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso REJECTTRANSFER_CLIENT y la situación descrita en la regla APP-009-BR-0054",
+    "solicita rechazar la transferencia de oficina del cliente",
+    "el sistema rechaza la operación por la regla «general platform domain rule» (GeneralPlatformDomainRuleException); no se guarda ningún cambio",
+    "APP-009-BR-0054"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso REJECTTRANSFER_CLIENT",
+    "un usuario solicita rechazar la transferencia de oficina del cliente",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-012-FR-0015"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita rechazar la transferencia de oficina del cliente",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-005-AUTH-0125"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/clients/{clientId}",
+   "POST /api/v1/clients/external-id/{externalId}"
+  ],
+  "component": "RejectClientTransferCommandHandler",
+  "service": "TransferWritePlatformServiceJpaRepositoryImpl.rejectClientTransfer",
+  "validators": [
+   "TransfersDataValidator.validateForRejectClientTransfer",
+   "TransfersDataValidator.validateNote"
+  ],
+  "call_chain": [
+   "TransferWritePlatformServiceJpaRepositoryImpl.rejectClientTransfer",
+   "TransfersDataValidator.validateForRejectClientTransfer",
+   "TransferWritePlatformServiceJpaRepositoryImpl.handleClientTransferLifecycleEvent",
+   "TransfersDataValidator.validateNote",
+   "TransfersDataValidator.throwExceptionIfValidationWarningsExist",
+   "LoanWritePlatformServiceJpaRepositoryImpl.acceptLoanTransfer",
+   "LoanWritePlatformServiceJpaRepositoryImpl.initiateLoanTransfer",
+   "LoanWritePlatformServiceJpaRepositoryImpl.rejectLoanTransfer",
+   "LoanWritePlatformServiceJpaRepositoryImpl.withdrawLoanTransfer",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.acceptSavingsTransfer",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.initiateSavingsTransfer",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.rejectSavingsTransfer",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.withdrawSavingsTransfer",
+   "TransactionBoundApplicationEventPublisher.publishEvent",
+   "TransferWritePlatformServiceJpaRepositoryImpl.transferClientBetweenGroups",
+   "LoanTransferWritePlatformServiceImpl.acceptLoanTransfer",
+   "LoanTransferWritePlatformServiceImpl.initiateLoanTransfer",
+   "LoanTransferWritePlatformServiceImpl.rejectLoanTransfer",
+   "LoanTransferWritePlatformServiceImpl.withdrawLoanTransfer",
+   "SavingsAccountInterestCalculationServiceImpl.calculateInterestUsing",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.getAppUserIfPresent",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.updateExistingTransactionsDetails",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.postJournalEntries",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.validateTransactionsForTransfer",
+   "TransactionBoundApplicationEventPublisher.afterCommit",
+   "TransactionBoundApplicationEventPublisher.doPublish",
+   "LoanWritePlatformServiceJpaRepositoryImpl.applyMeetingDateChanges",
+   "LoanOfficerService.reassignLoanOfficer"
+  ],
+  "events": [],
+  "linked": {
+   "APP-012-FLD-0023": "dato",
+   "APP-012-FLD-0024": "dato",
+   "APP-012-FLD-0025": "dato",
+   "APP-012-FLD-0026": "dato",
+   "APP-012-VAL-0032": "dato",
+   "APP-012-ERR-0024": "error técnico",
+   "APP-012-BR-0015": "regla",
+   "APP-012-BR-0016": "regla",
+   "APP-012-ERR-0026": "regla",
+   "APP-012-BR-0010": "regla",
+   "APP-012-BR-0011": "regla",
+   "APP-012-BR-0012": "regla",
+   "APP-012-BR-0013": "regla",
+   "APP-009-BR-0054": "regla",
+   "APP-005-AUTH-0125": "permiso",
+   "APP-012-TRX-0015": "atomicidad",
+   "APP-005-INT-0034": "contrato",
+   "APP-005-INT-0025": "contrato"
+  },
+  "contract_ids": [
+   "APP-005-INT-0034",
+   "APP-005-INT-0025"
+  ],
+  "evidence_ids": [
+   "EVD-001549",
+   "EVD-001550",
+   "EVD-000238",
+   "EVD-000239",
+   "EVD-001551",
+   "EVD-001552"
+  ]
+ },
+ {
+  "requirement_id": "APP-012-FR-0016",
+  "application_id": "APP-012",
+  "capability": "Transferencia de clientes entre oficinas",
+  "kind": "command",
+  "actor": "Usuario back-office",
+  "operation": "retirar la transferencia de oficina del cliente",
+  "statement": "El usuario back-office puede retirar la transferencia de oficina del cliente.",
+  "inputs": [
+   [
+    "destinationGroupId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "destinationOfficeId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "note",
+    "longitud máxima 1000"
+   ],
+   [
+    "staffId",
+    "obligatorio (no nulo), entero > 0"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-012-BR-0019",
+    "El sistema rechaza la operación cuando se da la situación «client not awaiting transfer approval or on hold exception»."
+   ],
+   [
+    "APP-012-BR-0020",
+    "El sistema rechaza la operación cuando se da la situación «client not awaiting transfer approval exception»."
+   ],
+   [
+    "APP-012-BR-0015",
+    "Si no se informa grupo de destino («destinationGroup»), el sistema rechaza la operación."
+   ],
+   [
+    "APP-012-BR-0016",
+    "Si el grupo de destino no está activo, el sistema rechaza la operación con el aviso «group not active exception»."
+   ],
+   [
+    "APP-012-ERR-0026",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-012-BR-0010",
+    "El sistema rechaza la operación por la regla «client not in group» (ClientNotInGroupException)."
+   ],
+   [
+    "APP-012-BR-0011",
+    "Si el cliente no está activo, el sistema rechaza la operación con el aviso «client closed»."
+   ],
+   [
+    "APP-012-BR-0012",
+    "Si no se informa instancia de calendario de grupo de destino («destinationGroupCalendarInstance»), el sistema rechaza la operación."
+   ],
+   [
+    "APP-012-BR-0013",
+    "El sistema rechaza la operación por la regla «transfer not supported» (TransferNotSupportedException)."
+   ],
+   [
+    "APP-009-BR-0054",
+    "El sistema rechaza la operación por la regla «general platform domain rule» (GeneralPlatformDomainRuleException)."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-005-AUTH-0178",
+    "Solo los usuarios cuyo rol incluye el permiso «WITHDRAWTRANSFER_CLIENT» (o ALL_FUNCTIONS) pueden retirar la transferencia de oficina del cliente."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-012-TRX-0016",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un usuario back-office autenticado con el permiso WITHDRAWTRANSFER_CLIENT y datos de entrada válidos",
+    "solicita retirar la transferencia de oficina del cliente",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-012-FR-0016"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un usuario back-office autenticado con el permiso WITHDRAWTRANSFER_CLIENT que no informa «destinationGroupId», «destinationOfficeId», «staffId»",
+    "solicita retirar la transferencia de oficina del cliente",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-012-FLD-0023"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso WITHDRAWTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0019",
+    "solicita retirar la transferencia de oficina del cliente",
+    "el sistema rechaza la operación cuando se da la situación «client not awaiting transfer approval or on hold exception»; no se guarda ningún cambio",
+    "APP-012-BR-0019"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso WITHDRAWTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0020",
+    "solicita retirar la transferencia de oficina del cliente",
+    "el sistema rechaza la operación cuando se da la situación «client not awaiting transfer approval exception»; no se guarda ningún cambio",
+    "APP-012-BR-0020"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso WITHDRAWTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0015",
+    "solicita retirar la transferencia de oficina del cliente",
+    "si no se informa grupo de destino («destinationGroup»), el sistema rechaza la operación; no se guarda ningún cambio",
+    "APP-012-BR-0015"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso WITHDRAWTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0016",
+    "solicita retirar la transferencia de oficina del cliente",
+    "si el grupo de destino no está activo, el sistema rechaza la operación con el aviso «group not active exception»; no se guarda ningún cambio",
+    "APP-012-BR-0016"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso WITHDRAWTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0010",
+    "solicita retirar la transferencia de oficina del cliente",
+    "el sistema rechaza la operación por la regla «client not in group» (ClientNotInGroupException); no se guarda ningún cambio",
+    "APP-012-BR-0010"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso WITHDRAWTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0011",
+    "solicita retirar la transferencia de oficina del cliente",
+    "si el cliente no está activo, el sistema rechaza la operación con el aviso «client closed»; no se guarda ningún cambio",
+    "APP-012-BR-0011"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso WITHDRAWTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0012",
+    "solicita retirar la transferencia de oficina del cliente",
+    "si no se informa instancia de calendario de grupo de destino («destinationGroupCalendarInstance»), el sistema rechaza la operación; no se guarda ningún cambio",
+    "APP-012-BR-0012"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso WITHDRAWTRANSFER_CLIENT y la situación descrita en la regla APP-012-BR-0013",
+    "solicita retirar la transferencia de oficina del cliente",
+    "el sistema rechaza la operación por la regla «transfer not supported» (TransferNotSupportedException); no se guarda ningún cambio",
+    "APP-012-BR-0013"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado con el permiso WITHDRAWTRANSFER_CLIENT y la situación descrita en la regla APP-009-BR-0054",
+    "solicita retirar la transferencia de oficina del cliente",
+    "el sistema rechaza la operación por la regla «general platform domain rule» (GeneralPlatformDomainRuleException); no se guarda ningún cambio",
+    "APP-009-BR-0054"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso WITHDRAWTRANSFER_CLIENT",
+    "un usuario solicita retirar la transferencia de oficina del cliente",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-012-FR-0016"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita retirar la transferencia de oficina del cliente",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-005-AUTH-0178"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/clients/{clientId}",
+   "POST /api/v1/clients/external-id/{externalId}"
+  ],
+  "component": "WithdrawClientTransferCommandHandler",
+  "service": "TransferWritePlatformServiceJpaRepositoryImpl.withdrawClientTransfer",
+  "validators": [
+   "TransfersDataValidator.validateForWithdrawClientTransfer",
+   "TransfersDataValidator.validateNote"
+  ],
+  "call_chain": [
+   "TransferWritePlatformServiceJpaRepositoryImpl.withdrawClientTransfer",
+   "TransfersDataValidator.validateForWithdrawClientTransfer",
+   "TransferWritePlatformServiceJpaRepositoryImpl.validateClientAwaitingTransferAcceptanceOnHold",
+   "TransferWritePlatformServiceJpaRepositoryImpl.handleClientTransferLifecycleEvent",
+   "TransfersDataValidator.validateNote",
+   "TransfersDataValidator.throwExceptionIfValidationWarningsExist",
+   "LoanWritePlatformServiceJpaRepositoryImpl.acceptLoanTransfer",
+   "LoanWritePlatformServiceJpaRepositoryImpl.initiateLoanTransfer",
+   "LoanWritePlatformServiceJpaRepositoryImpl.rejectLoanTransfer",
+   "LoanWritePlatformServiceJpaRepositoryImpl.withdrawLoanTransfer",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.acceptSavingsTransfer",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.initiateSavingsTransfer",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.rejectSavingsTransfer",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.withdrawSavingsTransfer",
+   "TransactionBoundApplicationEventPublisher.publishEvent",
+   "TransferWritePlatformServiceJpaRepositoryImpl.transferClientBetweenGroups",
+   "LoanTransferWritePlatformServiceImpl.acceptLoanTransfer",
+   "LoanTransferWritePlatformServiceImpl.initiateLoanTransfer",
+   "LoanTransferWritePlatformServiceImpl.rejectLoanTransfer",
+   "LoanTransferWritePlatformServiceImpl.withdrawLoanTransfer",
+   "SavingsAccountInterestCalculationServiceImpl.calculateInterestUsing",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.getAppUserIfPresent",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.updateExistingTransactionsDetails",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.postJournalEntries",
+   "SavingsAccountWritePlatformServiceJpaRepositoryImpl.validateTransactionsForTransfer",
+   "TransactionBoundApplicationEventPublisher.afterCommit",
+   "TransactionBoundApplicationEventPublisher.doPublish",
+   "LoanWritePlatformServiceJpaRepositoryImpl.applyMeetingDateChanges",
+   "LoanOfficerService.reassignLoanOfficer"
+  ],
+  "events": [],
+  "linked": {
+   "APP-012-FLD-0023": "dato",
+   "APP-012-FLD-0024": "dato",
+   "APP-012-FLD-0025": "dato",
+   "APP-012-FLD-0026": "dato",
+   "APP-012-VAL-0032": "dato",
+   "APP-012-ERR-0025": "error técnico",
+   "APP-012-BR-0019": "regla",
+   "APP-012-BR-0020": "regla",
+   "APP-012-BR-0015": "regla",
+   "APP-012-BR-0016": "regla",
+   "APP-012-ERR-0026": "regla",
+   "APP-012-BR-0010": "regla",
+   "APP-012-BR-0011": "regla",
+   "APP-012-BR-0012": "regla",
+   "APP-012-BR-0013": "regla",
+   "APP-009-BR-0054": "regla",
+   "APP-005-AUTH-0178": "permiso",
+   "APP-012-TRX-0016": "atomicidad",
+   "APP-005-INT-0034": "contrato",
+   "APP-005-INT-0025": "contrato"
+  },
+  "contract_ids": [
+   "APP-005-INT-0034",
+   "APP-005-INT-0025"
+  ],
+  "evidence_ids": [
+   "EVD-001553",
+   "EVD-001554",
+   "EVD-000238",
+   "EVD-000239",
+   "EVD-001555",
+   "EVD-001556"
+  ]
+ }
+]
