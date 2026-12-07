@@ -1,0 +1,1095 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "DOM-F13 Informes y Analítica — API heredada (PROPOSED)",
+  "version": "0.1.0-proposed",
+  "description": "Superficie de API heredada de apache/fineract@0c1124ac75b8. Rutas preservadas; contrato propuesto, no implementado."
+ },
+ "servers": [
+  {
+   "url": "/fineract-provider/api",
+   "description": "Base path AS-IS"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "basicAuth": {
+    "type": "http",
+    "scheme": "basic"
+   },
+   "oauth2": {
+    "type": "oauth2",
+    "flows": {}
+   }
+  },
+  "parameters": {
+   "tenant": {
+    "name": "Fineract-Platform-TenantId",
+    "in": "header",
+    "required": true,
+    "schema": {
+     "type": "string"
+    }
+   }
+  }
+ },
+ "security": [
+  {
+   "basicAuth": []
+  },
+  {
+   "oauth2": []
+  }
+ ],
+ "paths": {
+  "/v1/adhocquery": {
+   "get": {
+    "operationId": "retrieveAll_1",
+    "summary": "retrieveAll",
+    "tags": [
+     "AdhocQuery Api"
+    ],
+    "x-as-is": {
+     "class": "AdHocApiResource",
+     "method": "retrieveAll",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/adhocquery/api/AdHocApiResource.java",
+     "line": 71,
+     "application": "APP-018",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-018-FR-0001",
+      "APP-018-INT-0001"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createAdHocQuery",
+    "summary": "createAdHocQuery",
+    "tags": [
+     "AdhocQuery Api"
+    ],
+    "x-as-is": {
+     "class": "AdHocApiResource",
+     "method": "createAdHocQuery",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/adhocquery/api/AdHocApiResource.java",
+     "line": 88,
+     "application": "APP-018",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-018-INT-0002"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/adhocquery/template": {
+   "get": {
+    "operationId": "template",
+    "summary": "template",
+    "tags": [
+     "AdhocQuery Api"
+    ],
+    "x-as-is": {
+     "class": "AdHocApiResource",
+     "method": "template",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/adhocquery/api/AdHocApiResource.java",
+     "line": 80,
+     "application": "APP-018",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-018-FR-0002",
+      "APP-018-INT-0003"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/adhocquery/{adHocId}": {
+   "get": {
+    "operationId": "retrieveAdHocQuery",
+    "summary": "retrieveAdHocQuery",
+    "tags": [
+     "AdhocQuery Api"
+    ],
+    "x-as-is": {
+     "class": "AdHocApiResource",
+     "method": "retrieveAdHocQuery",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/adhocquery/api/AdHocApiResource.java",
+     "line": 99,
+     "application": "APP-018",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-018-FR-0003",
+      "APP-018-INT-0005"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "update",
+    "summary": "update",
+    "tags": [
+     "AdhocQuery Api"
+    ],
+    "x-as-is": {
+     "class": "AdHocApiResource",
+     "method": "update",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/adhocquery/api/AdHocApiResource.java",
+     "line": 110,
+     "application": "APP-018",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-018-INT-0006"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteAdHocQuery",
+    "summary": "deleteAdHocQuery",
+    "tags": [
+     "AdhocQuery Api"
+    ],
+    "x-as-is": {
+     "class": "AdHocApiResource",
+     "method": "deleteAdHocQuery",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/adhocquery/api/AdHocApiResource.java",
+     "line": 128,
+     "application": "APP-018",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-018-INT-0004"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/entityDatatableChecks": {
+   "get": {
+    "operationId": "retrieveAllEntityDatatableChecks",
+    "summary": "List Entity-Datatable Checks",
+    "tags": [
+     "Entity Data Table"
+    ],
+    "x-as-is": {
+     "class": "EntityDatatableChecksApiResource",
+     "method": "retrieveAll",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/api/EntityDatatableChecksApiResource.java",
+     "line": 72,
+     "application": "APP-018",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-018-FR-0004",
+      "APP-018-INT-0007"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "entity",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "productId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createEntityDatatableCheck",
+    "summary": "Create Entity-Datatable Checks",
+    "tags": [
+     "Entity Data Table"
+    ],
+    "x-as-is": {
+     "class": "EntityDatatableChecksApiResource",
+     "method": "createEntityDatatableCheck",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/api/EntityDatatableChecksApiResource.java",
+     "line": 103,
+     "application": "APP-018",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-018-INT-0008"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/entityDatatableChecks/template": {
+   "get": {
+    "operationId": "retrieveTemplateEntityDatatableChecks",
+    "summary": "Retrieve Entity-Datatable Checks Template",
+    "tags": [
+     "Entity Data Table"
+    ],
+    "x-as-is": {
+     "class": "EntityDatatableChecksApiResource",
+     "method": "getTemplate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/api/EntityDatatableChecksApiResource.java",
+     "line": 89,
+     "application": "APP-018",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-018-FR-0005",
+      "APP-018-INT-0009"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/entityDatatableChecks/{entityDatatableCheckId}": {
+   "delete": {
+    "operationId": "deleteEntityDatatableCheck",
+    "summary": "Delete Entity-Datatable Checks",
+    "tags": [
+     "Entity Data Table"
+    ],
+    "x-as-is": {
+     "class": "EntityDatatableChecksApiResource",
+     "method": "deleteDatatable",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/api/EntityDatatableChecksApiResource.java",
+     "line": 116,
+     "application": "APP-018",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-018-INT-0010"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/reportmailingjobrunhistory": {
+   "get": {
+    "operationId": "retrieveAllReportMailingJobRunHistory",
+    "summary": "List Report Mailing Job History",
+    "tags": [
+     "List Report Mailing Job History"
+    ],
+    "x-as-is": {
+     "class": "ReportMailingJobRunHistoryApiResource",
+     "method": "retrieveAllByReportMailingJobId",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/reportmailingjob/api/ReportMailingJobRunHistoryApiResource.java",
+     "line": 63,
+     "application": "APP-018",
+     "permissions": [
+      "REPORTMAILINGJOB"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-018-FR-0006",
+      "APP-018-INT-0011"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "orderBy",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "reportMailingJobId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sortOrder",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/reportmailingjobs": {
+   "post": {
+    "operationId": "createReportMailingJob",
+    "summary": "Create a Report Mailing Job",
+    "tags": [
+     "Report Mailing Jobs"
+    ],
+    "x-as-is": {
+     "class": "ReportMailingJobApiResource",
+     "method": "createReportMailingJob",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/reportmailingjob/api/ReportMailingJobApiResource.java",
+     "line": 88,
+     "application": "APP-018",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-018-INT-0013"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "get": {
+    "operationId": "retrieveAllReportMailingJobs",
+    "summary": "List Report Mailing Jobs",
+    "tags": [
+     "Report Mailing Jobs"
+    ],
+    "x-as-is": {
+     "class": "ReportMailingJobApiResource",
+     "method": "retrieveAllReportMailingJobs",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/reportmailingjob/api/ReportMailingJobApiResource.java",
+     "line": 169,
+     "application": "APP-018",
+     "permissions": [
+      "REPORTMAILINGJOB"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-018-FR-0007",
+      "APP-018-INT-0012"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "orderBy",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sortOrder",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/reportmailingjobs/template": {
+   "get": {
+    "operationId": "retrieveTemplateReportMailingJob",
+    "summary": "Retrieve Report Mailing Job Details Template",
+    "tags": [
+     "Report Mailing Jobs"
+    ],
+    "x-as-is": {
+     "class": "ReportMailingJobApiResource",
+     "method": "retrieveReportMailingJobTemplate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/reportmailingjob/api/ReportMailingJobApiResource.java",
+     "line": 157,
+     "application": "APP-018",
+     "permissions": [
+      "REPORTMAILINGJOB"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-018-FR-0008",
+      "APP-018-INT-0014"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/reportmailingjobs/{entityId}": {
+   "put": {
+    "operationId": "updateReportMailingJob",
+    "summary": "Update a Report Mailing Job\\n",
+    "tags": [
+     "Report Mailing Jobs"
+    ],
+    "x-as-is": {
+     "class": "ReportMailingJobApiResource",
+     "method": "updateReportMailingJob",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/reportmailingjob/api/ReportMailingJobApiResource.java",
+     "line": 102,
+     "application": "APP-018",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-018-INT-0017"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteReportMailingJob",
+    "summary": "Delete a Report Mailing Job",
+    "tags": [
+     "Report Mailing Jobs"
+    ],
+    "x-as-is": {
+     "class": "ReportMailingJobApiResource",
+     "method": "deleteReportMailingJob",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/reportmailingjob/api/ReportMailingJobApiResource.java",
+     "line": 117,
+     "application": "APP-018",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-018-INT-0015"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "get": {
+    "operationId": "retrieveOneReportMailingJob",
+    "summary": "Retrieve a Report Mailing Job",
+    "tags": [
+     "Report Mailing Jobs"
+    ],
+    "x-as-is": {
+     "class": "ReportMailingJobApiResource",
+     "method": "retrieveReportMailingJob",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/reportmailingjob/api/ReportMailingJobApiResource.java",
+     "line": 133,
+     "application": "APP-018",
+     "permissions": [
+      "REPORTMAILINGJOB"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-018-FR-0009",
+      "APP-018-INT-0016"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/reports": {
+   "get": {
+    "operationId": "retrieveAllReports",
+    "summary": "List Reports",
+    "tags": [
+     "Reports"
+    ],
+    "x-as-is": {
+     "class": "ReportsApiResource",
+     "method": "retrieveReportList",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/api/ReportsApiResource.java",
+     "line": 79,
+     "application": "APP-018",
+     "permissions": [
+      "REPORT"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-018-FR-0010",
+      "APP-018-INT-0018"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createReport",
+    "summary": "Create a Report",
+    "tags": [
+     "Reports"
+    ],
+    "x-as-is": {
+     "class": "ReportsApiResource",
+     "method": "createReport",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/api/ReportsApiResource.java",
+     "line": 134,
+     "application": "APP-018",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-018-INT-0019"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/reports/template": {
+   "get": {
+    "operationId": "retrieveTemplateReport",
+    "summary": "Retrieve Report Template",
+    "tags": [
+     "Reports"
+    ],
+    "x-as-is": {
+     "class": "ReportsApiResource",
+     "method": "retrieveOfficeTemplate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/api/ReportsApiResource.java",
+     "line": 117,
+     "application": "APP-018",
+     "permissions": [
+      "REPORT"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-018-FR-0011",
+      "APP-018-INT-0020"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/reports/{id}": {
+   "get": {
+    "operationId": "retrieveOneReport",
+    "summary": "Retrieve a Report\\n",
+    "tags": [
+     "Reports"
+    ],
+    "x-as-is": {
+     "class": "ReportsApiResource",
+     "method": "retrieveReport",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/api/ReportsApiResource.java",
+     "line": 95,
+     "application": "APP-018",
+     "permissions": [
+      "REPORT"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-018-FR-0012",
+      "APP-018-INT-0022"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateReport",
+    "summary": "Update a Report",
+    "tags": [
+     "Reports"
+    ],
+    "x-as-is": {
+     "class": "ReportsApiResource",
+     "method": "updateReport",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/api/ReportsApiResource.java",
+     "line": 148,
+     "application": "APP-018",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-018-INT-0023"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteReport",
+    "summary": "Delete a Report",
+    "tags": [
+     "Reports"
+    ],
+    "x-as-is": {
+     "class": "ReportsApiResource",
+     "method": "deleteReport",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/api/ReportsApiResource.java",
+     "line": 163,
+     "application": "APP-018",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-018-INT-0021"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/runreports/availableExports/{reportName}": {
+   "get": {
+    "operationId": "retrieveAllAvailableExports",
+    "summary": "Return all available export types for the specific report",
+    "tags": [
+     "Run Reports"
+    ],
+    "x-as-is": {
+     "class": "RunreportsApiResource",
+     "method": "retrieveAllAvailableExports",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/api/RunreportsApiResource.java",
+     "line": 71,
+     "application": "APP-018",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-018-FR-0013",
+      "APP-018-INT-0024"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/runreports/{reportName}": {
+   "get": {
+    "operationId": "runReport",
+    "summary": "Run a predefined report",
+    "tags": [
+     "Run Reports"
+    ],
+    "x-as-is": {
+     "class": "RunreportsApiResource",
+     "method": "runReport",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/api/RunreportsApiResource.java",
+     "line": 96,
+     "application": "APP-018",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-018-FR-0014",
+      "APP-018-INT-0025"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "exportCSV",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "parameterType",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,35 @@
+flowchart LR
+  APP_002["APP-002 Seguridad, usuarios y control de acceso"]:::main
+  APP_001["APP-001 Plataforma núcleo, configuración y multi-tenancy"] --> APP_002
+  APP_003["APP-003 Procesamiento de comandos, maker-checker, auditoría y Batch API"] --> APP_002
+  APP_004["APP-004 Organización: oficinas, personal, cajas, festivos y divisas"] --> APP_002
+  APP_005["APP-005 Clientes, grupos, centros y reuniones"] --> APP_002
+  APP_006["APP-006 Préstamos (cartera crediticia)"] --> APP_002
+  APP_007["APP-007 Originación de préstamos"] --> APP_002
+  APP_008["APP-008 Préstamos de capital circulante (Working Capital Loan)"] --> APP_002
+  APP_009["APP-009 Ahorro y depósitos"] --> APP_002
+  APP_010["APP-010 Capital social (acciones)"] --> APP_002
+  APP_011["APP-011 Contabilidad general, cierres y provisiones"] --> APP_002
+  APP_012["APP-012 Transferencias entre cuentas e instrucciones permanentes"] --> APP_002
+  APP_013["APP-013 Parametrización financiera: cargos, impuestos, tipos, fondos y medios de pago"] --> APP_002
+  APP_014["APP-014 Close-of-Business (COB) y planificación de jobs"] --> APP_002
+  APP_016["APP-016 Webhooks (hooks)"] --> APP_002
+  APP_017["APP-017 Comunicaciones: campañas SMS/email, notificaciones y push"] --> APP_002
+  APP_018["APP-018 Informes, consultas ad-hoc y tablas de datos"] --> APP_002
+  APP_020["APP-020 Carga masiva (bulk import)"] --> APP_002
+  APP_021["APP-021 Propietarios externos de activos (inversores)"] --> APP_002
+  APP_022["APP-022 Integración con buró de crédito"] --> APP_002
+  APP_023["APP-023 Interoperabilidad de pagos"] --> APP_002
+  APP_024["APP-024 Encuestas y medición de desempeño social (SPM)"] --> APP_002
+  APP_002 --> APP_001["APP-001 Plataforma núcleo, configuración y multi-tenancy"]
+  APP_002 --> APP_003["APP-003 Procesamiento de comandos, maker-checker, auditoría y Batch API"]
+  APP_002 --> APP_004["APP-004 Organización: oficinas, personal, cajas, festivos y divisas"]
+  APP_002 --> APP_005["APP-005 Clientes, grupos, centros y reuniones"]
+  APP_002 --> APP_014["APP-014 Close-of-Business (COB) y planificación de jobs"]
+  APP_002 --> APP_017["APP-017 Comunicaciones: campañas SMS/email, notificaciones y push"]
+  APP_002 --> APP_020["APP-020 Carga masiva (bulk import)"]
+  APP_002 -.-> EXT_OAUTH2_IDP[("Proveedor de identidad OAuth2/OIDC")]
+  APP_002 -.-> EXT_RDBMS[("Base de datos relacional del tenant")]
+  APP_002 -.-> EXT_SELFSERVICE[("Self-service plugin")]
+  APP_002 -.-> EXT_SMS_GATEWAY[("Pasarela SMS")]
+  classDef main fill:#ffecc8,stroke:#c88228

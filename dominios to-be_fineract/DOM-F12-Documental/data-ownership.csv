@@ -1,0 +1,5 @@
+table,owner_domain,consumer_domains,columns,as_is_requirement,write_access
+m_document,DOM-F12,DOM-T02,12,APP-019-DATA-0001,OWNER_ONLY (PROPOSED)
+m_image,DOM-F12,DOM-F01;DOM-F10,3,APP-019-DATA-0002,OWNER_ONLY (PROPOSED)
+m_template,DOM-F12,DOM-T02,5,APP-001-DATA-0022,OWNER_ONLY (PROPOSED)
+m_templatemappers,DOM-F12,,4,APP-001-DATA-0024,OWNER_ONLY (PROPOSED)

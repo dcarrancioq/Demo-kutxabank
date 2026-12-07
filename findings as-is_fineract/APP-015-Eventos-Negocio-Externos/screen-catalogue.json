@@ -1,0 +1,11 @@
+{
+ "application_id": "APP-015",
+ "status": "NOT_APPLICABLE",
+ "screens": [],
+ "justification": "Fineract es un backend sólo API: no contiene pantallas. La UI (openMF/web-app) y el self-service (openMF/selfservice-plugin) son repositorios externos no incluidos (SECURITY.md §3) → NOT_ACCESSIBLE.",
+ "external_ui_references": [
+  "EXT-WEB-APP",
+  "EXT-SELFSERVICE",
+  "EXT-INTEROP-SWITCH"
+ ]
+}

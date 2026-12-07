@@ -1,0 +1,113 @@
+erDiagram
+  m_appuser {
+    boolean password_reset_required
+    INT failed_login_attempts
+    BOOLEAN is_login_retries_enabled
+    VARCHAR temporary_password
+    TIMESTAMP_WITH_TIME_ZONE temporary_password_expiry_time
+    BOOLEAN is_password_reset_enabled
+    BIGINT id PK
+    boolean is_deleted
+    BIGINT office_id
+    BIGINT staff_id
+    VARCHAR username
+    VARCHAR firstname
+  }
+  m_appuser_previous_password {
+    BIGINT id PK
+    BIGINT user_id
+    VARCHAR password
+    date removal_date
+  }
+  m_appuser_role {
+    BIGINT appuser_id PK
+    BIGINT role_id PK
+  }
+  m_entity_relation {
+    BIGINT id PK
+    INT from_entity_type
+    INT to_entity_type
+    VARCHAR code_name
+  }
+  m_entity_to_entity_mapping {
+    BIGINT id PK
+    BIGINT rel_id
+    BIGINT from_id
+    BIGINT to_id
+    date start_date
+    date end_date
+  }
+  m_password_validation_policy {
+    INT id PK
+    TEXT regex
+    TEXT description
+    boolean active
+    VARCHAR key
+  }
+  m_permission {
+    BIGINT id PK
+    VARCHAR grouping
+    VARCHAR code
+    VARCHAR entity_name
+    VARCHAR action_name
+    boolean can_maker_checker
+  }
+  m_role {
+    BIGINT id PK
+    VARCHAR name
+    VARCHAR description
+    boolean is_disabled
+  }
+  m_role_permission {
+    BIGINT role_id PK
+    BIGINT permission_id PK
+  }
+  oauth_access_token {
+    VARCHAR token_id
+    BLOB token
+    VARCHAR authentication_id
+    VARCHAR user_name
+    VARCHAR client_id
+    BLOB authentication
+    VARCHAR refresh_token
+  }
+  oauth_client_details {
+    VARCHAR client_id PK
+    VARCHAR resource_ids
+    VARCHAR client_secret
+    VARCHAR scope
+    VARCHAR authorized_grant_types
+    VARCHAR web_server_redirect_uri
+    VARCHAR authorities
+    INT access_token_validity
+    INT refresh_token_validity
+    VARCHAR additional_information
+    boolean autoapprove
+  }
+  oauth_refresh_token {
+    VARCHAR token_id
+    BLOB token
+    BLOB authentication
+  }
+  twofactor_access_token {
+    BIGINT id PK
+    VARCHAR token
+    BIGINT appuser_id
+    datetime valid_from
+    datetime valid_to
+    boolean enabled
+  }
+  twofactor_configuration {
+    BIGINT id PK
+    VARCHAR name
+    VARCHAR value
+  }
+  m_office ||--o{ m_appuser : "FKB3D587CE0DD567A"
+  m_staff ||--o{ m_appuser : "fk_m_appuser_002"
+  m_appuser ||--o{ m_appuser_previous_password : "m_appuser_previous_password_ibfk_1"
+  m_role ||--o{ m_appuser_role : "FK7662CE5915CEC7AB"
+  m_appuser ||--o{ m_appuser_role : "FK7662CE59B4100309"
+  m_entity_relation ||--o{ m_entity_to_entity_mapping : "FK__rel_id_m_entity_relation_id"
+  m_permission ||--o{ m_role_permission : "FK8DEDB048103B544B"
+  m_role ||--o{ m_role_permission : "FK8DEDB04815CEC7AB"
+  m_appuser ||--o{ twofactor_access_token : "fk_2fa_access_token_user_id"

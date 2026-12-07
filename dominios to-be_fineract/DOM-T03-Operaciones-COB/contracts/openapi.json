@@ -1,0 +1,1232 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "DOM-T03 Orquestación de Operaciones y COB — API heredada (PROPOSED)",
+  "version": "0.1.0-proposed",
+  "description": "Superficie de API heredada de apache/fineract@0c1124ac75b8. Rutas preservadas; contrato propuesto, no implementado."
+ },
+ "servers": [
+  {
+   "url": "/fineract-provider/api",
+   "description": "Base path AS-IS"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "basicAuth": {
+    "type": "http",
+    "scheme": "basic"
+   },
+   "oauth2": {
+    "type": "oauth2",
+    "flows": {}
+   }
+  },
+  "parameters": {
+   "tenant": {
+    "name": "Fineract-Platform-TenantId",
+    "in": "header",
+    "required": true,
+    "schema": {
+     "type": "string"
+    }
+   }
+  }
+ },
+ "security": [
+  {
+   "basicAuth": []
+  },
+  {
+   "oauth2": []
+  }
+ ],
+ "paths": {
+  "/v1/internal/cob/fast-forward-cob-date-of-loan/{loanId}": {
+   "post": {
+    "operationId": "updateLoanCobLastDate",
+    "summary": "updateLoanCobLastDate",
+    "tags": [
+     "Internal COB"
+    ],
+    "x-as-is": {
+     "class": "InternalCOBApiResource",
+     "method": "updateLoanCobLastDate",
+     "file": "fineract-loan/src/main/java/org/apache/fineract/cob/api/InternalCOBApiResource.java",
+     "line": 97,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-INT-0001"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/internal/cob/loan-reprocess/{loanId}": {
+   "post": {
+    "operationId": "loanReprocess",
+    "summary": "loanReprocess",
+    "tags": [
+     "Internal COB"
+    ],
+    "x-as-is": {
+     "class": "InternalCOBApiResource",
+     "method": "loanReprocess",
+     "file": "fineract-loan/src/main/java/org/apache/fineract/cob/api/InternalCOBApiResource.java",
+     "line": 113,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-INT-0002",
+      "APP-014-TRX-0005"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/internal/cob/partitions/{partitionSize}": {
+   "get": {
+    "operationId": "getCobPartitions",
+    "summary": "getCobPartitions",
+    "tags": [
+     "Internal COB"
+    ],
+    "x-as-is": {
+     "class": "InternalCOBApiResource",
+     "method": "getCobPartitions",
+     "file": "fineract-loan/src/main/java/org/apache/fineract/cob/api/InternalCOBApiResource.java",
+     "line": 88,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-FR-0001",
+      "APP-014-INT-0003"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/internal/loans/{loanId}/place-lock/{lockOwner}": {
+   "post": {
+    "operationId": "placeLockOnLoanAccount",
+    "summary": "placeLockOnLoanAccount",
+    "tags": [
+     "Loan Account Lock"
+    ],
+    "x-as-is": {
+     "class": "InternalLoanAccountLockApiResource",
+     "method": "placeLockOnLoanAccount",
+     "file": "fineract-loan/src/main/java/org/apache/fineract/cob/api/InternalLoanAccountLockApiResource.java",
+     "line": 75,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-INT-0004"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/internal/working-capital-loans/internal/lastCobRun": {
+   "post": {
+    "operationId": "getLastCobRun",
+    "summary": "getLastCobRun",
+    "tags": [
+     "Working Capital Loan Internal COB Api"
+    ],
+    "x-as-is": {
+     "class": "InternalWorkingCapitalLoanCOBApiResource",
+     "method": "getLastCobRun",
+     "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/cob/api/InternalWorkingCapitalLoanCOBApiResource.java",
+     "line": 63,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-INT-0006"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteLastCobRun",
+    "summary": "deleteLastCobRun",
+    "tags": [
+     "Working Capital Loan Internal COB Api"
+    ],
+    "x-as-is": {
+     "class": "InternalWorkingCapitalLoanCOBApiResource",
+     "method": "deleteLastCobRun",
+     "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/cob/api/InternalWorkingCapitalLoanCOBApiResource.java",
+     "line": 70,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-INT-0005"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/internal/working-capital-loans/{loanId}/place-lock/{lockOwner}": {
+   "post": {
+    "operationId": "placeLockOnWorkingCapitalLoanAccount",
+    "summary": "placeLockOnWorkingCapitalLoanAccount",
+    "tags": [
+     "Working Capital Loan Account Lock"
+    ],
+    "x-as-is": {
+     "class": "InternalWorkingCapitalAccountLockApiResource",
+     "method": "placeLockOnWorkingCapitalLoanAccount",
+     "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/cob/api/InternalWorkingCapitalAccountLockApiResource.java",
+     "line": 74,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-INT-0007"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/jobs": {
+   "get": {
+    "operationId": "retrieveAllSchedulerJobs",
+    "summary": "Retrieve Scheduler Jobs",
+    "tags": [
+     "SCHEDULER JOB"
+    ],
+    "x-as-is": {
+     "class": "SchedulerJobApiResource",
+     "method": "retrieveAll",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/jobs/api/SchedulerJobApiResource.java",
+     "line": 100,
+     "application": "APP-014",
+     "permissions": [
+      "SCHEDULER"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-FR-0002",
+      "APP-014-INT-0008"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/jobs/names": {
+   "get": {
+    "operationId": "retrieveAllConfiguredBusinessJobs",
+    "summary": "List Business Jobs",
+    "tags": [
+     "Business Step Configuration"
+    ],
+    "x-as-is": {
+     "class": "ConfigureBusinessStepApiResource",
+     "method": "retrieveAllConfiguredBusinessJobs",
+     "file": "fineract-cob/src/main/java/org/apache/fineract/cob/api/ConfigureBusinessStepApiResource.java",
+     "line": 63,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-FR-0003",
+      "APP-014-INT-0009"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/jobs/short-name/{shortName}": {
+   "get": {
+    "operationId": "retrieveByShortName",
+    "summary": "Retrieve a Job",
+    "tags": [
+     "SCHEDULER JOB"
+    ],
+    "x-as-is": {
+     "class": "SchedulerJobApiResource",
+     "method": "retrieveByShortName",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/jobs/api/SchedulerJobApiResource.java",
+     "line": 121,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-FR-0004",
+      "APP-014-INT-0010"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "executeJobByShortName",
+    "summary": "Run a Job",
+    "tags": [
+     "SCHEDULER JOB"
+    ],
+    "x-as-is": {
+     "class": "SchedulerJobApiResource",
+     "method": "executeJobByShortName",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/jobs/api/SchedulerJobApiResource.java",
+     "line": 178,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-INT-0011"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateJobDetailByShortName",
+    "summary": "Update a Job",
+    "tags": [
+     "SCHEDULER JOB"
+    ],
+    "x-as-is": {
+     "class": "SchedulerJobApiResource",
+     "method": "updateJobDetailByShortName",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/jobs/api/SchedulerJobApiResource.java",
+     "line": 221,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-INT-0012"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/jobs/short-name/{shortName}/runhistory": {
+   "get": {
+    "operationId": "retrieveHistoryByShortName",
+    "summary": "Retrieve Job Run History",
+    "tags": [
+     "SCHEDULER JOB"
+    ],
+    "x-as-is": {
+     "class": "SchedulerJobApiResource",
+     "method": "retrieveHistoryByShortName",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/jobs/api/SchedulerJobApiResource.java",
+     "line": 153,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-FR-0005",
+      "APP-014-INT-0013"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "orderBy",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sortOrder",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/jobs/{jobId}": {
+   "get": {
+    "operationId": "retrieveOneSchedulerJob",
+    "summary": "Retrieve a Job",
+    "tags": [
+     "SCHEDULER JOB"
+    ],
+    "x-as-is": {
+     "class": "SchedulerJobApiResource",
+     "method": "retrieveOne",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/jobs/api/SchedulerJobApiResource.java",
+     "line": 111,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-FR-0006",
+      "APP-014-INT-0014"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "executeJob",
+    "summary": "Run a Job",
+    "tags": [
+     "SCHEDULER JOB"
+    ],
+    "x-as-is": {
+     "class": "SchedulerJobApiResource",
+     "method": "executeJob",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/jobs/api/SchedulerJobApiResource.java",
+     "line": 167,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-INT-0015"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateJobDetail",
+    "summary": "Update a Job",
+    "tags": [
+     "SCHEDULER JOB"
+    ],
+    "x-as-is": {
+     "class": "SchedulerJobApiResource",
+     "method": "updateJobDetail",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/jobs/api/SchedulerJobApiResource.java",
+     "line": 207,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-INT-0016"
+     ],
+     "consumes": "@Consumes(MediaType.APPLICATION_JSON)"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/jobs/{jobId}/runhistory": {
+   "get": {
+    "operationId": "retrieveHistory",
+    "summary": "Retrieve Job Run History",
+    "tags": [
+     "SCHEDULER JOB"
+    ],
+    "x-as-is": {
+     "class": "SchedulerJobApiResource",
+     "method": "retrieveHistory",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/jobs/api/SchedulerJobApiResource.java",
+     "line": 135,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-FR-0007",
+      "APP-014-INT-0017"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "orderBy",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sortOrder",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/jobs/{jobName}/available-steps": {
+   "get": {
+    "operationId": "retrieveAllAvailableBusinessStep",
+    "summary": "List Business Step Configurations for a Job",
+    "tags": [
+     "Business Step Configuration"
+    ],
+    "x-as-is": {
+     "class": "ConfigureBusinessStepApiResource",
+     "method": "retrieveAllAvailableBusinessStep",
+     "file": "fineract-cob/src/main/java/org/apache/fineract/cob/api/ConfigureBusinessStepApiResource.java",
+     "line": 98,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-FR-0008",
+      "APP-014-INT-0018"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/jobs/{jobName}/inline": {
+   "post": {
+    "operationId": "executeInlineJob",
+    "summary": "Starts an inline Job",
+    "tags": [
+     "Inline Job"
+    ],
+    "x-as-is": {
+     "class": "InlineJobApiResource",
+     "method": "executeInlineJob",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/jobs/api/InlineJobApiResource.java",
+     "line": 57,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-INT-0019"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/jobs/{jobName}/steps": {
+   "get": {
+    "operationId": "retrieveAllConfiguredBusinessStep",
+    "summary": "List Business Step Configurations for a Job",
+    "tags": [
+     "Business Step Configuration"
+    ],
+    "x-as-is": {
+     "class": "ConfigureBusinessStepApiResource",
+     "method": "retrieveAllConfiguredBusinessStep",
+     "file": "fineract-cob/src/main/java/org/apache/fineract/cob/api/ConfigureBusinessStepApiResource.java",
+     "line": 72,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-FR-0009",
+      "APP-014-INT-0020"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateJobBusinessStepConfig",
+    "summary": "List Business Step Configurations for a Job",
+    "tags": [
+     "Business Step Configuration"
+    ],
+    "x-as-is": {
+     "class": "ConfigureBusinessStepApiResource",
+     "method": "updateJobBusinessStepConfig",
+     "file": "fineract-cob/src/main/java/org/apache/fineract/cob/api/ConfigureBusinessStepApiResource.java",
+     "line": 84,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-INT-0021"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/loans/catch-up": {
+   "post": {
+    "operationId": "executeLoanCOBCatchUp",
+    "summary": "Executes Loan COB Catch Up",
+    "tags": [
+     "Loan COB Catch Up"
+    ],
+    "x-as-is": {
+     "class": "LoanCOBCatchUpApiResource",
+     "method": "executeLoanCOBCatchUp",
+     "file": "fineract-loan/src/main/java/org/apache/fineract/cob/api/LoanCOBCatchUpApiResource.java",
+     "line": 66,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-ERR-0029",
+      "APP-014-INT-0022"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/loans/is-catch-up-running": {
+   "get": {
+    "operationId": "isCatchUpRunning",
+    "summary": "Retrieves whether Loan COB catch up is running",
+    "tags": [
+     "Loan COB Catch Up"
+    ],
+    "x-as-is": {
+     "class": "LoanCOBCatchUpApiResource",
+     "method": "isCatchUpRunning",
+     "file": "fineract-loan/src/main/java/org/apache/fineract/cob/api/LoanCOBCatchUpApiResource.java",
+     "line": 75,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-FR-0010",
+      "APP-014-INT-0023"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/loans/locked": {
+   "get": {
+    "operationId": "retrieveLockedAccounts",
+    "summary": "List locked loan accounts",
+    "tags": [
+     "Loan Account Lock"
+    ],
+    "x-as-is": {
+     "class": "LoanAccountLockApiResource",
+     "method": "retrieveLockedAccounts",
+     "file": "fineract-loan/src/main/java/org/apache/fineract/cob/api/LoanAccountLockApiResource.java",
+     "line": 46,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-FR-0011",
+      "APP-014-INT-0024"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/loans/oldest-cob-closed": {
+   "get": {
+    "operationId": "getOldestCOBProcessedLoan",
+    "summary": "Retrieves the oldest COB processed loan",
+    "tags": [
+     "Loan COB Catch Up"
+    ],
+    "x-as-is": {
+     "class": "LoanCOBCatchUpApiResource",
+     "method": "getOldestCOBProcessedLoan",
+     "file": "fineract-loan/src/main/java/org/apache/fineract/cob/api/LoanCOBCatchUpApiResource.java",
+     "line": 53,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-ERR-0028",
+      "APP-014-FR-0012",
+      "APP-014-INT-0025"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/scheduler": {
+   "get": {
+    "operationId": "retrieveSchedulerStatus",
+    "summary": "Retrieve Scheduler Status",
+    "tags": [
+     "Scheduler"
+    ],
+    "x-as-is": {
+     "class": "SchedulerApiResource",
+     "method": "retrieveStatus",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/jobs/api/SchedulerApiResource.java",
+     "line": 69,
+     "application": "APP-014",
+     "permissions": [
+      "SCHEDULER"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-FR-0013",
+      "APP-014-INT-0026"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "handleCommandsScheduler",
+    "summary": "Activate Scheduler Jobs | Suspend Scheduler Jobs",
+    "tags": [
+     "Scheduler"
+    ],
+    "x-as-is": {
+     "class": "SchedulerApiResource",
+     "method": "changeSchedulerStatus",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/jobs/api/SchedulerApiResource.java",
+     "line": 81,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-INT-0027"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/working-capital-loans/catch-up": {
+   "post": {
+    "operationId": "executeLoanCOBCatchUp",
+    "summary": "Executes Working Capital Loan COB Catch Up",
+    "tags": [
+     "Working Capital Loan COB Catch Up"
+    ],
+    "x-as-is": {
+     "class": "WorkingCapitalLoanCOBCatchUpApiResource",
+     "method": "executeLoanCOBCatchUp",
+     "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/cob/api/WorkingCapitalLoanCOBCatchUpApiResource.java",
+     "line": 66,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-ERR-0072",
+      "APP-014-INT-0028"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/working-capital-loans/is-catch-up-running": {
+   "get": {
+    "operationId": "isCatchUpRunning",
+    "summary": "Retrieves whether Working Capital Loan COB catch up is running",
+    "tags": [
+     "Working Capital Loan COB Catch Up"
+    ],
+    "x-as-is": {
+     "class": "WorkingCapitalLoanCOBCatchUpApiResource",
+     "method": "isCatchUpRunning",
+     "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/cob/api/WorkingCapitalLoanCOBCatchUpApiResource.java",
+     "line": 75,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-FR-0014",
+      "APP-014-INT-0029"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/working-capital-loans/oldest-cob-closed": {
+   "get": {
+    "operationId": "getOldestCOBProcessedLoan",
+    "summary": "Retrieves the oldest COB processed Working Capital Loan",
+    "tags": [
+     "Working Capital Loan COB Catch Up"
+    ],
+    "x-as-is": {
+     "class": "WorkingCapitalLoanCOBCatchUpApiResource",
+     "method": "getOldestCOBProcessedLoan",
+     "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/cob/api/WorkingCapitalLoanCOBCatchUpApiResource.java",
+     "line": 53,
+     "application": "APP-014",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-014-ERR-0071",
+      "APP-014-FR-0015",
+      "APP-014-INT-0030"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  }
+ }
+}

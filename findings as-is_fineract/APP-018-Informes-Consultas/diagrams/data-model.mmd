@@ -1,0 +1,107 @@
+erDiagram
+  stretchy_report_parameter {
+    INT id PK
+    INT report_id
+    INT parameter_id
+    VARCHAR report_parameter_name
+  }
+  m_adhoc {
+    BIGINT id PK
+    VARCHAR name
+    VARCHAR query
+    VARCHAR table_name
+    VARCHAR table_fields
+    VARCHAR email
+    boolean IsActive
+    datetime created_date
+    BIGINT createdby_id
+    BIGINT lastmodifiedby_id
+    datetime lastmodified_date
+    INT report_run_frequency_code
+  }
+  m_report_mailing_job {
+    BIGINT id PK
+    VARCHAR name
+    TEXT description
+    datetime start_datetime
+    VARCHAR recurrence
+    date created_date
+    BIGINT createdby_id
+    date lastmodified_date
+    BIGINT lastmodifiedby_id
+    TEXT email_recipients
+    VARCHAR email_subject
+    TEXT email_message
+  }
+  m_report_mailing_job_run_history {
+    BIGINT id PK
+    BIGINT job_id
+    datetime start_datetime
+    datetime end_datetime
+    VARCHAR status
+    TEXT error_message
+    TEXT error_log
+  }
+  stretchy_report {
+    INT id PK
+    VARCHAR report_name
+    VARCHAR report_type
+    VARCHAR report_subtype
+    VARCHAR report_category
+    TEXT report_sql
+    TEXT description
+    boolean core_report
+    boolean use_report
+    boolean self_service_user_report
+  }
+  m_entity_datatable_check {
+    INT id PK
+    VARCHAR application_table_name
+    VARCHAR x_registered_table_name
+    INT status_enum
+    boolean system_defined
+    BIGINT product_id
+  }
+  m_report_mailing_job_configuration {
+    INT id PK
+    VARCHAR name
+    VARCHAR value
+  }
+  stretchy_parameter {
+    INT id PK
+    VARCHAR parameter_name
+    VARCHAR parameter_variable
+    VARCHAR parameter_label
+    VARCHAR parameter_displayType
+    VARCHAR parameter_FormatType
+    VARCHAR parameter_default
+    VARCHAR special
+    VARCHAR selectOne
+    VARCHAR selectAll
+    TEXT parameter_sql
+    INT parent_id
+  }
+  x_registered_table {
+    VARCHAR registered_table_name PK
+    VARCHAR application_table_name
+    VARCHAR entity_subtype
+    INT category
+  }
+  x_table_column_code_mappings {
+    VARCHAR column_alias_name PK
+    INT code_id
+  }
+  stretchy_report ||--o{ stretchy_report_parameter : "fk_report_parameter_001"
+  stretchy_parameter ||--o{ stretchy_report_parameter : "fk_report_parameter_002"
+  stretchy_report ||--o{ stretchy_report_parameter : "fk_report_parameter_001"
+  stretchy_parameter ||--o{ stretchy_report_parameter : "fk_report_parameter_002"
+  m_appuser ||--o{ m_adhoc : "createdby_id"
+  m_appuser ||--o{ m_adhoc : "lastmodifiedby_id"
+  m_appuser ||--o{ m_report_mailing_job : "m_report_mailing_job_ibfk_1"
+  m_appuser ||--o{ m_report_mailing_job : "m_report_mailing_job_ibfk_2"
+  stretchy_report ||--o{ m_report_mailing_job : "m_report_mailing_job_ibfk_3"
+  m_appuser ||--o{ m_report_mailing_job : "m_report_mailing_job_ibfk_4"
+  m_report_mailing_job ||--o{ m_report_mailing_job_run_history : "m_report_mailing_job_run_history_ibfk_1"
+  x_registered_table ||--o{ m_entity_datatable_check : "m_entity_datatable_check_ibfk_1"
+  stretchy_parameter ||--o{ stretchy_parameter : "fk_stretchy_parameter_001"
+  m_code ||--o{ x_table_column_code_mappings : "FK_x_code_id"

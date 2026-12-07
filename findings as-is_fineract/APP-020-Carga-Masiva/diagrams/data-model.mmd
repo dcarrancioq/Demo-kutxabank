@@ -1,0 +1,15 @@
+erDiagram
+  m_import_document {
+    BIGINT id PK
+    INT document_id
+    datetime import_time
+    datetime end_time
+    TINYINT entity_type
+    boolean completed
+    BIGINT total_records
+    BIGINT success_count
+    BIGINT failure_count
+    BIGINT createdby_id
+  }
+  m_appuser ||--o{ m_import_document : "FK_m_import_m_appuser"
+  m_document ||--o{ m_import_document : "FK_m_import_m_document"

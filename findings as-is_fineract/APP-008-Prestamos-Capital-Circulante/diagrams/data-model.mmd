@@ -1,0 +1,330 @@
+erDiagram
+  m_wc_loan_product {
+    BIGINT id PK
+    VARCHAR name
+    VARCHAR short_name
+    VARCHAR external_id
+    BIGINT fund_id
+    date start_date
+    date close_date
+    VARCHAR description
+    VARCHAR currency_code
+    SMALLINT currency_digits
+    SMALLINT currency_multiplesof
+    VARCHAR amortization_type
+  }
+  m_wc_loan_product_payment_allocation_rule {
+    BIGINT id PK
+    BIGINT wc_loan_product_id
+    VARCHAR transaction_type
+    TEXT allocation_types
+    BIGINT created_by
+    BIGINT last_modified_by
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+  }
+  m_wc_loan_product_configurable_attributes {
+    BIGINT id PK
+    BIGINT wc_loan_product_id
+    BOOLEAN delinquency_bucket_classification_overridable
+    BOOLEAN discount_default_overridable
+    BOOLEAN period_payment_frequency_overridable
+    BOOLEAN period_payment_frequency_type_overridable
+    BOOLEAN breach_overridable
+  }
+  m_wc_loan {
+    BIGINT id PK
+    INT version
+    BIGINT created_by
+    BIGINT last_modified_by
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+    SMALLINT loan_status_id
+    date last_closed_business_date
+    VARCHAR account_no
+    VARCHAR external_id
+    BIGINT client_id
+    BIGINT fund_id
+  }
+  m_wc_loan_balance {
+    BIGINT id PK
+    BIGINT wc_loan_id
+    INT version
+    BIGINT created_by
+    BIGINT last_modified_by
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+    DECIMAL overpayment_amount
+    DECIMAL principal_paid
+    DECIMAL realized_income_from_discount_fee
+    DECIMAL principal
+    DECIMAL fee
+  }
+  m_wc_loan_payment_allocation_rule {
+    BIGINT id PK
+    BIGINT wc_loan_id
+    VARCHAR transaction_type
+    TEXT allocation_types
+    BIGINT created_by
+    BIGINT last_modified_by
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+  }
+  m_wc_loan_note {
+    BIGINT id PK
+    BIGINT wc_loan_id
+    VARCHAR note
+    BIGINT created_by
+    BIGINT last_modified_by
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+  }
+  m_wc_loan_disbursement_detail {
+    BIGINT id PK
+    BIGINT wc_loan_id
+    date expected_disburse_date
+    DECIMAL expected_amount
+    date expected_maturity_date
+    date actual_disburse_date
+    DECIMAL actual_amount
+    BIGINT disbursedon_userid
+  }
+  m_wc_loan_amortization_model {
+    BIGINT id PK
+    INT version
+    BIGINT loan_id
+    CLOB json_model
+    DATE business_date
+    VARCHAR json_model_version
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+  }
+  m_wc_loan_transaction {
+    BIGINT id PK
+    BIGINT wc_loan_id
+    BIGINT payment_detail_id
+    INT classification_cv_id
+    VARCHAR external_id
+    SMALLINT transaction_type_id
+    date transaction_date
+    date submitted_on_date
+    DECIMAL transaction_amount
+    SMALLINT version
+    BIGINT created_by
+    BIGINT last_modified_by
+  }
+  m_wc_loan_transaction_allocation {
+    BIGINT id PK
+    BIGINT wc_loan_transaction_id
+    DECIMAL principal_portion
+    DECIMAL fee_charges_portion
+    DECIMAL penalty_charges_portion
+    SMALLINT version
+    BIGINT created_by
+    BIGINT last_modified_by
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+    DECIMAL overpayment_portion
+  }
+  m_wc_loan_delinquency_range_schedule {
+    BIGINT id PK
+    BIGINT wc_loan_id
+    INT period_number
+    DATE from_date
+    DATE to_date
+    DECIMAL expected_amount
+    DECIMAL paid_amount
+    DECIMAL outstanding_amount
+    BOOLEAN min_payment_criteria_met
+    BIGINT created_by
+    BIGINT last_modified_by
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+  }
+  m_wc_loan_delinquency_action {
+    BIGINT id PK
+    BIGINT wc_loan_id
+    VARCHAR action
+    DATE start_date
+    DATE end_date
+    BIGINT created_by
+    BIGINT last_modified_by
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+    DECIMAL minimum_payment
+    VARCHAR minimum_payment_type
+    INT frequency
+  }
+  m_wc_loan_range_delinquency_tag {
+    BIGINT id PK
+    BIGINT created_by
+    BIGINT last_modified_by
+    BIGINT delinquency_range_id
+    BIGINT loan_id
+    BIGINT range_id
+    DATE addedon_date
+    DATE liftedon_date
+    DECIMAL outstanding_amount
+    BIGINT version
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+  }
+  m_wc_loan_breach_schedule {
+    BIGINT id PK
+    BIGINT wc_loan_id
+    INT period_number
+    DATE from_date
+    DATE to_date
+    INT number_of_days
+    DECIMAL min_payment_amount
+    DECIMAL paid_amount
+    DECIMAL outstanding_amount
+    BOOLEAN near_breach
+    BOOLEAN breach
+    BIGINT created_by
+  }
+  m_wc_breach_configuration {
+    BIGINT id PK
+    VARCHAR name
+    INT breach_frequency
+    VARCHAR breach_frequency_type
+    VARCHAR breach_amount_calculation_type
+    DECIMAL breach_amount
+  }
+  m_wc_near_breach {
+    BIGINT id PK
+    VARCHAR near_breach_name
+    INT near_breach_frequency
+    VARCHAR near_breach_frequency_type
+    DECIMAL near_breach_threshold
+  }
+  m_wc_loan_transaction_relation {
+    BIGINT id PK
+    BIGINT created_by
+    BIGINT last_modified_by
+    BIGINT from_loan_transaction_id
+    BIGINT to_loan_transaction_id
+    SMALLINT relation_type_enum
+    DATETIME created_on_utc
+    DATETIME last_modified_on_utc
+    BIGINT to_loan_charge_id
+  }
+  m_wc_loan_period_payment_rate_change {
+    BIGINT id PK
+    BIGINT wc_loan_id
+    DATE effective_date
+    DECIMAL previous_rate
+    DECIMAL new_rate
+    BOOLEAN is_reversed
+    DATE reversed_on_date
+    BIGINT created_by
+    BIGINT last_modified_by
+    INT version
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+  }
+  m_wc_loan_charge {
+    BIGINT id PK
+    BIGINT loan_id
+    BIGINT charge_id
+    boolean is_penalty
+    SMALLINT charge_time_type
+    SMALLINT charge_calculation_type
+    SMALLINT charge_payment_mode
+    DECIMAL amount_paid
+    DECIMAL amount
+    boolean is_paid
+    boolean is_active
+    date due_date
+  }
+  m_wc_loan_breach_action {
+    BIGINT id PK
+    BIGINT wc_loan_id
+    VARCHAR action
+    DATE start_date
+    DATE end_date
+    BIGINT created_by
+    BIGINT last_modified_by
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+    DECIMAL minimum_payment
+    VARCHAR minimum_payment_type
+    INT frequency
+  }
+  m_wc_loan_near_breach_action {
+    BIGINT id PK
+    BIGINT wc_loan_id
+    VARCHAR action
+    DECIMAL threshold
+    INT frequency
+    VARCHAR frequency_type
+    BIGINT created_by
+    BIGINT last_modified_by
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+    DATE submitted_on_date
+  }
+  m_wc_loan_charge_paid_by {
+    BIGINT id PK
+    BIGINT wc_loan_transaction_id
+    BIGINT wc_loan_charge_id
+    DECIMAL amount
+  }
+  m_fund ||--o{ m_wc_loan_product : "FK_wc_loan_product_fund"
+  m_delinquency_bucket ||--o{ m_wc_loan_product : "FK_wc_loan_product_delinquency_bucket"
+  m_wc_breach_configuration ||--o{ m_wc_loan_product : "FK_m_wc_loan_product_breach_cfg"
+  m_wc_near_breach ||--o{ m_wc_loan_product : "FK_m_wc_loan_product_near_breach"
+  m_appuser ||--o{ m_wc_loan_product_payment_allocation_rule : "FK_wc_loan_product_payment_allocation_rule_created_by"
+  m_appuser ||--o{ m_wc_loan_product_payment_allocation_rule : "FK_wc_loan_product_payment_allocation_rule_last_modified_by"
+  m_client ||--o{ m_wc_loan : "FK_m_wc_loan_client"
+  m_fund ||--o{ m_wc_loan : "FK_m_wc_loan_fund"
+  m_wc_loan_product ||--o{ m_wc_loan : "FK_m_wc_loan_product"
+  m_appuser ||--o{ m_wc_loan : "FK_m_wc_loan_rejected_by"
+  m_appuser ||--o{ m_wc_loan : "FK_m_wc_loan_approved_by"
+  m_appuser ||--o{ m_wc_loan : "FK_m_wc_loan_closed_by"
+  m_appuser ||--o{ m_wc_loan : "FK_m_wc_loan_created_by"
+  m_appuser ||--o{ m_wc_loan : "FK_m_wc_loan_last_modified_by"
+  m_delinquency_bucket ||--o{ m_wc_loan : "FK_m_wc_loan_delinquency_bucket"
+  m_wc_loan_product ||--o{ m_wc_loan : "FK_wc_loan_product"
+  m_wc_breach_configuration ||--o{ m_wc_loan : "FK_m_wc_loan_breach_cfg"
+  m_wc_near_breach ||--o{ m_wc_loan : "FK_m_wc_loan_near_breach"
+  m_code_value ||--o{ m_wc_loan : "FK_m_wc_loan_charge_off_reason"
+  m_appuser ||--o{ m_wc_loan : "FK_m_wc_loan_charged_off_by"
+  m_code_value ||--o{ m_wc_loan : "FK_m_wc_loan_write_off_reason"
+  m_appuser ||--o{ m_wc_loan_payment_allocation_rule : "FK_m_wc_loan_par_created_by"
+  m_appuser ||--o{ m_wc_loan_payment_allocation_rule : "FK_m_wc_loan_par_last_modified_by"
+  m_appuser ||--o{ m_wc_loan_note : "FK_m_wc_loan_note_created_by"
+  m_appuser ||--o{ m_wc_loan_note : "FK_m_wc_loan_note_last_modified_by"
+  m_wc_loan ||--o{ m_wc_loan_amortization_model : "fk_m_wc_loan_amort_model_loan"
+  m_payment_detail ||--o{ m_wc_loan_transaction : "FK_m_wc_loan_transaction_payment_detail"
+  m_code_value ||--o{ m_wc_loan_transaction : "FK_m_wc_loan_transaction_classification_cv"
+  m_appuser ||--o{ m_wc_loan_transaction : "FK_m_wc_loan_transaction_created_by"
+  m_appuser ||--o{ m_wc_loan_transaction : "FK_m_wc_loan_transaction_last_modified_by"
+  m_appuser ||--o{ m_wc_loan_transaction_allocation : "FK_m_wc_loan_transaction_allocation_created_by"
+  m_appuser ||--o{ m_wc_loan_transaction_allocation : "FK_m_wc_loan_transaction_allocation_last_modified_by"
+  m_wc_loan ||--o{ m_wc_loan_delinquency_range_schedule : "FK_wc_delinquency_range_schedule_loan"
+  m_appuser ||--o{ m_wc_loan_delinquency_range_schedule : "FK_wc_delinquency_range_schedule_created_by"
+  m_appuser ||--o{ m_wc_loan_delinquency_range_schedule : "FK_wc_delinquency_range_schedule_last_modified_by"
+  m_wc_loan ||--o{ m_wc_loan_delinquency_action : "FK_wc_loan_delinquency_action_loan"
+  m_appuser ||--o{ m_wc_loan_delinquency_action : "FK_wc_loan_delinquency_action_created_by"
+  m_appuser ||--o{ m_wc_loan_delinquency_action : "FK_wc_loan_delinquency_action_last_modified_by"
+  m_delinquency_range ||--o{ m_wc_loan_range_delinquency_tag : "FK_M_WC_LOAN_RANGE_DELINQUENCY_TAG_ON_DELINQUENCY_RANGE"
+  m_wc_loan ||--o{ m_wc_loan_range_delinquency_tag : "FK_M_WC_LOAN_RANGE_DELINQUENCY_TAG_ON_LOAN"
+  m_wc_loan_delinquency_range_schedule ||--o{ m_wc_loan_range_delinquency_tag : "FK_M_WC_LOAN_RANGE_DELINQUENCY_TAG_ON_RANGE"
+  m_wc_loan ||--o{ m_wc_loan_breach_schedule : "FK_wc_breach_schedule_loan"
+  m_appuser ||--o{ m_wc_loan_breach_schedule : "FK_wc_breach_schedule_created_by"
+  m_appuser ||--o{ m_wc_loan_breach_schedule : "FK_wc_breach_schedule_last_modified_by"
+  m_wc_loan_transaction ||--o{ m_wc_loan_transaction_relation : "FK_M_WC_LOAN_TRANSACTION_RELATION_ON_FROM_LOAN_TRANSACTION"
+  m_wc_loan_transaction ||--o{ m_wc_loan_transaction_relation : "FK_M_WC_LOAN_TRANSACTION_RELATION_ON_TO_LOAN_TRANSACTION"
+  m_wc_loan_charge ||--o{ m_wc_loan_transaction_relation : "FK_M_WC_LOAN_TRANSACTION_RELATION_ON_TO_LOAN_CHARGE"
+  m_wc_loan ||--o{ m_wc_loan_period_payment_rate_change : "fk_wc_rate_change_loan"
+  m_appuser ||--o{ m_wc_loan_period_payment_rate_change : "fk_wc_rate_change_created_by"
+  m_appuser ||--o{ m_wc_loan_period_payment_rate_change : "fk_wc_rate_change_last_modified_by"
+  m_appuser ||--o{ m_wc_loan_charge : "FK_wc_loan_charge_created_by"
+  m_appuser ||--o{ m_wc_loan_charge : "FK_wc_loan_charge_last_modified_by"
+  m_wc_loan ||--o{ m_wc_loan_breach_action : "FK_wc_loan_breach_action_loan"
+  m_appuser ||--o{ m_wc_loan_breach_action : "FK_wc_loan_breach_action_created_by"
+  m_appuser ||--o{ m_wc_loan_breach_action : "FK_wc_loan_breach_action_last_modified_by"
+  m_wc_loan ||--o{ m_wc_loan_near_breach_action : "fk_wc_near_breach_action_loan"
+  m_appuser ||--o{ m_wc_loan_near_breach_action : "fk_wc_near_breach_action_created_by"
+  m_appuser ||--o{ m_wc_loan_near_breach_action : "fk_wc_near_breach_action_last_modified_by"
+  m_wc_loan_transaction ||--o{ m_wc_loan_charge_paid_by : "fk_wc_charge_paid_by_transaction"
+  m_wc_loan_charge ||--o{ m_wc_loan_charge_paid_by : "fk_wc_charge_paid_by_charge"

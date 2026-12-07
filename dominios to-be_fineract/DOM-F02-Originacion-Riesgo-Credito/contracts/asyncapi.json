@@ -1,0 +1,16 @@
+{
+ "asyncapi": "2.6.0",
+ "info": {
+  "title": "DOM-F02 Originación y Evaluación de Crédito — eventos (PROPOSED)",
+  "version": "0.1.0-proposed"
+ },
+ "servers": {
+  "kafka": {
+   "url": "kafka:9092",
+   "protocol": "kafka",
+   "description": "Placeholder de entorno; el broker real depende del despliegue"
+  }
+ },
+ "defaultContentType": "application/avro",
+ "channels": {}
+}

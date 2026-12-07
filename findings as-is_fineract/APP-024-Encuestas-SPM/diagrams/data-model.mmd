@@ -1,0 +1,78 @@
+erDiagram
+  m_surveys {
+    BIGINT id PK
+    VARCHAR a_key
+    VARCHAR a_name
+    VARCHAR description
+    VARCHAR country_code
+    datetime valid_from
+    datetime valid_to
+  }
+  m_survey_scorecards {
+    BIGINT id PK
+    BIGINT survey_id
+    BIGINT question_id
+    BIGINT response_id
+    BIGINT user_id
+    BIGINT client_id
+    datetime created_on
+    INT a_value
+  }
+  m_survey_components {
+    BIGINT id PK
+    BIGINT survey_id
+    VARCHAR a_key
+    VARCHAR a_text
+    VARCHAR description
+    INT sequence_no
+  }
+  m_survey_lookup_tables {
+    BIGINT id PK
+    BIGINT survey_id
+    VARCHAR a_key
+    INT description
+    INT value_from
+    INT value_to
+    DECIMAL score
+  }
+  m_survey_questions {
+    BIGINT id PK
+    BIGINT survey_id
+    VARCHAR component_key
+    VARCHAR a_key
+    VARCHAR a_text
+    VARCHAR description
+    INT sequence_no
+  }
+  m_survey_responses {
+    BIGINT id PK
+    BIGINT question_id
+    VARCHAR a_text
+    INT a_value
+    INT sequence_no
+  }
+  ppi_likelihoods {
+    BIGINT id PK
+    VARCHAR code
+    VARCHAR name
+  }
+  ppi_likelihoods_ppi {
+    BIGINT id PK
+    BIGINT likelihood_id
+    VARCHAR ppi_name
+    INT enabled
+  }
+  ppi_scores {
+    BIGINT id PK
+    INT score_from
+    INT score_to
+  }
+  m_surveys ||--o{ m_survey_scorecards : "m_survey_scorecards_ibfk_1"
+  m_survey_questions ||--o{ m_survey_scorecards : "m_survey_scorecards_ibfk_2"
+  m_survey_responses ||--o{ m_survey_scorecards : "m_survey_scorecards_ibfk_3"
+  m_appuser ||--o{ m_survey_scorecards : "m_survey_scorecards_ibfk_4"
+  m_client ||--o{ m_survey_scorecards : "m_survey_scorecards_ibfk_5"
+  m_surveys ||--o{ m_survey_components : "m_survey_components_ibfk_1"
+  m_surveys ||--o{ m_survey_lookup_tables : "m_survey_lookup_tables_ibfk_1"
+  m_surveys ||--o{ m_survey_questions : "m_survey_questions_ibfk_1"
+  m_survey_questions ||--o{ m_survey_responses : "m_survey_responses_ibfk_1"

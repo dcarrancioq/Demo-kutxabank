@@ -1,0 +1,299 @@
+erDiagram
+  m_client {
+    datetime created_on_utc
+    BIGINT created_by
+    BIGINT last_modified_by
+    datetime last_modified_on_utc
+    BIGINT id PK
+    VARCHAR account_no
+    VARCHAR external_id
+    INT status_enum
+    INT sub_status
+    date activation_date
+    date office_joining_date
+    BIGINT office_id
+  }
+  m_client_non_person {
+    BIGINT id PK
+    BIGINT client_id
+    INT constitution_cv_id
+    VARCHAR incorp_no
+    datetime incorp_validity_till
+    INT main_business_line_cv_id
+    VARCHAR remarks
+  }
+  m_client_transaction {
+    datetime created_on_utc
+    BIGINT created_by
+    BIGINT last_modified_by
+    datetime last_modified_on_utc
+    DATE submitted_on_date
+    BIGINT version
+    BIGINT funding_savings_transaction_id
+    BIGINT id PK
+    BIGINT client_id
+    BIGINT office_id
+    VARCHAR currency_code
+    BIGINT payment_detail_id
+  }
+  m_client_identifier {
+    datetime created_on_utc
+    datetime last_modified_on_utc
+    date issuance_date
+    date expiry_date
+    BIGINT id PK
+    BIGINT client_id
+    INT document_type_id
+    VARCHAR document_key
+    INT status
+    INT active
+    VARCHAR description
+    BIGINT createdby_id
+  }
+  m_note {
+    datetime created_on_utc
+    datetime last_modified_on_utc
+    BIGINT id PK
+    BIGINT client_id
+    BIGINT group_id
+    BIGINT loan_id
+    BIGINT loan_transaction_id
+    BIGINT savings_account_id
+    BIGINT savings_account_transaction_id
+    BIGINT share_account_id
+    SMALLINT note_type_enum
+    VARCHAR note
+  }
+  m_calendar {
+    datetime created_on_utc
+    datetime last_modified_on_utc
+    BIGINT id PK
+    VARCHAR title
+    VARCHAR description
+    VARCHAR location
+    date start_date
+    date end_date
+    SMALLINT duration
+    SMALLINT calendar_type_enum
+    boolean repeating
+    VARCHAR recurrence
+  }
+  m_staff_assignment_history {
+    BIGINT id PK
+    BIGINT centre_id
+    BIGINT staff_id
+    date start_date
+    date end_date
+    BIGINT createdby_id
+    datetime created_date
+    datetime lastmodified_date
+    BIGINT lastmodifiedby_id
+  }
+  m_calendar_instance {
+    BIGINT id PK
+    BIGINT calendar_id
+    BIGINT entity_id
+    SMALLINT entity_type_enum
+  }
+  m_address {
+    BIGINT id PK
+    VARCHAR street
+    VARCHAR address_line_1
+    VARCHAR address_line_2
+    VARCHAR address_line_3
+    VARCHAR town_village
+    VARCHAR city
+    VARCHAR county_district
+    INT state_province_id
+    INT country_id
+    VARCHAR postal_code
+    DECIMAL latitude
+  }
+  m_calendar_history {
+    BIGINT id PK
+    BIGINT calendar_id
+    VARCHAR title
+    VARCHAR description
+    VARCHAR location
+    date start_date
+    date end_date
+    SMALLINT duration
+    SMALLINT calendar_type_enum
+    boolean repeating
+    VARCHAR recurrence
+    SMALLINT remind_by_enum
+  }
+  m_client_address {
+    BIGINT id PK
+    BIGINT client_id
+    BIGINT address_id
+    INT address_type_id
+    boolean is_active
+  }
+  m_client_attendance {
+    BIGINT id PK
+    BIGINT client_id
+    BIGINT meeting_id
+    SMALLINT attendance_type_enum
+  }
+  m_client_charge {
+    BIGINT id PK
+    BIGINT client_id
+    BIGINT charge_id
+    boolean is_penalty
+    SMALLINT charge_time_enum
+    date charge_due_date
+    SMALLINT charge_calculation_enum
+    DECIMAL amount
+    DECIMAL amount_paid_derived
+    DECIMAL amount_waived_derived
+    DECIMAL amount_writtenoff_derived
+    DECIMAL amount_outstanding_derived
+  }
+  m_client_charge_paid_by {
+    BIGINT id PK
+    BIGINT client_transaction_id
+    BIGINT client_charge_id
+    DECIMAL amount
+  }
+  m_client_transfer_details {
+    BIGINT id PK
+    BIGINT client_id
+    BIGINT from_office_id
+    BIGINT to_office_id
+    date proposed_transfer_date
+    TINYINT transfer_type
+    date submitted_on
+    BIGINT submitted_by
+  }
+  m_family_members {
+    BIGINT id PK
+    BIGINT client_id
+    VARCHAR firstname
+    VARCHAR middlename
+    VARCHAR lastname
+    VARCHAR qualification
+    INT relationship_cv_id
+    INT marital_status_cv_id
+    INT gender_cv_id
+    date date_of_birth
+    INT age
+    INT profession_cv_id
+  }
+  m_field_configuration {
+    BIGINT id PK
+    VARCHAR entity
+    VARCHAR subentity
+    VARCHAR field
+    boolean is_enabled
+    boolean is_mandatory
+    VARCHAR validation_regex
+  }
+  m_group {
+    BIGINT id PK
+    VARCHAR external_id
+    INT status_enum
+    date activation_date
+    BIGINT office_id
+    BIGINT staff_id
+    BIGINT parent_id
+    INT level_id
+    VARCHAR display_name
+    VARCHAR hierarchy
+    INT closure_reason_cv_id
+    date closedon_date
+  }
+  m_group_client {
+    BIGINT group_id PK
+    BIGINT client_id PK
+  }
+  m_group_level {
+    INT id PK
+    INT parent_id
+    boolean super_parent
+    VARCHAR level_name
+    boolean recursable
+    boolean can_have_clients
+  }
+  m_group_roles {
+    BIGINT id PK
+    BIGINT client_id
+    BIGINT group_id
+    INT role_cv_id
+  }
+  m_meeting {
+    BIGINT id PK
+    BIGINT calendar_instance_id
+    date meeting_date
+  }
+  m_appuser ||--o{ m_client : "FK_client_created_by"
+  m_appuser ||--o{ m_client : "FK_client_last_modified_by"
+  m_code_value ||--o{ m_client : "FK1_m_client_gender_m_code_value"
+  m_office ||--o{ m_client : "FKCE00CAB3E0DD567A"
+  m_code_value ||--o{ m_client : "FK_m_client_classification_m_code_value"
+  m_code_value ||--o{ m_client : "FK_m_client_m_code"
+  m_image ||--o{ m_client : "FK_m_client_m_image"
+  m_office ||--o{ m_client : "FK_m_client_m_office"
+  m_savings_account ||--o{ m_client : "FK_m_client_m_savings_account"
+  m_savings_product ||--o{ m_client : "FK_m_client_m_savings_product"
+  m_staff ||--o{ m_client : "FK_m_client_m_staff"
+  m_code_value ||--o{ m_client : "FK_m_client_substatus_m_code_value"
+  m_code_value ||--o{ m_client : "FK_m_client_type_m_code_value"
+  m_code_value ||--o{ m_client : "FK_m_client_type_m_code_value_withdraw"
+  m_code_value ||--o{ m_client : "FK_m_client_type_mcode_value_reject"
+  m_client ||--o{ m_client_non_person : "FK_client_id"
+  m_appuser ||--o{ m_client_transaction : "FK_client_transaction_created_by"
+  m_appuser ||--o{ m_client_transaction : "FK_client_transaction_last_modified_by"
+  m_savings_account_transaction ||--o{ m_client_transaction : "fk_client_txn_savings_funding"
+  m_appuser ||--o{ m_client_transaction : "FK_m_client_transaction_m_appuser"
+  m_client ||--o{ m_client_transaction : "FK_m_client_transaction_m_client"
+  m_appuser ||--o{ m_client_identifier : "FK_client_identifier_created_by"
+  m_appuser ||--o{ m_client_identifier : "FK_client_identifier_last_modified_by"
+  m_client ||--o{ m_client_identifier : "FK_m_client_document_m_client"
+  m_code_value ||--o{ m_client_identifier : "FK_m_client_document_m_code_value"
+  m_appuser ||--o{ m_note : "FK_note_created_by"
+  m_appuser ||--o{ m_note : "FK_note_last_modified_by"
+  m_loan_transaction ||--o{ m_note : "FK7C9708924D26803"
+  m_loan ||--o{ m_note : "FK7C9708940BE0710"
+  m_appuser ||--o{ m_note : "FK7C97089541F0A56"
+  m_client ||--o{ m_note : "FK7C970897179A0CB"
+  m_appuser ||--o{ m_note : "FK7C970898F889C3F"
+  m_group ||--o{ m_note : "FK_m_note_m_group"
+  m_savings_account ||--o{ m_note : "FK_savings_account_id"
+  m_appuser ||--o{ m_calendar : "FK_calendar_created_by"
+  m_appuser ||--o{ m_calendar : "FK_calendar_last_modified_by"
+  m_group ||--o{ m_staff_assignment_history : "FK_m_staff_assignment_history_centre_id_m_group"
+  m_staff ||--o{ m_staff_assignment_history : "FK_m_staff_assignment_history_m_staff"
+  m_calendar ||--o{ m_calendar_instance : "FK_m_calendar_m_calendar_instance"
+  m_code_value ||--o{ m_address : "address_fields_codefk1"
+  m_code_value ||--o{ m_address : "address_fields_codefk2"
+  m_calendar ||--o{ m_calendar_history : "FK_m_calendar_m_calendar_history"
+  m_code_value ||--o{ m_client_address : "address_codefk"
+  m_client ||--o{ m_client_address : "clientaddressfk"
+  m_client ||--o{ m_client_attendance : "FK_m_client_m_client_attendance"
+  m_meeting ||--o{ m_client_attendance : "FK_m_meeting_m_client_attendance"
+  m_charge ||--o{ m_client_charge : "FK_m_client_charge_m_charge"
+  m_client ||--o{ m_client_charge : "FK_m_client_charge_m_client"
+  m_client_charge ||--o{ m_client_charge_paid_by : "FK_m_client_charge_paid_by_m_client_charge"
+  m_client_transaction ||--o{ m_client_charge_paid_by : "FK_m_client_charge_paid_by_m_client_transaction"
+  m_appuser ||--o{ m_client_transfer_details : "FK_m_client_transfer_details_m_appuser"
+  m_client ||--o{ m_client_transfer_details : "FK_m_client_transfer_details_m_client"
+  m_office ||--o{ m_client_transfer_details : "FK_m_client_transfer_details_m_office"
+  m_office ||--o{ m_client_transfer_details : "FK_m_client_transfer_details_m_office_2"
+  m_client ||--o{ m_family_members : "FK_m_family_members_client_id_m_client"
+  m_code_value ||--o{ m_family_members : "FK_m_family_members_gender_m_code_value"
+  m_code_value ||--o{ m_family_members : "FK_m_family_members_marital_status_m_code_value"
+  m_code_value ||--o{ m_family_members : "FK_m_family_members_profession_m_code_value"
+  m_code_value ||--o{ m_family_members : "FK_m_family_members_relationship_m_code_value"
+  m_group_level ||--o{ m_group : "FK_m_group_level"
+  m_code_value ||--o{ m_group : "FK_m_group_m_code"
+  m_staff ||--o{ m_group : "FK_m_group_m_staff"
+  m_group ||--o{ m_group : "Parent_Id_reference"
+  m_office ||--o{ m_group : "m_group_ibfk_1"
+  m_group ||--o{ m_group_client : "m_group_client_ibfk_1"
+  m_client ||--o{ m_group_client : "m_group_client_ibfk_2"
+  m_group_level ||--o{ m_group_level : "Parent_levelId_reference"
+  m_client ||--o{ m_group_roles : "FKGroupRoleClientId"
+  m_group ||--o{ m_group_roles : "FKGroupRoleGroupId"
+  m_code_value ||--o{ m_group_roles : "FK_grouprole_m_codevalue"
+  m_calendar_instance ||--o{ m_meeting : "FK_m_calendar_instance_m_meeting"

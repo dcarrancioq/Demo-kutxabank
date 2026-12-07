@@ -1,0 +1,312 @@
+requirement_id,role,mapping_type,as_is_application,requirement_type,capability,title,applicability,approval_status
+APP-012-AUTH-0001,OWNER,CROSS_CUTTING,APP-012,AUTH,"Usuarios, roles y permisos",Permiso CREATE_ACCOUNTTRANSFER,APPLICABLE,NOT_REQUIRED
+APP-012-AUTH-0002,OWNER,CROSS_CUTTING,APP-012,AUTH,"Usuarios, roles y permisos",Permiso CREATE_ACCOUNTTRANSFER_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-012-AUTH-0003,OWNER,CROSS_CUTTING,APP-012,AUTH,"Usuarios, roles y permisos",Permiso READ_ACCOUNTTRANSFER,APPLICABLE,NOT_REQUIRED
+APP-012-AUTH-0004,OWNER,CROSS_CUTTING,APP-012,AUTH,"Usuarios, roles y permisos",Permiso REFUNDBYTRANSFER_ACCOUNTTRANSFER,APPLICABLE,NOT_REQUIRED
+APP-012-AUTH-0005,OWNER,CROSS_CUTTING,APP-012,AUTH,"Usuarios, roles y permisos",Permiso REFUNDBYTRANSFER_ACCOUNTTRANSFER_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-012-AUTH-0006,OWNER,CROSS_CUTTING,APP-012,AUTH,"Usuarios, roles y permisos",Permiso UNDO_ACCOUNTTRANSFER,APPLICABLE,NOT_REQUIRED
+APP-012-BAT-0001,OWNER,CROSS_CUTTING,APP-012,BAT,Transferencias entre cuentas e instrucciones permanentes,Job «Execute Standing Instruction» (EXECUTE_STANDING_INSTRUCTIONS),APPLICABLE,NOT_REQUIRED
+APP-012-BR-0001,OWNER,CONSOLIDATED,APP-012,BR,Transferencias entre cuentas e instrucciones permanentes,Regla: error.msg.accounttransfer.loan.to.loan.not.supported,APPLICABLE,NOT_REQUIRED
+APP-012-BR-0002,OWNER,CONSOLIDATED,APP-012,BR,Transferencias entre cuentas e instrucciones permanentes,Regla: error.msg.account.transfer.already.reversed,APPLICABLE,NOT_REQUIRED
+APP-012-BR-0003,OWNER,CONSOLIDATED,APP-012,BR,Transferencias entre cuentas e instrucciones permanentes,Regla: error.msg.account.transfer.undo.loan.disbursement.not.supported,APPLICABLE,NOT_REQUIRED
+APP-012-BR-0004,OWNER,CONSOLIDATED,APP-012,BR,Transferencias entre cuentas e instrucciones permanentes,Regla: error.msg.loan.refund.amount.invalid,APPLICABLE,NOT_REQUIRED
+APP-012-BR-0005,OWNER,CONSOLIDATED,APP-012,BR,Transferencias entre cuentas e instrucciones permanentes,Regla: error.msg.accounttransfer.different.currencies,APPLICABLE,NOT_REQUIRED
+APP-012-BR-0006,OWNER,CONSOLIDATED,APP-012,BR,Transferencias entre cuentas e instrucciones permanentes,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-012-BR-0007,OWNER,CONSOLIDATED,APP-012,BR,Transferencias entre cuentas e instrucciones permanentes,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-012-DATA-0001,OWNER,CONSOLIDATED,APP-012,DATA,Transferencias entre cuentas e instrucciones permanentes,Tabla m_account_transfer_details (entidad AccountTransferDetails),APPLICABLE,NOT_REQUIRED
+APP-012-DATA-0002,OWNER,CONSOLIDATED,APP-012,DATA,Transferencias entre cuentas e instrucciones permanentes,Tabla m_account_transfer_standing_instructions (entidad AccountTransferStandingInstruction),APPLICABLE,NOT_REQUIRED
+APP-012-DATA-0003,OWNER,CONSOLIDATED,APP-012,DATA,Transferencias entre cuentas e instrucciones permanentes,Tabla m_account_transfer_standing_instructions_history (entidad StandingInstructionHistory),APPLICABLE,NOT_REQUIRED
+APP-012-DATA-0004,OWNER,CONSOLIDATED,APP-012,DATA,Transferencias entre cuentas e instrucciones permanentes,Tabla m_account_transfer_transaction (entidad AccountTransferTransaction),APPLICABLE,NOT_REQUIRED
+APP-012-DATA-0005,OWNER,CONSOLIDATED,APP-012,DATA,Transferencias entre cuentas e instrucciones permanentes,Tabla m_portfolio_account_associations (entidad AccountAssociations),APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0001,OWNER,CONSOLIDATED,APP-012,ERR,Transferencias entre cuentas e instrucciones permanentes,Error UnsupportedOperationException (Unsupported command: ),APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0002,OWNER,CONSOLIDATED,APP-012,ERR,Transferencias entre cuentas e instrucciones permanentes,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0003,OWNER,CONSOLIDATED,APP-012,ERR,Transferencias entre cuentas e instrucciones permanentes,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0004,OWNER,CONSOLIDATED,APP-012,ERR,Transferencias entre cuentas e instrucciones permanentes,Error UnrecognizedQueryParamException (command),APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0005,OWNER,CONSOLIDATED,APP-012,ERR,Transferencias entre cuentas e instrucciones permanentes,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0006,OWNER,CONSOLIDATED,APP-012,ERR,Transferencias entre cuentas e instrucciones permanentes,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0007,OWNER,CONSOLIDATED,APP-012,ERR,Transferencias entre cuentas e instrucciones permanentes,Error StandingInstructionReadException (Could not read due standing instructions for accounts ),APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0008,OWNER,CONSOLIDATED,APP-012,ERR,Transferencias entre cuentas e instrucciones permanentes,Error AccountTransferNotFoundException (error.msg.accounttransfer.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0009,OWNER,CONSOLIDATED,APP-012,ERR,Transferencias entre cuentas e instrucciones permanentes,Error AccountTransferNotFoundException (error.msg.accounttransfer.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0010,OWNER,CONSOLIDATED,APP-012,ERR,Transferencias entre cuentas e instrucciones permanentes,Error AccountTransferNotFoundException (error.msg.accounttransfer.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0011,OWNER,CONSOLIDATED,APP-012,ERR,Transferencias entre cuentas e instrucciones permanentes,Error IllegalStateException (Circular savings transaction replacement chain for transaction ),APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0012,OWNER,CONSOLIDATED,APP-012,ERR,Transferencias entre cuentas e instrucciones permanentes,Error UnsupportedOperationException (Use generateCenterAccountNumber / generateGroupAccountNumber for ),APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0013,OWNER,CONSOLIDATED,APP-012,ERR,Transferencias entre cuentas e instrucciones permanentes,Error IllegalStateException (A new account transfer must contain exactly one account transfer transaction),APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0014,OWNER,CONSOLIDATED,APP-012,ERR,Transferencias entre cuentas e instrucciones permanentes,Error IllegalStateException (The account transfer transaction must be persisted before returning its id),APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0015,OWNER,CONSOLIDATED,APP-012,ERR,Transferencias entre cuentas e instrucciones permanentes,Error AccountTransferNotFoundException (error.msg.accounttransfer.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0016,OWNER,CONSOLIDATED,APP-012,ERR,Transferencias entre cuentas e instrucciones permanentes,Error UnsupportedOperationException (Undo account transfer only be supported between Loan and Saving accounts),APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0017,OWNER,CONSOLIDATED,APP-012,ERR,Transferencias entre cuentas e instrucciones permanentes,Error AccountTransferNotFoundException (error.msg.accounttransfer.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0018,OWNER,CONSOLIDATED,APP-012,ERR,Transferencias entre cuentas e instrucciones permanentes,Error StandingInstructionNotFoundException (error.msg.standinginstruction.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0019,OWNER,CONSOLIDATED,APP-012,ERR,Transferencias entre cuentas e instrucciones permanentes,Error StandingInstructionNotFoundException (error.msg.standinginstruction.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0020,OWNER,CONSOLIDATED,APP-012,ERR,Transferencias entre cuentas e instrucciones permanentes,Error PlatformDataIntegrityException (error.msg.standinginstruction.transfer.type.not.supported),APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0021,OWNER,CONSOLIDATED,APP-012,ERR,Transferencias entre cuentas e instrucciones permanentes,Error PlatformDataIntegrityException (error.msg.standinginstruction.duplicate.name),APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0028,OWNER,CONSOLIDATED,APP-012,ERR,Transferencias entre cuentas e instrucciones permanentes,Catálogo de error AccountTransferNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0031,OWNER,CONSOLIDATED,APP-012,ERR,Transferencias entre cuentas e instrucciones permanentes,Catálogo de error DifferentCurrenciesException,APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0032,OWNER,CONSOLIDATED,APP-012,ERR,Transferencias entre cuentas e instrucciones permanentes,Catálogo de error StandingInstructionNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0033,OWNER,CONSOLIDATED,APP-012,ERR,Transferencias entre cuentas e instrucciones permanentes,Catálogo de error StandingInstructionReadException,APPLICABLE,NOT_REQUIRED
+APP-012-FLD-0001,OWNER,CONSOLIDATED,APP-012,FLD,Transferencias entre cuentas e instrucciones permanentes,Campo «paymentDetailParameterName» (AccountTransfersDataValidator),APPLICABLE,NOT_REQUIRED
+APP-012-FLD-0002,OWNER,CONSOLIDATED,APP-012,FLD,Transferencias entre cuentas e instrucciones permanentes,Campo «paymentTypeId» (AccountTransfersDataValidator),APPLICABLE,NOT_REQUIRED
+APP-012-FLD-0003,OWNER,CONSOLIDATED,APP-012,FLD,Transferencias entre cuentas e instrucciones permanentes,Campo «transferAmount» (AccountTransfersDataValidator),APPLICABLE,NOT_REQUIRED
+APP-012-FLD-0004,OWNER,CONSOLIDATED,APP-012,FLD,Transferencias entre cuentas e instrucciones permanentes,Campo «transferDate» (AccountTransfersDataValidator),APPLICABLE,NOT_REQUIRED
+APP-012-FLD-0005,OWNER,CONSOLIDATED,APP-012,FLD,Transferencias entre cuentas e instrucciones permanentes,Campo «transferDescription» (AccountTransfersDataValidator),APPLICABLE,NOT_REQUIRED
+APP-012-FLD-0006,OWNER,CONSOLIDATED,APP-012,FLD,Transferencias entre cuentas e instrucciones permanentes,Campo «fromAccountId» (AccountTransfersDetailDataValidator),APPLICABLE,NOT_REQUIRED
+APP-012-FLD-0007,OWNER,CONSOLIDATED,APP-012,FLD,Transferencias entre cuentas e instrucciones permanentes,Campo «fromAccountType» (AccountTransfersDetailDataValidator),APPLICABLE,NOT_REQUIRED
+APP-012-FLD-0008,OWNER,CONSOLIDATED,APP-012,FLD,Transferencias entre cuentas e instrucciones permanentes,Campo «fromClientId» (AccountTransfersDetailDataValidator),APPLICABLE,NOT_REQUIRED
+APP-012-FLD-0009,OWNER,CONSOLIDATED,APP-012,FLD,Transferencias entre cuentas e instrucciones permanentes,Campo «fromOfficeId» (AccountTransfersDetailDataValidator),APPLICABLE,NOT_REQUIRED
+APP-012-FLD-0010,OWNER,CONSOLIDATED,APP-012,FLD,Transferencias entre cuentas e instrucciones permanentes,Campo «toAccountId» (AccountTransfersDetailDataValidator),APPLICABLE,NOT_REQUIRED
+APP-012-FLD-0011,OWNER,CONSOLIDATED,APP-012,FLD,Transferencias entre cuentas e instrucciones permanentes,Campo «toAccountType» (AccountTransfersDetailDataValidator),APPLICABLE,NOT_REQUIRED
+APP-012-FLD-0012,OWNER,CONSOLIDATED,APP-012,FLD,Transferencias entre cuentas e instrucciones permanentes,Campo «toClientId» (AccountTransfersDetailDataValidator),APPLICABLE,NOT_REQUIRED
+APP-012-FLD-0013,OWNER,CONSOLIDATED,APP-012,FLD,Transferencias entre cuentas e instrucciones permanentes,Campo «toOfficeId» (AccountTransfersDetailDataValidator),APPLICABLE,NOT_REQUIRED
+APP-012-FLD-0014,OWNER,CONSOLIDATED,APP-012,FLD,Transferencias entre cuentas e instrucciones permanentes,Campo «amount» (StandingInstructionWriteServiceImpl),APPLICABLE,NOT_REQUIRED
+APP-012-FLD-0015,OWNER,CONSOLIDATED,APP-012,FLD,Transferencias entre cuentas e instrucciones permanentes,Campo «instructionType» (StandingInstructionWriteServiceImpl),APPLICABLE,NOT_REQUIRED
+APP-012-FLD-0016,OWNER,CONSOLIDATED,APP-012,FLD,Transferencias entre cuentas e instrucciones permanentes,Campo «recurrenceFrequency» (StandingInstructionWriteServiceImpl),APPLICABLE,NOT_REQUIRED
+APP-012-FLD-0017,OWNER,CONSOLIDATED,APP-012,FLD,Transferencias entre cuentas e instrucciones permanentes,Campo «recurrenceInterval» (StandingInstructionWriteServiceImpl),APPLICABLE,NOT_REQUIRED
+APP-012-FLD-0018,OWNER,CONSOLIDATED,APP-012,FLD,Transferencias entre cuentas e instrucciones permanentes,Campo «recurrenceOnMonthDay» (StandingInstructionWriteServiceImpl),APPLICABLE,NOT_REQUIRED
+APP-012-FLD-0019,OWNER,CONSOLIDATED,APP-012,FLD,Transferencias entre cuentas e instrucciones permanentes,Campo «recurrenceType» (StandingInstructionWriteServiceImpl),APPLICABLE,NOT_REQUIRED
+APP-012-FLD-0020,OWNER,CONSOLIDATED,APP-012,FLD,Transferencias entre cuentas e instrucciones permanentes,Campo «status» (StandingInstructionWriteServiceImpl),APPLICABLE,NOT_REQUIRED
+APP-012-FLD-0021,OWNER,CONSOLIDATED,APP-012,FLD,Transferencias entre cuentas e instrucciones permanentes,Campo «transferType» (StandingInstructionWriteServiceImpl),APPLICABLE,NOT_REQUIRED
+APP-012-FLD-0022,OWNER,CONSOLIDATED,APP-012,FLD,Transferencias entre cuentas e instrucciones permanentes,Campo «validTill» (StandingInstructionWriteServiceImpl),APPLICABLE,NOT_REQUIRED
+APP-012-FR-0001,OWNER,CONSOLIDATED,APP-012,FR,Transferencias entre cuentas e instrucciones permanentes,Consultar: List account transfers,APPLICABLE,NOT_REQUIRED
+APP-012-FR-0002,OWNER,CONSOLIDATED,APP-012,FR,Transferencias entre cuentas e instrucciones permanentes,Consultar: Retrieve Account Transfer Template,APPLICABLE,NOT_REQUIRED
+APP-012-FR-0003,OWNER,CONSOLIDATED,APP-012,FR,Transferencias entre cuentas e instrucciones permanentes,Consultar: Retrieve Refund of an Active Loan by Transfer Template,APPLICABLE,NOT_REQUIRED
+APP-012-FR-0004,OWNER,CONSOLIDATED,APP-012,FR,Transferencias entre cuentas e instrucciones permanentes,Consultar: Retrieve account transfer,APPLICABLE,NOT_REQUIRED
+APP-012-FR-0005,OWNER,CONSOLIDATED,APP-012,FR,Transferencias entre cuentas e instrucciones permanentes,Consultar: Standing Instructions Logged History,APPLICABLE,NOT_REQUIRED
+APP-012-FR-0006,OWNER,CONSOLIDATED,APP-012,FR,Transferencias entre cuentas e instrucciones permanentes,CREATE Accounttransfer,APPLICABLE,NOT_REQUIRED
+APP-012-FR-0007,OWNER,CONSOLIDATED,APP-012,FR,Transferencias entre cuentas e instrucciones permanentes,REFUNDBYTRANSFER Accounttransfer,APPLICABLE,NOT_REQUIRED
+APP-012-FR-0008,OWNER,CONSOLIDATED,APP-012,FR,Transferencias entre cuentas e instrucciones permanentes,Procesar StandingInstructionCreationRequest,APPLICABLE,NOT_REQUIRED
+APP-012-FR-0009,OWNER,CONSOLIDATED,APP-012,FR,Transferencias entre cuentas e instrucciones permanentes,Procesar StandingInstructionDeleteRequest,APPLICABLE,NOT_REQUIRED
+APP-012-FR-0010,OWNER,CONSOLIDATED,APP-012,FR,Transferencias entre cuentas e instrucciones permanentes,Procesar StandingInstructionUpdateRequest,APPLICABLE,NOT_REQUIRED
+APP-012-FR-0011,OWNER,CONSOLIDATED,APP-012,FR,Transferencias entre cuentas e instrucciones permanentes,UNDO Accounttransfer,APPLICABLE,NOT_REQUIRED
+APP-012-INT-0001,OWNER,CONSOLIDATED,APP-012,INT,Transferencias entre cuentas e instrucciones permanentes,API GET /api/v1/accounttransfers,APPLICABLE,NOT_REQUIRED
+APP-012-INT-0002,OWNER,CONSOLIDATED,APP-012,INT,Transferencias entre cuentas e instrucciones permanentes,API POST /api/v1/accounttransfers,APPLICABLE,NOT_REQUIRED
+APP-012-INT-0003,OWNER,CONSOLIDATED,APP-012,INT,Transferencias entre cuentas e instrucciones permanentes,API POST /api/v1/accounttransfers/refundByTransfer,APPLICABLE,NOT_REQUIRED
+APP-012-INT-0004,OWNER,CONSOLIDATED,APP-012,INT,Transferencias entre cuentas e instrucciones permanentes,API GET /api/v1/accounttransfers/template,APPLICABLE,NOT_REQUIRED
+APP-012-INT-0005,OWNER,CONSOLIDATED,APP-012,INT,Transferencias entre cuentas e instrucciones permanentes,API GET /api/v1/accounttransfers/templateRefundByTransfer,APPLICABLE,NOT_REQUIRED
+APP-012-INT-0006,OWNER,CONSOLIDATED,APP-012,INT,Transferencias entre cuentas e instrucciones permanentes,API POST /api/v1/accounttransfers/{accountTransferId},APPLICABLE,NOT_REQUIRED
+APP-012-INT-0007,OWNER,CONSOLIDATED,APP-012,INT,Transferencias entre cuentas e instrucciones permanentes,API GET /api/v1/accounttransfers/{transferId},APPLICABLE,NOT_REQUIRED
+APP-012-INT-0008,OWNER,CONSOLIDATED,APP-012,INT,Transferencias entre cuentas e instrucciones permanentes,API GET /api/v1/standinginstructionrunhistory,APPLICABLE,NOT_REQUIRED
+APP-012-TRX-0001,OWNER,CONSOLIDATED,APP-012,TRX,Transferencias entre cuentas e instrucciones permanentes,Límite transaccional de CreateAccountTransferCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-012-TRX-0002,OWNER,CONSOLIDATED,APP-012,TRX,Transferencias entre cuentas e instrucciones permanentes,Límite transaccional de RefundByTransferCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-012-TRX-0003,OWNER,CONSOLIDATED,APP-012,TRX,Transferencias entre cuentas e instrucciones permanentes,Límite transaccional de StandingInstructionCreateCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-012-TRX-0004,OWNER,CONSOLIDATED,APP-012,TRX,Transferencias entre cuentas e instrucciones permanentes,Límite transaccional de StandingInstructionDeleteCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-012-TRX-0005,OWNER,CONSOLIDATED,APP-012,TRX,Transferencias entre cuentas e instrucciones permanentes,Límite transaccional de StandingInstructionUpdateCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-012-TRX-0006,OWNER,CONSOLIDATED,APP-012,TRX,Transferencias entre cuentas e instrucciones permanentes,Límite transaccional de UndoAccountTransferCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-012-TRX-0007,OWNER,CONSOLIDATED,APP-012,TRX,Transferencias entre cuentas e instrucciones permanentes,Límite transaccional de LoanAccountTransfersServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-012-TRX-0008,OWNER,CONSOLIDATED,APP-012,TRX,Transferencias entre cuentas e instrucciones permanentes,Límite transaccional de SavingsAccountTransfersServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-012-TRX-0009,OWNER,CONSOLIDATED,APP-012,TRX,Transferencias entre cuentas e instrucciones permanentes,Límite transaccional de StandingInstructionExecutionServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-012-TRX-0010,OWNER,CONSOLIDATED,APP-012,TRX,Transferencias entre cuentas e instrucciones permanentes,Límite transaccional de AccountTransfersWritePlatformServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-012-TRX-0011,OWNER,CONSOLIDATED,APP-012,TRX,Transferencias entre cuentas e instrucciones permanentes,Límite transaccional de StandingInstructionWriteServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-012-UI-0001,OWNER,CONSOLIDATED,APP-012,UI,Interfaz de usuario,Pantallas de usuario,NOT_APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0001,OWNER,CONSOLIDATED,APP-012,VAL,Transferencias entre cuentas e instrucciones permanentes,"Validar «transferDescription»: obligatorio y no vacío, longitud máxima 200",APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0002,OWNER,CONSOLIDATED,APP-012,VAL,Transferencias entre cuentas e instrucciones permanentes,"Validar «paymentTypeId»: opcional (se valida sólo si se informa), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0003,OWNER,CONSOLIDATED,APP-012,VAL,Transferencias entre cuentas e instrucciones permanentes,"Validar «paymentDetailParameterName»: opcional (se valida sólo si se informa), longitud máxima 50",APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0004,OWNER,CONSOLIDATED,APP-012,VAL,Transferencias entre cuentas e instrucciones permanentes,"Validar «paymentTypeId»: obligatorio y no vacío, entero > 0",APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0005,OWNER,CONSOLIDATED,APP-012,VAL,Transferencias entre cuentas e instrucciones permanentes,Validar «transferDate»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0006,OWNER,CONSOLIDATED,APP-012,VAL,Transferencias entre cuentas e instrucciones permanentes,"Validar «transferAmount»: obligatorio (no nulo), importe positivo",APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0007,OWNER,CONSOLIDATED,APP-012,VAL,Transferencias entre cuentas e instrucciones permanentes,"Validar «fromOfficeId»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0008,OWNER,CONSOLIDATED,APP-012,VAL,Transferencias entre cuentas e instrucciones permanentes,"Validar «fromClientId»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0009,OWNER,CONSOLIDATED,APP-012,VAL,Transferencias entre cuentas e instrucciones permanentes,"Validar «fromAccountId»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0010,OWNER,CONSOLIDATED,APP-012,VAL,Transferencias entre cuentas e instrucciones permanentes,"Validar «fromAccountType»: obligatorio (no nulo), valor en {Integer.valueOf(1), Integer.valueOf(2)}",APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0011,OWNER,CONSOLIDATED,APP-012,VAL,Transferencias entre cuentas e instrucciones permanentes,"Validar «toOfficeId»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0012,OWNER,CONSOLIDATED,APP-012,VAL,Transferencias entre cuentas e instrucciones permanentes,"Validar «toClientId»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0013,OWNER,CONSOLIDATED,APP-012,VAL,Transferencias entre cuentas e instrucciones permanentes,"Validar «toAccountId»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0014,OWNER,CONSOLIDATED,APP-012,VAL,Transferencias entre cuentas e instrucciones permanentes,"Validar «toAccountType»: obligatorio (no nulo), valor en {Integer.valueOf(1), Integer.valueOf(2)}",APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0015,OWNER,CONSOLIDATED,APP-012,VAL,Transferencias entre cuentas e instrucciones permanentes,"Validar «status»: failWithCode(""can.not.modify.once.deleted"")",APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0016,OWNER,CONSOLIDATED,APP-012,VAL,Transferencias entre cuentas e instrucciones permanentes,Validación con código «can.not.modify.once.deleted»,APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0017,OWNER,CONSOLIDATED,APP-012,VAL,Transferencias entre cuentas e instrucciones permanentes,Validar «validTill»: fecha posterior a instruction.getValidFrom(),APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0018,OWNER,CONSOLIDATED,APP-012,VAL,Transferencias entre cuentas e instrucciones permanentes,Validar «recurrenceFrequency»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0019,OWNER,CONSOLIDATED,APP-012,VAL,Transferencias entre cuentas e instrucciones permanentes,Validar «recurrenceInterval»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0020,OWNER,CONSOLIDATED,APP-012,VAL,Transferencias entre cuentas e instrucciones permanentes,Validar «recurrenceOnMonthDay»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0021,OWNER,CONSOLIDATED,APP-012,VAL,Transferencias entre cuentas e instrucciones permanentes,Validar «recurrenceOnMonthDay»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0022,OWNER,CONSOLIDATED,APP-012,VAL,Transferencias entre cuentas e instrucciones permanentes,Validar «recurrenceOnMonthDay»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0023,OWNER,CONSOLIDATED,APP-012,VAL,Transferencias entre cuentas e instrucciones permanentes,"Validar «instructionType»: obligatorio (no nulo), rango [1, 1]",APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0024,OWNER,CONSOLIDATED,APP-012,VAL,Transferencias entre cuentas e instrucciones permanentes,"Validar «recurrenceType»: obligatorio (no nulo), rango [1, 1]",APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0025,OWNER,CONSOLIDATED,APP-012,VAL,Transferencias entre cuentas e instrucciones permanentes,Validar «amount»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0026,OWNER,CONSOLIDATED,APP-012,VAL,Transferencias entre cuentas e instrucciones permanentes,Validar «transferType»: failWithCode(errorCode),APPLICABLE,NOT_REQUIRED
+APP-013-BR-0012,OWNER,RELOCATED,APP-013,BR,Tipos de pago,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-013-DATA-0005,OWNER,RELOCATED,APP-013,DATA,Detalles de pago,Tabla m_payment_detail (entidad PaymentDetail),APPLICABLE,NOT_REQUIRED
+APP-013-DATA-0006,OWNER,RELOCATED,APP-013,DATA,Tipos de pago,Tabla m_payment_type (entidad PaymentType),APPLICABLE,NOT_REQUIRED
+APP-013-ERR-0015,OWNER,RELOCATED,APP-013,ERR,Detalles de pago,Error PaymentTypeNotFoundException (error.msg.payment.type.invalid),APPLICABLE,NOT_REQUIRED
+APP-013-ERR-0016,OWNER,RELOCATED,APP-013,ERR,Detalles de pago,Error PaymentTypeNotFoundException (error.msg.payment.type.invalid),APPLICABLE,NOT_REQUIRED
+APP-013-ERR-0017,OWNER,RELOCATED,APP-013,ERR,Tipos de pago,Error PaymentTypeNotFoundException (error.msg.payment.type.invalid),APPLICABLE,NOT_REQUIRED
+APP-013-ERR-0018,OWNER,RELOCATED,APP-013,ERR,Tipos de pago,Error PlatformDataIntegrityException (error.msg.payment.type.association.exist),APPLICABLE,NOT_REQUIRED
+APP-013-ERR-0019,OWNER,RELOCATED,APP-013,ERR,Tipos de pago,Error PlatformDataIntegrityException (error.msg.payment.type.association.exist),APPLICABLE,NOT_REQUIRED
+APP-013-ERR-0020,OWNER,RELOCATED,APP-013,ERR,Tipos de pago,Error PaymentTypeNotFoundException (error.msg.payment.type.invalid),APPLICABLE,NOT_REQUIRED
+APP-013-ERR-0021,OWNER,RELOCATED,APP-013,ERR,Tipos de pago,Error PaymentTypeNotFoundException (error.msg.payment.type.invalid),APPLICABLE,NOT_REQUIRED
+APP-013-ERR-0077,OWNER,RELOCATED,APP-013,ERR,Tipos de pago,Catálogo de error PaymentTypeNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-013-FR-0005,OWNER,RELOCATED,APP-013,FR,Tipos de pago,Consultar: Retrieve all Payment Types,APPLICABLE,NOT_REQUIRED
+APP-013-FR-0006,OWNER,RELOCATED,APP-013,FR,Tipos de pago,Consultar: Retrieve a Payment Type,APPLICABLE,NOT_REQUIRED
+APP-013-FR-0021,OWNER,RELOCATED,APP-013,FR,Tipos de pago,Procesar PaymentTypeCreateRequest,APPLICABLE,NOT_REQUIRED
+APP-013-FR-0022,OWNER,RELOCATED,APP-013,FR,Tipos de pago,Procesar PaymentTypeDeleteRequest,APPLICABLE,NOT_REQUIRED
+APP-013-FR-0023,OWNER,RELOCATED,APP-013,FR,Tipos de pago,Procesar PaymentTypeUpdateRequest,APPLICABLE,NOT_REQUIRED
+APP-013-INT-0009,OWNER,RELOCATED,APP-013,INT,Tipos de pago,API GET /api/v1/paymenttypes,APPLICABLE,NOT_REQUIRED
+APP-013-INT-0010,OWNER,RELOCATED,APP-013,INT,Tipos de pago,API POST /api/v1/paymenttypes,APPLICABLE,NOT_REQUIRED
+APP-013-INT-0011,OWNER,RELOCATED,APP-013,INT,Tipos de pago,API DELETE /api/v1/paymenttypes/{paymentTypeId},APPLICABLE,NOT_REQUIRED
+APP-013-INT-0012,OWNER,RELOCATED,APP-013,INT,Tipos de pago,API GET /api/v1/paymenttypes/{paymentTypeId},APPLICABLE,NOT_REQUIRED
+APP-013-INT-0013,OWNER,RELOCATED,APP-013,INT,Tipos de pago,API PUT /api/v1/paymenttypes/{paymentTypeId},APPLICABLE,NOT_REQUIRED
+APP-013-TRX-0005,OWNER,RELOCATED,APP-013,TRX,Detalles de pago,Límite transaccional de PaymentDetailWritePlatformServiceJpaRepositoryImpl,APPLICABLE,NOT_REQUIRED
+APP-013-TRX-0006,OWNER,RELOCATED,APP-013,TRX,Tipos de pago,Límite transaccional de PaymentTypeCreateCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-013-TRX-0007,OWNER,RELOCATED,APP-013,TRX,Tipos de pago,Límite transaccional de PaymentTypeDeleteCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-013-TRX-0008,OWNER,RELOCATED,APP-013,TRX,Tipos de pago,Límite transaccional de PaymentTypeUpdateCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-023-BR-0001,OWNER,CONSOLIDATED,APP-023,BR,Interoperabilidad de pagos,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-023-BR-0002,OWNER,CONSOLIDATED,APP-023,BR,Interoperabilidad de pagos,Regla: error.msg.savingsaccount.transaction.insufficient.account.balance.withdraw,APPLICABLE,NOT_REQUIRED
+APP-023-BR-0003,OWNER,CONSOLIDATED,APP-023,BR,Interoperabilidad de pagos,Regla: error.msg.savingsaccount.transaction.insufficient.account.balance.withdraw,APPLICABLE,NOT_REQUIRED
+APP-023-BR-0004,OWNER,CONSOLIDATED,APP-023,BR,Interoperabilidad de pagos,Regla: error.msg.interop.transfer.already.committed,APPLICABLE,NOT_REQUIRED
+APP-023-BR-0005,OWNER,CONSOLIDATED,APP-023,BR,Interoperabilidad de pagos,Regla: error.msg.interop.transfer.already.on.hold,APPLICABLE,NOT_REQUIRED
+APP-023-BR-0006,OWNER,CONSOLIDATED,APP-023,BR,Interoperabilidad de pagos,Regla: error.msg.savingsaccount.transaction.insufficient.account.balance.withdraw,APPLICABLE,NOT_REQUIRED
+APP-023-BR-0007,OWNER,CONSOLIDATED,APP-023,BR,Interoperabilidad de pagos,Regla: error.msg.accounttransfer.different.currencies,APPLICABLE,NOT_REQUIRED
+APP-023-BR-0008,OWNER,CONSOLIDATED,APP-023,BR,Interoperabilidad de pagos,Regla: error.msg.interop.transaction.not.allowed,APPLICABLE,NOT_REQUIRED
+APP-023-BR-0009,OWNER,CONSOLIDATED,APP-023,BR,Interoperabilidad de pagos,Regla: error.msg.accounttransfer.different.currencies,APPLICABLE,NOT_REQUIRED
+APP-023-BR-0010,OWNER,CONSOLIDATED,APP-023,BR,Interoperabilidad de pagos,Regla: error.msg.accounttransfer.different.currencies,APPLICABLE,NOT_REQUIRED
+APP-023-DATA-0001,OWNER,CONSOLIDATED,APP-023,DATA,Interoperabilidad de pagos,Tabla interop_identifier (entidad InteropIdentifier),APPLICABLE,NOT_REQUIRED
+APP-023-ERR-0001,OWNER,CONSOLIDATED,APP-023,ERR,Interoperabilidad de pagos,Error UnsupportedOperationException (Internal error: Invalid currency ),APPLICABLE,NOT_REQUIRED
+APP-023-ERR-0002,OWNER,CONSOLIDATED,APP-023,ERR,Interoperabilidad de pagos,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-023-ERR-0003,OWNER,CONSOLIDATED,APP-023,ERR,Interoperabilidad de pagos,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-023-ERR-0004,OWNER,CONSOLIDATED,APP-023,ERR,Interoperabilidad de pagos,Error InteropAccountNotFoundException (error.msg.interop.account.not.found),APPLICABLE,NOT_REQUIRED
+APP-023-ERR-0005,OWNER,CONSOLIDATED,APP-023,ERR,Interoperabilidad de pagos,Error InteropAccountNotFoundException (error.msg.interop.account.not.found),APPLICABLE,NOT_REQUIRED
+APP-023-ERR-0006,OWNER,CONSOLIDATED,APP-023,ERR,Interoperabilidad de pagos,Error InteropTransferMissingException (error.msg.interop.onhold.transfer.missing),APPLICABLE,NOT_REQUIRED
+APP-023-ERR-0007,OWNER,CONSOLIDATED,APP-023,ERR,Interoperabilidad de pagos,Error InteropTransferMissingException (error.msg.interop.onhold.transfer.missing),APPLICABLE,NOT_REQUIRED
+APP-023-ERR-0008,OWNER,CONSOLIDATED,APP-023,ERR,Interoperabilidad de pagos,Error InteropTransferMissingException (error.msg.interop.onhold.transfer.missing),APPLICABLE,NOT_REQUIRED
+APP-023-ERR-0009,OWNER,CONSOLIDATED,APP-023,ERR,Interoperabilidad de pagos,Error InteropKycDataNotFoundException (error.msg.interop.kyc.data.not.found),APPLICABLE,NOT_REQUIRED
+APP-023-ERR-0010,OWNER,CONSOLIDATED,APP-023,ERR,Interoperabilidad de pagos,Error SavingsAccountNotFoundException (error.msg.saving.account.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-023-ERR-0011,OWNER,CONSOLIDATED,APP-023,ERR,Interoperabilidad de pagos,Error LoanNotFoundException (error.msg.loan.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-023-ERR-0012,OWNER,CONSOLIDATED,APP-023,ERR,Interoperabilidad de pagos,Error PlatformDataIntegrityException (error.msg.interop.duplicate.account.identifier),APPLICABLE,NOT_REQUIRED
+APP-023-ERR-0013,OWNER,CONSOLIDATED,APP-023,ERR,Interoperabilidad de pagos,Catálogo de error InteropAccountNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-023-ERR-0014,OWNER,CONSOLIDATED,APP-023,ERR,Interoperabilidad de pagos,Catálogo de error InteropAccountTransactionNotAllowedException,APPLICABLE,NOT_REQUIRED
+APP-023-ERR-0015,OWNER,CONSOLIDATED,APP-023,ERR,Interoperabilidad de pagos,Catálogo de error InteropKycDataNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-023-ERR-0016,OWNER,CONSOLIDATED,APP-023,ERR,Interoperabilidad de pagos,Catálogo de error InteropTransferAlreadyCommittedException,APPLICABLE,NOT_REQUIRED
+APP-023-ERR-0017,OWNER,CONSOLIDATED,APP-023,ERR,Interoperabilidad de pagos,Catálogo de error InteropTransferAlreadyOnHoldException,APPLICABLE,NOT_REQUIRED
+APP-023-ERR-0018,OWNER,CONSOLIDATED,APP-023,ERR,Interoperabilidad de pagos,Catálogo de error InteropTransferMissingException,APPLICABLE,NOT_REQUIRED
+APP-023-FLD-0001,OWNER,CONSOLIDATED,APP-023,FLD,Interoperabilidad de pagos,Campo «key» (ExtensionData),APPLICABLE,NOT_REQUIRED
+APP-023-FLD-0002,OWNER,CONSOLIDATED,APP-023,FLD,Interoperabilidad de pagos,Campo «latitude» (GeoCodeData),APPLICABLE,NOT_REQUIRED
+APP-023-FLD-0003,OWNER,CONSOLIDATED,APP-023,FLD,Interoperabilidad de pagos,Campo «action» (InteropApiResource),APPLICABLE,NOT_REQUIRED
+APP-023-FLD-0004,OWNER,CONSOLIDATED,APP-023,FLD,Interoperabilidad de pagos,Campo «accountId» (InteropIdentifierRequestData),APPLICABLE,NOT_REQUIRED
+APP-023-FLD-0005,OWNER,CONSOLIDATED,APP-023,FLD,Interoperabilidad de pagos,Campo «amountType» (InteropQuoteRequestData),APPLICABLE,NOT_REQUIRED
+APP-023-FLD-0006,OWNER,CONSOLIDATED,APP-023,FLD,Interoperabilidad de pagos,Campo «quoteCode» (InteropQuoteRequestData),APPLICABLE,NOT_REQUIRED
+APP-023-FLD-0007,OWNER,CONSOLIDATED,APP-023,FLD,Interoperabilidad de pagos,Campo «transactionRole» (InteropQuoteRequestData),APPLICABLE,NOT_REQUIRED
+APP-023-FLD-0008,OWNER,CONSOLIDATED,APP-023,FLD,Interoperabilidad de pagos,Campo «transactionType» (InteropQuoteRequestData),APPLICABLE,NOT_REQUIRED
+APP-023-FLD-0009,OWNER,CONSOLIDATED,APP-023,FLD,Interoperabilidad de pagos,Campo «accountId» (InteropRequestData),APPLICABLE,NOT_REQUIRED
+APP-023-FLD-0010,OWNER,CONSOLIDATED,APP-023,FLD,Interoperabilidad de pagos,Campo «amount» (InteropRequestData),APPLICABLE,NOT_REQUIRED
+APP-023-FLD-0011,OWNER,CONSOLIDATED,APP-023,FLD,Interoperabilidad de pagos,Campo «transactionCode» (InteropRequestData),APPLICABLE,NOT_REQUIRED
+APP-023-FLD-0012,OWNER,CONSOLIDATED,APP-023,FLD,Interoperabilidad de pagos,Campo «requestCode» (InteropTransactionRequestData),APPLICABLE,NOT_REQUIRED
+APP-023-FLD-0013,OWNER,CONSOLIDATED,APP-023,FLD,Interoperabilidad de pagos,Campo «transactionRole» (InteropTransactionRequestData),APPLICABLE,NOT_REQUIRED
+APP-023-FLD-0014,OWNER,CONSOLIDATED,APP-023,FLD,Interoperabilidad de pagos,Campo «transactionType» (InteropTransactionRequestData),APPLICABLE,NOT_REQUIRED
+APP-023-FLD-0015,OWNER,CONSOLIDATED,APP-023,FLD,Interoperabilidad de pagos,Campo «initiator» (InteropTransactionTypeData),APPLICABLE,NOT_REQUIRED
+APP-023-FLD-0016,OWNER,CONSOLIDATED,APP-023,FLD,Interoperabilidad de pagos,Campo «initiatorType» (InteropTransactionTypeData),APPLICABLE,NOT_REQUIRED
+APP-023-FLD-0017,OWNER,CONSOLIDATED,APP-023,FLD,Interoperabilidad de pagos,Campo «scenario» (InteropTransactionTypeData),APPLICABLE,NOT_REQUIRED
+APP-023-FLD-0018,OWNER,CONSOLIDATED,APP-023,FLD,Interoperabilidad de pagos,Campo «transactionRole» (InteropTransferRequestData),APPLICABLE,NOT_REQUIRED
+APP-023-FLD-0019,OWNER,CONSOLIDATED,APP-023,FLD,Interoperabilidad de pagos,Campo «transferCode» (InteropTransferRequestData),APPLICABLE,NOT_REQUIRED
+APP-023-FLD-0020,OWNER,CONSOLIDATED,APP-023,FLD,Interoperabilidad de pagos,Campo «amount» (MoneyData),APPLICABLE,NOT_REQUIRED
+APP-023-FLD-0021,OWNER,CONSOLIDATED,APP-023,FLD,Interoperabilidad de pagos,Campo «currency» (MoneyData),APPLICABLE,NOT_REQUIRED
+APP-023-FR-0001,OWNER,CONSOLIDATED,APP-023,FR,Interoperabilidad de pagos,Consultar: Query Interoperation Account details,APPLICABLE,NOT_REQUIRED
+APP-023-FR-0002,OWNER,CONSOLIDATED,APP-023,FR,Interoperabilidad de pagos,Consultar: Query Interoperation secondary identifiers by Account Id,APPLICABLE,NOT_REQUIRED
+APP-023-FR-0003,OWNER,CONSOLIDATED,APP-023,FR,Interoperabilidad de pagos,Consultar: Query KYC by Account Id,APPLICABLE,NOT_REQUIRED
+APP-023-FR-0004,OWNER,CONSOLIDATED,APP-023,FR,Interoperabilidad de pagos,Consultar: Query transactions by Account Id,APPLICABLE,NOT_REQUIRED
+APP-023-FR-0005,OWNER,CONSOLIDATED,APP-023,FR,Interoperabilidad de pagos,Consultar: Query Interoperation Health Request,APPLICABLE,NOT_REQUIRED
+APP-023-FR-0006,OWNER,CONSOLIDATED,APP-023,FR,Interoperabilidad de pagos,Consultar: Query Interoperation Account by secondary identifier,APPLICABLE,NOT_REQUIRED
+APP-023-FR-0007,OWNER,CONSOLIDATED,APP-023,FR,Interoperabilidad de pagos,Consultar: Query Interoperation Account by secondary identifier,APPLICABLE,NOT_REQUIRED
+APP-023-FR-0008,OWNER,CONSOLIDATED,APP-023,FR,Interoperabilidad de pagos,Consultar: Query Interoperation Quote,APPLICABLE,NOT_REQUIRED
+APP-023-FR-0009,OWNER,CONSOLIDATED,APP-023,FR,Interoperabilidad de pagos,Consultar: Query Interoperation Transaction Request,APPLICABLE,NOT_REQUIRED
+APP-023-FR-0010,OWNER,CONSOLIDATED,APP-023,FR,Interoperabilidad de pagos,Consultar: Query Interoperation Transfer,APPLICABLE,NOT_REQUIRED
+APP-023-FR-0011,OWNER,CONSOLIDATED,APP-023,FR,Interoperabilidad de pagos,Procesar Commitinteroptransferhandler,APPLICABLE,NOT_REQUIRED
+APP-023-FR-0012,OWNER,CONSOLIDATED,APP-023,FR,Interoperabilidad de pagos,CREATE Createinteropidentifierhandler,APPLICABLE,NOT_REQUIRED
+APP-023-FR-0013,OWNER,CONSOLIDATED,APP-023,FR,Interoperabilidad de pagos,CREATE Createinteropquotehandler,APPLICABLE,NOT_REQUIRED
+APP-023-FR-0014,OWNER,CONSOLIDATED,APP-023,FR,Interoperabilidad de pagos,CREATE Createinterophandler,APPLICABLE,NOT_REQUIRED
+APP-023-FR-0015,OWNER,CONSOLIDATED,APP-023,FR,Interoperabilidad de pagos,DELETE Deleteinteropidentifierhandler,APPLICABLE,NOT_REQUIRED
+APP-023-FR-0016,OWNER,CONSOLIDATED,APP-023,FR,Interoperabilidad de pagos,Procesar Prepareinteroptransferhandler,APPLICABLE,NOT_REQUIRED
+APP-023-FR-0017,OWNER,CONSOLIDATED,APP-023,FR,Interoperabilidad de pagos,Procesar Releaseinteroptransferhandler,APPLICABLE,NOT_REQUIRED
+APP-023-INT-0001,OWNER,CONSOLIDATED,APP-023,INT,Interoperabilidad de pagos,API GET /api/v1/interoperation/accounts/{accountId},APPLICABLE,NOT_REQUIRED
+APP-023-INT-0002,OWNER,CONSOLIDATED,APP-023,INT,Interoperabilidad de pagos,API GET /api/v1/interoperation/accounts/{accountId}/identifiers,APPLICABLE,NOT_REQUIRED
+APP-023-INT-0003,OWNER,CONSOLIDATED,APP-023,INT,Interoperabilidad de pagos,API GET /api/v1/interoperation/accounts/{accountId}/kyc,APPLICABLE,NOT_REQUIRED
+APP-023-INT-0004,OWNER,CONSOLIDATED,APP-023,INT,Interoperabilidad de pagos,API GET /api/v1/interoperation/accounts/{accountId}/transactions,APPLICABLE,NOT_REQUIRED
+APP-023-INT-0005,OWNER,CONSOLIDATED,APP-023,INT,Interoperabilidad de pagos,API GET /api/v1/interoperation/health,APPLICABLE,NOT_REQUIRED
+APP-023-INT-0006,OWNER,CONSOLIDATED,APP-023,INT,Interoperabilidad de pagos,API DELETE /api/v1/interoperation/parties/{idType}/{idValue},APPLICABLE,NOT_REQUIRED
+APP-023-INT-0007,OWNER,CONSOLIDATED,APP-023,INT,Interoperabilidad de pagos,API GET /api/v1/interoperation/parties/{idType}/{idValue},APPLICABLE,NOT_REQUIRED
+APP-023-INT-0008,OWNER,CONSOLIDATED,APP-023,INT,Interoperabilidad de pagos,API POST /api/v1/interoperation/parties/{idType}/{idValue},APPLICABLE,NOT_REQUIRED
+APP-023-INT-0009,OWNER,CONSOLIDATED,APP-023,INT,Interoperabilidad de pagos,API DELETE /api/v1/interoperation/parties/{idType}/{idValue}/{subIdOrType},APPLICABLE,NOT_REQUIRED
+APP-023-INT-0010,OWNER,CONSOLIDATED,APP-023,INT,Interoperabilidad de pagos,API GET /api/v1/interoperation/parties/{idType}/{idValue}/{subIdOrType},APPLICABLE,NOT_REQUIRED
+APP-023-INT-0011,OWNER,CONSOLIDATED,APP-023,INT,Interoperabilidad de pagos,API POST /api/v1/interoperation/parties/{idType}/{idValue}/{subIdOrType},APPLICABLE,NOT_REQUIRED
+APP-023-INT-0012,OWNER,CONSOLIDATED,APP-023,INT,Interoperabilidad de pagos,API POST /api/v1/interoperation/quotes,APPLICABLE,NOT_REQUIRED
+APP-023-INT-0013,OWNER,CONSOLIDATED,APP-023,INT,Interoperabilidad de pagos,API POST /api/v1/interoperation/requests,APPLICABLE,NOT_REQUIRED
+APP-023-INT-0014,OWNER,CONSOLIDATED,APP-023,INT,Interoperabilidad de pagos,API POST /api/v1/interoperation/transactions/{accountId}/disburse,APPLICABLE,NOT_REQUIRED
+APP-023-INT-0015,OWNER,CONSOLIDATED,APP-023,INT,Interoperabilidad de pagos,API POST /api/v1/interoperation/transactions/{accountId}/loanrepayment,APPLICABLE,NOT_REQUIRED
+APP-023-INT-0016,OWNER,CONSOLIDATED,APP-023,INT,Interoperabilidad de pagos,API GET /api/v1/interoperation/transactions/{transactionCode}/quotes/{quoteCode},APPLICABLE,NOT_REQUIRED
+APP-023-INT-0017,OWNER,CONSOLIDATED,APP-023,INT,Interoperabilidad de pagos,API GET /api/v1/interoperation/transactions/{transactionCode}/requests/{requestCode},APPLICABLE,NOT_REQUIRED
+APP-023-INT-0018,OWNER,CONSOLIDATED,APP-023,INT,Interoperabilidad de pagos,API GET /api/v1/interoperation/transactions/{transactionCode}/transfers/{transferCode},APPLICABLE,NOT_REQUIRED
+APP-023-INT-0019,OWNER,CONSOLIDATED,APP-023,INT,Interoperabilidad de pagos,API POST /api/v1/interoperation/transfers,APPLICABLE,NOT_REQUIRED
+APP-023-INT-0020,OWNER,CROSS_CUTTING,APP-023,INT,Integración externa,Integración con Switch/hub de pagos interoperables (consumidor de /interoperation),APPLICABLE,NOT_REQUIRED
+APP-023-TRX-0001,OWNER,CONSOLIDATED,APP-023,TRX,Interoperabilidad de pagos,Límite transaccional de CommitInteropTransferHandler,APPLICABLE,NOT_REQUIRED
+APP-023-TRX-0002,OWNER,CONSOLIDATED,APP-023,TRX,Interoperabilidad de pagos,Límite transaccional de CreateInteropIdentifierHandler,APPLICABLE,NOT_REQUIRED
+APP-023-TRX-0003,OWNER,CONSOLIDATED,APP-023,TRX,Interoperabilidad de pagos,Límite transaccional de CreateInteropQuoteHandler,APPLICABLE,NOT_REQUIRED
+APP-023-TRX-0004,OWNER,CONSOLIDATED,APP-023,TRX,Interoperabilidad de pagos,Límite transaccional de CreateInteropRequestHandler,APPLICABLE,NOT_REQUIRED
+APP-023-TRX-0005,OWNER,CONSOLIDATED,APP-023,TRX,Interoperabilidad de pagos,Límite transaccional de DeleteInteropIdentifierHandler,APPLICABLE,NOT_REQUIRED
+APP-023-TRX-0006,OWNER,CONSOLIDATED,APP-023,TRX,Interoperabilidad de pagos,Límite transaccional de PrepareInteropTransferHandler,APPLICABLE,NOT_REQUIRED
+APP-023-TRX-0007,OWNER,CONSOLIDATED,APP-023,TRX,Interoperabilidad de pagos,Límite transaccional de ReleaseInteropTransferHandler,APPLICABLE,NOT_REQUIRED
+APP-023-TRX-0008,OWNER,CONSOLIDATED,APP-023,TRX,Interoperabilidad de pagos,Límite transaccional de InteropServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-023-UI-0001,OWNER,CONSOLIDATED,APP-023,UI,Interfaz de usuario,Pantallas de usuario,NOT_APPLICABLE,NOT_REQUIRED
+APP-023-VAL-0001,OWNER,CONSOLIDATED,APP-023,VAL,Interoperabilidad de pagos,"Validar «action»: obligatorio (no nulo), valor del enumerado InteropTransferActionType.class",APPLICABLE,NOT_REQUIRED
+APP-023-VAL-0002,OWNER,CONSOLIDATED,APP-023,VAL,Interoperabilidad de pagos,Validar «key»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-023-VAL-0003,OWNER,CONSOLIDATED,APP-023,VAL,Interoperabilidad de pagos,Validar «latitude»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-023-VAL-0004,OWNER,CONSOLIDATED,APP-023,VAL,Interoperabilidad de pagos,Validar «latitude»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-023-VAL-0005,OWNER,CONSOLIDATED,APP-023,VAL,Interoperabilidad de pagos,Validar «accountId»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-023-VAL-0006,OWNER,CONSOLIDATED,APP-023,VAL,Interoperabilidad de pagos,Validar «quoteCode»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-023-VAL-0007,OWNER,CONSOLIDATED,APP-023,VAL,Interoperabilidad de pagos,Validar «amountType»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-023-VAL-0008,OWNER,CONSOLIDATED,APP-023,VAL,Interoperabilidad de pagos,Validar «transactionRole»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-023-VAL-0009,OWNER,CONSOLIDATED,APP-023,VAL,Interoperabilidad de pagos,Validar «transactionType»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-023-VAL-0010,OWNER,CONSOLIDATED,APP-023,VAL,Interoperabilidad de pagos,Validar «transactionCode»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-023-VAL-0011,OWNER,CONSOLIDATED,APP-023,VAL,Interoperabilidad de pagos,Validar «accountId»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-023-VAL-0012,OWNER,CONSOLIDATED,APP-023,VAL,Interoperabilidad de pagos,Validar «amount»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-023-VAL-0013,OWNER,CONSOLIDATED,APP-023,VAL,Interoperabilidad de pagos,Validar «requestCode»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-023-VAL-0014,OWNER,CONSOLIDATED,APP-023,VAL,Interoperabilidad de pagos,Validar «transactionType»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-023-VAL-0015,OWNER,CONSOLIDATED,APP-023,VAL,Interoperabilidad de pagos,"Validar «transactionRole»: opcional (se valida sólo si se informa), valor en {InteropTransactionRole.PAYER}",APPLICABLE,NOT_REQUIRED
+APP-023-VAL-0016,OWNER,CONSOLIDATED,APP-023,VAL,Interoperabilidad de pagos,Validar «initiator»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-023-VAL-0017,OWNER,CONSOLIDATED,APP-023,VAL,Interoperabilidad de pagos,Validar «initiatorType»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-023-VAL-0018,OWNER,CONSOLIDATED,APP-023,VAL,Interoperabilidad de pagos,Validar «scenario»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-023-VAL-0019,OWNER,CONSOLIDATED,APP-023,VAL,Interoperabilidad de pagos,Validar «transferCode»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-023-VAL-0020,OWNER,CONSOLIDATED,APP-023,VAL,Interoperabilidad de pagos,Validar «transactionRole»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-023-VAL-0021,OWNER,CONSOLIDATED,APP-023,VAL,Interoperabilidad de pagos,"Validar «amount»: obligatorio y no vacío, importe ≥ 0",APPLICABLE,NOT_REQUIRED
+APP-023-VAL-0022,OWNER,CONSOLIDATED,APP-023,VAL,Interoperabilidad de pagos,"Validar «currency»: obligatorio y no vacío, longitud máxima 3",APPLICABLE,NOT_REQUIRED
+APP-006-BR-0424,CONSUMER,CONSOLIDATED,APP-006,BR,Reembolsos con cheques posfechados,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-006-BR-0425,CONSUMER,CONSOLIDATED,APP-006,BR,Reembolsos con cheques posfechados,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-006-BR-0426,CONSUMER,CONSOLIDATED,APP-006,BR,Reembolsos con cheques posfechados,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-006-DATA-0066,CONSUMER,CONSOLIDATED,APP-006,DATA,Reembolsos con cheques posfechados,Tabla m_repayment_with_post_dated_checks (entidad PostDatedChecks),APPLICABLE,NOT_REQUIRED
+APP-006-ERR-0286,CONSUMER,CONSOLIDATED,APP-006,ERR,Reembolsos con cheques posfechados,Error LoanNotFoundException (error.msg.loan.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-006-ERR-0287,CONSUMER,CONSOLIDATED,APP-006,ERR,Reembolsos con cheques posfechados,Error PostDatedCheckNotFoundException (error.msg.post.dated.check.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-006-ERR-0288,CONSUMER,CONSOLIDATED,APP-006,ERR,Reembolsos con cheques posfechados,Error LoanNotFoundException (error.msg.loan.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-006-ERR-0289,CONSUMER,CONSOLIDATED,APP-006,ERR,Reembolsos con cheques posfechados,Error PostDatedCheckNotFoundException (error.msg.post.dated.check.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-006-ERR-0290,CONSUMER,CONSOLIDATED,APP-006,ERR,Reembolsos con cheques posfechados,Error PostDatedCheckNotFoundException (error.msg.post.dated.check.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-006-ERR-0291,CONSUMER,CONSOLIDATED,APP-006,ERR,Reembolsos con cheques posfechados,Error PostDatedCheckNotFoundException (error.msg.post.dated.check.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-006-ERR-0292,CONSUMER,CONSOLIDATED,APP-006,ERR,Reembolsos con cheques posfechados,Error LoanNotFoundException (error.msg.loan.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-006-ERR-0345,CONSUMER,CONSOLIDATED,APP-006,ERR,Reembolsos con cheques posfechados,Catálogo de error PostDatedCheckNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-006-FLD-0347,CONSUMER,CONSOLIDATED,APP-006,FLD,Reembolsos con cheques posfechados,Campo «accountNo» (RepaymentWithPostDatedChecksWritePlatformServiceImpl),APPLICABLE,NOT_REQUIRED
+APP-006-FLD-0348,CONSUMER,CONSOLIDATED,APP-006,FLD,Reembolsos con cheques posfechados,Campo «amount» (RepaymentWithPostDatedChecksWritePlatformServiceImpl),APPLICABLE,NOT_REQUIRED
+APP-006-FLD-0349,CONSUMER,CONSOLIDATED,APP-006,FLD,Reembolsos con cheques posfechados,Campo «checkNo» (RepaymentWithPostDatedChecksWritePlatformServiceImpl),APPLICABLE,NOT_REQUIRED
+APP-006-FLD-0350,CONSUMER,CONSOLIDATED,APP-006,FLD,Reembolsos con cheques posfechados,Campo «locale» (RepaymentWithPostDatedChecksWritePlatformServiceImpl),APPLICABLE,NOT_REQUIRED
+APP-006-FLD-0351,CONSUMER,CONSOLIDATED,APP-006,FLD,Reembolsos con cheques posfechados,Campo «name» (RepaymentWithPostDatedChecksWritePlatformServiceImpl),APPLICABLE,NOT_REQUIRED
+APP-006-FR-0067,CONSUMER,CONSOLIDATED,APP-006,FR,Reembolsos con cheques posfechados,Consultar: Get All Post Dated Checks,APPLICABLE,NOT_REQUIRED
+APP-006-FR-0068,CONSUMER,CONSOLIDATED,APP-006,FR,Reembolsos con cheques posfechados,Consultar: Get Post Dated Check,APPLICABLE,NOT_REQUIRED
+APP-006-FR-0177,CONSUMER,CONSOLIDATED,APP-006,FR,Reembolsos con cheques posfechados,BOUNCE Repayment With Postdatedchecks,APPLICABLE,NOT_REQUIRED
+APP-006-FR-0178,CONSUMER,CONSOLIDATED,APP-006,FR,Reembolsos con cheques posfechados,DELETE Repayment With Postdatedchecks,APPLICABLE,NOT_REQUIRED
+APP-006-FR-0179,CONSUMER,CONSOLIDATED,APP-006,FR,Reembolsos con cheques posfechados,UPDATE Repayment With Postdatedchecks,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0125,CONSUMER,CONSOLIDATED,APP-006,INT,Reembolsos con cheques posfechados,API GET /api/v1/loans/{loanId}/postdatedchecks,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0126,CONSUMER,CONSOLIDATED,APP-006,INT,Reembolsos con cheques posfechados,API GET /api/v1/loans/{loanId}/postdatedchecks/{installmentId},APPLICABLE,NOT_REQUIRED
+APP-006-INT-0127,CONSUMER,CONSOLIDATED,APP-006,INT,Reembolsos con cheques posfechados,API DELETE /api/v1/loans/{loanId}/postdatedchecks/{postDatedCheckId},APPLICABLE,NOT_REQUIRED
+APP-006-INT-0128,CONSUMER,CONSOLIDATED,APP-006,INT,Reembolsos con cheques posfechados,API PUT /api/v1/loans/{loanId}/postdatedchecks/{postDatedCheckId},APPLICABLE,NOT_REQUIRED
+APP-006-TRX-0129,CONSUMER,CONSOLIDATED,APP-006,TRX,Reembolsos con cheques posfechados,Límite transaccional de BouncePostDatedCheckHandler,APPLICABLE,NOT_REQUIRED
+APP-006-TRX-0130,CONSUMER,CONSOLIDATED,APP-006,TRX,Reembolsos con cheques posfechados,Límite transaccional de DeletePostDatedChecksHandler,APPLICABLE,NOT_REQUIRED
+APP-006-TRX-0131,CONSUMER,CONSOLIDATED,APP-006,TRX,Reembolsos con cheques posfechados,Límite transaccional de EditPostDatedChecksHandler,APPLICABLE,NOT_REQUIRED
+APP-006-TRX-0132,CONSUMER,CONSOLIDATED,APP-006,TRX,Reembolsos con cheques posfechados,Límite transaccional de RepaymentWithPostDatedChecksWritePlatformServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-006-VAL-0828,CONSUMER,CONSOLIDATED,APP-006,VAL,Reembolsos con cheques posfechados,"Validar «checkNo»: failWithCode(""value.must.be.unique"")",APPLICABLE,NOT_REQUIRED
+APP-006-VAL-0829,CONSUMER,CONSOLIDATED,APP-006,VAL,Reembolsos con cheques posfechados,Validación con código «value.must.be.unique»,APPLICABLE,NOT_REQUIRED
+APP-006-VAL-0830,CONSUMER,CONSOLIDATED,APP-006,VAL,Reembolsos con cheques posfechados,"Validar «locale»: obligatorio (no nulo), failWithCode(""locale.not.exists"")",APPLICABLE,NOT_REQUIRED
+APP-006-VAL-0831,CONSUMER,CONSOLIDATED,APP-006,VAL,Reembolsos con cheques posfechados,Validación con código «locale.not.exists»,APPLICABLE,NOT_REQUIRED
+APP-006-VAL-0832,CONSUMER,CONSOLIDATED,APP-006,VAL,Reembolsos con cheques posfechados,Validar «locale»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-006-VAL-0833,CONSUMER,CONSOLIDATED,APP-006,VAL,Reembolsos con cheques posfechados,"Validar «amount»: obligatorio (no nulo), importe positivo",APPLICABLE,NOT_REQUIRED
+APP-006-VAL-0834,CONSUMER,CONSOLIDATED,APP-006,VAL,Reembolsos con cheques posfechados,"Validar «accountNo»: obligatorio (no nulo), importe positivo",APPLICABLE,NOT_REQUIRED
+APP-006-VAL-0835,CONSUMER,CONSOLIDATED,APP-006,VAL,Reembolsos con cheques posfechados,Validar «name»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-006-VAL-0836,CONSUMER,CONSOLIDATED,APP-006,VAL,Reembolsos con cheques posfechados,"Validar «checkNo»: obligatorio (no nulo), entero largo > 0",APPLICABLE,NOT_REQUIRED
+APP-006-VAL-0837,CONSUMER,CONSOLIDATED,APP-006,VAL,Reembolsos con cheques posfechados,"Validar «locale»: obligatorio (no nulo), failWithCode(""locale.not.exists"")",APPLICABLE,NOT_REQUIRED
+APP-006-VAL-0838,CONSUMER,CONSOLIDATED,APP-006,VAL,Reembolsos con cheques posfechados,Validación con código «locale.not.exists»,APPLICABLE,NOT_REQUIRED
+APP-006-VAL-0839,CONSUMER,CONSOLIDATED,APP-006,VAL,Reembolsos con cheques posfechados,Validar «locale»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-006-VAL-0840,CONSUMER,CONSOLIDATED,APP-006,VAL,Reembolsos con cheques posfechados,"Validar «amount»: obligatorio (no nulo), importe positivo",APPLICABLE,NOT_REQUIRED
+APP-006-VAL-0841,CONSUMER,CONSOLIDATED,APP-006,VAL,Reembolsos con cheques posfechados,"Validar «accountNo»: obligatorio (no nulo), importe positivo",APPLICABLE,NOT_REQUIRED
+APP-006-VAL-0842,CONSUMER,CONSOLIDATED,APP-006,VAL,Reembolsos con cheques posfechados,Validar «name»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED

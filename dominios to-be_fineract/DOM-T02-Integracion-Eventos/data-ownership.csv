@@ -1,0 +1,9 @@
+table,owner_domain,consumer_domains,columns,as_is_requirement,write_access
+m_external_event,DOM-T02,,11,APP-015-DATA-0001,OWNER_ONLY (PROPOSED)
+m_external_event_configuration,DOM-T02,,2,APP-015-DATA-0002,OWNER_ONLY (PROPOSED)
+m_hook,DOM-T02,,9,APP-016-DATA-0001,OWNER_ONLY (PROPOSED)
+m_hook_configuration,DOM-T02,,5,APP-016-DATA-0002,OWNER_ONLY (PROPOSED)
+m_hook_registered_events,DOM-T02,,4,APP-016-DATA-0003,OWNER_ONLY (PROPOSED)
+m_hook_schema,DOM-T02,,6,APP-016-DATA-0004,OWNER_ONLY (PROPOSED)
+m_hook_templates,DOM-T02,,2,APP-016-DATA-0005,OWNER_ONLY (PROPOSED)
+m_import_document,DOM-T02,,10,APP-020-DATA-0001,OWNER_ONLY (PROPOSED)

@@ -1,0 +1,32 @@
+flowchart LR
+  APP_014["APP-014 Close-of-Business (COB) y planificación de jobs"]:::main
+  APP_001["APP-001 Plataforma núcleo, configuración y multi-tenancy"] --> APP_014
+  APP_002["APP-002 Seguridad, usuarios y control de acceso"] --> APP_014
+  APP_003["APP-003 Procesamiento de comandos, maker-checker, auditoría y Batch API"] --> APP_014
+  APP_005["APP-005 Clientes, grupos, centros y reuniones"] --> APP_014
+  APP_006["APP-006 Préstamos (cartera crediticia)"] --> APP_014
+  APP_008["APP-008 Préstamos de capital circulante (Working Capital Loan)"] --> APP_014
+  APP_009["APP-009 Ahorro y depósitos"] --> APP_014
+  APP_010["APP-010 Capital social (acciones)"] --> APP_014
+  APP_011["APP-011 Contabilidad general, cierres y provisiones"] --> APP_014
+  APP_012["APP-012 Transferencias entre cuentas e instrucciones permanentes"] --> APP_014
+  APP_015["APP-015 Eventos de negocio internos y externos"] --> APP_014
+  APP_017["APP-017 Comunicaciones: campañas SMS/email, notificaciones y push"] --> APP_014
+  APP_021["APP-021 Propietarios externos de activos (inversores)"] --> APP_014
+  APP_026["APP-026 Extensiones personalizadas de ejemplo (custom/acme)"] --> APP_014
+  APP_014 --> APP_001["APP-001 Plataforma núcleo, configuración y multi-tenancy"]
+  APP_014 --> APP_002["APP-002 Seguridad, usuarios y control de acceso"]
+  APP_014 --> APP_003["APP-003 Procesamiento de comandos, maker-checker, auditoría y Batch API"]
+  APP_014 --> APP_005["APP-005 Clientes, grupos, centros y reuniones"]
+  APP_014 --> APP_006["APP-006 Préstamos (cartera crediticia)"]
+  APP_014 --> APP_008["APP-008 Préstamos de capital circulante (Working Capital Loan)"]
+  APP_014 --> APP_009["APP-009 Ahorro y depósitos"]
+  APP_014 --> APP_011["APP-011 Contabilidad general, cierres y provisiones"]
+  APP_014 --> APP_015["APP-015 Eventos de negocio internos y externos"]
+  APP_014 --> APP_018["APP-018 Informes, consultas ad-hoc y tablas de datos"]
+  APP_014 -.-> EXT_ACTIVEMQ[("ActiveMQ / JMS")]
+  APP_014 -.-> EXT_KAFKA[("Apache Kafka")]
+  APP_014 -.-> EXT_QUARTZ_STORE[("Almacén de Quartz/planificador en BD")]
+  APP_014 -.-> EXT_RDBMS[("Base de datos relacional del tenant")]
+  APP_014 -.-> EXT_SMS_GATEWAY[("Pasarela SMS")]
+  classDef main fill:#ffecc8,stroke:#c88228

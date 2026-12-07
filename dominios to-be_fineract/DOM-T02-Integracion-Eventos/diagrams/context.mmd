@@ -1,0 +1,39 @@
+flowchart LR
+  DOM_T02["DOM-T02 Integración y Eventos"]:::main
+  DOM_F01["DOM-F01 Gestión de Parte y Cliente"] --> DOM_T02
+  DOM_F02["DOM-F02 Originación y Evaluación de Crédito"] --> DOM_T02
+  DOM_F03["DOM-F03 Cumplimiento de Préstamos"] --> DOM_T02
+  DOM_F04["DOM-F04 Depósitos y Ahorro"] --> DOM_T02
+  DOM_F05["DOM-F05 Capital Social de Socios"] --> DOM_T02
+  DOM_F07["DOM-F07 Contabilidad Financiera"] --> DOM_T02
+  DOM_F09["DOM-F09 Transferencia de Activos a Inversores"] --> DOM_T02
+  DOM_F10["DOM-F10 Estructura Organizativa y Oficinas"] --> DOM_T02
+  DOM_F11["DOM-F11 Comunicaciones y Compromiso de Cliente"] --> DOM_T02
+  DOM_F12["DOM-F12 Gestión Documental"] --> DOM_T02
+  DOM_F13["DOM-F13 Informes y Analítica"] --> DOM_T02
+  DOM_T01["DOM-T01 Identidad y Control de Acceso"] --> DOM_T02
+  DOM_T03["DOM-T03 Orquestación de Operaciones y COB"] --> DOM_T02
+  DOM_T04["DOM-T04 Plataforma Núcleo e Ingeniería"] --> DOM_T02
+  DOM_T02 --> DOM_F01["DOM-F01 Gestión de Parte y Cliente"]
+  DOM_T02 --> DOM_F02["DOM-F02 Originación y Evaluación de Crédito"]
+  DOM_T02 --> DOM_F03["DOM-F03 Cumplimiento de Préstamos"]
+  DOM_T02 --> DOM_F04["DOM-F04 Depósitos y Ahorro"]
+  DOM_T02 --> DOM_F05["DOM-F05 Capital Social de Socios"]
+  DOM_T02 --> DOM_F06["DOM-F06 Pagos y Transferencias"]
+  DOM_T02 --> DOM_F07["DOM-F07 Contabilidad Financiera"]
+  DOM_T02 --> DOM_F08["DOM-F08 Catálogo de Productos y Precios"]
+  DOM_T02 --> DOM_F09["DOM-F09 Transferencia de Activos a Inversores"]
+  DOM_T02 --> DOM_F10["DOM-F10 Estructura Organizativa y Oficinas"]
+  DOM_T02 --> DOM_F11["DOM-F11 Comunicaciones y Compromiso de Cliente"]
+  DOM_T02 --> DOM_F12["DOM-F12 Gestión Documental"]
+  DOM_T02 --> DOM_F13["DOM-F13 Informes y Analítica"]
+  DOM_T02 --> DOM_T01["DOM-T01 Identidad y Control de Acceso"]
+  DOM_T02 --> DOM_T03["DOM-T03 Orquestación de Operaciones y COB"]
+  DOM_T02 --> DOM_T04["DOM-T04 Plataforma Núcleo e Ingeniería"]
+  DOM_T02 -.-> EXT_ACTIVEMQ[("ActiveMQ / JMS")]
+  DOM_T02 -.-> EXT_KAFKA[("Apache Kafka")]
+  DOM_T02 -.-> EXT_PENTAHO[("Motor de informes Pentaho")]
+  DOM_T02 -.-> EXT_SMS_GATEWAY[("Pasarela SMS")]
+  DOM_T02 -.-> EXT_TWILIO[("Twilio")]
+  DOM_T02 -.-> EXT_WEBHOOK_TARGETS[("Destinos HTTP de webhooks configurados por el usuario")]
+  classDef main fill:#ffecc8,stroke:#c88228

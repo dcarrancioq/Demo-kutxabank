@@ -1,0 +1,33 @@
+{
+ "asyncapi": "2.6.0",
+ "info": {
+  "title": "DOM-F09 Transferencia de Activos a Inversores — eventos (PROPOSED)",
+  "version": "0.1.0-proposed"
+ },
+ "servers": {
+  "kafka": {
+   "url": "kafka:9092",
+   "protocol": "kafka",
+   "description": "Placeholder de entorno; el broker real depende del despliegue"
+  }
+ },
+ "defaultContentType": "application/avro",
+ "channels": {
+  "LoanOwnershipTransferBusinessEvent": {
+   "description": "Evento heredado LoanOwnershipTransferBusinessEvent (extiende InvestorBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanOwnershipTransferBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-investor/src/main/java/org/apache/fineract/investor/domain/LoanOwnershipTransferBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-021-INT-0020"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

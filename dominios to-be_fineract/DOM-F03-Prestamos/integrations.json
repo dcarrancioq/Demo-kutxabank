@@ -1,0 +1,795 @@
+{
+ "domain_id": "DOM-F03",
+ "outbound": [
+  {
+   "dependency_id": "TDEP-0018",
+   "source_domain": "DOM-F03",
+   "target": "DOM-F01",
+   "target_kind": "DOMAIN",
+   "weight": 389,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 2,
+    "AS-IS DATA_FOREIGN_KEY": 2,
+    "DATA_REFERENCE": 2
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013952",
+    "EVD-013953",
+    "EVD-014386",
+    "EVD-014387",
+    "EVD-014445",
+    "EVD-014717"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0019",
+   "source_domain": "DOM-F03",
+   "target": "DOM-F02",
+   "target_kind": "DOMAIN",
+   "weight": 7,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 2,
+    "AS-IS DATA_FOREIGN_KEY": 1
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014071",
+    "EVD-014072",
+    "EVD-014389",
+    "EVD-014390",
+    "EVD-014634"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0020",
+   "source_domain": "DOM-F03",
+   "target": "DOM-F04",
+   "target_kind": "DOMAIN",
+   "weight": 27,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1,
+    "AS-IS DATA_FOREIGN_KEY": 1,
+    "DATA_REFERENCE": 1
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014080",
+    "EVD-014081",
+    "EVD-014684"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0021",
+   "source_domain": "DOM-F03",
+   "target": "DOM-F06",
+   "target_kind": "DOMAIN",
+   "weight": 105,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1,
+    "AS-IS DATA_FOREIGN_KEY": 1,
+    "REQ CONSUMER": 25,
+    "DATA_REFERENCE": 3
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014065",
+    "EVD-014066",
+    "EVD-014683"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0022",
+   "source_domain": "DOM-F03",
+   "target": "DOM-F07",
+   "target_kind": "DOMAIN",
+   "weight": 192,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 2,
+    "REQ CONSUMER": 119
+   },
+   "proposed_styles": [
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014074",
+    "EVD-014075",
+    "EVD-014395",
+    "EVD-014396"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0023",
+   "source_domain": "DOM-F03",
+   "target": "DOM-F08",
+   "target_kind": "DOMAIN",
+   "weight": 1117,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 2,
+    "AS-IS DATA_FOREIGN_KEY": 2,
+    "REQ CONSUMER": 837,
+    "DATA_REFERENCE": 6
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014068",
+    "EVD-014069",
+    "EVD-014383",
+    "EVD-014384",
+    "EVD-014408",
+    "EVD-014713"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0024",
+   "source_domain": "DOM-F03",
+   "target": "DOM-F09",
+   "target_kind": "DOMAIN",
+   "weight": 2,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1
+   },
+   "proposed_styles": [
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014318",
+    "EVD-014319"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0025",
+   "source_domain": "DOM-F03",
+   "target": "DOM-F10",
+   "target_kind": "DOMAIN",
+   "weight": 453,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 2,
+    "AS-IS DATA_FOREIGN_KEY": 1,
+    "DATA_REFERENCE": 3
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014056",
+    "EVD-014057",
+    "EVD-014380",
+    "EVD-014381",
+    "EVD-014425"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0026",
+   "source_domain": "DOM-F03",
+   "target": "DOM-F13",
+   "target_kind": "DOMAIN",
+   "weight": 32,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 2
+   },
+   "proposed_styles": [
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014062",
+    "EVD-014063",
+    "EVD-014392",
+    "EVD-014393"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0027",
+   "source_domain": "DOM-F03",
+   "target": "DOM-T01",
+   "target_kind": "DOMAIN",
+   "weight": 85,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 2,
+    "AS-IS DATA_FOREIGN_KEY": 2,
+    "DATA_REFERENCE": 1
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014050",
+    "EVD-014051",
+    "EVD-014377",
+    "EVD-014378",
+    "EVD-014410",
+    "EVD-014635"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0028",
+   "source_domain": "DOM-F03",
+   "target": "DOM-T02",
+   "target_kind": "DOMAIN",
+   "weight": 461,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 3,
+    "AS-IS EVENT_PUBLICATION": 2,
+    "REQ CONSUMER": 50
+   },
+   "proposed_styles": [
+    "ASYNC_EVENT",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-010004",
+    "EVD-010121",
+    "EVD-014047",
+    "EVD-014048",
+    "EVD-014077",
+    "EVD-014078"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0029",
+   "source_domain": "DOM-F03",
+   "target": "DOM-T03",
+   "target_kind": "DOMAIN",
+   "weight": 197,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 2
+   },
+   "proposed_styles": [
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014044",
+    "EVD-014045",
+    "EVD-014359",
+    "EVD-014360"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0030",
+   "source_domain": "DOM-F03",
+   "target": "DOM-T04",
+   "target_kind": "DOMAIN",
+   "weight": 2434,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 4,
+    "AS-IS DATA_FOREIGN_KEY": 2,
+    "DATA_REFERENCE": 2
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013955",
+    "EVD-013956",
+    "EVD-014059",
+    "EVD-014060",
+    "EVD-014362",
+    "EVD-014363"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  }
+ ],
+ "inbound": [
+  {
+   "dependency_id": "TDEP-0001",
+   "source_domain": "DOM-F01",
+   "target": "DOM-F03",
+   "target_kind": "DOMAIN",
+   "weight": 101,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 2,
+    "AS-IS DATA_FOREIGN_KEY": 1,
+    "REQ CONSUMER": 50,
+    "DATA_REFERENCE": 2
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013939",
+    "EVD-013940",
+    "EVD-014294",
+    "EVD-014485"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0012",
+   "source_domain": "DOM-F02",
+   "target": "DOM-F03",
+   "target_kind": "DOMAIN",
+   "weight": 23,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 3,
+    "AS-IS DATA_FOREIGN_KEY": 2,
+    "DATA_REFERENCE": 2
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014032",
+    "EVD-014033",
+    "EVD-014035",
+    "EVD-014036",
+    "EVD-014199",
+    "EVD-014200"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0032",
+   "source_domain": "DOM-F04",
+   "target": "DOM-F03",
+   "target_kind": "DOMAIN",
+   "weight": 54,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1,
+    "REQ CONSUMER": 50
+   },
+   "proposed_styles": [
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014113",
+    "EVD-014114"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0053",
+   "source_domain": "DOM-F06",
+   "target": "DOM-F03",
+   "target_kind": "DOMAIN",
+   "weight": 95,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 3,
+    "AS-IS DATA_FOREIGN_KEY": 1,
+    "REQ CONSUMER": 45,
+    "DATA_REFERENCE": 2
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013756",
+    "EVD-013757",
+    "EVD-014266",
+    "EVD-014267",
+    "EVD-014289",
+    "EVD-014290"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0063",
+   "source_domain": "DOM-F07",
+   "target": "DOM-F03",
+   "target_kind": "DOMAIN",
+   "weight": 30,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 2,
+    "AS-IS DATA_FOREIGN_KEY": 1,
+    "DATA_REFERENCE": 1
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014041",
+    "EVD-014042",
+    "EVD-014089",
+    "EVD-014090",
+    "EVD-014473"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0075",
+   "source_domain": "DOM-F08",
+   "target": "DOM-F03",
+   "target_kind": "DOMAIN",
+   "weight": 4,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1,
+    "DATA_REFERENCE": 3
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014320"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0084",
+   "source_domain": "DOM-F09",
+   "target": "DOM-F03",
+   "target_kind": "DOMAIN",
+   "weight": 50,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1,
+    "AS-IS DATA_FOREIGN_KEY": 1,
+    "DATA_REFERENCE": 1
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014018",
+    "EVD-014019",
+    "EVD-014606"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0093",
+   "source_domain": "DOM-F10",
+   "target": "DOM-F03",
+   "target_kind": "DOMAIN",
+   "weight": 1,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1
+   },
+   "proposed_styles": [
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014287"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0101",
+   "source_domain": "DOM-F11",
+   "target": "DOM-F03",
+   "target_kind": "DOMAIN",
+   "weight": 16,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1
+   },
+   "proposed_styles": [
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014176",
+    "EVD-014177"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0122",
+   "source_domain": "DOM-F13",
+   "target": "DOM-F03",
+   "target_kind": "DOMAIN",
+   "weight": 5,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1
+   },
+   "proposed_styles": [
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014202",
+    "EVD-014203"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0133",
+   "source_domain": "DOM-T01",
+   "target": "DOM-F03",
+   "target_kind": "DOMAIN",
+   "weight": 106,
+   "as_is_basis": {
+    "REQ PARTICIPANT": 106
+   },
+   "proposed_styles": [
+    "POLICY/EVENT_HOOK"
+   ],
+   "evidence_ids": [],
+   "status": "PROPOSED",
+   "classification": "DERIVED_FROM_MAPPING"
+  },
+  {
+   "dependency_id": "TDEP-0150",
+   "source_domain": "DOM-T02",
+   "target": "DOM-F03",
+   "target_kind": "DOMAIN",
+   "weight": 414,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 3,
+    "REQ PARTICIPANT": 161
+   },
+   "proposed_styles": [
+    "POLICY/EVENT_HOOK",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014053",
+    "EVD-014054",
+    "EVD-014149",
+    "EVD-014150",
+    "EVD-014371",
+    "EVD-014372"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0171",
+   "source_domain": "DOM-T03",
+   "target": "DOM-F03",
+   "target_kind": "DOMAIN",
+   "weight": 75,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 2,
+    "REQ ORCHESTRATOR": 37,
+    "DATA_REFERENCE": 1
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "ORCHESTRATION (COB step)",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013833",
+    "EVD-013834",
+    "EVD-014229",
+    "EVD-014230"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0189",
+   "source_domain": "DOM-T04",
+   "target": "DOM-F03",
+   "target_kind": "DOMAIN",
+   "weight": 140,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 4,
+    "AS-IS DATA_FOREIGN_KEY": 1,
+    "REQ CONSUMER": 29
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013728",
+    "EVD-013729",
+    "EVD-013862",
+    "EVD-013863",
+    "EVD-014098",
+    "EVD-014099"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  }
+ ],
+ "apis": 214,
+ "events": [
+  "LoanAccountsStayedLockedBusinessEvent",
+  "LoanAcceptTransferBusinessEvent",
+  "LoanAccountCustomSnapshotBusinessEvent",
+  "LoanAccountDelinquencyPauseChangedBusinessEvent",
+  "LoanAccountSnapshotBusinessEvent",
+  "LoanAdjustTransactionBusinessEvent",
+  "LoanApplicationModifiedBusinessEvent",
+  "LoanApplyOverdueChargeBusinessEvent",
+  "LoanApprovedAmountChangedBusinessEvent",
+  "LoanApprovedBusinessEvent",
+  "LoanBalanceChangedBusinessEvent",
+  "LoanCloseAsRescheduleBusinessEvent",
+  "LoanCloseBusinessEvent",
+  "LoanCreatedBusinessEvent",
+  "LoanDelinquencyRangeChangeBusinessEvent",
+  "LoanDisbursalBusinessEvent",
+  "LoanInitiateTransferBusinessEvent",
+  "LoanInterestRecalculationBusinessEvent",
+  "LoanReassignOfficerBusinessEvent",
+  "LoanRejectTransferBusinessEvent",
+  "LoanRejectedBusinessEvent",
+  "LoanRemoveOfficerBusinessEvent",
+  "LoanRescheduledDueAdjustScheduleBusinessEvent",
+  "LoanRescheduledDueCalendarChangeBusinessEvent",
+  "LoanRescheduledDueHolidayBusinessEvent",
+  "LoanScheduleVariationsAddedBusinessEvent",
+  "LoanScheduleVariationsDeletedBusinessEvent",
+  "LoanStatusChangedBusinessEvent",
+  "LoanUndoApprovalBusinessEvent",
+  "LoanUndoDisbursalBusinessEvent",
+  "LoanUndoLastDisbursalBusinessEvent",
+  "LoanUpdateDisbursementDataBusinessEvent",
+  "LoanWithdrawTransferBusinessEvent",
+  "LoanWithdrawnByApplicantBusinessEvent",
+  "LoanAddChargeBusinessEvent",
+  "LoanDeleteChargeBusinessEvent",
+  "LoanUpdateChargeBusinessEvent",
+  "LoanWaiveChargeBusinessEvent",
+  "LoanWaiveChargeUndoBusinessEvent",
+  "LoanProductCreateBusinessEvent",
+  "LoanReAgeBusinessEvent",
+  "LoanUndoReAgeBusinessEvent",
+  "LoanReAmortizeBusinessEvent",
+  "LoanUndoReAmortizeBusinessEvent",
+  "LoanRepaymentDueBusinessEvent",
+  "LoanRepaymentOverdueBusinessEvent",
+  "LoanAccrualAdjustmentTransactionBusinessEvent",
+  "LoanAccrualTransactionCreatedBusinessEvent",
+  "LoanBuyDownFeeAdjustmentTransactionCreatedBusinessEvent",
+  "LoanBuyDownFeeAmortizationAdjustmentTransactionCreatedBusinessEvent",
+  "LoanBuyDownFeeAmortizationTransactionCreatedBusinessEvent",
+  "LoanBuyDownFeeTransactionCreatedBusinessEvent",
+  "LoanCapitalizedIncomeAdjustmentTransactionCreatedBusinessEvent",
+  "LoanCapitalizedIncomeAmortizationAdjustmentTransactionCreatedBusinessEvent",
+  "LoanCapitalizedIncomeAmortizationTransactionCreatedBusinessEvent",
+  "LoanCapitalizedIncomeTransactionCreatedBusinessEvent",
+  "LoanChargeAdjustmentPostBusinessEvent",
+  "LoanChargeAdjustmentPreBusinessEvent",
+  "LoanChargeOffPostBusinessEvent",
+  "LoanChargeOffPreBusinessEvent",
+  "LoanChargePaymentPostBusinessEvent",
+  "LoanChargePaymentPreBusinessEvent",
+  "LoanChargeRefundBusinessEvent",
+  "LoanCreditBalanceRefundPostBusinessEvent",
+  "LoanCreditBalanceRefundPreBusinessEvent",
+  "LoanDeferredChargeAmortizationAdjustmentTransactionCreatedBusinessEvent",
+  "LoanDeferredChargeAmortizationTransactionCreatedBusinessEvent",
+  "LoanDeferredChargeTransactionCreatedBusinessEvent",
+  "LoanDisbursalTransactionBusinessEvent",
+  "LoanForeClosurePostBusinessEvent",
+  "LoanForeClosurePreBusinessEvent",
+  "LoanRefundPostBusinessEvent",
+  "LoanRefundPreBusinessEvent",
+  "LoanTransactionAccrualActivityPostBusinessEvent",
+  "LoanTransactionAccrualActivityPreBusinessEvent",
+  "LoanTransactionContractTerminationPostBusinessEvent",
+  "LoanTransactionDownPaymentPostBusinessEvent",
+  "LoanTransactionDownPaymentPreBusinessEvent",
+  "LoanTransactionFeeRefundPostBusinessEvent",
+  "LoanTransactionFeeRefundPreBusinessEvent",
+  "LoanTransactionGoodwillCreditPostBusinessEvent",
+  "LoanTransactionGoodwillCreditPreBusinessEvent",
+  "LoanTransactionInterestPaymentWaiverPostBusinessEvent",
+  "LoanTransactionInterestPaymentWaiverPreBusinessEvent",
+  "LoanTransactionInterestRefundPostBusinessEvent",
+  "LoanTransactionInterestRefundPreBusinessEvent",
+  "LoanTransactionLoanWithdrawalPostBusinessEvent",
+  "LoanTransactionMakeRepaymentPostBusinessEvent",
+  "LoanTransactionMakeRepaymentPreBusinessEvent",
+  "LoanTransactionMerchantIssuedRefundPostBusinessEvent",
+  "LoanTransactionMerchantIssuedRefundPreBusinessEvent",
+  "LoanTransactionPayoutRefundPostBusinessEvent",
+  "LoanTransactionPayoutRefundPreBusinessEvent",
+  "LoanTransactionRecoveryPaymentPostBusinessEvent",
+  "LoanTransactionRecoveryPaymentPreBusinessEvent",
+  "LoanUndoChargeOffBusinessEvent",
+  "LoanUndoContractTerminationBusinessEvent",
+  "LoanUndoLoanWithdrawalBusinessEvent",
+  "LoanUndoWrittenOffBusinessEvent",
+  "LoanWaiveInterestBusinessEvent",
+  "LoanWrittenOffPostBusinessEvent",
+  "LoanWrittenOffPreBusinessEvent",
+  "LoanReAgeTransactionBusinessEvent",
+  "LoanUndoReAgeTransactionBusinessEvent",
+  "LoanReAmortizeTransactionBusinessEvent",
+  "LoanUndoReAmortizeTransactionBusinessEvent",
+  "WorkingCapitalLoanAccountsStayedLockedBusinessEvent",
+  "WorkingCapitalLoanAddChargeBusinessEvent",
+  "WorkingCapitalLoanJournalEntryCreatedBusinessEvent",
+  "WorkingCapitalLoanApplicationModifiedBusinessEvent",
+  "WorkingCapitalLoanApprovedBusinessEvent",
+  "WorkingCapitalLoanBalanceChangedBusinessEvent",
+  "WorkingCapitalLoanBreachChangeBusinessEvent",
+  "WorkingCapitalLoanBreachDisableBusinessEvent",
+  "WorkingCapitalLoanBreachEnableBusinessEvent",
+  "WorkingCapitalLoanBreachPastDueChangeBusinessEvent",
+  "WorkingCapitalLoanBreachPauseBusinessEvent",
+  "WorkingCapitalLoanBreachRescheduleBusinessEvent",
+  "WorkingCapitalLoanBreachResetBusinessEvent",
+  "WorkingCapitalLoanBreachResumeBusinessEvent",
+  "WorkingCapitalLoanBreachScheduleChangedBusinessEvent",
+  "WorkingCapitalLoanBreachUndoResetBusinessEvent",
+  "WorkingCapitalLoanChargeOffBusinessEvent",
+  "WorkingCapitalLoanCreatedBusinessEvent",
+  "WorkingCapitalLoanDelinquencyDisableBusinessEvent",
+  "WorkingCapitalLoanDelinquencyEnableBusinessEvent",
+  "WorkingCapitalLoanDelinquencyPauseBusinessEvent",
+  "WorkingCapitalLoanDelinquencyRangeChangeBusinessEvent",
+  "WorkingCapitalLoanDelinquencyRescheduleBusinessEvent",
+  "WorkingCapitalLoanDelinquencyResetBusinessEvent",
+  "WorkingCapitalLoanDelinquencyResumeBusinessEvent",
+  "WorkingCapitalLoanDelinquencyScheduleChangedBusinessEvent",
+  "WorkingCapitalLoanDelinquencyUndoResetBusinessEvent",
+  "WorkingCapitalLoanDisbursalBusinessEvent",
+  "WorkingCapitalLoanFraudChangedBusinessEvent",
+  "WorkingCapitalLoanNearBreachChangeBusinessEvent",
+  "WorkingCapitalLoanPeriodPaymentRateChangedBusinessEvent",
+  "WorkingCapitalLoanRejectedBusinessEvent",
+  "WorkingCapitalLoanStatusChangedBusinessEvent",
+  "WorkingCapitalLoanUndoApprovalBusinessEvent",
+  "WorkingCapitalLoanUndoChargeOffBusinessEvent",
+  "WorkingCapitalLoanUndoDisbursalBusinessEvent",
+  "WorkingCapitalLoanAccrualAdjustmentTransactionBusinessEvent",
+  "WorkingCapitalLoanAccrualTransactionBusinessEvent",
+  "WorkingCapitalLoanAdjustTransactionBusinessEvent",
+  "WorkingCapitalLoanChargeAdjustmentTransactionBusinessEvent",
+  "WorkingCapitalLoanChargeOffTransactionBusinessEvent",
+  "WorkingCapitalLoanChargeWaiverTransactionBusinessEvent",
+  "WorkingCapitalLoanCreditBalanceRefundTransactionBusinessEvent",
+  "WorkingCapitalLoanDisbursalTransactionBusinessEvent",
+  "WorkingCapitalLoanDiscountFeeAdjustmentTransactionBusinessEvent",
+  "WorkingCapitalLoanDiscountFeeAmortizationAdjustmentTransactionBusinessEvent",
+  "WorkingCapitalLoanDiscountFeeAmortizationTransactionBusinessEvent",
+  "WorkingCapitalLoanDiscountFeeTransactionBusinessEvent",
+  "WorkingCapitalLoanGoodwillCreditTransactionBusinessEvent",
+  "WorkingCapitalLoanPayoutRefundTransactionBusinessEvent",
+  "WorkingCapitalLoanRecoveryPaymentTransactionBusinessEvent",
+  "WorkingCapitalLoanRepaymentTransactionBusinessEvent",
+  "WorkingCapitalLoanUndoDisbursalTransactionBusinessEvent",
+  "WorkingCapitalLoanUndoWriteOffTransactionBusinessEvent",
+  "WorkingCapitalLoanWriteOffTransactionBusinessEvent"
+ ]
+}

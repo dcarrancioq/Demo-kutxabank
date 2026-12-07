@@ -1,0 +1,49 @@
+{
+ "application_id": "APP-016",
+ "commit": "0c1124ac75b8a143edb24fcbcd1ab6c97e1e8fca",
+ "files_total": 62,
+ "files_by_category": {
+  "production_code": 56,
+  "test": 6
+ },
+ "files_by_language": {
+  "Java": 62
+ },
+ "modules": {
+  "fineract-core": 7,
+  "fineract-provider": 55
+ },
+ "files_with_evidence": 28,
+ "files_analyzed": 62,
+ "files_without_requirement_evidence": [
+  "fineract-core/src/main/java/org/apache/fineract/infrastructure/hooks/event/HookEvent.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/api/HookApiConstants.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/command/HookCreateCommand.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/command/HookDeleteCommand.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/command/HookUpdateCommand.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/data/HookCreateResponse.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/data/HookData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/data/HookDeleteRequest.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/data/HookDeleteResponse.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/data/HookDetailsData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/data/HookEntityData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/data/HookEventData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/data/HookFieldData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/data/HookGroupingData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/data/HookSmsProviderData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/data/HookTemplateData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/data/HookUpdateRequest.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/data/HookUpdateResponse.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/domain/HookConfigurationRepository.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/domain/HookRepository.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/domain/HookTemplateRepository.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/listener/HookListener.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/mapper/HookEventMapper.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/mapper/HookFieldMapper.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/processor/HookProcessor.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/processor/OutboundProxySelector.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/service/HookReadPlatformService.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/service/HookWritePlatformService.java"
+ ],
+ "analysis_method": "Extracción estática determinista (extract.py) sobre la totalidad de ficheros asignados; sin ejecución."
+}

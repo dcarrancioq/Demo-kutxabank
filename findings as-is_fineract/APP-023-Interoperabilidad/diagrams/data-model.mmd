@@ -1,0 +1,13 @@
+erDiagram
+  interop_identifier {
+    BIGINT id PK
+    BIGINT account_id
+    VARCHAR type
+    VARCHAR a_value
+    VARCHAR sub_value_or_type
+    VARCHAR created_by
+    timestamp created_on
+    VARCHAR modified_by
+    timestamp modified_on
+  }
+  m_savings_account ||--o{ interop_identifier : "fk_interop_identifier_account"

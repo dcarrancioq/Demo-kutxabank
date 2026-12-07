@@ -1,0 +1,7 @@
+table,owner_domain,consumer_domains,columns,as_is_requirement,write_access
+m_share_account,DOM-F05,,30,APP-010-DATA-0001,OWNER_ONLY (PROPOSED)
+m_share_account_charge,DOM-F05,,19,APP-010-DATA-0002,OWNER_ONLY (PROPOSED)
+m_share_account_charge_paid_by,DOM-F05,,4,APP-010-DATA-0003,OWNER_ONLY (PROPOSED)
+m_share_account_dividend_details,DOM-F05,,6,APP-010-DATA-0004,OWNER_ONLY (PROPOSED)
+m_share_account_transactions,DOM-F05,DOM-F07,12,APP-010-DATA-0005,OWNER_ONLY (PROPOSED)
+m_share_product_charge,DOM-F05,,2,APP-010-DATA-0007,OWNER_ONLY (PROPOSED)

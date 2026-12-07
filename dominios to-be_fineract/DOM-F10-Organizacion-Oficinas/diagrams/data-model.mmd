@@ -1,0 +1,120 @@
+erDiagram
+  m_cashier_transactions {
+    BIGINT id PK
+    BIGINT cashier_id
+    SMALLINT txn_type
+    DECIMAL txn_amount
+    date txn_date
+    datetime created_date
+    VARCHAR entity_type
+    BIGINT entity_id
+    VARCHAR txn_note
+    VARCHAR currency_code
+  }
+  m_cashiers {
+    BIGINT id PK
+    BIGINT staff_id
+    BIGINT teller_id
+    VARCHAR description
+    date start_date
+    date end_date
+    VARCHAR start_time
+    VARCHAR end_time
+    boolean full_day
+  }
+  m_currency {
+    BIGINT id PK
+    VARCHAR code
+    SMALLINT decimal_places
+    SMALLINT currency_multiplesof
+    VARCHAR display_symbol
+    VARCHAR name
+    VARCHAR internationalized_name_code
+  }
+  m_holiday {
+    BIGINT id PK
+    VARCHAR name
+    datetime from_date
+    datetime to_date
+    datetime repayments_rescheduled_to
+    INT status_enum
+    boolean processed
+    VARCHAR description
+    INT rescheduling_type
+  }
+  m_holiday_office {
+    BIGINT holiday_id PK
+    BIGINT office_id PK
+  }
+  m_office {
+    BIGINT id PK
+    BIGINT parent_id
+    VARCHAR hierarchy
+    VARCHAR external_id
+    VARCHAR name
+    date opening_date
+  }
+  m_office_transaction {
+    BIGINT id PK
+    BIGINT from_office_id
+    BIGINT to_office_id
+    VARCHAR currency_code
+    INT currency_digits
+    DECIMAL transaction_amount
+    date transaction_date
+    VARCHAR description
+  }
+  m_organisation_currency {
+    BIGINT id PK
+    VARCHAR code
+    SMALLINT decimal_places
+    SMALLINT currency_multiplesof
+    VARCHAR name
+    VARCHAR display_symbol
+    VARCHAR internationalized_name_code
+  }
+  m_staff {
+    BIGINT id PK
+    boolean is_loan_officer
+    BIGINT office_id
+    VARCHAR firstname
+    VARCHAR lastname
+    VARCHAR display_name
+    VARCHAR mobile_no
+    VARCHAR external_id
+    SMALLINT organisational_role_enum
+    BIGINT organisational_role_parent_staff_id
+    boolean is_active
+    date joining_date
+  }
+  m_tellers {
+    BIGINT id PK
+    BIGINT office_id
+    BIGINT debit_account_id
+    BIGINT credit_account_id
+    VARCHAR name
+    VARCHAR description
+    date valid_from
+    date valid_to
+    SMALLINT state
+  }
+  m_working_days {
+    BIGINT id PK
+    VARCHAR recurrence
+    SMALLINT repayment_rescheduling_enum
+    boolean extend_term_daily_repayments
+    boolean extend_term_holiday_repayment
+  }
+  m_cashiers ||--o{ m_cashier_transactions : "FK_m_teller_transactions_m_cashiers"
+  m_staff ||--o{ m_cashiers : "FK_m_cashiers_m_staff"
+  m_tellers ||--o{ m_cashiers : "FK_m_cashiers_m_teller"
+  m_holiday ||--o{ m_holiday_office : "m_holiday_id_ibfk_1"
+  m_office ||--o{ m_holiday_office : "m_office_id_ibfk_2"
+  m_office ||--o{ m_office : "FK2291C477E2551DCC"
+  m_office ||--o{ m_office_transaction : "FK1E37728B783C5C25"
+  m_office ||--o{ m_office_transaction : "FK1E37728B93C6C1B6"
+  m_image ||--o{ m_staff : "FK_m_staff_m_image"
+  m_office ||--o{ m_staff : "FK_m_staff_m_office"
+  acc_gl_account ||--o{ m_tellers : "FK_m_tellers_gl_account_credit_account_id"
+  acc_gl_account ||--o{ m_tellers : "FK_m_tellers_gl_account_debit_account_id"
+  m_office ||--o{ m_tellers : "FK_m_tellers_m_office"

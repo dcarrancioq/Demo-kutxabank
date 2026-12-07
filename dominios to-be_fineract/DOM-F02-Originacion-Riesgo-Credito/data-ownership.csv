@@ -1,0 +1,10 @@
+table,owner_domain,consumer_domains,columns,as_is_requirement,write_access
+m_creditbureau,DOM-F02,,5,APP-022-DATA-0001,OWNER_ONLY (PROPOSED)
+m_creditbureau_configuration,DOM-F02,,5,APP-022-DATA-0002,OWNER_ONLY (PROPOSED)
+m_creditbureau_loanproduct_mapping,DOM-F02,,7,APP-022-DATA-0003,OWNER_ONLY (PROPOSED)
+m_creditbureau_token,DOM-F02,,7,APP-022-DATA-0004,OWNER_ONLY (PROPOSED)
+m_creditreport,DOM-F02,,4,APP-022-DATA-0005,OWNER_ONLY (PROPOSED)
+m_loan_originator,DOM-F02,,10,APP-007-DATA-0001,OWNER_ONLY (PROPOSED)
+m_loan_originator_mapping,DOM-F02,,7,APP-007-DATA-0002,OWNER_ONLY (PROPOSED)
+m_organisation_creditbureau,DOM-F02,,4,APP-022-DATA-0006,OWNER_ONLY (PROPOSED)
+m_wc_loan_originator_mapping,DOM-F02,,7,APP-007-DATA-0003,OWNER_ONLY (PROPOSED)

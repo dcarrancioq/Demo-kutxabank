@@ -1,0 +1,532 @@
+requirement_id,role,mapping_type,as_is_application,requirement_type,capability,title,applicability,approval_status
+APP-003-BR-0001,OWNER,RELOCATED,APP-003,BR,API Batch,Regla: error.msg.invalid.method.for.instance.type,APPLICABLE,NOT_REQUIRED
+APP-003-BR-0002,OWNER,RELOCATED,APP-003,BR,API Batch,Regla: validation.msg.batch.root.invalid,APPLICABLE,NOT_REQUIRED
+APP-003-ERR-0021,OWNER,RELOCATED,APP-003,ERR,API Batch,Error RuntimeException (Failed to build request object from query parameters),APPLICABLE,NOT_REQUIRED
+APP-003-ERR-0022,OWNER,RELOCATED,APP-003,ERR,API Batch,Error BatchExecutionException (Error executing batch request: ),APPLICABLE,NOT_REQUIRED
+APP-003-ERR-0046,OWNER,RELOCATED,APP-003,ERR,API Batch,Catálogo de error BatchExecutionException,APPLICABLE,NOT_REQUIRED
+APP-003-ERR-0047,OWNER,RELOCATED,APP-003,ERR,API Batch,Catálogo de error BatchReferenceInvalidException,APPLICABLE,NOT_REQUIRED
+APP-015-BAT-0001,OWNER,CROSS_CUTTING,APP-015,BAT,Eventos de negocio,Job «Purge External Events» (PURGE_EXTERNAL_EVENTS),APPLICABLE,NOT_REQUIRED
+APP-015-BAT-0002,OWNER,CROSS_CUTTING,APP-015,BAT,Eventos de negocio,Job «Send Asynchronous Events» (SEND_ASYNCHRONOUS_EVENTS),APPLICABLE,NOT_REQUIRED
+APP-015-CFG-0001,OWNER,CROSS_CUTTING,APP-015,CFG,Configuración global y servicios externos,Configuración global «enable-cob-bulk-event»,APPLICABLE,NOT_REQUIRED
+APP-015-CFG-0002,OWNER,CROSS_CUTTING,APP-015,CFG,Configuración global y servicios externos,Configuración global «external-event-batch-size»,APPLICABLE,NOT_REQUIRED
+APP-015-CFG-0003,OWNER,CROSS_CUTTING,APP-015,CFG,Configuración global y servicios externos,Configuración global «purge-external-events-older-than-days»,APPLICABLE,NOT_REQUIRED
+APP-015-CFG-0004,OWNER,CROSS_CUTTING,APP-015,CFG,Configuración de plataforma,Propiedad fineract.events.external.enabled,APPLICABLE,NOT_REQUIRED
+APP-015-CFG-0005,OWNER,CROSS_CUTTING,APP-015,CFG,Configuración de plataforma,Propiedad fineract.events.external.producer.jms.async-send-enabled,APPLICABLE,NOT_REQUIRED
+APP-015-CFG-0006,OWNER,CROSS_CUTTING,APP-015,CFG,Configuración de plataforma,Propiedad fineract.events.external.producer.jms.broker-password,APPLICABLE,NOT_REQUIRED
+APP-015-CFG-0007,OWNER,CROSS_CUTTING,APP-015,CFG,Configuración de plataforma,Propiedad fineract.events.external.producer.jms.broker-url,APPLICABLE,NOT_REQUIRED
+APP-015-CFG-0008,OWNER,CROSS_CUTTING,APP-015,CFG,Configuración de plataforma,Propiedad fineract.events.external.producer.jms.broker-username,APPLICABLE,NOT_REQUIRED
+APP-015-CFG-0009,OWNER,CROSS_CUTTING,APP-015,CFG,Configuración de plataforma,Propiedad fineract.events.external.producer.jms.enabled,APPLICABLE,NOT_REQUIRED
+APP-015-CFG-0010,OWNER,CROSS_CUTTING,APP-015,CFG,Configuración de plataforma,Propiedad fineract.events.external.producer.jms.event-queue-name,APPLICABLE,NOT_REQUIRED
+APP-015-CFG-0011,OWNER,CROSS_CUTTING,APP-015,CFG,Configuración de plataforma,Propiedad fineract.events.external.producer.jms.event-topic-name,APPLICABLE,NOT_REQUIRED
+APP-015-CFG-0012,OWNER,CROSS_CUTTING,APP-015,CFG,Configuración de plataforma,Propiedad fineract.events.external.producer.jms.producer-count,APPLICABLE,NOT_REQUIRED
+APP-015-CFG-0013,OWNER,CROSS_CUTTING,APP-015,CFG,Configuración de plataforma,Propiedad fineract.events.external.producer.kafka.bootstrap-servers,APPLICABLE,NOT_REQUIRED
+APP-015-CFG-0014,OWNER,CROSS_CUTTING,APP-015,CFG,Configuración de plataforma,Propiedad fineract.events.external.producer.kafka.enabled,APPLICABLE,NOT_REQUIRED
+APP-015-CFG-0015,OWNER,CROSS_CUTTING,APP-015,CFG,Configuración de plataforma,Propiedad fineract.events.external.producer.kafka.producer.extra-properties,APPLICABLE,NOT_REQUIRED
+APP-015-CFG-0016,OWNER,CROSS_CUTTING,APP-015,CFG,Configuración de plataforma,Propiedad fineract.events.external.producer.kafka.producer.extra-properties-key-value-separator,APPLICABLE,NOT_REQUIRED
+APP-015-CFG-0017,OWNER,CROSS_CUTTING,APP-015,CFG,Configuración de plataforma,Propiedad fineract.events.external.producer.kafka.producer.extra-properties-separator,APPLICABLE,NOT_REQUIRED
+APP-015-CFG-0018,OWNER,CROSS_CUTTING,APP-015,CFG,Configuración de plataforma,Propiedad fineract.events.external.producer.kafka.topic.auto-create,APPLICABLE,NOT_REQUIRED
+APP-015-CFG-0019,OWNER,CROSS_CUTTING,APP-015,CFG,Configuración de plataforma,Propiedad fineract.events.external.producer.kafka.topic.name,APPLICABLE,NOT_REQUIRED
+APP-015-CFG-0020,OWNER,CROSS_CUTTING,APP-015,CFG,Configuración de plataforma,Propiedad fineract.events.external.producer.kafka.topic.partitions,APPLICABLE,NOT_REQUIRED
+APP-015-CFG-0021,OWNER,CROSS_CUTTING,APP-015,CFG,Configuración de plataforma,Propiedad fineract.events.external.producer.kafka.topic.replicas,APPLICABLE,NOT_REQUIRED
+APP-015-DATA-0001,OWNER,CONSOLIDATED,APP-015,DATA,Eventos de negocio,Tabla m_external_event (entidad ExternalEvent),APPLICABLE,NOT_REQUIRED
+APP-015-DATA-0002,OWNER,CONSOLIDATED,APP-015,DATA,Eventos de negocio,Tabla m_external_event_configuration (entidad ExternalEventConfiguration),APPLICABLE,NOT_REQUIRED
+APP-015-ERR-0001,OWNER,CONSOLIDATED,APP-015,ERR,Eventos de negocio,Error IllegalArgumentException (The business events are related to multiple aggregate roots which is not allowed),APPLICABLE,NOT_REQUIRED
+APP-015-ERR-0002,OWNER,CONSOLIDATED,APP-015,ERR,Eventos de negocio,Error IllegalArgumentException (BulkBusinessEvent cannot be raised directly),APPLICABLE,NOT_REQUIRED
+APP-015-ERR-0003,OWNER,CONSOLIDATED,APP-015,ERR,Eventos de negocio,Error ExternalEventMarkAsSentException (Interrupted while marking events as sent),APPLICABLE,NOT_REQUIRED
+APP-015-ERR-0004,OWNER,CONSOLIDATED,APP-015,ERR,Eventos de negocio,Error RuntimeException (Error while serializing the message),APPLICABLE,NOT_REQUIRED
+APP-015-ERR-0005,OWNER,CONSOLIDATED,APP-015,ERR,Eventos de negocio,Error ExternalEventConfigurationNotFoundException (No external events configured),APPLICABLE,NOT_REQUIRED
+APP-015-ERR-0006,OWNER,CONSOLIDATED,APP-015,ERR,Eventos de negocio,Error ExternalEventConfigurationNotFoundException (No external events configured),APPLICABLE,NOT_REQUIRED
+APP-015-ERR-0007,OWNER,CONSOLIDATED,APP-015,ERR,Eventos de negocio,Error IllegalArgumentException (event cannot be null),APPLICABLE,NOT_REQUIRED
+APP-015-ERR-0008,OWNER,CONSOLIDATED,APP-015,ERR,Eventos de negocio,Error RuntimeException (Error while serializing event ),APPLICABLE,NOT_REQUIRED
+APP-015-ERR-0009,OWNER,CONSOLIDATED,APP-015,ERR,Eventos de negocio,Error IllegalStateException (Expected List from getDatas method),APPLICABLE,NOT_REQUIRED
+APP-015-ERR-0010,OWNER,CONSOLIDATED,APP-015,ERR,Eventos de negocio,Error IllegalStateException (Expected BulkMessageItemV1 from getDatas method),APPLICABLE,NOT_REQUIRED
+APP-015-ERR-0011,OWNER,CONSOLIDATED,APP-015,ERR,Eventos de negocio,Error RuntimeException (Error while converting external events to readable format),APPLICABLE,NOT_REQUIRED
+APP-015-ERR-0012,OWNER,CONSOLIDATED,APP-015,ERR,Eventos de negocio,Error IllegalStateException (There's no serializer that's capable of serializing a ),APPLICABLE,NOT_REQUIRED
+APP-015-ERR-0013,OWNER,CONSOLIDATED,APP-015,ERR,Eventos de negocio,Error RuntimeException (Error while obtaining message producers),APPLICABLE,NOT_REQUIRED
+APP-015-ERR-0014,OWNER,CONSOLIDATED,APP-015,ERR,Eventos de negocio,Error RuntimeException (Error while sending the message),APPLICABLE,NOT_REQUIRED
+APP-015-ERR-0015,OWNER,CONSOLIDATED,APP-015,ERR,Eventos de negocio,Error RuntimeException,APPLICABLE,NOT_REQUIRED
+APP-015-ERR-0016,OWNER,CONSOLIDATED,APP-015,ERR,Eventos de negocio,Error RuntimeException (Could not send the messages),APPLICABLE,NOT_REQUIRED
+APP-015-ERR-0017,OWNER,CONSOLIDATED,APP-015,ERR,Eventos de negocio,Catálogo de error AcknowledgementTimeoutException,APPLICABLE,NOT_REQUIRED
+APP-015-ERR-0018,OWNER,CONSOLIDATED,APP-015,ERR,Eventos de negocio,Catálogo de error ExternalEventConfigurationNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-015-ERR-0019,OWNER,CONSOLIDATED,APP-015,ERR,Eventos de negocio,Catálogo de error ExternalEventMarkAsSentException,APPLICABLE,NOT_REQUIRED
+APP-015-FR-0001,OWNER,CONSOLIDATED,APP-015,FR,Eventos de negocio,Consultar: List all external event configurations,APPLICABLE,NOT_REQUIRED
+APP-015-FR-0002,OWNER,CONSOLIDATED,APP-015,FR,Eventos de negocio,Consultar: /v1/internal/externalevents,APPLICABLE,NOT_REQUIRED
+APP-015-FR-0003,OWNER,CONSOLIDATED,APP-015,FR,Eventos de negocio,Procesar ExternalEventConfigurationUpdateRequest,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0001,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,API GET /api/v1/externalevents/configuration,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0002,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,API PUT /api/v1/externalevents/configuration,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0003,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,API DELETE /api/v1/internal/externalevents,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0004,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,API GET /api/v1/internal/externalevents,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0005,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.BulkMessageItemV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0006,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.BulkMessagePayloadV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0007,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.MessageV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0008,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.client.v1.ClientCollateralManagementDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0009,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.client.v1.ClientDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0010,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.client.v1.ClientTimelineDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0011,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.document.v1.DocumentDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0012,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.fixeddeposit.v1.FixedDepositAccountDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0013,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.generic.v1.CalendarDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0014,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.generic.v1.CodeValueDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0015,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.generic.v1.CommandProcessingResultV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0016,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.generic.v1.CurrencyDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0017,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.generic.v1.EnumOptionDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0018,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.generic.v1.StringEnumOptionDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0019,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.gl.v1.GLAccountDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0020,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.group.v1.GroupGeneralDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0021,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.group.v1.GroupRoleDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0022,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.CollectionDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0023,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.DelinquencyBucketDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0024,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.DelinquencyPausePeriodV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0025,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.DelinquencyRangeDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0026,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.DisbursementDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0027,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanAccountDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0028,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanAccountDelinquencyRangeDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0029,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanAccountStayedLockedDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0030,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanAccountSummaryDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0031,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanAccountsStayedLockedDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0032,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanAmountDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0033,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanApplicationTimelineDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0034,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanChargeDataRangeViewV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0035,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanChargeDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0036,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanChargeDeletedV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0037,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanChargePaidByDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0038,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanInstallmentChargeDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0039,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanInstallmentDelinquencyBucketDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0040,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanInterestRecalculationDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0041,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanOwnershipTransferDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0042,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanProductBorrowerCycleVariationDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0043,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanProductDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0044,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanProductGuaranteeDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0045,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanProductInterestRecalculationDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0046,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanRepaymentDueDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0047,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanScheduleDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0048,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanSchedulePeriodDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0049,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanStatusEnumDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0050,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanSummaryDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0051,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanTermVariationsDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0052,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanTransactionAdjustmentDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0053,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanTransactionDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0054,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanTransactionEnumDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0055,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanTransactionFlagsDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0056,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.LoanTransactionRelationDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0057,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.OriginatorDetailsV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0058,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.RepaymentDueDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0059,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.RepaymentPastDueDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0060,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.loan.v1.UnpaidChargeDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0061,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.office.v1.OfficeDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0062,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.payment.v1.PaymentDetailDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0063,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.payment.v1.PaymentTypeDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0064,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.portfolio.v1.ChargeDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0065,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.portfolio.v1.PortfolioAccountDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0066,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.portfolio.v1.RateDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0067,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.recurringdeposit.v1.RecurringDepositAccountDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0068,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.savings.v1.AccountTransferDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0069,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.savings.v1.SavingsAccountApplicationTimelineDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0070,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.savings.v1.SavingsAccountChargeDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0071,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.savings.v1.SavingsAccountChargesPaidByDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0072,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.savings.v1.SavingsAccountDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0073,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.savings.v1.SavingsAccountStatusEnumDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0074,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.savings.v1.SavingsAccountStayedLockedDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0075,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.savings.v1.SavingsAccountSubStatusEnumDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0076,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.savings.v1.SavingsAccountSummaryDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0077,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.savings.v1.SavingsAccountTransactionDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0078,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.savings.v1.SavingsAccountTransactionEnumDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0079,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.savings.v1.SavingsAccountsStayedLockedDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0080,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.share.v1.ShareAccountApplicationTimelineDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0081,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.share.v1.ShareAccountDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0082,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.share.v1.ShareAccountStatusEnumDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0083,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.share.v1.ShareAccountSummaryDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0084,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.share.v1.ShareAccountTransactionDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0085,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.share.v1.ShareProductDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0086,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.share.v1.ShareProductMarketPriceDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0087,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.workingcapitalloan.v1.WorkingCapitalBreachDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0088,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.workingcapitalloan.v1.WorkingCapitalLoanAccountDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0089,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.workingcapitalloan.v1.WorkingCapitalLoanAccountStayedLockedDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0090,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.workingcapitalloan.v1.WorkingCapitalLoanAccountsStayedLockedDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0091,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.workingcapitalloan.v1.WorkingCapitalLoanBreachSchedulePeriodDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0092,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.workingcapitalloan.v1.WorkingCapitalLoanChargeDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0093,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.workingcapitalloan.v1.WorkingCapitalLoanChargePaidByDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0094,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.workingcapitalloan.v1.WorkingCapitalLoanCollectionDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0095,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.workingcapitalloan.v1.WorkingCapitalLoanDelinquencyDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0096,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.workingcapitalloan.v1.WorkingCapitalLoanDelinquencySchedulePeriodDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0097,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.workingcapitalloan.v1.WorkingCapitalLoanDelinquencyScheduleTagDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0098,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.workingcapitalloan.v1.WorkingCapitalLoanDisbursementDetailDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0099,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.workingcapitalloan.v1.WorkingCapitalLoanJournalEntryDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0100,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.workingcapitalloan.v1.WorkingCapitalLoanPeriodPaymentRateChangeDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0101,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.workingcapitalloan.v1.WorkingCapitalLoanSummaryDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0102,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.workingcapitalloan.v1.WorkingCapitalLoanTransactionAdjustmentDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0103,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.workingcapitalloan.v1.WorkingCapitalLoanTransactionDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0104,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro org.apache.fineract.avro.workingcapitalloan.v1.WorkingCapitalNearBreachDataV1,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0105,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Contrato Avro N/D.N/D,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0106,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Evento de negocio BulkBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0107,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Evento de negocio DatatableEntryBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0108,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Evento de negocio DatatableEntryCreatedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0109,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Evento de negocio DatatableEntryDeletedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0110,OWNER,CONSOLIDATED,APP-015,INT,Eventos de negocio,Evento de negocio DatatableEntryUpdatedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0111,OWNER,CONSOLIDATED,APP-015,INT,Integración externa,Integración con Apache ActiveMQ / broker JMS,APPLICABLE,NOT_REQUIRED
+APP-015-INT-0112,OWNER,CONSOLIDATED,APP-015,INT,Integración externa,Integración con Apache Kafka (broker de eventos externos y particionado remoto COB),APPLICABLE,NOT_REQUIRED
+APP-015-NFR-0001,OWNER,CROSS_CUTTING,APP-015,NFR,Configuración de plataforma,Propiedad fineract.events.external.partition-size,APPLICABLE,NOT_REQUIRED
+APP-015-NFR-0002,OWNER,CROSS_CUTTING,APP-015,NFR,Configuración de plataforma,Propiedad fineract.events.external.producer.jms.thread-pool-task-executor-core-pool-size,APPLICABLE,NOT_REQUIRED
+APP-015-NFR-0003,OWNER,CROSS_CUTTING,APP-015,NFR,Configuración de plataforma,Propiedad fineract.events.external.producer.jms.thread-pool-task-executor-max-pool-size,APPLICABLE,NOT_REQUIRED
+APP-015-NFR-0004,OWNER,CROSS_CUTTING,APP-015,NFR,Configuración de plataforma,Propiedad fineract.events.external.producer.kafka.admin.extra-properties,APPLICABLE,NOT_REQUIRED
+APP-015-NFR-0005,OWNER,CROSS_CUTTING,APP-015,NFR,Configuración de plataforma,Propiedad fineract.events.external.producer.kafka.admin.extra-properties-key-value-separator,APPLICABLE,NOT_REQUIRED
+APP-015-NFR-0006,OWNER,CROSS_CUTTING,APP-015,NFR,Configuración de plataforma,Propiedad fineract.events.external.producer.kafka.admin.extra-properties-separator,APPLICABLE,NOT_REQUIRED
+APP-015-NFR-0007,OWNER,CROSS_CUTTING,APP-015,NFR,Configuración de plataforma,Propiedad fineract.events.external.producer.kafka.timeout-in-seconds,APPLICABLE,NOT_REQUIRED
+APP-015-NFR-0008,OWNER,CROSS_CUTTING,APP-015,NFR,Configuración de plataforma,Propiedad fineract.events.external.thread-pool-core-pool-size,APPLICABLE,NOT_REQUIRED
+APP-015-NFR-0009,OWNER,CROSS_CUTTING,APP-015,NFR,Configuración de plataforma,Propiedad fineract.events.external.thread-pool-max-pool-size,APPLICABLE,NOT_REQUIRED
+APP-015-NFR-0010,OWNER,CROSS_CUTTING,APP-015,NFR,Configuración de plataforma,Propiedad fineract.events.external.thread-pool-queue-capacity,APPLICABLE,NOT_REQUIRED
+APP-015-TRX-0001,OWNER,CONSOLIDATED,APP-015,TRX,Eventos de negocio,Límite transaccional de ExternalEventConfigurationUpdateHandler,APPLICABLE,NOT_REQUIRED
+APP-015-TRX-0002,OWNER,CONSOLIDATED,APP-015,TRX,Eventos de negocio,Límite transaccional de ExternalEventConfigurationWritePlatformServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-015-TRX-0003,OWNER,CONSOLIDATED,APP-015,TRX,Eventos de negocio,Límite transaccional de ExternalEventService,APPLICABLE,NOT_REQUIRED
+APP-015-UI-0001,OWNER,CONSOLIDATED,APP-015,UI,Interfaz de usuario,Pantallas de usuario,NOT_APPLICABLE,NOT_REQUIRED
+APP-016-BR-0001,OWNER,CONSOLIDATED,APP-016,BR,Webhooks,Regla: error.msg.templates.not.found,APPLICABLE,NOT_REQUIRED
+APP-016-BR-0002,OWNER,CONSOLIDATED,APP-016,BR,Webhooks,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-016-BR-0003,OWNER,CONSOLIDATED,APP-016,BR,Webhooks,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-016-DATA-0001,OWNER,CONSOLIDATED,APP-016,DATA,Webhooks,Tabla m_hook (entidad Hook),APPLICABLE,NOT_REQUIRED
+APP-016-DATA-0002,OWNER,CONSOLIDATED,APP-016,DATA,Webhooks,Tabla m_hook_configuration (entidad HookConfiguration),APPLICABLE,NOT_REQUIRED
+APP-016-DATA-0003,OWNER,CONSOLIDATED,APP-016,DATA,Webhooks,Tabla m_hook_registered_events (entidad HookResource),APPLICABLE,NOT_REQUIRED
+APP-016-DATA-0004,OWNER,CONSOLIDATED,APP-016,DATA,Webhooks,Tabla m_hook_schema (entidad HookSchema),APPLICABLE,NOT_REQUIRED
+APP-016-DATA-0005,OWNER,CONSOLIDATED,APP-016,DATA,Webhooks,Tabla m_hook_templates (entidad HookTemplate),APPLICABLE,NOT_REQUIRED
+APP-016-ERR-0001,OWNER,CONSOLIDATED,APP-016,ERR,Webhooks,Error IllegalStateException (Invalid IPv4 address length),APPLICABLE,NOT_REQUIRED
+APP-016-ERR-0002,OWNER,CONSOLIDATED,APP-016,ERR,Webhooks,Error IllegalArgumentException (Invalid URL),APPLICABLE,NOT_REQUIRED
+APP-016-ERR-0003,OWNER,CONSOLIDATED,APP-016,ERR,Webhooks,Error IllegalArgumentException (Only http and https URLs are allowed),APPLICABLE,NOT_REQUIRED
+APP-016-ERR-0004,OWNER,CONSOLIDATED,APP-016,ERR,Webhooks,Error IllegalArgumentException (URL has no host),APPLICABLE,NOT_REQUIRED
+APP-016-ERR-0005,OWNER,CONSOLIDATED,APP-016,ERR,Webhooks,Error IllegalArgumentException (Host cannot be resolved),APPLICABLE,NOT_REQUIRED
+APP-016-ERR-0006,OWNER,CONSOLIDATED,APP-016,ERR,Webhooks,Error UnknownHostException,APPLICABLE,NOT_REQUIRED
+APP-016-ERR-0007,OWNER,CONSOLIDATED,APP-016,ERR,Webhooks,Error IllegalArgumentException,APPLICABLE,NOT_REQUIRED
+APP-016-ERR-0008,OWNER,CONSOLIDATED,APP-016,ERR,Webhooks,Error HookNotFoundException (error.msg.hook.not.found),APPLICABLE,NOT_REQUIRED
+APP-016-ERR-0009,OWNER,CONSOLIDATED,APP-016,ERR,Webhooks,Error HookNotFoundException (error.msg.hook.not.found),APPLICABLE,NOT_REQUIRED
+APP-016-ERR-0010,OWNER,CONSOLIDATED,APP-016,ERR,Webhooks,Error TemplateNotFoundException (error.msg.template.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-016-ERR-0011,OWNER,CONSOLIDATED,APP-016,ERR,Webhooks,Error HookNotFoundException (error.msg.hook.not.found),APPLICABLE,NOT_REQUIRED
+APP-016-ERR-0012,OWNER,CONSOLIDATED,APP-016,ERR,Webhooks,Error PlatformDataIntegrityException (error.msg.unknown.data.integrity.issue),APPLICABLE,NOT_REQUIRED
+APP-016-ERR-0013,OWNER,CONSOLIDATED,APP-016,ERR,Webhooks,Error HookTemplateNotFoundException (error.msg.template.not.found),APPLICABLE,NOT_REQUIRED
+APP-016-ERR-0014,OWNER,CONSOLIDATED,APP-016,ERR,Webhooks,Error TemplateNotFoundException (error.msg.template.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-016-ERR-0015,OWNER,CONSOLIDATED,APP-016,ERR,Webhooks,Catálogo de error HookNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-016-ERR-0016,OWNER,CONSOLIDATED,APP-016,ERR,Webhooks,Catálogo de error HookTemplateNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-016-FR-0001,OWNER,CONSOLIDATED,APP-016,FR,Webhooks,Consultar: Retrieve Hooks,APPLICABLE,NOT_REQUIRED
+APP-016-FR-0002,OWNER,CONSOLIDATED,APP-016,FR,Webhooks,Consultar: Retrieve Hooks Template,APPLICABLE,NOT_REQUIRED
+APP-016-FR-0003,OWNER,CONSOLIDATED,APP-016,FR,Webhooks,Consultar: Retrieve a Hook,APPLICABLE,NOT_REQUIRED
+APP-016-FR-0004,OWNER,CONSOLIDATED,APP-016,FR,Webhooks,Procesar HookCreateRequest,APPLICABLE,NOT_REQUIRED
+APP-016-FR-0005,OWNER,CONSOLIDATED,APP-016,FR,Webhooks,Procesar HookDeleteRequest,APPLICABLE,NOT_REQUIRED
+APP-016-FR-0006,OWNER,CONSOLIDATED,APP-016,FR,Webhooks,Procesar HookUpdateRequest,APPLICABLE,NOT_REQUIRED
+APP-016-INT-0001,OWNER,CONSOLIDATED,APP-016,INT,Webhooks,API GET /api/v1/hooks,APPLICABLE,NOT_REQUIRED
+APP-016-INT-0002,OWNER,CONSOLIDATED,APP-016,INT,Webhooks,API POST /api/v1/hooks,APPLICABLE,NOT_REQUIRED
+APP-016-INT-0003,OWNER,CONSOLIDATED,APP-016,INT,Webhooks,API GET /api/v1/hooks/template,APPLICABLE,NOT_REQUIRED
+APP-016-INT-0004,OWNER,CONSOLIDATED,APP-016,INT,Webhooks,API DELETE /api/v1/hooks/{hookId},APPLICABLE,NOT_REQUIRED
+APP-016-INT-0005,OWNER,CONSOLIDATED,APP-016,INT,Webhooks,API GET /api/v1/hooks/{hookId},APPLICABLE,NOT_REQUIRED
+APP-016-INT-0006,OWNER,CONSOLIDATED,APP-016,INT,Webhooks,API PUT /api/v1/hooks/{hookId},APPLICABLE,NOT_REQUIRED
+APP-016-INT-0007,OWNER,CONSOLIDATED,APP-016,INT,Integración externa,Integración con Message Gateway SMS externo,APPLICABLE,NOT_REQUIRED
+APP-016-INT-0008,OWNER,CONSOLIDATED,APP-016,INT,Integración externa,Integración con Twilio (webhook SMS),APPLICABLE,NOT_REQUIRED
+APP-016-INT-0009,OWNER,CONSOLIDATED,APP-016,INT,Integración externa,Integración con Endpoints HTTP de terceros configurados en hooks,APPLICABLE,NOT_REQUIRED
+APP-016-TRX-0001,OWNER,CONSOLIDATED,APP-016,TRX,Webhooks,Límite transaccional de HookCreateCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-016-TRX-0002,OWNER,CONSOLIDATED,APP-016,TRX,Webhooks,Límite transaccional de HookDeleteCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-016-TRX-0003,OWNER,CONSOLIDATED,APP-016,TRX,Webhooks,Límite transaccional de HookUpdateCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-016-TRX-0004,OWNER,CONSOLIDATED,APP-016,TRX,Webhooks,Límite transaccional de HookWritePlatformServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-016-UI-0001,OWNER,CONSOLIDATED,APP-016,UI,Interfaz de usuario,Pantallas de usuario,NOT_APPLICABLE,NOT_REQUIRED
+APP-016-VAL-0001,OWNER,CONSOLIDATED,APP-016,VAL,Webhooks,Validación con código «url.invalid»,APPLICABLE,NOT_REQUIRED
+APP-016-VAL-0002,OWNER,CONSOLIDATED,APP-016,VAL,Webhooks,Validación con código «multiple.non.web.template.hooks.not.supported»,APPLICABLE,NOT_REQUIRED
+APP-016-VAL-0003,OWNER,CONSOLIDATED,APP-016,VAL,Webhooks,Validación con código «content.type.must.be.json.or.form»,APPLICABLE,NOT_REQUIRED
+APP-016-VAL-0004,OWNER,CONSOLIDATED,APP-016,VAL,Webhooks,Validación con código «url.invalid»,APPLICABLE,NOT_REQUIRED
+APP-016-VAL-0005,OWNER,CONSOLIDATED,APP-016,VAL,Webhooks,Validación con código «registered.events.cannot.be.empty»,APPLICABLE,NOT_REQUIRED
+APP-016-VAL-0006,OWNER,CONSOLIDATED,APP-016,VAL,Webhooks,Validación con código «required.config.field.not.provided»,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0001,OWNER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: file,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0002,OWNER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.unable.to.find.resource,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0003,OWNER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.bulk.import.file.too.large,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0004,OWNER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.dateformat.mandatory,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0005,OWNER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.unable.to.find.resource,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0006,OWNER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.given.entity.type.null,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0007,OWNER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.unable.to.find.resource,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0008,OWNER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.null,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0009,OWNER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.io.exception,APPLICABLE,NOT_REQUIRED
+APP-020-DATA-0001,OWNER,CONSOLIDATED,APP-020,DATA,Importación masiva,Tabla m_import_document (entidad ImportDocument),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0001,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error DocumentNotFoundException (IMPORT),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0002,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error DocumentNotFoundException (IMPORT),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0003,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error ImportTypeNotFoundException (error.msg.entity.type.invalid),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0004,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( must contain digits only),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0005,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( '),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0006,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0007,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Submitted On date cannot be after the Activation date),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0008,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( is mandatory),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0009,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Formula at row ),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0010,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Unable to parse date '),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0011,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0012,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( is mandatory),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0013,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( must be TRUE or FALSE),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0014,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Name is blank),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0015,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error NoAuthorizationException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0016,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error GLAccountNotFoundException (Account does not exist),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0017,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( must be TRUE or FALSE),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0018,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Name is blank),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0019,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error NoAuthorizationException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0020,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error InvalidAmountOfCollateralQuantity,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0021,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( '),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0022,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( is mandatory),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0023,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0024,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Account No. is mandatory),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0025,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Client Name is mandatory),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0026,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Client Name '),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0027,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error SavingsAccountNotFoundException (error.msg.saving.account.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0028,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Account '),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0029,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0030,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Unrecognised format of date value: ),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0031,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0032,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error NullPointerException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0033,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Catálogo de error CellNotANumberException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0034,OWNER,CONSOLIDATED,APP-020,ERR,Importación masiva,Catálogo de error ImportTypeNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-020-FR-0001,OWNER,CONSOLIDATED,APP-020,FR,Importación masiva,Consultar: /v1/imports,APPLICABLE,NOT_REQUIRED
+APP-020-FR-0002,OWNER,CONSOLIDATED,APP-020,FR,Importación masiva,Consultar: /v1/imports/downloadOutputTemplate,APPLICABLE,NOT_REQUIRED
+APP-020-FR-0003,OWNER,CONSOLIDATED,APP-020,FR,Importación masiva,Consultar: /v1/imports/getOutputTemplateLocation,APPLICABLE,NOT_REQUIRED
+APP-020-INT-0001,OWNER,CONSOLIDATED,APP-020,INT,Importación masiva,API GET /api/v1/imports,APPLICABLE,NOT_REQUIRED
+APP-020-INT-0002,OWNER,CONSOLIDATED,APP-020,INT,Importación masiva,API GET /api/v1/imports/downloadOutputTemplate,APPLICABLE,NOT_REQUIRED
+APP-020-INT-0003,OWNER,CONSOLIDATED,APP-020,INT,Importación masiva,API GET /api/v1/imports/getOutputTemplateLocation,APPLICABLE,NOT_REQUIRED
+APP-020-UI-0001,OWNER,CONSOLIDATED,APP-020,UI,Interfaz de usuario,Pantallas de usuario,NOT_APPLICABLE,NOT_REQUIRED
+APP-025-ERR-0001,OWNER,CONSOLIDATED,APP-025,ERR,SDK cliente Fineract (Retrofit/Feign),Error IllegalArgumentException (Username and password cannot be null),APPLICABLE,NOT_REQUIRED
+APP-025-ERR-0002,OWNER,CONSOLIDATED,APP-025,ERR,SDK cliente Fineract (Retrofit/Feign),Error IllegalStateException (Unsupported HTTP client type: ),APPLICABLE,NOT_REQUIRED
+APP-025-ERR-0003,OWNER,CONSOLIDATED,APP-025,ERR,SDK cliente Fineract (Retrofit/Feign),Error RuntimeException (Failed to create Apache HTTP client),APPLICABLE,NOT_REQUIRED
+APP-025-ERR-0004,OWNER,CONSOLIDATED,APP-025,ERR,SDK cliente Fineract (Retrofit/Feign),Error RuntimeException (Failed to create OkHttp client),APPLICABLE,NOT_REQUIRED
+APP-025-ERR-0005,OWNER,CONSOLIDATED,APP-025,ERR,SDK cliente Fineract (Retrofit/Feign),Error IllegalStateException (baseUrl is required),APPLICABLE,NOT_REQUIRED
+APP-025-ERR-0006,OWNER,CONSOLIDATED,APP-025,ERR,SDK cliente Fineract (Retrofit/Feign),Error IllegalStateException (credentials and withoutCredentials cannot be combined),APPLICABLE,NOT_REQUIRED
+APP-025-ERR-0007,OWNER,CONSOLIDATED,APP-025,ERR,SDK cliente Fineract (Retrofit/Feign),Error IllegalStateException (username is required),APPLICABLE,NOT_REQUIRED
+APP-025-ERR-0008,OWNER,CONSOLIDATED,APP-025,ERR,SDK cliente Fineract (Retrofit/Feign),Error IllegalStateException (password is required),APPLICABLE,NOT_REQUIRED
+APP-025-ERR-0009,OWNER,CONSOLIDATED,APP-025,ERR,SDK cliente Fineract (Retrofit/Feign),Error EncodeException (Failed to encode multipart request),APPLICABLE,NOT_REQUIRED
+APP-025-ERR-0010,OWNER,CONSOLIDATED,APP-025,ERR,SDK cliente Fineract (Retrofit/Feign),Error EncodeException (Failed to encode File as multipart: ),APPLICABLE,NOT_REQUIRED
+APP-025-ERR-0011,OWNER,CONSOLIDATED,APP-025,ERR,SDK cliente Fineract (Retrofit/Feign),Error RuntimeException (Failed to prepare file for upload: ),APPLICABLE,NOT_REQUIRED
+APP-025-ERR-0012,OWNER,CONSOLIDATED,APP-025,ERR,SDK cliente Fineract (Retrofit/Feign),"Error AssertionError (Expected call to fail, but it succeeded)",APPLICABLE,NOT_REQUIRED
+APP-025-ERR-0013,OWNER,CONSOLIDATED,APP-025,ERR,SDK cliente Fineract (Retrofit/Feign),Error CallFailedRuntimeException (HTTP failed: ),APPLICABLE,NOT_REQUIRED
+APP-025-ERR-0014,OWNER,CONSOLIDATED,APP-025,ERR,SDK cliente Fineract (Retrofit/Feign),Error CallFailedRuntimeException (HTTP failed: ),APPLICABLE,NOT_REQUIRED
+APP-025-ERR-0015,OWNER,CONSOLIDATED,APP-025,ERR,SDK cliente Fineract (Retrofit/Feign),"Error AssertionError (Expected call to fail, but it succeeded with result: )",APPLICABLE,NOT_REQUIRED
+APP-025-ERR-0016,OWNER,CONSOLIDATED,APP-025,ERR,SDK cliente Fineract (Retrofit/Feign),Error CallFailedRuntimeException (HTTP failed: ),APPLICABLE,NOT_REQUIRED
+APP-025-ERR-0017,OWNER,CONSOLIDATED,APP-025,ERR,SDK cliente Fineract (Retrofit/Feign),Error CallFailedRuntimeException (HTTP failed: ),APPLICABLE,NOT_REQUIRED
+APP-025-ERR-0018,OWNER,CONSOLIDATED,APP-025,ERR,SDK cliente Fineract (Retrofit/Feign),Error IllegalStateException (insecure() SSL configuration failed),APPLICABLE,NOT_REQUIRED
+APP-025-ERR-0019,OWNER,CONSOLIDATED,APP-025,ERR,SDK cliente Fineract (Retrofit/Feign),Error IllegalStateException (Must call ),APPLICABLE,NOT_REQUIRED
+APP-025-ERR-0020,OWNER,CONSOLIDATED,APP-025,ERR,SDK cliente Fineract (Retrofit/Feign),"Error JsonParseException (Fineract's API normally always sends LocalDate as e.g. [2009,1,1].. or does it not?! (FINERACT-1220))",APPLICABLE,NOT_REQUIRED
+APP-025-ERR-0021,OWNER,CONSOLIDATED,APP-025,ERR,SDK cliente Fineract (Retrofit/Feign),Error JsonParseException,APPLICABLE,NOT_REQUIRED
+APP-025-ERR-0022,OWNER,CONSOLIDATED,APP-025,ERR,SDK cliente Fineract (Retrofit/Feign),Error JsonParseException,APPLICABLE,NOT_REQUIRED
+APP-025-ERR-0023,OWNER,CONSOLIDATED,APP-025,ERR,SDK cliente Fineract (Retrofit/Feign),Error JsonParseException,APPLICABLE,NOT_REQUIRED
+APP-025-ERR-0024,OWNER,CONSOLIDATED,APP-025,ERR,SDK cliente Fineract (Retrofit/Feign),Error NullPointerException (gson == null),APPLICABLE,NOT_REQUIRED
+APP-025-ERR-0025,OWNER,CONSOLIDATED,APP-025,ERR,SDK cliente Fineract (Retrofit/Feign),Catálogo de error CallFailedRuntimeException,APPLICABLE,NOT_REQUIRED
+APP-025-ERR-0026,OWNER,CONSOLIDATED,APP-025,ERR,SDK cliente Fineract (Retrofit/Feign),Catálogo de error FeignException,APPLICABLE,NOT_REQUIRED
+APP-025-INT-0001,OWNER,CONSOLIDATED,APP-025,INT,Integración externa,Integración con Motor de informes Pentaho (plugin externo),APPLICABLE,NOT_REQUIRED
+APP-025-UI-0001,OWNER,CONSOLIDATED,APP-025,UI,Interfaz de usuario,Pantallas de usuario,NOT_APPLICABLE,NOT_REQUIRED
+APP-001-INT-0049,PARTICIPANT,CROSS_CUTTING,APP-001,INT,Integración externa,Integración con Apache ActiveMQ / broker JMS,APPLICABLE,NOT_REQUIRED
+APP-001-INT-0050,PARTICIPANT,CROSS_CUTTING,APP-001,INT,Integración externa,Integración con Apache Kafka (broker de eventos externos y particionado remoto COB),APPLICABLE,NOT_REQUIRED
+APP-001-INT-0051,PARTICIPANT,CROSS_CUTTING,APP-001,INT,Integración externa,Integración con Proveedor de identidad OAuth2/OIDC (emisor JWT),APPLICABLE,NOT_REQUIRED
+APP-001-INT-0052,PARTICIPANT,CROSS_CUTTING,APP-001,INT,Integración externa,Integración con Observabilidad (Micrometer / OpenTelemetry / Prometheus),APPLICABLE,NOT_REQUIRED
+APP-001-INT-0053,PARTICIPANT,CROSS_CUTTING,APP-001,INT,Integración externa,Integración con Quartz scheduler (JobStore en BD),APPLICABLE,NOT_REQUIRED
+APP-001-INT-0054,PARTICIPANT,CROSS_CUTTING,APP-001,INT,Integración externa,Integración con Base de datos relacional (PostgreSQL / MariaDB / MySQL),APPLICABLE,NOT_REQUIRED
+APP-001-INT-0055,PARTICIPANT,CROSS_CUTTING,APP-001,INT,Integración externa,Integración con Amazon S3 (almacenamiento documental),APPLICABLE,NOT_REQUIRED
+APP-001-INT-0056,PARTICIPANT,CROSS_CUTTING,APP-001,INT,Integración externa,Integración con Message Gateway SMS externo,APPLICABLE,NOT_REQUIRED
+APP-001-INT-0057,PARTICIPANT,CROSS_CUTTING,APP-001,INT,Integración externa,Integración con Servidor SMTP de correo,APPLICABLE,NOT_REQUIRED
+APP-001-INT-0058,PARTICIPANT,CROSS_CUTTING,APP-001,INT,Integración externa,Integración con Mifos Web App / Community App (UI externa),APPLICABLE,NOT_REQUIRED
+APP-002-INT-0036,PARTICIPANT,CROSS_CUTTING,APP-002,INT,Integración externa,Integración con Proveedor de identidad OAuth2/OIDC (emisor JWT),APPLICABLE,NOT_REQUIRED
+APP-002-INT-0037,PARTICIPANT,CROSS_CUTTING,APP-002,INT,Integración externa,Integración con Message Gateway SMS externo,APPLICABLE,NOT_REQUIRED
+APP-005-INT-0103,PARTICIPANT,CROSS_CUTTING,APP-005,INT,Eventos de negocio,Evento de negocio CentersCreateBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-005-INT-0104,PARTICIPANT,CROSS_CUTTING,APP-005,INT,Eventos de negocio,Evento de negocio ClientActivateBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-005-INT-0105,PARTICIPANT,CROSS_CUTTING,APP-005,INT,Eventos de negocio,Evento de negocio ClientCloseBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-005-INT-0106,PARTICIPANT,CROSS_CUTTING,APP-005,INT,Eventos de negocio,Evento de negocio ClientCreateBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-005-INT-0107,PARTICIPANT,CROSS_CUTTING,APP-005,INT,Eventos de negocio,Evento de negocio ClientReactivateBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-005-INT-0108,PARTICIPANT,CROSS_CUTTING,APP-005,INT,Eventos de negocio,Evento de negocio ClientRejectBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-005-INT-0109,PARTICIPANT,CROSS_CUTTING,APP-005,INT,Eventos de negocio,Evento de negocio ClientUndoRejectionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-005-INT-0110,PARTICIPANT,CROSS_CUTTING,APP-005,INT,Eventos de negocio,Evento de negocio ClientUndoWithdrawalBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-005-INT-0111,PARTICIPANT,CROSS_CUTTING,APP-005,INT,Eventos de negocio,Evento de negocio ClientWithdrawBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-005-INT-0112,PARTICIPANT,CROSS_CUTTING,APP-005,INT,Eventos de negocio,Evento de negocio GroupsCreateBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0147,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanAcceptTransferBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0148,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanAccountCustomSnapshotBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0149,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanAccountDelinquencyPauseChangedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0150,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanAccountSnapshotBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0151,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanAccountsStayedLockedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0152,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanAccrualAdjustmentTransactionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0153,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanAccrualTransactionCreatedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0154,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanAddChargeBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0155,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanAdjustTransactionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0156,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanApplicationModifiedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0157,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanApplyOverdueChargeBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0158,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanApprovedAmountChangedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0159,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanApprovedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0160,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanBalanceChangedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0161,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanBuyDownFeeAdjustmentTransactionCreatedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0162,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanBuyDownFeeAmortizationAdjustmentTransactionCreatedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0163,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanBuyDownFeeAmortizationTransactionCreatedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0164,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanBuyDownFeeTransactionCreatedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0165,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanCapitalizedIncomeAdjustmentTransactionCreatedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0166,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanCapitalizedIncomeAmortizationAdjustmentTransactionCreatedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0167,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanCapitalizedIncomeAmortizationTransactionCreatedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0168,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanCapitalizedIncomeTransactionCreatedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0169,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanChargeAdjustmentPostBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0170,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanChargeAdjustmentPreBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0171,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanChargeOffPostBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0172,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanChargeOffPreBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0173,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanChargePaymentPostBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0174,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanChargePaymentPreBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0175,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanChargeRefundBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0176,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanCloseAsRescheduleBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0177,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanCloseBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0178,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanCreatedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0179,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanCreditBalanceRefundPostBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0180,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanCreditBalanceRefundPreBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0181,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanDeferredChargeAmortizationAdjustmentTransactionCreatedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0182,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanDeferredChargeAmortizationTransactionCreatedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0183,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanDeferredChargeTransactionCreatedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0184,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanDeleteChargeBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0185,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanDelinquencyRangeChangeBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0186,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanDisbursalBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0187,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanDisbursalTransactionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0188,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanForeClosurePostBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0189,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanForeClosurePreBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0190,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanInitiateTransferBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0191,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanInterestRecalculationBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0192,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanProductCreateBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0193,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanReAgeBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0194,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanReAgeTransactionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0195,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanReAmortizeBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0196,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanReAmortizeTransactionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0197,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanReassignOfficerBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0198,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanRefundPostBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0199,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanRefundPreBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0200,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanRejectTransferBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0201,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanRejectedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0202,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanRemoveOfficerBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0203,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanRepaymentDueBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0204,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanRepaymentOverdueBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0205,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanRescheduledDueAdjustScheduleBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0206,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanRescheduledDueCalendarChangeBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0207,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanRescheduledDueHolidayBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0208,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanScheduleVariationsAddedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0209,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanScheduleVariationsDeletedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0210,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanStatusChangedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0211,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanTransactionAccrualActivityPostBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0212,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanTransactionAccrualActivityPreBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0213,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanTransactionContractTerminationPostBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0214,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanTransactionDownPaymentPostBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0215,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanTransactionDownPaymentPreBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0216,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanTransactionFeeRefundPostBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0217,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanTransactionFeeRefundPreBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0218,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanTransactionGoodwillCreditPostBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0219,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanTransactionGoodwillCreditPreBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0220,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanTransactionInterestPaymentWaiverPostBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0221,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanTransactionInterestPaymentWaiverPreBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0222,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanTransactionInterestRefundPostBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0223,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanTransactionInterestRefundPreBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0224,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanTransactionLoanWithdrawalPostBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0225,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanTransactionMakeRepaymentPostBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0226,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanTransactionMakeRepaymentPreBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0227,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanTransactionMerchantIssuedRefundPostBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0228,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanTransactionMerchantIssuedRefundPreBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0229,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanTransactionPayoutRefundPostBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0230,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanTransactionPayoutRefundPreBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0231,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanTransactionRecoveryPaymentPostBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0232,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanTransactionRecoveryPaymentPreBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0233,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanUndoApprovalBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0234,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanUndoChargeOffBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0235,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanUndoContractTerminationBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0236,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanUndoDisbursalBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0237,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanUndoLastDisbursalBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0238,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanUndoLoanWithdrawalBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0239,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanUndoReAgeBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0240,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanUndoReAgeTransactionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0241,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanUndoReAmortizeBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0242,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanUndoReAmortizeTransactionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0243,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanUndoWrittenOffBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0244,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanUpdateChargeBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0245,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanUpdateDisbursementDataBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0246,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanWaiveChargeBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0247,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanWaiveChargeUndoBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0248,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanWaiveInterestBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0249,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanWithdrawTransferBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0250,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanWithdrawnByApplicantBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0251,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanWrittenOffPostBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-006-INT-0252,PARTICIPANT,CROSS_CUTTING,APP-006,INT,Eventos de negocio,Evento de negocio LoanWrittenOffPreBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0089,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanAccountsStayedLockedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0090,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanAccrualAdjustmentTransactionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0091,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanAccrualTransactionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0092,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanAddChargeBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0093,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanAdjustTransactionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0094,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanApplicationModifiedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0095,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanApprovedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0096,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanBalanceChangedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0097,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanBreachChangeBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0098,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanBreachDisableBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0099,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanBreachEnableBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0100,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanBreachPastDueChangeBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0101,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanBreachPauseBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0102,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanBreachRescheduleBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0103,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanBreachResetBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0104,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanBreachResumeBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0105,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanBreachScheduleChangedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0106,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanBreachUndoResetBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0107,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanChargeAdjustmentTransactionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0108,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanChargeOffBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0109,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanChargeOffTransactionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0110,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanChargeWaiverTransactionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0111,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanCreatedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0112,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanCreditBalanceRefundTransactionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0113,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanDelinquencyDisableBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0114,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanDelinquencyEnableBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0115,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanDelinquencyPauseBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0116,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanDelinquencyRangeChangeBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0117,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanDelinquencyRescheduleBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0118,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanDelinquencyResetBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0119,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanDelinquencyResumeBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0120,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanDelinquencyScheduleChangedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0121,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanDelinquencyUndoResetBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0122,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanDisbursalBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0123,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanDisbursalTransactionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0124,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanDiscountFeeAdjustmentTransactionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0125,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanDiscountFeeAmortizationAdjustmentTransactionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0126,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanDiscountFeeAmortizationTransactionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0127,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanDiscountFeeTransactionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0128,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanFraudChangedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0129,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanGoodwillCreditTransactionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0130,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanJournalEntryCreatedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0131,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanNearBreachChangeBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0132,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanPayoutRefundTransactionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0133,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanPeriodPaymentRateChangedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0134,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanRecoveryPaymentTransactionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0135,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanRejectedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0136,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanRepaymentTransactionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0137,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanStatusChangedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0138,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanUndoApprovalBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0139,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanUndoChargeOffBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0140,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanUndoDisbursalBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0141,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanUndoDisbursalTransactionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0142,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanUndoWriteOffTransactionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-008-INT-0143,PARTICIPANT,CROSS_CUTTING,APP-008,INT,Eventos de negocio,Evento de negocio WorkingCapitalLoanWriteOffTransactionBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-009-INT-0104,PARTICIPANT,CROSS_CUTTING,APP-009,INT,Eventos de negocio,Evento de negocio FixedDepositAccountCreateBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-009-INT-0105,PARTICIPANT,CROSS_CUTTING,APP-009,INT,Eventos de negocio,Evento de negocio RecurringDepositAccountCreateBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-009-INT-0106,PARTICIPANT,CROSS_CUTTING,APP-009,INT,Eventos de negocio,Evento de negocio SavingsAccountForceWithdrawalBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-009-INT-0107,PARTICIPANT,CROSS_CUTTING,APP-009,INT,Eventos de negocio,Evento de negocio SavingsAccountsStayedLockedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-009-INT-0108,PARTICIPANT,CROSS_CUTTING,APP-009,INT,Eventos de negocio,Evento de negocio SavingsActivateBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-009-INT-0109,PARTICIPANT,CROSS_CUTTING,APP-009,INT,Eventos de negocio,Evento de negocio SavingsApproveBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-009-INT-0110,PARTICIPANT,CROSS_CUTTING,APP-009,INT,Eventos de negocio,Evento de negocio SavingsCloseBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-009-INT-0111,PARTICIPANT,CROSS_CUTTING,APP-009,INT,Eventos de negocio,Evento de negocio SavingsCreateBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-009-INT-0112,PARTICIPANT,CROSS_CUTTING,APP-009,INT,Eventos de negocio,Evento de negocio SavingsDepositBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-009-INT-0113,PARTICIPANT,CROSS_CUTTING,APP-009,INT,Eventos de negocio,Evento de negocio SavingsPostInterestBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-009-INT-0114,PARTICIPANT,CROSS_CUTTING,APP-009,INT,Eventos de negocio,Evento de negocio SavingsRejectBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-009-INT-0115,PARTICIPANT,CROSS_CUTTING,APP-009,INT,Eventos de negocio,Evento de negocio SavingsWithdrawalBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-010-INT-0014,PARTICIPANT,CROSS_CUTTING,APP-010,INT,Eventos de negocio,Evento de negocio ShareAccountApproveBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-010-INT-0015,PARTICIPANT,CROSS_CUTTING,APP-010,INT,Eventos de negocio,Evento de negocio ShareAccountCreateBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-010-INT-0016,PARTICIPANT,CROSS_CUTTING,APP-010,INT,Eventos de negocio,Evento de negocio ShareProductDividentsCreateBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-011-INT-0020,PARTICIPANT,CROSS_CUTTING,APP-011,INT,Eventos de negocio,Evento de negocio JournalEntryCreatedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-014-INT-0031,PARTICIPANT,CROSS_CUTTING,APP-014,INT,Integración externa,Integración con Apache ActiveMQ / broker JMS,APPLICABLE,NOT_REQUIRED
+APP-014-INT-0032,PARTICIPANT,CROSS_CUTTING,APP-014,INT,Integración externa,Integración con Apache Kafka (broker de eventos externos y particionado remoto COB),APPLICABLE,NOT_REQUIRED
+APP-014-INT-0033,PARTICIPANT,CROSS_CUTTING,APP-014,INT,Integración externa,Integración con Quartz scheduler (JobStore en BD),APPLICABLE,NOT_REQUIRED
+APP-014-INT-0034,PARTICIPANT,CROSS_CUTTING,APP-014,INT,Integración externa,Integración con Message Gateway SMS externo,APPLICABLE,NOT_REQUIRED
+APP-017-INT-0037,PARTICIPANT,CROSS_CUTTING,APP-017,INT,Integración externa,Integración con Apache ActiveMQ / broker JMS,APPLICABLE,NOT_REQUIRED
+APP-017-INT-0038,PARTICIPANT,CROSS_CUTTING,APP-017,INT,Integración externa,Integración con Google Firebase Cloud Messaging (push),APPLICABLE,NOT_REQUIRED
+APP-017-INT-0039,PARTICIPANT,CROSS_CUTTING,APP-017,INT,Integración externa,Integración con Motor de informes Pentaho (plugin externo),APPLICABLE,NOT_REQUIRED
+APP-017-INT-0040,PARTICIPANT,CROSS_CUTTING,APP-017,INT,Integración externa,Integración con Message Gateway SMS externo,APPLICABLE,NOT_REQUIRED
+APP-017-INT-0041,PARTICIPANT,CROSS_CUTTING,APP-017,INT,Integración externa,Integración con Servidor SMTP de correo,APPLICABLE,NOT_REQUIRED
+APP-018-INT-0026,PARTICIPANT,CROSS_CUTTING,APP-018,INT,Integración externa,Integración con Observabilidad (Micrometer / OpenTelemetry / Prometheus),APPLICABLE,NOT_REQUIRED
+APP-018-INT-0027,PARTICIPANT,CROSS_CUTTING,APP-018,INT,Integración externa,Integración con Motor de informes Pentaho (plugin externo),APPLICABLE,NOT_REQUIRED
+APP-018-INT-0028,PARTICIPANT,CROSS_CUTTING,APP-018,INT,Integración externa,Integración con Amazon S3 (almacenamiento documental),APPLICABLE,NOT_REQUIRED
+APP-018-INT-0029,PARTICIPANT,CROSS_CUTTING,APP-018,INT,Integración externa,Integración con Servidor SMTP de correo,APPLICABLE,NOT_REQUIRED
+APP-019-INT-0007,PARTICIPANT,CROSS_CUTTING,APP-019,INT,Eventos de negocio,Evento de negocio DocumentCreatedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-019-INT-0008,PARTICIPANT,CROSS_CUTTING,APP-019,INT,Eventos de negocio,Evento de negocio DocumentDeletedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-019-INT-0009,PARTICIPANT,CROSS_CUTTING,APP-019,INT,Integración externa,Integración con LocalStack (emulación S3 en desarrollo),APPLICABLE,NOT_REQUIRED
+APP-019-INT-0010,PARTICIPANT,CROSS_CUTTING,APP-019,INT,Integración externa,Integración con Amazon S3 (almacenamiento documental),APPLICABLE,NOT_REQUIRED
+APP-021-INT-0020,PARTICIPANT,CROSS_CUTTING,APP-021,INT,Eventos de negocio,Evento de negocio LoanOwnershipTransferBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-022-INT-0018,PARTICIPANT,CROSS_CUTTING,APP-022,INT,Integración externa,Integración con Buró de crédito ThitsaWorks (Myanmar),APPLICABLE,NOT_REQUIRED
+APP-023-INT-0020,PARTICIPANT,CROSS_CUTTING,APP-023,INT,Integración externa,Integración con Switch/hub de pagos interoperables (consumidor de /interoperation),APPLICABLE,NOT_REQUIRED
+APP-026-INT-0001,PARTICIPANT,RETIREMENT_CANDIDATE,APP-026,INT,Eventos de negocio,Evento de negocio AcmeLoanExternalEvent,APPLICABLE,PENDING_APPROVAL
+APP-027-INT-0001,PARTICIPANT,CROSS_CUTTING,APP-027,INT,Integración externa,Integración con LocalStack (emulación S3 en desarrollo),APPLICABLE,NOT_REQUIRED
+APP-027-INT-0002,PARTICIPANT,CROSS_CUTTING,APP-027,INT,Integración externa,Integración con Observabilidad (Micrometer / OpenTelemetry / Prometheus),APPLICABLE,NOT_REQUIRED
+APP-027-INT-0003,PARTICIPANT,CROSS_CUTTING,APP-027,INT,Integración externa,Integración con Mifos Web App / Community App (UI externa),APPLICABLE,NOT_REQUIRED

@@ -1,0 +1,4296 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "DOM-F04 Depósitos y Ahorro — API heredada (PROPOSED)",
+  "version": "0.1.0-proposed",
+  "description": "Superficie de API heredada de apache/fineract@0c1124ac75b8. Rutas preservadas; contrato propuesto, no implementado."
+ },
+ "servers": [
+  {
+   "url": "/fineract-provider/api",
+   "description": "Base path AS-IS"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "basicAuth": {
+    "type": "http",
+    "scheme": "basic"
+   },
+   "oauth2": {
+    "type": "oauth2",
+    "flows": {}
+   }
+  },
+  "parameters": {
+   "tenant": {
+    "name": "Fineract-Platform-TenantId",
+    "in": "header",
+    "required": true,
+    "schema": {
+     "type": "string"
+    }
+   }
+  }
+ },
+ "security": [
+  {
+   "basicAuth": []
+  },
+  {
+   "oauth2": []
+  }
+ ],
+ "paths": {
+  "/v1/fixeddepositaccounts": {
+   "get": {
+    "operationId": "retrieveAllFixedDepositAccounts",
+    "summary": "List Fixed deposit applications/accounts",
+    "tags": [
+     "Fixed Deposit Account"
+    ],
+    "x-as-is": {
+     "class": "FixedDepositAccountsApiResource",
+     "method": "retrieveAll",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/FixedDepositAccountsApiResource.java",
+     "line": 160,
+     "application": "APP-009",
+     "permissions": [
+      "fixeddepositaccount"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0001",
+      "APP-009-INT-0001"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "orderBy",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "paged",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sortOrder",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createFixedDepositAccount",
+    "summary": "Submit new fixed deposit application",
+    "tags": [
+     "Fixed Deposit Account"
+    ],
+    "x-as-is": {
+     "class": "FixedDepositAccountsApiResource",
+     "method": "submitApplication",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/FixedDepositAccountsApiResource.java",
+     "line": 197,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0002"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/fixeddepositaccounts/calculate-fd-interest": {
+   "get": {
+    "operationId": "calculateFixedDepositInterest",
+    "summary": "calculateFixedDepositInterest",
+    "tags": [
+     "Fixed Deposit Account"
+    ],
+    "x-as-is": {
+     "class": "FixedDepositAccountsApiResource",
+     "method": "calculateFixedDepositInterest",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/FixedDepositAccountsApiResource.java",
+     "line": 250,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0002",
+      "APP-009-INT-0003"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "annualInterestRate",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "interestCompoundingPeriodInMonths",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "interestPostingPeriodInMonths",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "principalAmount",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "tenureInMonths",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/fixeddepositaccounts/downloadtemplate": {
+   "get": {
+    "operationId": "getFixedDepositTemplate",
+    "summary": "getFixedDepositTemplate",
+    "tags": [
+     "Fixed Deposit Account"
+    ],
+    "x-as-is": {
+     "class": "FixedDepositAccountsApiResource",
+     "method": "getFixedDepositTemplate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/FixedDepositAccountsApiResource.java",
+     "line": 483,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0003",
+      "APP-009-INT-0004"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "dateFormat",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "officeId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "staffId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/fixeddepositaccounts/template": {
+   "get": {
+    "operationId": "retrieveTemplateFixedDepositAccount",
+    "summary": "Retrieve Fixed Deposit Account Template",
+    "tags": [
+     "Fixed Deposit Account"
+    ],
+    "x-as-is": {
+     "class": "FixedDepositAccountsApiResource",
+     "method": "template",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/FixedDepositAccountsApiResource.java",
+     "line": 129,
+     "application": "APP-009",
+     "permissions": [
+      "fixeddepositaccount"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0004",
+      "APP-009-INT-0005"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "clientId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "groupId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "productId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "staffInSelectedOfficeOnly",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/fixeddepositaccounts/transaction/downloadtemplate": {
+   "get": {
+    "operationId": "getFixedDepositTransactionTemplate",
+    "summary": "getFixedDepositTransactionTemplate",
+    "tags": [
+     "Fixed Deposit Account"
+    ],
+    "x-as-is": {
+     "class": "FixedDepositAccountsApiResource",
+     "method": "getFixedDepositTransactionTemplate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/FixedDepositAccountsApiResource.java",
+     "line": 505,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0005",
+      "APP-009-INT-0006"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "dateFormat",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "officeId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/fixeddepositaccounts/transaction/uploadtemplate": {
+   "post": {
+    "operationId": "postFixedDepositTransactionTemplate",
+    "summary": "postFixedDepositTransactionTemplate",
+    "tags": [
+     "Fixed Deposit Account"
+    ],
+    "x-as-is": {
+     "class": "FixedDepositAccountsApiResource",
+     "method": "postFixedDepositTransactionTemplate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/FixedDepositAccountsApiResource.java",
+     "line": 516,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0007"
+     ],
+     "consumes": "@Consumes(MediaType.MULTIPART_FORM_DATA)"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/fixeddepositaccounts/uploadtemplate": {
+   "post": {
+    "operationId": "postFixedDepositTemplate",
+    "summary": "postFixedDepositTemplate",
+    "tags": [
+     "Fixed Deposit Account"
+    ],
+    "x-as-is": {
+     "class": "FixedDepositAccountsApiResource",
+     "method": "postFixedDepositTemplate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/FixedDepositAccountsApiResource.java",
+     "line": 494,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0008"
+     ],
+     "consumes": "@Consumes(MediaType.MULTIPART_FORM_DATA)"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/fixeddepositaccounts/{accountId}": {
+   "get": {
+    "operationId": "retrieveOneFixedDepositAccount",
+    "summary": "Retrieve a fixed deposit application/account",
+    "tags": [
+     "Fixed Deposit Account"
+    ],
+    "x-as-is": {
+     "class": "FixedDepositAccountsApiResource",
+     "method": "retrieveOne",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/FixedDepositAccountsApiResource.java",
+     "line": 222,
+     "application": "APP-009",
+     "permissions": [
+      "fixeddepositaccount"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0006",
+      "APP-009-INT-0010"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "chargeStatus",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "staffInSelectedOfficeOnly",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateFixedDepositAccount",
+    "summary": "Modify a fixed deposit application",
+    "tags": [
+     "Fixed Deposit Account"
+    ],
+    "x-as-is": {
+     "class": "FixedDepositAccountsApiResource",
+     "method": "update",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/FixedDepositAccountsApiResource.java",
+     "line": 350,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0012"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "handleCommandsFixedDepositAccount",
+    "summary": "Approve fixed deposit application | Undo approval fixed deposit application | Reject fixed deposit application | Withdraw fixed deposit application | Activate a fixed deposit account | Close a fixed deposit account | Premature Close a fixed deposit account | Calculate Premature amount on Fixed deposit account | Calculate Interest on Fixed Deposit Account | Post Interest on Fixed Deposit Account",
+    "tags": [
+     "Fixed Deposit Account"
+    ],
+    "x-as-is": {
+     "class": "FixedDepositAccountsApiResource",
+     "method": "handleCommands",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/FixedDepositAccountsApiResource.java",
+     "line": 387,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0011"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteFixedDepositAccount",
+    "summary": "Delete a fixed deposit application",
+    "tags": [
+     "Fixed Deposit Account"
+    ],
+    "x-as-is": {
+     "class": "FixedDepositAccountsApiResource",
+     "method": "delete",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/FixedDepositAccountsApiResource.java",
+     "line": 455,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0009"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/fixeddepositaccounts/{accountId}/template": {
+   "get": {
+    "operationId": "accountClosureTemplate",
+    "summary": "accountClosureTemplate",
+    "tags": [
+     "Fixed Deposit Account"
+    ],
+    "x-as-is": {
+     "class": "FixedDepositAccountsApiResource",
+     "method": "accountClosureTemplate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/FixedDepositAccountsApiResource.java",
+     "line": 467,
+     "application": "APP-009",
+     "permissions": [
+      "fixeddepositaccount"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0007",
+      "APP-009-INT-0013"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/fixeddepositaccounts/{fixedDepositAccountId}/transactions": {
+   "get": {
+    "operationId": "retrieveAllFixedDepositAccountTransactions",
+    "summary": "List fixed deposit account transactions",
+    "tags": [
+     "Fixed Deposit Account Transactions"
+    ],
+    "x-as-is": {
+     "class": "FixedDepositAccountTransactionsApiResource",
+     "method": "retrieveAll",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/FixedDepositAccountTransactionsApiResource.java",
+     "line": 113,
+     "application": "APP-009",
+     "permissions": [
+      "fixeddepositaccount"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0008",
+      "APP-009-INT-0014"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "transaction",
+    "summary": "transaction",
+    "tags": [
+     "Fixed Deposit Account Transactions"
+    ],
+    "x-as-is": {
+     "class": "FixedDepositAccountTransactionsApiResource",
+     "method": "transaction",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/FixedDepositAccountTransactionsApiResource.java",
+     "line": 144,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0015"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/fixeddepositaccounts/{fixedDepositAccountId}/transactions/template": {
+   "get": {
+    "operationId": "retrieveTemplateFixedDepositAccountTransaction",
+    "summary": "Retrieve Fixed Deposit Account Transaction Template",
+    "tags": [
+     "Fixed Deposit Account Transactions"
+    ],
+    "x-as-is": {
+     "class": "FixedDepositAccountTransactionsApiResource",
+     "method": "retrieveTemplate",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/FixedDepositAccountTransactionsApiResource.java",
+     "line": 90,
+     "application": "APP-009",
+     "permissions": [
+      "fixeddepositaccount"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0009",
+      "APP-009-INT-0016"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/fixeddepositaccounts/{fixedDepositAccountId}/transactions/{transactionId}": {
+   "get": {
+    "operationId": "retrieveOneFixedDepositAccountTransaction",
+    "summary": "Retrieve a fixed deposit account transaction",
+    "tags": [
+     "Fixed Deposit Account Transactions"
+    ],
+    "x-as-is": {
+     "class": "FixedDepositAccountTransactionsApiResource",
+     "method": "retrieveOne",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/FixedDepositAccountTransactionsApiResource.java",
+     "line": 126,
+     "application": "APP-009",
+     "permissions": [
+      "fixeddepositaccount"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0010",
+      "APP-009-INT-0017"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "handleCommandsFixedDepositAccountTransaction",
+    "summary": "Adjust Transaction | Undo transaction",
+    "tags": [
+     "Fixed Deposit Account Transactions"
+    ],
+    "x-as-is": {
+     "class": "FixedDepositAccountTransactionsApiResource",
+     "method": "adjustTransaction",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/FixedDepositAccountTransactionsApiResource.java",
+     "line": 178,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0018"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/internal/savingsaccounts/status/{statusId}": {
+   "get": {
+    "operationId": "getSavingsAccountsByStatus",
+    "summary": "getSavingsAccountsByStatus",
+    "tags": [
+     "Depósitos y Ahorro"
+    ],
+    "x-as-is": {
+     "class": "InternalSavingsAccountInformationApiResource",
+     "method": "getSavingsAccountsByStatus",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/InternalSavingsAccountInformationApiResource.java",
+     "line": 66,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0017",
+      "APP-009-INT-0031"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/recurringdepositaccounts": {
+   "get": {
+    "operationId": "retrieveAllRecurringDepositAccounts",
+    "summary": "List Recurring deposit applications/accounts",
+    "tags": [
+     "Recurring Deposit Account"
+    ],
+    "x-as-is": {
+     "class": "RecurringDepositAccountsApiResource",
+     "method": "retrieveAll",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/RecurringDepositAccountsApiResource.java",
+     "line": 137,
+     "application": "APP-009",
+     "permissions": [
+      "recurringdepositaccount"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0018",
+      "APP-009-INT-0032"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "orderBy",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "paged",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sortOrder",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "submitApplicationRecurringDepositAccount",
+    "summary": "Submit new recurring deposit application",
+    "tags": [
+     "Recurring Deposit Account"
+    ],
+    "x-as-is": {
+     "class": "RecurringDepositAccountsApiResource",
+     "method": "submitApplication",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/RecurringDepositAccountsApiResource.java",
+     "line": 175,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0033"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/recurringdepositaccounts/downloadtemplate": {
+   "get": {
+    "operationId": "getRecurringDepositTemplate",
+    "summary": "getRecurringDepositTemplate",
+    "tags": [
+     "Recurring Deposit Account"
+    ],
+    "x-as-is": {
+     "class": "RecurringDepositAccountsApiResource",
+     "method": "getRecurringDepositTemplate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/RecurringDepositAccountsApiResource.java",
+     "line": 420,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0019",
+      "APP-009-INT-0034"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "dateFormat",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "officeId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "staffId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/recurringdepositaccounts/template": {
+   "get": {
+    "operationId": "retrieveTemplateRecurringDepositAccount",
+    "summary": "Retrieve recurring Deposit Account Template",
+    "tags": [
+     "Recurring Deposit Account"
+    ],
+    "x-as-is": {
+     "class": "RecurringDepositAccountsApiResource",
+     "method": "template",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/RecurringDepositAccountsApiResource.java",
+     "line": 114,
+     "application": "APP-009",
+     "permissions": [
+      "recurringdepositaccount"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0020",
+      "APP-009-INT-0035"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "clientId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "groupId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "productId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "staffInSelectedOfficeOnly",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/recurringdepositaccounts/transactions/downloadtemplate": {
+   "get": {
+    "operationId": "getRecurringDepositTransactionTemplate",
+    "summary": "getRecurringDepositTransactionTemplate",
+    "tags": [
+     "Recurring Deposit Account"
+    ],
+    "x-as-is": {
+     "class": "RecurringDepositAccountsApiResource",
+     "method": "getRecurringDepositTransactionTemplate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/RecurringDepositAccountsApiResource.java",
+     "line": 442,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0021",
+      "APP-009-INT-0036"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "dateFormat",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "officeId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/recurringdepositaccounts/transactions/uploadtemplate": {
+   "post": {
+    "operationId": "postRecurringDepositTransactionsTemplate",
+    "summary": "postRecurringDepositTransactionsTemplate",
+    "tags": [
+     "Recurring Deposit Account"
+    ],
+    "x-as-is": {
+     "class": "RecurringDepositAccountsApiResource",
+     "method": "postRecurringDepositTransactionsTemplate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/RecurringDepositAccountsApiResource.java",
+     "line": 453,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0037"
+     ],
+     "consumes": "@Consumes(MediaType.MULTIPART_FORM_DATA)"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/recurringdepositaccounts/uploadtemplate": {
+   "post": {
+    "operationId": "postRecurringDepositTemplate",
+    "summary": "postRecurringDepositTemplate",
+    "tags": [
+     "Recurring Deposit Account"
+    ],
+    "x-as-is": {
+     "class": "RecurringDepositAccountsApiResource",
+     "method": "postRecurringDepositTemplate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/RecurringDepositAccountsApiResource.java",
+     "line": 431,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0038"
+     ],
+     "consumes": "@Consumes(MediaType.MULTIPART_FORM_DATA)"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/recurringdepositaccounts/{accountId}": {
+   "get": {
+    "operationId": "retrieveOneRecurringDepositAccount",
+    "summary": "Retrieve a recurring deposit application/account",
+    "tags": [
+     "Recurring Deposit Account"
+    ],
+    "x-as-is": {
+     "class": "RecurringDepositAccountsApiResource",
+     "method": "retrieveOne",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/RecurringDepositAccountsApiResource.java",
+     "line": 193,
+     "application": "APP-009",
+     "permissions": [
+      "recurringdepositaccount"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0022",
+      "APP-009-INT-0040"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "chargeStatus",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "staffInSelectedOfficeOnly",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateRecurringDepositAccount",
+    "summary": "Modify a recurring deposit application",
+    "tags": [
+     "Recurring Deposit Account"
+    ],
+    "x-as-is": {
+     "class": "RecurringDepositAccountsApiResource",
+     "method": "update",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/RecurringDepositAccountsApiResource.java",
+     "line": 271,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0042"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "handleCommandsRecurringDepositAccount",
+    "summary": "Approve recurring deposit application | Undo approval recurring deposit application | Reject recurring deposit application | Withdraw recurring deposit application | Activate a recurring deposit account | Update the recommended deposit amount for a recurring deposit account | Close a recurring deposit account | Premature Close a recurring deposit account | Calculate Premature amount on Recurring deposit account | Calculate Interest on recurring Deposit Account | Post Interest on recurring Deposit Account",
+    "tags": [
+     "Recurring Deposit Account"
+    ],
+    "x-as-is": {
+     "class": "RecurringDepositAccountsApiResource",
+     "method": "handleCommands",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/RecurringDepositAccountsApiResource.java",
+     "line": 314,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0041"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteRecurringDepositAccount",
+    "summary": "Delete a recurring deposit application",
+    "tags": [
+     "Recurring Deposit Account"
+    ],
+    "x-as-is": {
+     "class": "RecurringDepositAccountsApiResource",
+     "method": "delete",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/RecurringDepositAccountsApiResource.java",
+     "line": 387,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0039"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/recurringdepositaccounts/{accountId}/template": {
+   "get": {
+    "operationId": "accountClosureTemplateRecurringDepositAccount",
+    "summary": "Retrieve recurring deposit account closure template",
+    "tags": [
+     "Recurring Deposit Account"
+    ],
+    "x-as-is": {
+     "class": "RecurringDepositAccountsApiResource",
+     "method": "accountClosureTemplate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/RecurringDepositAccountsApiResource.java",
+     "line": 401,
+     "application": "APP-009",
+     "permissions": [
+      "recurringdepositaccount"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0023",
+      "APP-009-INT-0043"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/recurringdepositaccounts/{recurringDepositAccountId}/transactions": {
+   "post": {
+    "operationId": "transactionRecurringDepositAccountTransaction",
+    "summary": "Deposit Transaction | Withdrawal Transaction",
+    "tags": [
+     "Recurring Deposit Account Transactions"
+    ],
+    "x-as-is": {
+     "class": "RecurringDepositAccountTransactionsApiResource",
+     "method": "transaction",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/RecurringDepositAccountTransactionsApiResource.java",
+     "line": 166,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0044"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/recurringdepositaccounts/{recurringDepositAccountId}/transactions/template": {
+   "get": {
+    "operationId": "retrieveTemplateRecurringDepositAccountTransaction",
+    "summary": "Retrieve Recurring Deposit Account Transaction Template",
+    "tags": [
+     "Recurring Deposit Account Transactions"
+    ],
+    "x-as-is": {
+     "class": "RecurringDepositAccountTransactionsApiResource",
+     "method": "retrieveTemplate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/RecurringDepositAccountTransactionsApiResource.java",
+     "line": 97,
+     "application": "APP-009",
+     "permissions": [
+      "recurringdepositaccount"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0024",
+      "APP-009-INT-0045"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/recurringdepositaccounts/{recurringDepositAccountId}/transactions/{transactionId}": {
+   "get": {
+    "operationId": "retrieveOneRecurringDepositAccountTransaction",
+    "summary": "Retrieve Recurring Deposit Account Transaction",
+    "tags": [
+     "Recurring Deposit Account Transactions"
+    ],
+    "x-as-is": {
+     "class": "RecurringDepositAccountTransactionsApiResource",
+     "method": "retrieveOne",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/RecurringDepositAccountTransactionsApiResource.java",
+     "line": 139,
+     "application": "APP-009",
+     "permissions": [
+      "recurringdepositaccount"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0025",
+      "APP-009-INT-0046"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "handleCommandsRecurringDepositAccountTransaction",
+    "summary": "Adjust Transaction | Undo transaction",
+    "tags": [
+     "Recurring Deposit Account Transactions"
+    ],
+    "x-as-is": {
+     "class": "RecurringDepositAccountTransactionsApiResource",
+     "method": "handleTransactionCommands",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/RecurringDepositAccountTransactionsApiResource.java",
+     "line": 202,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0047"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/recurringdepositproducts": {
+   "post": {
+    "operationId": "createRecurringDepositProduct",
+    "summary": "Create a Recurring Deposit Product",
+    "tags": [
+     "Recurring Deposit Product"
+    ],
+    "x-as-is": {
+     "class": "RecurringDepositProductsApiResource",
+     "method": "create",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/RecurringDepositProductsApiResource.java",
+     "line": 126,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0049"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "get": {
+    "operationId": "retrieveAllRecurringDepositProducts",
+    "summary": "List Recuring Deposit Products",
+    "tags": [
+     "Recurring Deposit Product"
+    ],
+    "x-as-is": {
+     "class": "RecurringDepositProductsApiResource",
+     "method": "retrieveAll",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/RecurringDepositProductsApiResource.java",
+     "line": 164,
+     "application": "APP-009",
+     "permissions": [
+      "recurringdepositproduct"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0026",
+      "APP-009-INT-0048"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/recurringdepositproducts/template": {
+   "get": {
+    "operationId": "retrieveTemplateRecurringDepositProduct",
+    "summary": "Retrieve Recurring Deposit Product Template",
+    "tags": [
+     "Recurring Deposit Product"
+    ],
+    "x-as-is": {
+     "class": "RecurringDepositProductsApiResource",
+     "method": "retrieveTemplate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/RecurringDepositProductsApiResource.java",
+     "line": 228,
+     "application": "APP-009",
+     "permissions": [
+      "recurringdepositproduct"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0027",
+      "APP-009-INT-0050"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/recurringdepositproducts/{productId}": {
+   "put": {
+    "operationId": "updateRecurringDepositProduct",
+    "summary": "Update a Recurring Deposit Product",
+    "tags": [
+     "Recurring Deposit Product"
+    ],
+    "x-as-is": {
+     "class": "RecurringDepositProductsApiResource",
+     "method": "update",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/RecurringDepositProductsApiResource.java",
+     "line": 145,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0053"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "get": {
+    "operationId": "retrieveOneRecurringDepositProduct",
+    "summary": "Retrieve a Recurring Deposit Product",
+    "tags": [
+     "Recurring Deposit Product"
+    ],
+    "x-as-is": {
+     "class": "RecurringDepositProductsApiResource",
+     "method": "retrieveOne",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/RecurringDepositProductsApiResource.java",
+     "line": 186,
+     "application": "APP-009",
+     "permissions": [
+      "recurringdepositproduct"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0028",
+      "APP-009-INT-0052"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteRecurringDepositProduct",
+    "summary": "Delete a Recurring Deposit Product",
+    "tags": [
+     "Recurring Deposit Product"
+    ],
+    "x-as-is": {
+     "class": "RecurringDepositProductsApiResource",
+     "method": "delete",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/RecurringDepositProductsApiResource.java",
+     "line": 327,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0051"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts": {
+   "get": {
+    "operationId": "retrieveAllSavingsAccounts",
+    "summary": "List savings applications/accounts",
+    "tags": [
+     "Savings Account"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountsApiResource",
+     "method": "retrieveAll",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountsApiResource.java",
+     "line": 128,
+     "application": "APP-009",
+     "permissions": [
+      "savingsaccount"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0029",
+      "APP-009-INT-0054"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "externalId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "orderBy",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sortOrder",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "underHierarchy",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "submitSavingsApplication",
+    "summary": "Submit new savings application",
+    "tags": [
+     "Savings Account"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountsApiResource",
+     "method": "submitApplication",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountsApiResource.java",
+     "line": 161,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0055"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts/downloadtemplate": {
+   "get": {
+    "operationId": "getSavingsTemplate",
+    "summary": "getSavingsTemplate",
+    "tags": [
+     "Savings Account"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountsApiResource",
+     "method": "getSavingsTemplate",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountsApiResource.java",
+     "line": 445,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0030",
+      "APP-009-INT-0056"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "dateFormat",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "officeId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "staffId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts/external-id/{externalId}": {
+   "get": {
+    "operationId": "retrieveSavingsAccountByExternalId",
+    "summary": "Retrieve a savings account by external ID",
+    "tags": [
+     "Savings Account"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountsApiResource",
+     "method": "retrieveOne",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountsApiResource.java",
+     "line": 204,
+     "application": "APP-009",
+     "permissions": [
+      "savingsaccount"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0031",
+      "APP-009-INT-0058"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "associations",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "chargeStatus",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "staffInSelectedOfficeOnly",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateSavingsAccountByExternalId",
+    "summary": "Modify a savings application | Modify savings account withhold tax applicability by externalId",
+    "tags": [
+     "Savings Account"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountsApiResource",
+     "method": "update",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountsApiResource.java",
+     "line": 243,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0060"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "handleCommandsSavingsAccountByExternalId",
+    "summary": "Approve savings application | Undo approval savings application | Assign Savings Officer | Unassign Savings Officer | Reject savings application | Withdraw savings application | Activate a savings account | Close a savings account | Calculate Interest on Savings Account | Post Interest on Savings Account | Block Savings Account | Unblock Savings Account | Block Savings Account Credit transactions | Unblock Savings Account Credit transactions | Block Savings Account Debit transactions | Unblock Savings Account debit transactions",
+    "tags": [
+     "Savings Account"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountsApiResource",
+     "method": "handleCommands",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountsApiResource.java",
+     "line": 409,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0059"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteSavingsAccountByExternalId",
+    "summary": "Delete a savings application by externalId",
+    "tags": [
+     "Savings Account"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountsApiResource",
+     "method": "delete",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountsApiResource.java",
+     "line": 437,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0057"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts/external-id/{savingsExternalId}/transactions": {
+   "post": {
+    "operationId": "createSavingsAccountTransactionBySavingsExternalId",
+    "summary": "Create a savings account transaction",
+    "tags": [
+     "Savings Account Transactions"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountTransactionsApiResource",
+     "method": "transaction",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountTransactionsApiResource.java",
+     "line": 303,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0061"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts/external-id/{savingsExternalId}/transactions/external-id/{transactionExternalId}": {
+   "get": {
+    "operationId": "retrieveOneSavingsAccountTransactionBySavingsAndTransactionExternalId",
+    "summary": "Retrieve a savings account transaction by external ID",
+    "tags": [
+     "Savings Account Transactions"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountTransactionsApiResource",
+     "method": "retrieveOne",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountTransactionsApiResource.java",
+     "line": 178,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0032",
+      "APP-009-INT-0062"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "adjustSavingsAccountTransactionBySavingsAndTransactionExternalId",
+    "summary": "Undo/Reverse/Modify/Release Amount transaction API by external ID",
+    "tags": [
+     "Savings Account Transactions"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountTransactionsApiResource",
+     "method": "adjustTransaction",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountTransactionsApiResource.java",
+     "line": 414,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0063"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts/external-id/{savingsExternalId}/transactions/query": {
+   "post": {
+    "operationId": "advancedQuerySavingsAccountTransactionsBySavingsExternalId",
+    "summary": "Advanced search Savings Account Transactions",
+    "tags": [
+     "Savings Account Transactions"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountTransactionsApiResource",
+     "method": "advancedQuery",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountTransactionsApiResource.java",
+     "line": 270,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0064"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts/external-id/{savingsExternalId}/transactions/search": {
+   "get": {
+    "operationId": "searchSavingsAccountTransactionsBySavingsExternalId",
+    "summary": "Search Savings Account Transactions",
+    "tags": [
+     "Savings Account Transactions"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountTransactionsApiResource",
+     "method": "searchTransactions",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountTransactionsApiResource.java",
+     "line": 215,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0033",
+      "APP-009-INT-0065"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "fromAmount",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "fromDate",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "fromSubmittedDate",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "toDate",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "toSubmittedDate",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts/external-id/{savingsExternalId}/transactions/template": {
+   "get": {
+    "operationId": "retrieveTemplateSavingsAccountTransactionBySavingsExternalId",
+    "summary": "Retrieve a savings account transaction template",
+    "tags": [
+     "Savings Account Transactions"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountTransactionsApiResource",
+     "method": "retrieveTemplate",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountTransactionsApiResource.java",
+     "line": 103,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0034",
+      "APP-009-INT-0066"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts/external-id/{savingsExternalId}/transactions/{transactionId}": {
+   "get": {
+    "operationId": "retrieveOneSavingsAccountTransactionBySavingsExternalId",
+    "summary": "Retrieve a savings account transaction",
+    "tags": [
+     "Savings Account Transactions"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountTransactionsApiResource",
+     "method": "retrieveOne",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountTransactionsApiResource.java",
+     "line": 139,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0035",
+      "APP-009-INT-0067"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "adjustSavingsAccountTransactionBySavingsExternalId",
+    "summary": "Undo/Reverse/Modify/Release Amount transaction API",
+    "tags": [
+     "Savings Account Transactions"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountTransactionsApiResource",
+     "method": "adjustTransaction",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountTransactionsApiResource.java",
+     "line": 353,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0068"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts/gsim": {
+   "post": {
+    "operationId": "submitGSIMApplication",
+    "summary": "Submit a group savings (GSIM) application",
+    "tags": [
+     "Savings Account"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountsApiResource",
+     "method": "submitGSIMApplication",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountsApiResource.java",
+     "line": 177,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0069"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts/gsim/{parentAccountId}": {
+   "put": {
+    "operationId": "updateGsim",
+    "summary": "Update a group savings (GSIM) application",
+    "tags": [
+     "Savings Account"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountsApiResource",
+     "method": "updateGsim",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountsApiResource.java",
+     "line": 257,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0070"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts/gsimcommands/{parentAccountId}": {
+   "post": {
+    "operationId": "handleGSIMCommands",
+    "summary": "Act on a group savings (GSIM) application",
+    "tags": [
+     "Savings Account"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountsApiResource",
+     "method": "handleGSIMCommands",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountsApiResource.java",
+     "line": 273,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0071"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts/template": {
+   "get": {
+    "operationId": "retrieveSavingsAccountTemplate",
+    "summary": "Retrieve Savings Account Template",
+    "tags": [
+     "Savings Account"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountsApiResource",
+     "method": "template",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountsApiResource.java",
+     "line": 107,
+     "application": "APP-009",
+     "permissions": [
+      "savingsaccount"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0036",
+      "APP-009-INT-0072"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "clientId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "groupId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "productId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "staffInSelectedOfficeOnly",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts/transactions/downloadtemplate": {
+   "get": {
+    "operationId": "getSavingsTransactionTemplate",
+    "summary": "getSavingsTransactionTemplate",
+    "tags": [
+     "Savings Account"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountsApiResource",
+     "method": "getSavingsTransactionTemplate",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountsApiResource.java",
+     "line": 466,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0037",
+      "APP-009-INT-0073"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "dateFormat",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "officeId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts/transactions/uploadtemplate": {
+   "post": {
+    "operationId": "postSavingsTransactionTemplate",
+    "summary": "postSavingsTransactionTemplate",
+    "tags": [
+     "Savings Account"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountsApiResource",
+     "method": "postSavingsTransactionTemplate",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountsApiResource.java",
+     "line": 476,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0074"
+     ],
+     "consumes": "@Consumes(MediaType.MULTIPART_FORM_DATA)"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts/uploadtemplate": {
+   "post": {
+    "operationId": "postSavingsTemplate",
+    "summary": "postSavingsTemplate",
+    "tags": [
+     "Savings Account"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountsApiResource",
+     "method": "postSavingsTemplate",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountsApiResource.java",
+     "line": 455,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0075"
+     ],
+     "consumes": "@Consumes(MediaType.MULTIPART_FORM_DATA)"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts/{accountId}": {
+   "get": {
+    "operationId": "retrieveSavingsAccount",
+    "summary": "Retrieve a savings account",
+    "tags": [
+     "Savings Account"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountsApiResource",
+     "method": "retrieveOne",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountsApiResource.java",
+     "line": 191,
+     "application": "APP-009",
+     "permissions": [
+      "savingsaccount"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0038",
+      "APP-009-INT-0077"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "associations",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "chargeStatus",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "staffInSelectedOfficeOnly",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateSavingsAccount",
+    "summary": "Modify a savings application | Modify savings account withhold tax applicability",
+    "tags": [
+     "Savings Account"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountsApiResource",
+     "method": "update",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountsApiResource.java",
+     "line": 224,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0079"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "handleCommandsSavingsAccount",
+    "summary": "Approve savings application | Undo approval savings application | Assign Savings Officer | Unassign Savings Officer | Reject savings application | Withdraw savings application | Activate a savings account | Close a savings account | Calculate Interest on Savings Account | Post Interest on Savings Account | Block Savings Account | Unblock Savings Account | Block Savings Account Credit transactions | Unblock Savings Account Credit transactions | Block Savings Account Debit transactions | Unblock Savings Account debit transactions",
+    "tags": [
+     "Savings Account"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountsApiResource",
+     "method": "handleCommands",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountsApiResource.java",
+     "line": 363,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0078"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteSavingsAccount",
+    "summary": "Delete a savings application",
+    "tags": [
+     "Savings Account"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountsApiResource",
+     "method": "delete",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountsApiResource.java",
+     "line": 426,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0076"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts/{savingsAccountId}/charges": {
+   "get": {
+    "operationId": "retrieveAllSavingsAccountCharges",
+    "summary": "List Savings Charges",
+    "tags": [
+     "Savings Charges"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountChargesApiResource",
+     "method": "retrieveAllSavingsAccountCharges",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountChargesApiResource.java",
+     "line": 98,
+     "application": "APP-009",
+     "permissions": [
+      "savingsaccountcharge"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0039",
+      "APP-009-INT-0080"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "chargeStatus",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createSavingsAccountCharge",
+    "summary": "Create a Savings account Charge",
+    "tags": [
+     "Savings Charges"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountChargesApiResource",
+     "method": "addSavingsAccountCharge",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountChargesApiResource.java",
+     "line": 182,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0081"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts/{savingsAccountId}/charges/template": {
+   "get": {
+    "operationId": "retrieveTemplateSavingsAccountCharge",
+    "summary": "Retrieve Savings Charges Template",
+    "tags": [
+     "Savings Charges"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountChargesApiResource",
+     "method": "retrieveTemplate",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountChargesApiResource.java",
+     "line": 126,
+     "application": "APP-009",
+     "permissions": [
+      "savingsaccountcharge"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0040",
+      "APP-009-INT-0082"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts/{savingsAccountId}/charges/{savingsAccountChargeId}": {
+   "get": {
+    "operationId": "retrieveOneSavingsAccountCharge",
+    "summary": "Retrieve a Savings account Charge",
+    "tags": [
+     "Savings Charges"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountChargesApiResource",
+     "method": "retrieveSavingsAccountCharge",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountChargesApiResource.java",
+     "line": 149,
+     "application": "APP-009",
+     "permissions": [
+      "savingsaccount",
+      "savingsaccountcharge"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0041",
+      "APP-009-INT-0084"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateSavingsAccountCharge",
+    "summary": "Update a Savings account Charge",
+    "tags": [
+     "Savings Charges"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountChargesApiResource",
+     "method": "updateSavingsAccountCharge",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountChargesApiResource.java",
+     "line": 202,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0086"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "handleCommandsSavingsAccountCharge",
+    "summary": "Pay a Savings account Charge | Waive off a Savings account Charge | Inactivate a Savings account Charge",
+    "tags": [
+     "Savings Charges"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountChargesApiResource",
+     "method": "payOrWaiveSavingsAccountCharge",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountChargesApiResource.java",
+     "line": 229,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0085"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteSavingsAccountCharge",
+    "summary": "Delete a Savings account Charge",
+    "tags": [
+     "Savings Charges"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountChargesApiResource",
+     "method": "deleteSavingsAccountCharge",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountChargesApiResource.java",
+     "line": 271,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0083"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts/{savingsId}/onholdtransactions": {
+   "get": {
+    "operationId": "retrieveAllDepositAccountOnHoldFundTransactions",
+    "summary": "Retrieve deposit account on hold fund transactions",
+    "tags": [
+     "Deposit Account On Hold Fund Transactions"
+    ],
+    "x-as-is": {
+     "class": "DepositAccountOnHoldFundTransactionsApiResource",
+     "method": "retrieveAll",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/DepositAccountOnHoldFundTransactionsApiResource.java",
+     "line": 65,
+     "application": "APP-009",
+     "permissions": [
+      "savingsaccount"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0042",
+      "APP-009-INT-0087"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "guarantorFundingId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "orderBy",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sortOrder",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts/{savingsId}/transactions": {
+   "post": {
+    "operationId": "createSavingsAccountTransaction",
+    "summary": "Create a savings account transaction",
+    "tags": [
+     "Savings Account Transactions"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountTransactionsApiResource",
+     "method": "transaction",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountTransactionsApiResource.java",
+     "line": 291,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0088"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts/{savingsId}/transactions/external-id/{transactionExternalId}": {
+   "get": {
+    "operationId": "retrieveOneSavingsAccountTransactionByExternalId",
+    "summary": "Retrieve a savings account transaction by external ID",
+    "tags": [
+     "Savings Account Transactions"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountTransactionsApiResource",
+     "method": "retrieveOne",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountTransactionsApiResource.java",
+     "line": 168,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0043",
+      "APP-009-INT-0089"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "adjustSavingsAccountTransactionByExternalId",
+    "summary": "Undo/Reverse/Modify/Release Amount transaction API by external ID",
+    "tags": [
+     "Savings Account Transactions"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountTransactionsApiResource",
+     "method": "adjustTransaction",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountTransactionsApiResource.java",
+     "line": 398,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0090"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts/{savingsId}/transactions/query": {
+   "post": {
+    "operationId": "advancedQuerySavingsAccountTransactions",
+    "summary": "Advanced search Savings Account Transactions",
+    "tags": [
+     "Savings Account Transactions"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountTransactionsApiResource",
+     "method": "advancedQuery",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountTransactionsApiResource.java",
+     "line": 259,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0091"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts/{savingsId}/transactions/search": {
+   "get": {
+    "operationId": "searchSavingsAccountTransactions",
+    "summary": "Search Savings Account Transactions",
+    "tags": [
+     "Savings Account Transactions"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountTransactionsApiResource",
+     "method": "searchTransactions",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountTransactionsApiResource.java",
+     "line": 189,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0044",
+      "APP-009-INT-0092"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "fromAmount",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "fromDate",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "fromSubmittedDate",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "toAmount",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "toDate",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "toSubmittedDate",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts/{savingsId}/transactions/template": {
+   "get": {
+    "operationId": "retrieveTemplateSavingsAccountTransaction",
+    "summary": "Retrieve a savings account transaction template",
+    "tags": [
+     "Savings Account Transactions"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountTransactionsApiResource",
+     "method": "retrieveTemplate",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountTransactionsApiResource.java",
+     "line": 93,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0045",
+      "APP-009-INT-0093"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsaccounts/{savingsId}/transactions/{transactionId}": {
+   "get": {
+    "operationId": "retrieveOneSavingsAccountTransaction",
+    "summary": "Retrieve a savings account transaction",
+    "tags": [
+     "Savings Account Transactions"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountTransactionsApiResource",
+     "method": "retrieveOne",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountTransactionsApiResource.java",
+     "line": 129,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0046",
+      "APP-009-INT-0094"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "adjustSavingsAccountTransaction",
+    "summary": "Undo/Reverse/Modify/Release Amount transaction API",
+    "tags": [
+     "Savings Account Transactions"
+    ],
+    "x-as-is": {
+     "class": "SavingsAccountTransactionsApiResource",
+     "method": "adjustTransaction",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsAccountTransactionsApiResource.java",
+     "line": 338,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0095"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsproducts": {
+   "post": {
+    "operationId": "createSavingsProduct",
+    "summary": "Create a Savings Product",
+    "tags": [
+     "Savings Product"
+    ],
+    "x-as-is": {
+     "class": "SavingsProductsApiResource",
+     "method": "create",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsProductsApiResource.java",
+     "line": 114,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0097"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "get": {
+    "operationId": "retrieveAllSavingsProducts",
+    "summary": "List Savings Products",
+    "tags": [
+     "Savings Product"
+    ],
+    "x-as-is": {
+     "class": "SavingsProductsApiResource",
+     "method": "retrieveAll",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsProductsApiResource.java",
+     "line": 149,
+     "application": "APP-009",
+     "permissions": [
+      "savingsproduct"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0047",
+      "APP-009-INT-0096"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsproducts/template": {
+   "get": {
+    "operationId": "retrieveTemplateSavingsProduct",
+    "summary": "Retrieve Savings Product Template",
+    "tags": [
+     "Savings Product"
+    ],
+    "x-as-is": {
+     "class": "SavingsProductsApiResource",
+     "method": "retrieveTemplate",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsProductsApiResource.java",
+     "line": 209,
+     "application": "APP-009",
+     "permissions": [
+      "savingsproduct"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0048",
+      "APP-009-INT-0098"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/savingsproducts/{productId}": {
+   "put": {
+    "operationId": "updateSavingsProduct",
+    "summary": "Update a Savings Product",
+    "tags": [
+     "Savings Product"
+    ],
+    "x-as-is": {
+     "class": "SavingsProductsApiResource",
+     "method": "update",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsProductsApiResource.java",
+     "line": 131,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0101"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "get": {
+    "operationId": "retrieveOneSavingsProduct",
+    "summary": "Retrieve a Savings Product",
+    "tags": [
+     "Savings Product"
+    ],
+    "x-as-is": {
+     "class": "SavingsProductsApiResource",
+     "method": "retrieveOne",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsProductsApiResource.java",
+     "line": 167,
+     "application": "APP-009",
+     "permissions": [
+      "savingsproduct"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0049",
+      "APP-009-INT-0100"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteSavingsProduct",
+    "summary": "Delete a Savings Product",
+    "tags": [
+     "Savings Product"
+    ],
+    "x-as-is": {
+     "class": "SavingsProductsApiResource",
+     "method": "delete",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/api/SavingsProductsApiResource.java",
+     "line": 299,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-INT-0099"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v2/fixeddepositaccounts": {
+   "get": {
+    "operationId": "retrieveAllFixedDepositAccountsV2",
+    "summary": "List Fixed deposit applications/accounts",
+    "tags": [
+     "FixedDepositAccountsV2"
+    ],
+    "x-as-is": {
+     "class": "FixedDepositAccountsV2ApiResource",
+     "method": "retrieveAllDepositAccounts",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/v2/FixedDepositAccountsV2ApiResource.java",
+     "line": 53,
+     "application": "APP-009",
+     "permissions": [
+      "fixeddepositaccount"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0050",
+      "APP-009-INT-0102"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "orderBy",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sortOrder",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v2/recurringdepositaccounts": {
+   "get": {
+    "operationId": "retrieveAllRecurringDepositAccountsV2",
+    "summary": "List Recurring deposit applications/accounts",
+    "tags": [
+     "RecurringDepositAccountsV2"
+    ],
+    "x-as-is": {
+     "class": "RecurringDepositAccountsV2ApiResource",
+     "method": "retrieveAllDepositAccounts",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/api/v2/RecurringDepositAccountsV2ApiResource.java",
+     "line": 53,
+     "application": "APP-009",
+     "permissions": [
+      "recurringdepositaccount"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0051",
+      "APP-009-INT-0103"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "orderBy",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sortOrder",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  }
+ }
+}

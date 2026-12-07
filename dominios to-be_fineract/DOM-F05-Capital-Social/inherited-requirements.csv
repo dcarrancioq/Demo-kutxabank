@@ -1,0 +1,311 @@
+requirement_id,role,mapping_type,as_is_application,requirement_type,capability,title,applicability,approval_status
+APP-010-AUTH-0001,OWNER,CROSS_CUTTING,APP-010,AUTH,"Usuarios, roles y permisos",Permiso ACTIVATE_SHAREACCOUNT,APPLICABLE,NOT_REQUIRED
+APP-010-AUTH-0002,OWNER,CROSS_CUTTING,APP-010,AUTH,"Usuarios, roles y permisos",Permiso APPLYADDITIONALSHARES_SHAREACCOUNT,APPLICABLE,NOT_REQUIRED
+APP-010-AUTH-0003,OWNER,CROSS_CUTTING,APP-010,AUTH,"Usuarios, roles y permisos",Permiso APPROVEADDITIONALSHARES_SHAREACCOUNT,APPLICABLE,NOT_REQUIRED
+APP-010-AUTH-0004,OWNER,CROSS_CUTTING,APP-010,AUTH,"Usuarios, roles y permisos",Permiso APPROVE_DIVIDEND_SHAREPRODUCT,APPLICABLE,NOT_REQUIRED
+APP-010-AUTH-0005,OWNER,CROSS_CUTTING,APP-010,AUTH,"Usuarios, roles y permisos",Permiso APPROVE_DIVIDEND_SHAREPRODUCT_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-010-AUTH-0006,OWNER,CROSS_CUTTING,APP-010,AUTH,"Usuarios, roles y permisos",Permiso APPROVE_SHAREACCOUNT,APPLICABLE,NOT_REQUIRED
+APP-010-AUTH-0007,OWNER,CROSS_CUTTING,APP-010,AUTH,"Usuarios, roles y permisos",Permiso CLOSE_SHAREACCOUNT,APPLICABLE,NOT_REQUIRED
+APP-010-AUTH-0008,OWNER,CROSS_CUTTING,APP-010,AUTH,"Usuarios, roles y permisos",Permiso CREATE_DIVIDEND_SHAREPRODUCT,APPLICABLE,NOT_REQUIRED
+APP-010-AUTH-0009,OWNER,CROSS_CUTTING,APP-010,AUTH,"Usuarios, roles y permisos",Permiso CREATE_DIVIDEND_SHAREPRODUCT_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-010-AUTH-0010,OWNER,CROSS_CUTTING,APP-010,AUTH,"Usuarios, roles y permisos",Permiso CREATE_SHAREACCOUNT,APPLICABLE,NOT_REQUIRED
+APP-010-AUTH-0011,OWNER,CROSS_CUTTING,APP-010,AUTH,"Usuarios, roles y permisos",Permiso CREATE_SHAREPRODUCT,APPLICABLE,NOT_REQUIRED
+APP-010-AUTH-0012,OWNER,CROSS_CUTTING,APP-010,AUTH,"Usuarios, roles y permisos",Permiso DELETE_DIVIDEND_SHAREPRODUCT,APPLICABLE,NOT_REQUIRED
+APP-010-AUTH-0013,OWNER,CROSS_CUTTING,APP-010,AUTH,"Usuarios, roles y permisos",Permiso DELETE_DIVIDEND_SHAREPRODUCT_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-010-AUTH-0014,OWNER,CROSS_CUTTING,APP-010,AUTH,"Usuarios, roles y permisos",Permiso READ_DIVIDEND_SHAREPRODUCT,APPLICABLE,NOT_REQUIRED
+APP-010-AUTH-0015,OWNER,CROSS_CUTTING,APP-010,AUTH,"Usuarios, roles y permisos",Permiso READ_SHAREACCOUNT,APPLICABLE,NOT_REQUIRED
+APP-010-AUTH-0016,OWNER,CROSS_CUTTING,APP-010,AUTH,"Usuarios, roles y permisos",Permiso READ_SHAREPRODUCT,APPLICABLE,NOT_REQUIRED
+APP-010-AUTH-0017,OWNER,CROSS_CUTTING,APP-010,AUTH,"Usuarios, roles y permisos",Permiso REDEEMSHARES_SHAREACCOUNT,APPLICABLE,NOT_REQUIRED
+APP-010-AUTH-0018,OWNER,CROSS_CUTTING,APP-010,AUTH,"Usuarios, roles y permisos",Permiso REJECTADDITIONALSHARES_SHAREACCOUNT,APPLICABLE,NOT_REQUIRED
+APP-010-AUTH-0019,OWNER,CROSS_CUTTING,APP-010,AUTH,"Usuarios, roles y permisos",Permiso REJECT_SHAREACCOUNT,APPLICABLE,NOT_REQUIRED
+APP-010-AUTH-0020,OWNER,CROSS_CUTTING,APP-010,AUTH,"Usuarios, roles y permisos",Permiso UNDOAPPROVAL_SHAREACCOUNT,APPLICABLE,NOT_REQUIRED
+APP-010-AUTH-0021,OWNER,CROSS_CUTTING,APP-010,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_SHAREACCOUNT,APPLICABLE,NOT_REQUIRED
+APP-010-AUTH-0022,OWNER,CROSS_CUTTING,APP-010,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_SHAREPRODUCT,APPLICABLE,NOT_REQUIRED
+APP-010-BAT-0001,OWNER,CROSS_CUTTING,APP-010,BAT,Cuentas de acciones,Job «Post Dividends For Shares» (POST_DIVIDENTS_FOR_SHARES),APPLICABLE,NOT_REQUIRED
+APP-010-BR-0001,OWNER,PRESERVED,APP-010,BR,Cuentas de acciones,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-010-BR-0002,OWNER,PRESERVED,APP-010,BR,Cuentas de acciones,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-010-BR-0003,OWNER,PRESERVED,APP-010,BR,Cuentas de acciones,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-010-BR-0004,OWNER,PRESERVED,APP-010,BR,Cuentas de acciones,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-010-BR-0005,OWNER,PRESERVED,APP-010,BR,Cuentas de acciones,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-010-BR-0006,OWNER,PRESERVED,APP-010,BR,Cuentas de acciones,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-010-BR-0007,OWNER,PRESERVED,APP-010,BR,Cuentas de acciones,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-010-BR-0008,OWNER,PRESERVED,APP-010,BR,Cuentas de acciones,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-010-BR-0009,OWNER,PRESERVED,APP-010,BR,Cuentas de acciones,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-010-BR-0010,OWNER,PRESERVED,APP-010,BR,Cuentas de acciones,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-010-BR-0011,OWNER,PRESERVED,APP-010,BR,Cuentas de acciones,Regla: charge,APPLICABLE,NOT_REQUIRED
+APP-010-BR-0012,OWNER,PRESERVED,APP-010,BR,Cuentas de acciones,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-010-BR-0013,OWNER,PRESERVED,APP-010,BR,Cuentas de acciones,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-010-BR-0014,OWNER,PRESERVED,APP-010,BR,Cuentas de acciones,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-010-BR-0015,OWNER,PRESERVED,APP-010,BR,Cuentas de acciones,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-010-DATA-0001,OWNER,PRESERVED,APP-010,DATA,Cuentas de acciones,Tabla m_share_account (entidad ShareAccount),APPLICABLE,NOT_REQUIRED
+APP-010-DATA-0002,OWNER,PRESERVED,APP-010,DATA,Cuentas de acciones,Tabla m_share_account_charge (entidad ShareAccountCharge),APPLICABLE,NOT_REQUIRED
+APP-010-DATA-0003,OWNER,PRESERVED,APP-010,DATA,Cuentas de acciones,Tabla m_share_account_charge_paid_by (entidad ShareAccountChargePaidBy),APPLICABLE,NOT_REQUIRED
+APP-010-DATA-0004,OWNER,PRESERVED,APP-010,DATA,Cuentas de acciones,Tabla m_share_account_dividend_details (entidad ShareAccountDividendDetails),APPLICABLE,NOT_REQUIRED
+APP-010-DATA-0005,OWNER,PRESERVED,APP-010,DATA,Cuentas de acciones,Tabla m_share_account_transactions (entidad ShareAccountTransaction),APPLICABLE,NOT_REQUIRED
+APP-010-DATA-0007,OWNER,PRESERVED,APP-010,DATA,Capital social (acciones),Tabla m_share_product_charge,APPLICABLE,NOT_REQUIRED
+APP-010-ERR-0001,OWNER,PRESERVED,APP-010,ERR,Cuentas de acciones,Error JobExecutionException,APPLICABLE,NOT_REQUIRED
+APP-010-ERR-0002,OWNER,PRESERVED,APP-010,ERR,Cuentas de acciones,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-010-ERR-0003,OWNER,PRESERVED,APP-010,ERR,Cuentas de acciones,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-010-ERR-0004,OWNER,PRESERVED,APP-010,ERR,Cuentas de acciones,Error SavingsAccountNotFoundException (error.msg.saving.account.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-010-ERR-0005,OWNER,PRESERVED,APP-010,ERR,Cuentas de acciones,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-010-ERR-0006,OWNER,PRESERVED,APP-010,ERR,Cuentas de acciones,Error SavingsAccountNotFoundException (error.msg.saving.account.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-010-ERR-0007,OWNER,PRESERVED,APP-010,ERR,Cuentas de acciones,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-010-ERR-0008,OWNER,PRESERVED,APP-010,ERR,Cuentas de acciones,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-010-ERR-0009,OWNER,PRESERVED,APP-010,ERR,Cuentas de acciones,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-010-ERR-0010,OWNER,PRESERVED,APP-010,ERR,Cuentas de acciones,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-010-ERR-0011,OWNER,PRESERVED,APP-010,ERR,Cuentas de acciones,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-010-ERR-0012,OWNER,PRESERVED,APP-010,ERR,Cuentas de acciones,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-010-ERR-0013,OWNER,PRESERVED,APP-010,ERR,Cuentas de acciones,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-010-ERR-0014,OWNER,PRESERVED,APP-010,ERR,Cuentas de acciones,Error ShareAccountNotFoundException (error.msg.shareaccount.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-010-ERR-0019,OWNER,PRESERVED,APP-010,ERR,Cuentas de acciones,Error ShareAccountNotFoundException (error.msg.shareaccount.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-010-ERR-0027,OWNER,PRESERVED,APP-010,ERR,Cuentas de acciones,Catálogo de error ShareAccountNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-010-FLD-0001,OWNER,PRESERVED,APP-010,FLD,Cuentas de acciones,Campo «activatedDate» (ShareAccountDataSerializer),APPLICABLE,NOT_REQUIRED
+APP-010-FLD-0002,OWNER,PRESERVED,APP-010,FLD,Cuentas de acciones,Campo «applicationDate» (ShareAccountDataSerializer),APPLICABLE,NOT_REQUIRED
+APP-010-FLD-0003,OWNER,PRESERVED,APP-010,FLD,Cuentas de acciones,Campo «approvedDate» (ShareAccountDataSerializer),APPLICABLE,NOT_REQUIRED
+APP-010-FLD-0004,OWNER,PRESERVED,APP-010,FLD,Cuentas de acciones,Campo «closedDate» (ShareAccountDataSerializer),APPLICABLE,NOT_REQUIRED
+APP-010-FLD-0005,OWNER,PRESERVED,APP-010,FLD,Cuentas de acciones,Campo «externalId» (ShareAccountDataSerializer),APPLICABLE,NOT_REQUIRED
+APP-010-FLD-0006,OWNER,PRESERVED,APP-010,FLD,Cuentas de acciones,Campo «lockinPeriodFrequency» (ShareAccountDataSerializer),APPLICABLE,NOT_REQUIRED
+APP-010-FLD-0007,OWNER,PRESERVED,APP-010,FLD,Cuentas de acciones,Campo «minimumActivePeriod» (ShareAccountDataSerializer),APPLICABLE,NOT_REQUIRED
+APP-010-FLD-0008,OWNER,PRESERVED,APP-010,FLD,Cuentas de acciones,Campo «minimumActivePeriodFrequencyType» (ShareAccountDataSerializer),APPLICABLE,NOT_REQUIRED
+APP-010-FLD-0009,OWNER,PRESERVED,APP-010,FLD,Cuentas de acciones,Campo «parameterName» (ShareAccountDataSerializer),APPLICABLE,NOT_REQUIRED
+APP-010-FLD-0010,OWNER,PRESERVED,APP-010,FLD,Cuentas de acciones,Campo «paymentTypeId» (ShareAccountDataSerializer),APPLICABLE,NOT_REQUIRED
+APP-010-FLD-0011,OWNER,PRESERVED,APP-010,FLD,Cuentas de acciones,Campo «requestedDate» (ShareAccountDataSerializer),APPLICABLE,NOT_REQUIRED
+APP-010-FLD-0012,OWNER,PRESERVED,APP-010,FLD,Cuentas de acciones,Campo «requestedShares» (ShareAccountDataSerializer),APPLICABLE,NOT_REQUIRED
+APP-010-FLD-0013,OWNER,PRESERVED,APP-010,FLD,Cuentas de acciones,Campo «savingsAccountId» (ShareAccountDataSerializer),APPLICABLE,NOT_REQUIRED
+APP-010-FLD-0014,OWNER,PRESERVED,APP-010,FLD,Cuentas de acciones,Campo «submittedDate» (ShareAccountDataSerializer),APPLICABLE,NOT_REQUIRED
+APP-010-FR-0001,OWNER,PRESERVED,APP-010,FR,Cuentas de acciones,Consultar: List share applications/accounts,APPLICABLE,NOT_REQUIRED
+APP-010-FR-0002,OWNER,PRESERVED,APP-010,FR,Cuentas de acciones,Consultar: Download share accounts bulk imports template,APPLICABLE,NOT_REQUIRED
+APP-010-FR-0003,OWNER,PRESERVED,APP-010,FR,Cuentas de acciones,Consultar: Retrieve Share Account Template,APPLICABLE,NOT_REQUIRED
+APP-010-FR-0004,OWNER,PRESERVED,APP-010,FR,Cuentas de acciones,Consultar: Retrieve a share application/account,APPLICABLE,NOT_REQUIRED
+APP-010-FR-0007,OWNER,PRESERVED,APP-010,FR,Cuentas de acciones,ACTIVATE Shareaccount,APPLICABLE,NOT_REQUIRED
+APP-010-FR-0008,OWNER,PRESERVED,APP-010,FR,Cuentas de acciones,APPLYADDITIONALSHARES Shareaccount,APPLICABLE,NOT_REQUIRED
+APP-010-FR-0009,OWNER,PRESERVED,APP-010,FR,Cuentas de acciones,APPROVEADDITIONALSHARES Shareaccount,APPLICABLE,NOT_REQUIRED
+APP-010-FR-0010,OWNER,PRESERVED,APP-010,FR,Cuentas de acciones,APPROVE Shareaccount,APPLICABLE,NOT_REQUIRED
+APP-010-FR-0011,OWNER,PRESERVED,APP-010,FR,Cuentas de acciones,CLOSE Shareaccount,APPLICABLE,NOT_REQUIRED
+APP-010-FR-0012,OWNER,PRESERVED,APP-010,FR,Cuentas de acciones,CREATE Shareaccount,APPLICABLE,NOT_REQUIRED
+APP-010-FR-0013,OWNER,PRESERVED,APP-010,FR,Cuentas de acciones,REDEEMSHARES Shareaccount,APPLICABLE,NOT_REQUIRED
+APP-010-FR-0014,OWNER,PRESERVED,APP-010,FR,Cuentas de acciones,REJECTADDITIONALSHARES Shareaccount,APPLICABLE,NOT_REQUIRED
+APP-010-FR-0015,OWNER,PRESERVED,APP-010,FR,Cuentas de acciones,REJECT Shareaccount,APPLICABLE,NOT_REQUIRED
+APP-010-FR-0016,OWNER,PRESERVED,APP-010,FR,Cuentas de acciones,UNDOAPPROVAL Shareaccount,APPLICABLE,NOT_REQUIRED
+APP-010-FR-0017,OWNER,PRESERVED,APP-010,FR,Cuentas de acciones,UPDATE Shareaccount,APPLICABLE,NOT_REQUIRED
+APP-010-INT-0001,OWNER,PRESERVED,APP-010,INT,Cuentas de acciones,API GET /api/v1/accounts/{type},APPLICABLE,NOT_REQUIRED
+APP-010-INT-0002,OWNER,PRESERVED,APP-010,INT,Cuentas de acciones,API POST /api/v1/accounts/{type},APPLICABLE,NOT_REQUIRED
+APP-010-INT-0003,OWNER,PRESERVED,APP-010,INT,Cuentas de acciones,API GET /api/v1/accounts/{type}/downloadtemplate,APPLICABLE,NOT_REQUIRED
+APP-010-INT-0004,OWNER,PRESERVED,APP-010,INT,Cuentas de acciones,API GET /api/v1/accounts/{type}/template,APPLICABLE,NOT_REQUIRED
+APP-010-INT-0005,OWNER,PRESERVED,APP-010,INT,Cuentas de acciones,API POST /api/v1/accounts/{type}/uploadtemplate,APPLICABLE,NOT_REQUIRED
+APP-010-INT-0006,OWNER,PRESERVED,APP-010,INT,Cuentas de acciones,API GET /api/v1/accounts/{type}/{accountId},APPLICABLE,NOT_REQUIRED
+APP-010-INT-0007,OWNER,PRESERVED,APP-010,INT,Cuentas de acciones,API POST /api/v1/accounts/{type}/{accountId},APPLICABLE,NOT_REQUIRED
+APP-010-INT-0008,OWNER,PRESERVED,APP-010,INT,Cuentas de acciones,API PUT /api/v1/accounts/{type}/{accountId},APPLICABLE,NOT_REQUIRED
+APP-010-INT-0014,OWNER,CROSS_CUTTING,APP-010,INT,Eventos de negocio,Evento de negocio ShareAccountApproveBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-010-INT-0015,OWNER,CROSS_CUTTING,APP-010,INT,Eventos de negocio,Evento de negocio ShareAccountCreateBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-010-INT-0016,OWNER,CROSS_CUTTING,APP-010,INT,Eventos de negocio,Evento de negocio ShareProductDividentsCreateBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-010-TRX-0001,OWNER,PRESERVED,APP-010,TRX,Cuentas de acciones,Límite transaccional de ShareAccountSchedularServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-010-TRX-0002,OWNER,PRESERVED,APP-010,TRX,Cuentas de acciones,Límite transaccional de ActivateShareAccountCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-010-TRX-0003,OWNER,PRESERVED,APP-010,TRX,Cuentas de acciones,Límite transaccional de ApplyAddtionalSharesCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-010-TRX-0004,OWNER,PRESERVED,APP-010,TRX,Cuentas de acciones,Límite transaccional de ApproveAddtionalSharesCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-010-TRX-0005,OWNER,PRESERVED,APP-010,TRX,Cuentas de acciones,Límite transaccional de ApproveShareAccountCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-010-TRX-0006,OWNER,PRESERVED,APP-010,TRX,Cuentas de acciones,Límite transaccional de CloseShareAccountCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-010-TRX-0007,OWNER,PRESERVED,APP-010,TRX,Cuentas de acciones,Límite transaccional de CreateShareAccountCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-010-TRX-0008,OWNER,PRESERVED,APP-010,TRX,Cuentas de acciones,Límite transaccional de RedeemSharesCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-010-TRX-0009,OWNER,PRESERVED,APP-010,TRX,Cuentas de acciones,Límite transaccional de RejectAddtionalSharesCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-010-TRX-0010,OWNER,PRESERVED,APP-010,TRX,Cuentas de acciones,Límite transaccional de RejectShareAccountCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-010-TRX-0011,OWNER,PRESERVED,APP-010,TRX,Cuentas de acciones,Límite transaccional de UndoApproveShareAccountCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-010-TRX-0012,OWNER,PRESERVED,APP-010,TRX,Cuentas de acciones,Límite transaccional de UpdateShareAccountCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-010-UI-0001,OWNER,PRESERVED,APP-010,UI,Interfaz de usuario,Pantallas de usuario,NOT_APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0001,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,"Validar «requestedDate»: failWithCodeNoParameterAddedToErrorCode(""no.purchase.transaction.found.before.redeem.date"")",APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0002,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validación con código «no.purchase.transaction.found.before.redeem.date»,APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0003,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,"Validar «requestedShares»: failWithCodeNoParameterAddedToErrorCode(""cannot.be.redeemed.due.to.insufficient.shares.for.this.redeem.date"")",APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0004,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validación con código «cannot.be.redeemed.due.to.insufficient.shares.for.this.redeem.date»,APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0005,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,"Validar «requestedShares»: failWithCodeNoParameterAddedToErrorCode(""cannot.be.redeemed.due.to.lockinperiod"")",APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0006,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validación con código «cannot.be.redeemed.due.to.lockinperiod»,APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0007,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validar «approvedDate»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0008,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,"Validar «closedDate»: failWithCodeNoParameterAddedToErrorCode(""share.account.cannot.be.closed.before.existing.transactions"")",APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0009,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validación con código «share.account.cannot.be.closed.before.existing.transactions»,APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0010,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validar «submittedDate»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0011,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validar «externalId»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0012,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,"Validar «savingsAccountId»: obligatorio (no nulo), entero largo > 0",APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0013,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,"Validar «requestedShares»: obligatorio (no nulo), entero largo > 0",APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0014,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,"Validar «requestedShares»: failWithCode(""client.can.not.purchase.shares.lessthan.product.definition"", ""Client can not purchase shares less than pro",APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0015,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,"Validar «requestedShares»: failWithCode(""client.can.not.purchase.shares.morethan.product.definition"", ""Client can not purchase shares more than pro",APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0016,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validar «applicationDate»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0017,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validar «minimumActivePeriodFrequencyType»: entero,APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0018,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validar «submittedDate»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0019,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validar «externalId»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0020,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,"Validar «savingsAccountId»: obligatorio (no nulo), entero largo > 0",APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0021,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,"Validar «requestedShares»: obligatorio (no nulo), entero largo > 0",APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0022,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validar «applicationDate»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0023,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,"Validar «requestedShares»: failWithCode(""client.can.not.purchase.shares.lessthan.product.definition"", ""Client can not purchase shares less than pro",APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0024,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,"Validar «requestedShares»: failWithCode(""client.can.not.purchase.shares.morethan.product.definition"", ""Client can not purchase shares more than pro",APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0025,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validar «lockinPeriodFrequency»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0026,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validar «minimumActivePeriod»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0027,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validación con código «is.not.pending.for.approval»,APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0028,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,"Validar «approvedDate»: failWithCodeNoParameterAddedToErrorCode(""approved.date.cannot.be.before.submitted.date"")",APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0029,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validación con código «approved.date.cannot.be.before.submitted.date»,APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0030,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,"Validar «requestedShares»: failWithCodeNoParameterAddedToErrorCode(""shares.requested.can.not.be.approved.exceeding.totalshares.issuable"")",APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0031,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validación con código «shares.requested.can.not.be.approved.exceeding.totalshares.issuable»,APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0032,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validación con código «is.not.in.approved.status»,APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0033,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validación con código «is.not.pending.for.approval»,APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0034,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validación con código «is.not.in.approved.status»,APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0035,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validar «activatedDate»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0036,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,"Validar «activatedDate»: failWithCodeNoParameterAddedToErrorCode(""cannot.be.before.approved.date"")",APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0037,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validación con código «cannot.be.before.approved.date»,APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0038,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validación con código «is.not.in.active.state»,APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0039,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validar «requestedDate»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0040,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,"Validar «requestedShares»: obligatorio (no nulo), entero largo > 0",APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0041,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,"Validar «requestedShares»: failWithCode(""exceeding.maximum.limit.defined.in.the.shareproduct"", ""Existing and requested shares count is more than pr",APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0042,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,"Validar «requestedDate»: failWithCodeNoParameterAddedToErrorCode(""purchase.transaction.date.cannot.be.before.existing.transactions"")",APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0043,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validación con código «purchase.transaction.date.cannot.be.before.existing.transactions»,APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0044,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validar «requestedShares»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0045,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validar «requestedDate»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0046,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,"Validar «requestedShares»: obligatorio (no nulo), entero largo > 0",APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0047,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,"Validar «requestedDate»: failWithCodeNoParameterAddedToErrorCode(""redeem.transaction.date.cannot.be.before.existing.transactions"")",APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0048,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validación con código «redeem.transaction.date.cannot.be.before.existing.transactions»,APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0049,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,"Validar «paymentTypeId»: opcional (se valida sólo si se informa), entero largo > 0",APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0050,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,"Validar «parameterName»: opcional (se valida sólo si se informa), longitud máxima 50",APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0051,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validar «paymentTypeId»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0052,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,"Validar «requestedShares»: failWithCodeNoParameterAddedToErrorCode(""cannot.be.redeemed.due.to.insufficient.shares"")",APPLICABLE,NOT_REQUIRED
+APP-010-VAL-0053,OWNER,PRESERVED,APP-010,VAL,Cuentas de acciones,Validación con código «cannot.be.redeemed.due.to.insufficient.shares»,APPLICABLE,NOT_REQUIRED
+APP-010-BR-0016,CONSUMER,SPLIT,APP-010,BR,Productos de acciones,Regla: validation.msg.validation.errors.exist,APPLICABLE,PENDING_APPROVAL
+APP-010-BR-0017,CONSUMER,SPLIT,APP-010,BR,Productos de acciones,Regla: eligible.shares.not.found,APPLICABLE,PENDING_APPROVAL
+APP-010-BR-0018,CONSUMER,SPLIT,APP-010,BR,Productos de acciones,Regla: alreay.approved,APPLICABLE,PENDING_APPROVAL
+APP-010-BR-0019,CONSUMER,SPLIT,APP-010,BR,Productos de acciones,Regla: alreay.approved,APPLICABLE,PENDING_APPROVAL
+APP-010-BR-0020,CONSUMER,SPLIT,APP-010,BR,Productos de acciones,Regla: validation.msg.validation.errors.exist,APPLICABLE,PENDING_APPROVAL
+APP-010-BR-0021,CONSUMER,SPLIT,APP-010,BR,Productos de acciones,Regla: charge,APPLICABLE,PENDING_APPROVAL
+APP-010-BR-0022,CONSUMER,SPLIT,APP-010,BR,Productos de acciones,Regla: validation.msg.validation.errors.exist,APPLICABLE,PENDING_APPROVAL
+APP-010-BR-0023,CONSUMER,SPLIT,APP-010,BR,Productos de acciones,Regla: validation.msg.validation.errors.exist,APPLICABLE,PENDING_APPROVAL
+APP-010-DATA-0006,CONSUMER,SPLIT,APP-010,DATA,Productos de acciones,Tabla m_share_product (entidad ShareProduct),APPLICABLE,PENDING_APPROVAL
+APP-010-DATA-0008,CONSUMER,SPLIT,APP-010,DATA,Productos de acciones,Tabla m_share_product_dividend_pay_out (entidad ShareProductDividendPayOutDetails),APPLICABLE,PENDING_APPROVAL
+APP-010-DATA-0009,CONSUMER,SPLIT,APP-010,DATA,Productos de acciones,Tabla m_share_product_market_price (entidad ShareProductMarketPrice),APPLICABLE,PENDING_APPROVAL
+APP-010-ERR-0015,CONSUMER,SPLIT,APP-010,ERR,Productos de acciones,Error UnrecognizedQueryParamException (command),APPLICABLE,PENDING_APPROVAL
+APP-010-ERR-0016,CONSUMER,SPLIT,APP-010,ERR,Productos de acciones,Error ShareAccountsNotFoundException (error.msg.shareproduct.shareaccounts.not.defined),APPLICABLE,PENDING_APPROVAL
+APP-010-ERR-0017,CONSUMER,SPLIT,APP-010,ERR,Productos de acciones,Error ProductNotFoundException (share),APPLICABLE,PENDING_APPROVAL
+APP-010-ERR-0018,CONSUMER,SPLIT,APP-010,ERR,Productos de acciones,Error PlatformDataIntegrityException (error.msg.shareproduct.duplicate.name),APPLICABLE,PENDING_APPROVAL
+APP-010-ERR-0020,CONSUMER,SPLIT,APP-010,ERR,Productos de acciones,Error DividendNotFoundException (share),APPLICABLE,PENDING_APPROVAL
+APP-010-ERR-0021,CONSUMER,SPLIT,APP-010,ERR,Productos de acciones,Error ProductNotFoundException (share),APPLICABLE,PENDING_APPROVAL
+APP-010-ERR-0022,CONSUMER,SPLIT,APP-010,ERR,Productos de acciones,Error InvalidJsonException,APPLICABLE,PENDING_APPROVAL
+APP-010-ERR-0023,CONSUMER,SPLIT,APP-010,ERR,Productos de acciones,Error InvalidJsonException,APPLICABLE,PENDING_APPROVAL
+APP-010-ERR-0024,CONSUMER,SPLIT,APP-010,ERR,Productos de acciones,Error InvalidJsonException,APPLICABLE,PENDING_APPROVAL
+APP-010-ERR-0025,CONSUMER,SPLIT,APP-010,ERR,Productos de acciones,Catálogo de error DividendNotFoundException,APPLICABLE,PENDING_APPROVAL
+APP-010-ERR-0026,CONSUMER,SPLIT,APP-010,ERR,Productos de acciones,Catálogo de error DividentProcessingException,APPLICABLE,PENDING_APPROVAL
+APP-010-ERR-0028,CONSUMER,SPLIT,APP-010,ERR,Productos de acciones,Catálogo de error ShareAccountsNotFoundException,APPLICABLE,PENDING_APPROVAL
+APP-010-FLD-0015,CONSUMER,SPLIT,APP-010,FLD,Productos de acciones,Campo «accountingRule» (ShareProductDataSerializer),APPLICABLE,PENDING_APPROVAL
+APP-010-FLD-0016,CONSUMER,SPLIT,APP-010,FLD,Productos de acciones,Campo «description» (ShareProductDataSerializer),APPLICABLE,PENDING_APPROVAL
+APP-010-FLD-0017,CONSUMER,SPLIT,APP-010,FLD,Productos de acciones,Campo «dividendAmount» (ShareProductDataSerializer),APPLICABLE,PENDING_APPROVAL
+APP-010-FLD-0018,CONSUMER,SPLIT,APP-010,FLD,Productos de acciones,Campo «dividendPeriodStartDate» (ShareProductDataSerializer),APPLICABLE,PENDING_APPROVAL
+APP-010-FLD-0019,CONSUMER,SPLIT,APP-010,FLD,Productos de acciones,Campo «externalId» (ShareProductDataSerializer),APPLICABLE,PENDING_APPROVAL
+APP-010-FLD-0020,CONSUMER,SPLIT,APP-010,FLD,Productos de acciones,"Campo «mappingsParamName + ""["" + i + ""]."" + fundSourceParamName» (ShareProductDataSerializer)",APPLICABLE,PENDING_APPROVAL
+APP-010-FLD-0021,CONSUMER,SPLIT,APP-010,FLD,Productos de acciones,"Campo «mappingsParamName + ""["" + i + ""]."" + paymentTypeParamName» (ShareProductDataSerializer)",APPLICABLE,PENDING_APPROVAL
+APP-010-FLD-0022,CONSUMER,SPLIT,APP-010,FLD,Productos de acciones,Campo «mappingsParamName» (ShareProductDataSerializer),APPLICABLE,PENDING_APPROVAL
+APP-010-FLD-0023,CONSUMER,SPLIT,APP-010,FLD,Productos de acciones,Campo «maximumShares» (ShareProductDataSerializer),APPLICABLE,PENDING_APPROVAL
+APP-010-FLD-0024,CONSUMER,SPLIT,APP-010,FLD,Productos de acciones,Campo «minimumShares» (ShareProductDataSerializer),APPLICABLE,PENDING_APPROVAL
+APP-010-FLD-0025,CONSUMER,SPLIT,APP-010,FLD,Productos de acciones,Campo «minimumactiveperiodFrequencyType» (ShareProductDataSerializer),APPLICABLE,PENDING_APPROVAL
+APP-010-FLD-0026,CONSUMER,SPLIT,APP-010,FLD,Productos de acciones,Campo «name» (ShareProductDataSerializer),APPLICABLE,PENDING_APPROVAL
+APP-010-FLD-0027,CONSUMER,SPLIT,APP-010,FLD,Productos de acciones,Campo «nominalShares» (ShareProductDataSerializer),APPLICABLE,PENDING_APPROVAL
+APP-010-FLD-0028,CONSUMER,SPLIT,APP-010,FLD,Productos de acciones,Campo «sharesIssued» (ShareProductDataSerializer),APPLICABLE,PENDING_APPROVAL
+APP-010-FLD-0029,CONSUMER,SPLIT,APP-010,FLD,Productos de acciones,Campo «shortName» (ShareProductDataSerializer),APPLICABLE,PENDING_APPROVAL
+APP-010-FLD-0030,CONSUMER,SPLIT,APP-010,FLD,Productos de acciones,Campo «totalShares» (ShareProductDataSerializer),APPLICABLE,PENDING_APPROVAL
+APP-010-FLD-0031,CONSUMER,SPLIT,APP-010,FLD,Productos de acciones,Campo «unitPrice» (ShareProductDataSerializer),APPLICABLE,PENDING_APPROVAL
+APP-010-FLD-0032,CONSUMER,SPLIT,APP-010,FLD,Productos de acciones,Campo «dividendAmount» (ShareProductDividendAssembler),APPLICABLE,PENDING_APPROVAL
+APP-010-FR-0005,CONSUMER,SPLIT,APP-010,FR,Productos de acciones,Consultar: List all share dividends,APPLICABLE,PENDING_APPROVAL
+APP-010-FR-0006,CONSUMER,SPLIT,APP-010,FR,Productos de acciones,Consultar: Retrieve a share dividend,APPLICABLE,PENDING_APPROVAL
+APP-010-FR-0018,CONSUMER,SPLIT,APP-010,FR,Productos de acciones,APPROVE_DIVIDEND Shareproduct,APPLICABLE,PENDING_APPROVAL
+APP-010-FR-0019,CONSUMER,SPLIT,APP-010,FR,Productos de acciones,CREATE Shareproduct,APPLICABLE,PENDING_APPROVAL
+APP-010-FR-0020,CONSUMER,SPLIT,APP-010,FR,Productos de acciones,CREATE_DIVIDEND Shareproduct,APPLICABLE,PENDING_APPROVAL
+APP-010-FR-0021,CONSUMER,SPLIT,APP-010,FR,Productos de acciones,DELETE_DIVIDEND Shareproduct,APPLICABLE,PENDING_APPROVAL
+APP-010-FR-0022,CONSUMER,SPLIT,APP-010,FR,Productos de acciones,UPDATE Shareproduct,APPLICABLE,PENDING_APPROVAL
+APP-010-INT-0009,CONSUMER,SPLIT,APP-010,INT,Productos de acciones,API GET /api/v1/shareproduct/{productId}/dividend,APPLICABLE,PENDING_APPROVAL
+APP-010-INT-0010,CONSUMER,SPLIT,APP-010,INT,Productos de acciones,API POST /api/v1/shareproduct/{productId}/dividend,APPLICABLE,PENDING_APPROVAL
+APP-010-INT-0011,CONSUMER,SPLIT,APP-010,INT,Productos de acciones,API DELETE /api/v1/shareproduct/{productId}/dividend/{dividendId},APPLICABLE,PENDING_APPROVAL
+APP-010-INT-0012,CONSUMER,SPLIT,APP-010,INT,Productos de acciones,API GET /api/v1/shareproduct/{productId}/dividend/{dividendId},APPLICABLE,PENDING_APPROVAL
+APP-010-INT-0013,CONSUMER,SPLIT,APP-010,INT,Productos de acciones,API PUT /api/v1/shareproduct/{productId}/dividend/{dividendId},APPLICABLE,PENDING_APPROVAL
+APP-010-TRX-0013,CONSUMER,SPLIT,APP-010,TRX,Productos de acciones,Límite transaccional de ApproveShareProductDividendCommandHandler,APPLICABLE,PENDING_APPROVAL
+APP-010-TRX-0014,CONSUMER,SPLIT,APP-010,TRX,Productos de acciones,Límite transaccional de CreateShareProductCommandHandler,APPLICABLE,PENDING_APPROVAL
+APP-010-TRX-0015,CONSUMER,SPLIT,APP-010,TRX,Productos de acciones,Límite transaccional de CreateShareProductDividendCommandHandler,APPLICABLE,PENDING_APPROVAL
+APP-010-TRX-0016,CONSUMER,SPLIT,APP-010,TRX,Productos de acciones,Límite transaccional de DeleteShareProductDividendCommandHandler,APPLICABLE,PENDING_APPROVAL
+APP-010-TRX-0017,CONSUMER,SPLIT,APP-010,TRX,Productos de acciones,Límite transaccional de UpdateShareProductCommandHandler,APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0054,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,"Validar «dividendAmount»: failWithCode(""not.in.multiples.of"", currency.getInMultiplesOf())",APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0055,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,Validación con código «not.in.multiples.of»,APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0056,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,"Validar «name»: obligatorio y no vacío, longitud máxima 200",APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0057,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,"Validar «shortName»: obligatorio y no vacío, longitud máxima 8",APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0058,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,"Validar «description»: obligatorio y no vacío, longitud máxima 500",APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0059,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,Validar «externalId»: obligatorio y no vacío,APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0060,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,"Validar «totalShares»: obligatorio (no nulo), entero largo > 0",APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0061,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,"Validar «sharesIssued»: failWithCodeNoParameterAddedToErrorCode(""sharesIssued.cannot.be.greater.than.totalNumberOfShares"")",APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0062,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,Validación con código «sharesIssued.cannot.be.greater.than.totalNumberOfShares»,APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0063,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,"Validar «unitPrice»: obligatorio (no nulo), importe positivo",APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0064,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,"Validar «accountingRule»: obligatorio (no nulo), entero > 0",APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0065,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,"Validar «nominalShares»: obligatorio (no nulo), entero largo > 0",APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0066,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,Validar «nominalShares»: longGreaterThanNumber(minimumClientShares),APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0067,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,Validar «maximumShares»: longGreaterThanNumber(nominalClientShares),APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0068,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,Validar «minimumactiveperiodFrequencyType»: entero,APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0069,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,Validar «name»: obligatorio y no vacío,APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0070,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,"Validar «shortName»: obligatorio y no vacío, longitud máxima 8",APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0071,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,Validar «externalId»: obligatorio y no vacío,APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0072,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,"Validar «totalShares»: obligatorio (no nulo), entero largo > 0",APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0073,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,"Validar «sharesIssued»: failWithCodeNoParameterAddedToErrorCode(""sharesissued.can.not.be.lessthan.accounts.subscribed.shares"")",APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0074,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,Validación con código «sharesissued.can.not.be.lessthan.accounts.subscribed.shares»,APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0075,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,"Validar «unitPrice»: obligatorio (no nulo), importe positivo",APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0076,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,"Validar «accountingRule»: obligatorio (no nulo), entero > 0",APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0077,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,"Validar «minimumShares»: obligatorio (no nulo), entero largo > 0",APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0078,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,"Validar «nominalShares»: obligatorio (no nulo), entero largo > 0",APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0079,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,"Validar «maximumShares»: obligatorio (no nulo), entero largo > 0",APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0080,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,Validar «minimumactiveperiodFrequencyType»: entero,APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0081,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,"Validar «mappingsParamName»: failWithCodeNoParameterAddedToErrorCode(""not.supported.for.non.cash.based.accounting"")",APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0082,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,Validación con código «not.supported.for.non.cash.based.accounting»,APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0083,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,"Validar «mappingsParamName + ""["" + i + ""]."" + paymentTypeParamName»: obligatorio (no nulo), entero largo > 0",APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0084,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,"Validar «mappingsParamName + ""["" + i + ""]."" + fundSourceParamName»: obligatorio (no nulo), entero largo > 0",APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0085,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,"Validar «mappingsParamName + ""["" + i + ""]."" + paymentTypeParamName»: failWithCode(""duplicate.paymentType"")",APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0086,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,Validación con código «duplicate.paymentType»,APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0087,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,Validar «dividendPeriodStartDate»: obligatorio y no vacío,APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0088,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,"Validar «dividendPeriodStartDate»: obligatorio y no vacío, fecha posterior a dividendPeriodStartDate",APPLICABLE,PENDING_APPROVAL
+APP-010-VAL-0089,CONSUMER,SPLIT,APP-010,VAL,Productos de acciones,"Validar «dividendAmount»: obligatorio y no vacío, importe positivo",APPLICABLE,PENDING_APPROVAL
+APP-020-BR-0001,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: file,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0002,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.unable.to.find.resource,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0003,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.bulk.import.file.too.large,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0004,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.dateformat.mandatory,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0005,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.unable.to.find.resource,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0006,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.given.entity.type.null,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0007,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.unable.to.find.resource,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0008,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.null,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0009,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.io.exception,APPLICABLE,NOT_REQUIRED
+APP-020-DATA-0001,CONSUMER,CONSOLIDATED,APP-020,DATA,Importación masiva,Tabla m_import_document (entidad ImportDocument),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0001,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error DocumentNotFoundException (IMPORT),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0002,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error DocumentNotFoundException (IMPORT),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0003,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error ImportTypeNotFoundException (error.msg.entity.type.invalid),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0004,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( must contain digits only),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0005,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( '),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0006,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0007,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Submitted On date cannot be after the Activation date),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0008,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( is mandatory),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0009,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Formula at row ),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0010,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Unable to parse date '),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0011,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0012,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( is mandatory),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0013,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( must be TRUE or FALSE),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0014,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Name is blank),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0015,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error NoAuthorizationException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0016,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error GLAccountNotFoundException (Account does not exist),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0017,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( must be TRUE or FALSE),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0018,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Name is blank),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0019,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error NoAuthorizationException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0020,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error InvalidAmountOfCollateralQuantity,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0021,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( '),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0022,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( is mandatory),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0023,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0024,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Account No. is mandatory),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0025,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Client Name is mandatory),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0026,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Client Name '),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0027,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error SavingsAccountNotFoundException (error.msg.saving.account.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0028,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Account '),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0029,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0030,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Unrecognised format of date value: ),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0031,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0032,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error NullPointerException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0033,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Catálogo de error CellNotANumberException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0034,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Catálogo de error ImportTypeNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-020-FR-0001,CONSUMER,CONSOLIDATED,APP-020,FR,Importación masiva,Consultar: /v1/imports,APPLICABLE,NOT_REQUIRED
+APP-020-FR-0002,CONSUMER,CONSOLIDATED,APP-020,FR,Importación masiva,Consultar: /v1/imports/downloadOutputTemplate,APPLICABLE,NOT_REQUIRED
+APP-020-FR-0003,CONSUMER,CONSOLIDATED,APP-020,FR,Importación masiva,Consultar: /v1/imports/getOutputTemplateLocation,APPLICABLE,NOT_REQUIRED
+APP-020-INT-0001,CONSUMER,CONSOLIDATED,APP-020,INT,Importación masiva,API GET /api/v1/imports,APPLICABLE,NOT_REQUIRED
+APP-020-INT-0002,CONSUMER,CONSOLIDATED,APP-020,INT,Importación masiva,API GET /api/v1/imports/downloadOutputTemplate,APPLICABLE,NOT_REQUIRED
+APP-020-INT-0003,CONSUMER,CONSOLIDATED,APP-020,INT,Importación masiva,API GET /api/v1/imports/getOutputTemplateLocation,APPLICABLE,NOT_REQUIRED

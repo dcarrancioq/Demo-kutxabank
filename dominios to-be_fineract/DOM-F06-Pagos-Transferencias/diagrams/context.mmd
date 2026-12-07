@@ -1,0 +1,22 @@
+flowchart LR
+  DOM_F06["DOM-F06 Pagos y Transferencias"]:::main
+  DOM_F01["DOM-F01 Gestión de Parte y Cliente"] --> DOM_F06
+  DOM_F03["DOM-F03 Cumplimiento de Préstamos"] --> DOM_F06
+  DOM_F04["DOM-F04 Depósitos y Ahorro"] --> DOM_F06
+  DOM_F05["DOM-F05 Capital Social de Socios"] --> DOM_F06
+  DOM_F07["DOM-F07 Contabilidad Financiera"] --> DOM_F06
+  DOM_F08["DOM-F08 Catálogo de Productos y Precios"] --> DOM_F06
+  DOM_T01["DOM-T01 Identidad y Control de Acceso"] --> DOM_F06
+  DOM_T02["DOM-T02 Integración y Eventos"] --> DOM_F06
+  DOM_T03["DOM-T03 Orquestación de Operaciones y COB"] --> DOM_F06
+  DOM_F06 --> DOM_F01["DOM-F01 Gestión de Parte y Cliente"]
+  DOM_F06 --> DOM_F03["DOM-F03 Cumplimiento de Préstamos"]
+  DOM_F06 --> DOM_F04["DOM-F04 Depósitos y Ahorro"]
+  DOM_F06 --> DOM_F05["DOM-F05 Capital Social de Socios"]
+  DOM_F06 --> DOM_F08["DOM-F08 Catálogo de Productos y Precios"]
+  DOM_F06 --> DOM_F10["DOM-F10 Estructura Organizativa y Oficinas"]
+  DOM_F06 --> DOM_T01["DOM-T01 Identidad y Control de Acceso"]
+  DOM_F06 --> DOM_T03["DOM-T03 Orquestación de Operaciones y COB"]
+  DOM_F06 --> DOM_T04["DOM-T04 Plataforma Núcleo e Ingeniería"]
+  DOM_F06 -.-> EXT_INTEROP_SWITCH[("Switch de interoperabilidad")]
+  classDef main fill:#ffecc8,stroke:#c88228

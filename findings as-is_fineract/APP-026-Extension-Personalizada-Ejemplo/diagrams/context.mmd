@@ -1,0 +1,9 @@
+flowchart LR
+  APP_026["APP-026 Extensiones personalizadas de ejemplo (custom/acme)"]:::main
+  APP_026 --> APP_001["APP-001 Plataforma núcleo, configuración y multi-tenancy"]
+  APP_026 --> APP_005["APP-005 Clientes, grupos, centros y reuniones"]
+  APP_026 --> APP_006["APP-006 Préstamos (cartera crediticia)"]
+  APP_026 --> APP_014["APP-014 Close-of-Business (COB) y planificación de jobs"]
+  APP_026 --> APP_015["APP-015 Eventos de negocio internos y externos"]
+  APP_026 -.-> DB_TENANT[("BD del tenant (PostgreSQL/MariaDB/MySQL)")]
+  classDef main fill:#ffecc8,stroke:#c88228

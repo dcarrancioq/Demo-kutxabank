@@ -1,0 +1,580 @@
+{
+ "domain_id": "DOM-F01",
+ "outbound": [
+  {
+   "dependency_id": "TDEP-0001",
+   "source_domain": "DOM-F01",
+   "target": "DOM-F03",
+   "target_kind": "DOMAIN",
+   "weight": 101,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 2,
+    "AS-IS DATA_FOREIGN_KEY": 1,
+    "REQ CONSUMER": 50,
+    "DATA_REFERENCE": 2
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013939",
+    "EVD-013940",
+    "EVD-014294",
+    "EVD-014485"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0002",
+   "source_domain": "DOM-F01",
+   "target": "DOM-F04",
+   "target_kind": "DOMAIN",
+   "weight": 42,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1,
+    "AS-IS DATA_FOREIGN_KEY": 1,
+    "DATA_REFERENCE": 3
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013933",
+    "EVD-013934",
+    "EVD-014435"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0003",
+   "source_domain": "DOM-F01",
+   "target": "DOM-F05",
+   "target_kind": "DOMAIN",
+   "weight": 10,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1
+   },
+   "proposed_styles": [
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014291",
+    "EVD-014292"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0004",
+   "source_domain": "DOM-F01",
+   "target": "DOM-F06",
+   "target_kind": "DOMAIN",
+   "weight": 3,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1
+   },
+   "proposed_styles": [
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014315",
+    "EVD-014316"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0005",
+   "source_domain": "DOM-F01",
+   "target": "DOM-F08",
+   "target_kind": "DOMAIN",
+   "weight": 28,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1,
+    "AS-IS DATA_FOREIGN_KEY": 1,
+    "DATA_REFERENCE": 1
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013943",
+    "EVD-013944",
+    "EVD-014665"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0006",
+   "source_domain": "DOM-F01",
+   "target": "DOM-F10",
+   "target_kind": "DOMAIN",
+   "weight": 82,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1,
+    "AS-IS DATA_FOREIGN_KEY": 1,
+    "DATA_REFERENCE": 2
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013930",
+    "EVD-013931",
+    "EVD-014430"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0007",
+   "source_domain": "DOM-F01",
+   "target": "DOM-F12",
+   "target_kind": "DOMAIN",
+   "weight": 3,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1,
+    "AS-IS DATA_FOREIGN_KEY": 1,
+    "DATA_REFERENCE": 1
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013942",
+    "EVD-014433"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0008",
+   "source_domain": "DOM-F01",
+   "target": "DOM-F13",
+   "target_kind": "DOMAIN",
+   "weight": 32,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1
+   },
+   "proposed_styles": [
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013946",
+    "EVD-013947"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0009",
+   "source_domain": "DOM-F01",
+   "target": "DOM-T01",
+   "target_kind": "DOMAIN",
+   "weight": 72,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1,
+    "AS-IS DATA_FOREIGN_KEY": 1,
+    "DATA_REFERENCE": 1
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013949",
+    "EVD-013950",
+    "EVD-014427"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0010",
+   "source_domain": "DOM-F01",
+   "target": "DOM-T02",
+   "target_kind": "DOMAIN",
+   "weight": 74,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 2,
+    "REQ CONSUMER": 50
+   },
+   "proposed_styles": [
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014309",
+    "EVD-014310",
+    "EVD-014312",
+    "EVD-014313"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0011",
+   "source_domain": "DOM-F01",
+   "target": "DOM-T04",
+   "target_kind": "DOMAIN",
+   "weight": 806,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 2,
+    "AS-IS DATA_FOREIGN_KEY": 1,
+    "DATA_REFERENCE": 1
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013927",
+    "EVD-013928",
+    "EVD-013936",
+    "EVD-013937",
+    "EVD-014429"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  }
+ ],
+ "inbound": [
+  {
+   "dependency_id": "TDEP-0018",
+   "source_domain": "DOM-F03",
+   "target": "DOM-F01",
+   "target_kind": "DOMAIN",
+   "weight": 389,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 2,
+    "AS-IS DATA_FOREIGN_KEY": 2,
+    "DATA_REFERENCE": 2
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013952",
+    "EVD-013953",
+    "EVD-014386",
+    "EVD-014387",
+    "EVD-014445",
+    "EVD-014717"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0031",
+   "source_domain": "DOM-F04",
+   "target": "DOM-F01",
+   "target_kind": "DOMAIN",
+   "weight": 188,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1,
+    "AS-IS DATA_FOREIGN_KEY": 1,
+    "DATA_REFERENCE": 2
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013967",
+    "EVD-013968",
+    "EVD-014415"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0042",
+   "source_domain": "DOM-F05",
+   "target": "DOM-F01",
+   "target_kind": "DOMAIN",
+   "weight": 17,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1,
+    "AS-IS DATA_FOREIGN_KEY": 1,
+    "DATA_REFERENCE": 1
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014330",
+    "EVD-014331",
+    "EVD-014524"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0052",
+   "source_domain": "DOM-F06",
+   "target": "DOM-F01",
+   "target_kind": "DOMAIN",
+   "weight": 60,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 2,
+    "AS-IS DATA_FOREIGN_KEY": 1,
+    "DATA_REFERENCE": 1
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013753",
+    "EVD-013754",
+    "EVD-014279",
+    "EVD-014280",
+    "EVD-014654"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0062",
+   "source_domain": "DOM-F07",
+   "target": "DOM-F01",
+   "target_kind": "DOMAIN",
+   "weight": 23,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1,
+    "AS-IS DATA_FOREIGN_KEY": 1,
+    "DATA_REFERENCE": 1
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013782",
+    "EVD-013783",
+    "EVD-014472"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0074",
+   "source_domain": "DOM-F08",
+   "target": "DOM-F01",
+   "target_kind": "DOMAIN",
+   "weight": 9,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1
+   },
+   "proposed_styles": [
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013820",
+    "EVD-013821"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0083",
+   "source_domain": "DOM-F09",
+   "target": "DOM-F01",
+   "target_kind": "DOMAIN",
+   "weight": 3,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1
+   },
+   "proposed_styles": [
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014010",
+    "EVD-014011"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0092",
+   "source_domain": "DOM-F10",
+   "target": "DOM-F01",
+   "target_kind": "DOMAIN",
+   "weight": 47,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1,
+    "AS-IS DATA_FOREIGN_KEY": 1,
+    "REQ CONSUMER": 44
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013925",
+    "EVD-013926",
+    "EVD-014527"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0100",
+   "source_domain": "DOM-F11",
+   "target": "DOM-F01",
+   "target_kind": "DOMAIN",
+   "weight": 54,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 2,
+    "AS-IS DATA_FOREIGN_KEY": 2,
+    "DATA_REFERENCE": 2
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014170",
+    "EVD-014171",
+    "EVD-014346",
+    "EVD-014347",
+    "EVD-014497",
+    "EVD-014529"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0121",
+   "source_domain": "DOM-F13",
+   "target": "DOM-F01",
+   "target_kind": "DOMAIN",
+   "weight": 40,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1,
+    "REQ CONSUMER": 15
+   },
+   "proposed_styles": [
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013876",
+    "EVD-013877"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0131",
+   "source_domain": "DOM-T01",
+   "target": "DOM-F01",
+   "target_kind": "DOMAIN",
+   "weight": 182,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1,
+    "REQ PARTICIPANT": 181
+   },
+   "proposed_styles": [
+    "POLICY/EVENT_HOOK",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013988"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0148",
+   "source_domain": "DOM-T02",
+   "target": "DOM-F01",
+   "target_kind": "DOMAIN",
+   "weight": 73,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 3,
+    "REQ PARTICIPANT": 10
+   },
+   "proposed_styles": [
+    "POLICY/EVENT_HOOK",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013885",
+    "EVD-013886",
+    "EVD-014131",
+    "EVD-014132",
+    "EVD-014226",
+    "EVD-014227"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0170",
+   "source_domain": "DOM-T03",
+   "target": "DOM-F01",
+   "target_kind": "DOMAIN",
+   "weight": 4,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1
+   },
+   "proposed_styles": [
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014235",
+    "EVD-014236"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0187",
+   "source_domain": "DOM-T04",
+   "target": "DOM-F01",
+   "target_kind": "DOMAIN",
+   "weight": 20,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 3,
+    "AS-IS DATA_FOREIGN_KEY": 1,
+    "DATA_REFERENCE": 1
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013735",
+    "EVD-013736",
+    "EVD-013848",
+    "EVD-013849",
+    "EVD-014188",
+    "EVD-014189"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  }
+ ],
+ "apis": 101,
+ "events": [
+  "ClientActivateBusinessEvent",
+  "ClientCloseBusinessEvent",
+  "ClientCreateBusinessEvent",
+  "ClientReactivateBusinessEvent",
+  "ClientRejectBusinessEvent",
+  "ClientUndoRejectionBusinessEvent",
+  "ClientUndoWithdrawalBusinessEvent",
+  "ClientWithdrawBusinessEvent",
+  "CentersCreateBusinessEvent",
+  "GroupsCreateBusinessEvent"
+ ]
+}

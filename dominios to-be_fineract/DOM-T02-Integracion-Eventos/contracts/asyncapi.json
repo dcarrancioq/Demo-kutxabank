@@ -1,0 +1,97 @@
+{
+ "asyncapi": "2.6.0",
+ "info": {
+  "title": "DOM-T02 Integración y Eventos — eventos (PROPOSED)",
+  "version": "0.1.0-proposed"
+ },
+ "servers": {
+  "kafka": {
+   "url": "kafka:9092",
+   "protocol": "kafka",
+   "description": "Placeholder de entorno; el broker real depende del despliegue"
+  }
+ },
+ "defaultContentType": "application/avro",
+ "channels": {
+  "BulkBusinessEvent": {
+   "description": "Evento heredado BulkBusinessEvent (extiende AbstractBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "BulkBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-core/src/main/java/org/apache/fineract/infrastructure/event/business/domain/BulkBusinessEvent.java",
+      "line": 30,
+      "requirements": [
+       "APP-015-INT-0106"
+      ]
+     }
+    }
+   }
+  },
+  "DatatableEntryBusinessEvent": {
+   "description": "Evento heredado DatatableEntryBusinessEvent (extiende AbstractBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "DatatableEntryBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-core/src/main/java/org/apache/fineract/infrastructure/event/business/domain/datatable/DatatableEntryBusinessEvent.java",
+      "line": 28,
+      "requirements": [
+       "APP-015-INT-0107"
+      ]
+     }
+    }
+   }
+  },
+  "DatatableEntryCreatedBusinessEvent": {
+   "description": "Evento heredado DatatableEntryCreatedBusinessEvent (extiende DatatableEntryBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "DatatableEntryCreatedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-core/src/main/java/org/apache/fineract/infrastructure/event/business/domain/datatable/DatatableEntryCreatedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-015-INT-0108"
+      ]
+     }
+    }
+   }
+  },
+  "DatatableEntryDeletedBusinessEvent": {
+   "description": "Evento heredado DatatableEntryDeletedBusinessEvent (extiende DatatableEntryBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "DatatableEntryDeletedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-core/src/main/java/org/apache/fineract/infrastructure/event/business/domain/datatable/DatatableEntryDeletedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-015-INT-0109"
+      ]
+     }
+    }
+   }
+  },
+  "DatatableEntryUpdatedBusinessEvent": {
+   "description": "Evento heredado DatatableEntryUpdatedBusinessEvent (extiende DatatableEntryBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "DatatableEntryUpdatedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-core/src/main/java/org/apache/fineract/infrastructure/event/business/domain/datatable/DatatableEntryUpdatedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-015-INT-0110"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

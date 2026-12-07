@@ -1,0 +1,239 @@
+erDiagram
+  acme_note_dummy {
+    BIGINT id PK
+    VARCHAR name
+    VARCHAR description
+  }
+  c_account_number_format {
+    BIGINT id PK
+    SMALLINT account_type_enum
+    SMALLINT prefix_type_enum
+    VARCHAR prefix_character
+  }
+  c_cache {
+    BIGINT id PK
+    TINYINT cache_type_enum
+  }
+  c_configuration {
+    BIGINT id PK
+    VARCHAR name
+    INT value
+    date date_value
+    VARCHAR string_value
+    boolean enabled
+    boolean is_trap_door
+    VARCHAR description
+  }
+  c_external_service {
+    BIGINT id PK
+    VARCHAR name
+  }
+  c_external_service_properties {
+    VARCHAR name
+    VARCHAR value
+    BIGINT external_service_id
+  }
+  m_business_date {
+    BIGINT id PK
+    VARCHAR type
+    DATE date
+    datetime created_date
+    BIGINT version
+    datetime lastmodified_date
+    datetime created_on_utc
+    datetime last_modified_on_utc
+    BIGINT created_by
+    BIGINT last_modified_by
+  }
+  m_code {
+    INT id PK
+    VARCHAR code_name
+    boolean is_system_defined
+  }
+  m_code_value {
+    INT id PK
+    INT code_id
+    VARCHAR code_value
+    VARCHAR code_description
+    INT order_position
+    INT code_score
+    boolean is_active
+    boolean is_mandatory
+  }
+  m_command {
+    bigint id PK
+    datetime created_at
+    uuid command_id
+    varchar tenant_id
+    timestamp_with_time_zone updated_at
+    timestamp_with_time_zone executed_at
+    timestamp_with_time_zone approved_at
+    timestamp_with_time_zone rejected_at
+    varchar initiated_by_username
+    text request
+    varchar idempotency_key
+    varchar executed_by_username
+  }
+  m_entity_to_entity_access {
+    BIGINT id PK
+    VARCHAR entity_type
+    BIGINT entity_id
+    INT access_type_code_value_id
+    VARCHAR second_entity_type
+    BIGINT second_entity_id
+  }
+  m_pocket {
+    BIGINT id PK
+    BIGINT app_user_id
+  }
+  m_pocket_accounts_mapping {
+    BIGINT id PK
+    BIGINT pocket_id
+    BIGINT account_id
+    INT account_type
+    VARCHAR account_number
+  }
+  m_portfolio_command_source {
+    datetime made_on_date_utc
+    datetime checked_on_date_utc
+    VARCHAR job_name
+    VARCHAR idempotency_key
+    VARCHAR resource_external_id
+    VARCHAR subresource_external_id
+    TEXT result
+    int result_status_code
+    VARCHAR loan_external_id
+    boolean is_sanitized
+    varchar client_ip
+    BIGINT result_office_id
+  }
+  m_selfservice_beneficiaries_tpt {
+    BIGINT id PK
+    BIGINT app_user_id
+    VARCHAR name
+    BIGINT office_id
+    BIGINT client_id
+    BIGINT account_id
+    SMALLINT account_type
+    BIGINT transfer_limit
+    boolean is_active
+  }
+  m_selfservice_user_client_mapping {
+    BIGINT id PK
+    BIGINT appuser_id
+    BIGINT client_id
+  }
+  m_template_m_templatemappers {
+    BIGINT m_template_id
+    BIGINT mappers_id
+  }
+  m_tenant_oidc_config {
+    BIGINT id PK
+    VARCHAR tenant_id
+    VARCHAR provider_type
+    VARCHAR issuer_uri
+    VARCHAR client_id
+    VARCHAR client_secret
+    VARCHAR jwks_uri
+    VARCHAR username_claim
+    VARCHAR scopes
+    VARCHAR post_logout_redirect_uri
+    TINYINT enabled
+    DATETIME created_at
+  }
+  mix_taxonomy {
+    INT id PK
+    VARCHAR name
+    INT namespace_id
+    VARCHAR dimension
+    INT type
+    VARCHAR description
+    boolean need_mapping
+  }
+  mix_taxonomy_mapping {
+    INT id PK
+    VARCHAR identifier
+    VARCHAR config
+    datetime last_update_date
+    VARCHAR currency
+  }
+  mix_xbrl_namespace {
+    INT id PK
+    VARCHAR prefix
+    VARCHAR url
+  }
+  r_enum_value {
+    VARCHAR enum_name PK
+    INT enum_id PK
+    VARCHAR enum_message_property
+    VARCHAR enum_value
+    boolean enum_type
+  }
+  ref_loan_transaction_processing_strategy {
+    BIGINT id PK
+    VARCHAR code
+    VARCHAR name
+    INT sort_order
+  }
+  request_audit_table {
+    BIGINT id PK
+    VARCHAR lastname
+    VARCHAR username
+    VARCHAR mobile_number
+    VARCHAR firstname
+    VARCHAR authentication_token
+    VARCHAR password
+    VARCHAR email
+    BIGINT client_id
+    date created_date
+    VARCHAR account_number
+  }
+  rpt_sequence {
+    INT id PK
+  }
+  tenant_server_connections {
+    VARCHAR readonly_schema_server
+    VARCHAR readonly_schema_name
+    VARCHAR readonly_schema_server_port
+    VARCHAR readonly_schema_username
+    varchar readonly_schema_password
+    TEXT readonly_schema_connection_parameters
+    varchar master_password_hash
+    BIGINT id PK
+    VARCHAR schema_server
+    VARCHAR schema_name
+    VARCHAR schema_server_port
+    VARCHAR schema_username
+  }
+  tenants {
+    BIGINT id PK
+    VARCHAR identifier
+    VARCHAR name
+    VARCHAR timezone_id
+    INT country_id
+    date joined_date
+    datetime created_date
+    datetime lastmodified_date
+    BIGINT oltp_id
+    BIGINT report_id
+  }
+  timezones {
+    INT id PK
+    VARCHAR country_code
+    VARCHAR timezonename
+    VARCHAR comments
+  }
+  c_external_service ||--o{ c_external_service_properties : "FK_c_external_service_properties_c_external_service"
+  m_appuser ||--o{ m_business_date : "FK_business_date_created_by"
+  m_appuser ||--o{ m_business_date : "FK_business_date_last_modified_by"
+  m_code ||--o{ m_code_value : "FKCFCEA42640BE071Z"
+  m_code_value ||--o{ m_entity_to_entity_access : "FK_access_type_code_m_code_value"
+  m_appuser ||--o{ m_pocket : "FK__m_appuser__pocket"
+  m_pocket ||--o{ m_pocket_accounts_mapping : "FK__m_pocket"
+  m_appuser ||--o{ m_portfolio_command_source : "FK_m_checker_m_appuser"
+  m_appuser ||--o{ m_portfolio_command_source : "FK_m_maker_m_appuser"
+  m_appuser ||--o{ m_selfservice_user_client_mapping : "m_selfservice_appuser_id"
+  m_client ||--o{ m_selfservice_user_client_mapping : "m_selfservice_client_id"
+  m_client ||--o{ request_audit_table : "FK1_request_audit_table_m_client"
+  tenant_server_connections ||--o{ tenants : "fk_oltp_id"
+  tenant_server_connections ||--o{ tenants : "fk_report_id"

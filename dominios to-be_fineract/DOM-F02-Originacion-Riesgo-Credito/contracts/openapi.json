@@ -1,0 +1,1763 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "DOM-F02 Originación y Evaluación de Crédito — API heredada (PROPOSED)",
+  "version": "0.1.0-proposed",
+  "description": "Superficie de API heredada de apache/fineract@0c1124ac75b8. Rutas preservadas; contrato propuesto, no implementado."
+ },
+ "servers": [
+  {
+   "url": "/fineract-provider/api",
+   "description": "Base path AS-IS"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "basicAuth": {
+    "type": "http",
+    "scheme": "basic"
+   },
+   "oauth2": {
+    "type": "oauth2",
+    "flows": {}
+   }
+  },
+  "parameters": {
+   "tenant": {
+    "name": "Fineract-Platform-TenantId",
+    "in": "header",
+    "required": true,
+    "schema": {
+     "type": "string"
+    }
+   }
+  }
+ },
+ "security": [
+  {
+   "basicAuth": []
+  },
+  {
+   "oauth2": []
+  }
+ ],
+ "paths": {
+  "/v1/CreditBureauConfiguration": {
+   "get": {
+    "operationId": "getCreditBureau",
+    "summary": "getCreditBureau",
+    "tags": [
+     "Credit Bureau Configuration"
+    ],
+    "x-as-is": {
+     "class": "CreditBureauConfigurationApiResource",
+     "method": "getCreditBureau",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/creditbureau/api/CreditBureauConfigurationApiResource.java",
+     "line": 71,
+     "application": "APP-022",
+     "permissions": [
+      "CreditBureau"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-022-FR-0001",
+      "APP-022-INT-0001"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/CreditBureauConfiguration/config/{organisationCreditBureauId}": {
+   "get": {
+    "operationId": "getConfiguration",
+    "summary": "getConfiguration",
+    "tags": [
+     "Credit Bureau Configuration"
+    ],
+    "x-as-is": {
+     "class": "CreditBureauConfigurationApiResource",
+     "method": "getConfiguration",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/creditbureau/api/CreditBureauConfigurationApiResource.java",
+     "line": 110,
+     "application": "APP-022",
+     "permissions": [
+      "CreditBureau"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-022-FR-0002",
+      "APP-022-INT-0002"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/CreditBureauConfiguration/configuration/{configurationId}": {
+   "put": {
+    "operationId": "updateCreditBureauConfiguration",
+    "summary": "updateCreditBureauConfiguration",
+    "tags": [
+     "Credit Bureau Configuration"
+    ],
+    "x-as-is": {
+     "class": "CreditBureauConfigurationApiResource",
+     "method": "updateCreditBureauConfiguration",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/creditbureau/api/CreditBureauConfigurationApiResource.java",
+     "line": 232,
+     "application": "APP-022",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-022-INT-0003"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/CreditBureauConfiguration/configuration/{creditBureauId}": {
+   "post": {
+    "operationId": "createCreditBureauConfiguration",
+    "summary": "createCreditBureauConfiguration",
+    "tags": [
+     "Credit Bureau Configuration"
+    ],
+    "x-as-is": {
+     "class": "CreditBureauConfigurationApiResource",
+     "method": "createCreditBureauConfiguration",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/creditbureau/api/CreditBureauConfigurationApiResource.java",
+     "line": 215,
+     "application": "APP-022",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-022-INT-0004"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/CreditBureauConfiguration/loanProduct": {
+   "get": {
+    "operationId": "fetchLoanProducts",
+    "summary": "fetchLoanProducts",
+    "tags": [
+     "Credit Bureau Configuration"
+    ],
+    "x-as-is": {
+     "class": "CreditBureauConfigurationApiResource",
+     "method": "fetchLoanProducts",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/creditbureau/api/CreditBureauConfigurationApiResource.java",
+     "line": 124,
+     "application": "APP-022",
+     "permissions": [
+      "CreditBureau"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-022-FR-0003",
+      "APP-022-INT-0005"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/CreditBureauConfiguration/loanProduct/{loanProductId}": {
+   "get": {
+    "operationId": "fetchMappingByLoanProductId",
+    "summary": "fetchMappingByLoanProductId",
+    "tags": [
+     "Credit Bureau Configuration"
+    ],
+    "x-as-is": {
+     "class": "CreditBureauConfigurationApiResource",
+     "method": "fetchMappingByLoanProductId",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/creditbureau/api/CreditBureauConfigurationApiResource.java",
+     "line": 136,
+     "application": "APP-022",
+     "permissions": [
+      "CreditBureau"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-022-FR-0004",
+      "APP-022-INT-0006"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/CreditBureauConfiguration/mappings": {
+   "get": {
+    "operationId": "getCreditBureauLoanProductMapping",
+    "summary": "getCreditBureauLoanProductMapping",
+    "tags": [
+     "Credit Bureau Configuration"
+    ],
+    "x-as-is": {
+     "class": "CreditBureauConfigurationApiResource",
+     "method": "getCreditBureauLoanProductMapping",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/creditbureau/api/CreditBureauConfigurationApiResource.java",
+     "line": 82,
+     "application": "APP-022",
+     "permissions": [
+      "CreditBureau"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-022-FR-0005",
+      "APP-022-INT-0007"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateCreditBureauLoanProductMapping",
+    "summary": "updateCreditBureauLoanProductMapping",
+    "tags": [
+     "Credit Bureau Configuration"
+    ],
+    "x-as-is": {
+     "class": "CreditBureauConfigurationApiResource",
+     "method": "updateCreditBureauLoanProductMapping",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/creditbureau/api/CreditBureauConfigurationApiResource.java",
+     "line": 165,
+     "application": "APP-022",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-022-INT-0008"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/CreditBureauConfiguration/mappings/{organisationCreditBureauId}": {
+   "post": {
+    "operationId": "createCreditBureauLoanProductMapping",
+    "summary": "createCreditBureauLoanProductMapping",
+    "tags": [
+     "Credit Bureau Configuration"
+    ],
+    "x-as-is": {
+     "class": "CreditBureauConfigurationApiResource",
+     "method": "createCreditBureauLoanProductMapping",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/creditbureau/api/CreditBureauConfigurationApiResource.java",
+     "line": 198,
+     "application": "APP-022",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-022-INT-0009"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/CreditBureauConfiguration/organisationCreditBureau": {
+   "get": {
+    "operationId": "getOrganisationCreditBureau",
+    "summary": "getOrganisationCreditBureau",
+    "tags": [
+     "Credit Bureau Configuration"
+    ],
+    "x-as-is": {
+     "class": "CreditBureauConfigurationApiResource",
+     "method": "getOrganisationCreditBureau",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/creditbureau/api/CreditBureauConfigurationApiResource.java",
+     "line": 96,
+     "application": "APP-022",
+     "permissions": [
+      "CreditBureau"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-022-FR-0006",
+      "APP-022-INT-0010"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateCreditBureau",
+    "summary": "updateCreditBureau",
+    "tags": [
+     "Credit Bureau Configuration"
+    ],
+    "x-as-is": {
+     "class": "CreditBureauConfigurationApiResource",
+     "method": "updateCreditBureau",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/creditbureau/api/CreditBureauConfigurationApiResource.java",
+     "line": 152,
+     "application": "APP-022",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-022-INT-0011"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/CreditBureauConfiguration/organisationCreditBureau/{organisationCreditBureauId}": {
+   "post": {
+    "operationId": "addOrganisationCreditBureau",
+    "summary": "addOrganisationCreditBureau",
+    "tags": [
+     "Credit Bureau Configuration"
+    ],
+    "x-as-is": {
+     "class": "CreditBureauConfigurationApiResource",
+     "method": "addOrganisationCreditBureau",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/creditbureau/api/CreditBureauConfigurationApiResource.java",
+     "line": 181,
+     "application": "APP-022",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-022-INT-0012"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/creditBureauIntegration/addCreditReport": {
+   "post": {
+    "operationId": "addCreditReport",
+    "summary": "addCreditReport",
+    "tags": [
+     "Credit Bureau Integration"
+    ],
+    "x-as-is": {
+     "class": "CreditBureauIntegrationApiResource",
+     "method": "addCreditReport",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/creditbureau/api/CreditBureauIntegrationApiResource.java",
+     "line": 101,
+     "application": "APP-022",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-022-INT-0013"
+     ],
+     "consumes": "@Consumes(MediaType.MULTIPART_FORM_DATA)"
+    },
+    "parameters": [
+     {
+      "name": "creditBureauId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/creditBureauIntegration/creditReport": {
+   "post": {
+    "operationId": "fetchCreditReport",
+    "summary": "fetchCreditReport",
+    "tags": [
+     "Credit Bureau Integration"
+    ],
+    "x-as-is": {
+     "class": "CreditBureauIntegrationApiResource",
+     "method": "fetchCreditReport",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/creditbureau/api/CreditBureauIntegrationApiResource.java",
+     "line": 82,
+     "application": "APP-022",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-022-INT-0014"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/creditBureauIntegration/creditReport/{creditBureauId}": {
+   "get": {
+    "operationId": "getSavedCreditReport",
+    "summary": "getSavedCreditReport",
+    "tags": [
+     "Credit Bureau Integration"
+    ],
+    "x-as-is": {
+     "class": "CreditBureauIntegrationApiResource",
+     "method": "getSavedCreditReport",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/creditbureau/api/CreditBureauIntegrationApiResource.java",
+     "line": 132,
+     "application": "APP-022",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-022-FR-0007",
+      "APP-022-INT-0015"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/creditBureauIntegration/deleteCreditReport/{creditBureauId}": {
+   "delete": {
+    "operationId": "deleteCreditReport",
+    "summary": "deleteCreditReport",
+    "tags": [
+     "Credit Bureau Integration"
+    ],
+    "x-as-is": {
+     "class": "CreditBureauIntegrationApiResource",
+     "method": "deleteCreditReport",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/creditbureau/api/CreditBureauIntegrationApiResource.java",
+     "line": 148,
+     "application": "APP-022",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-022-INT-0016"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/creditBureauIntegration/saveCreditReport": {
+   "post": {
+    "operationId": "saveCreditReport",
+    "summary": "saveCreditReport",
+    "tags": [
+     "Credit Bureau Integration"
+    ],
+    "x-as-is": {
+     "class": "CreditBureauIntegrationApiResource",
+     "method": "saveCreditReport",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/creditbureau/api/CreditBureauIntegrationApiResource.java",
+     "line": 113,
+     "application": "APP-022",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-022-INT-0017"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [
+     {
+      "name": "creditBureauId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "nationalId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/loan-originators": {
+   "post": {
+    "operationId": "createLoanOriginator",
+    "summary": "Create a new loan originator",
+    "tags": [
+     "Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "LoanOriginatorApiResource",
+     "method": "create",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/LoanOriginatorApiResource.java",
+     "line": 70,
+     "application": "APP-007",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-INT-0002"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "get": {
+    "operationId": "retrieveAllLoanOriginators",
+    "summary": "List all loan originators",
+    "tags": [
+     "Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "LoanOriginatorApiResource",
+     "method": "retrieveAll",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/LoanOriginatorApiResource.java",
+     "line": 80,
+     "application": "APP-007",
+     "permissions": [
+      "LOAN_ORIGINATOR"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-FR-0001",
+      "APP-007-INT-0001"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/loan-originators/external-id/{externalId}": {
+   "get": {
+    "operationId": "retrieveByExternalId",
+    "summary": "Retrieve a loan originator by external ID",
+    "tags": [
+     "Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "LoanOriginatorApiResource",
+     "method": "retrieveByExternalId",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/LoanOriginatorApiResource.java",
+     "line": 118,
+     "application": "APP-007",
+     "permissions": [
+      "LOAN_ORIGINATOR"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-FR-0002",
+      "APP-007-INT-0004"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateByExternalId",
+    "summary": "Update a loan originator by external ID",
+    "tags": [
+     "Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "LoanOriginatorApiResource",
+     "method": "updateByExternalId",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/LoanOriginatorApiResource.java",
+     "line": 152,
+     "application": "APP-007",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-INT-0005"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteByExternalId",
+    "summary": "Delete a loan originator by external ID",
+    "tags": [
+     "Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "LoanOriginatorApiResource",
+     "method": "deleteByExternalId",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/LoanOriginatorApiResource.java",
+     "line": 181,
+     "application": "APP-007",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-INT-0003"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/loan-originators/template": {
+   "get": {
+    "operationId": "retrieveLoanOriginatorTemplate",
+    "summary": "Get loan originator template data",
+    "tags": [
+     "Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "LoanOriginatorApiResource",
+     "method": "retrieveLoanOriginatorTemplate",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/LoanOriginatorApiResource.java",
+     "line": 92,
+     "application": "APP-007",
+     "permissions": [
+      "LOAN_ORIGINATOR"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-FR-0003",
+      "APP-007-INT-0006"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/loan-originators/{originatorId}": {
+   "get": {
+    "operationId": "retrieveOneLoanOriginator",
+    "summary": "Retrieve a loan originator by ID",
+    "tags": [
+     "Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "LoanOriginatorApiResource",
+     "method": "retrieveOne",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/LoanOriginatorApiResource.java",
+     "line": 105,
+     "application": "APP-007",
+     "permissions": [
+      "LOAN_ORIGINATOR"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-FR-0004",
+      "APP-007-INT-0008"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateLoanOriginator",
+    "summary": "Update a loan originator by ID",
+    "tags": [
+     "Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "LoanOriginatorApiResource",
+     "method": "update",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/LoanOriginatorApiResource.java",
+     "line": 135,
+     "application": "APP-007",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-INT-0009"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteLoanOriginator",
+    "summary": "Delete a loan originator by ID",
+    "tags": [
+     "Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "LoanOriginatorApiResource",
+     "method": "delete",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/LoanOriginatorApiResource.java",
+     "line": 169,
+     "application": "APP-007",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-INT-0007"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/loans/external-id/{loanExternalId}/originators": {
+   "get": {
+    "operationId": "retrieveOriginatorsByLoanExternalId",
+    "summary": "Retrieve originators for a loan by loan external ID",
+    "tags": [
+     "Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "LoanOriginatorsApiResource",
+     "method": "retrieveOriginatorsByLoanExternalId",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/LoanOriginatorsApiResource.java",
+     "line": 89,
+     "application": "APP-007",
+     "permissions": [
+      "LOAN"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-FR-0005",
+      "APP-007-INT-0010"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/loans/external-id/{loanExternalId}/originators/external-id/{originatorExternalId}": {
+   "post": {
+    "operationId": "attachOriginatorToLoanByExternalIds",
+    "summary": "Attach originator to loan by external IDs",
+    "tags": [
+     "Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "LoanOriginatorsApiResource",
+     "method": "attachOriginatorToLoanByExternalIds",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/LoanOriginatorsApiResource.java",
+     "line": 171,
+     "application": "APP-007",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-INT-0012"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "detachOriginatorFromLoanByExternalIds",
+    "summary": "Detach originator from loan by external IDs",
+    "tags": [
+     "Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "LoanOriginatorsApiResource",
+     "method": "detachOriginatorFromLoanByExternalIds",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/LoanOriginatorsApiResource.java",
+     "line": 254,
+     "application": "APP-007",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-INT-0011"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/loans/external-id/{loanExternalId}/originators/{originatorId}": {
+   "post": {
+    "operationId": "attachOriginatorToLoanByLoanExternalId",
+    "summary": "Attach originator to loan by loan external ID and originator ID",
+    "tags": [
+     "Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "LoanOriginatorsApiResource",
+     "method": "attachOriginatorToLoanByLoanExternalId",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/LoanOriginatorsApiResource.java",
+     "line": 147,
+     "application": "APP-007",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-INT-0014"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "detachOriginatorFromLoanByLoanExternalId",
+    "summary": "Detach originator from loan by loan external ID and originator ID",
+    "tags": [
+     "Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "LoanOriginatorsApiResource",
+     "method": "detachOriginatorFromLoanByLoanExternalId",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/LoanOriginatorsApiResource.java",
+     "line": 231,
+     "application": "APP-007",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-INT-0013"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/loans/{loanId}/originators": {
+   "get": {
+    "operationId": "retrieveOriginatorsByLoanId",
+    "summary": "Retrieve originators for a loan by loan ID",
+    "tags": [
+     "Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "LoanOriginatorsApiResource",
+     "method": "retrieveOriginatorsByLoanId",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/LoanOriginatorsApiResource.java",
+     "line": 72,
+     "application": "APP-007",
+     "permissions": [
+      "LOAN"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-ERR-0005",
+      "APP-007-FR-0006",
+      "APP-007-INT-0015"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/loans/{loanId}/originators/external-id/{originatorExternalId}": {
+   "post": {
+    "operationId": "attachOriginatorToLoanByOriginatorExternalId",
+    "summary": "Attach originator to loan by loan ID and originator external ID",
+    "tags": [
+     "Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "LoanOriginatorsApiResource",
+     "method": "attachOriginatorToLoanByOriginatorExternalId",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/LoanOriginatorsApiResource.java",
+     "line": 127,
+     "application": "APP-007",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-INT-0017"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "detachOriginatorFromLoanByOriginatorExternalId",
+    "summary": "Detach originator from loan by loan ID and originator external ID",
+    "tags": [
+     "Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "LoanOriginatorsApiResource",
+     "method": "detachOriginatorFromLoanByOriginatorExternalId",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/LoanOriginatorsApiResource.java",
+     "line": 212,
+     "application": "APP-007",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-INT-0016"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/loans/{loanId}/originators/{originatorId}": {
+   "post": {
+    "operationId": "attachOriginatorToLoan",
+    "summary": "Attach originator to loan by IDs",
+    "tags": [
+     "Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "LoanOriginatorsApiResource",
+     "method": "attachOriginatorToLoan",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/LoanOriginatorsApiResource.java",
+     "line": 110,
+     "application": "APP-007",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-INT-0019"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "detachOriginatorFromLoan",
+    "summary": "Detach originator from loan by IDs",
+    "tags": [
+     "Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "LoanOriginatorsApiResource",
+     "method": "detachOriginatorFromLoan",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/LoanOriginatorsApiResource.java",
+     "line": 196,
+     "application": "APP-007",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-INT-0018"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/working-capital-loans/external-id/{loanExternalId}/originators": {
+   "get": {
+    "operationId": "retrieveOriginatorsByWorkingCapitalLoanExternalId",
+    "summary": "Retrieve originators for a working capital loan by loan external ID",
+    "tags": [
+     "Working Capital Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "WorkingCapitalLoanOriginatorsApiResource",
+     "method": "retrieveOriginatorsByWorkingCapitalLoanExternalId",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/WorkingCapitalLoanOriginatorsApiResource.java",
+     "line": 91,
+     "application": "APP-007",
+     "permissions": [
+      "WORKINGCAPITALLOAN"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-FR-0007",
+      "APP-007-INT-0020"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/working-capital-loans/external-id/{loanExternalId}/originators/external-id/{originatorExternalId}": {
+   "post": {
+    "operationId": "attachOriginatorToWorkingCapitalLoanByBothExternalIds",
+    "summary": "Attach originator to working capital loan by loan external ID and originator external ID",
+    "tags": [
+     "Working Capital Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "WorkingCapitalLoanOriginatorsApiResource",
+     "method": "attachOriginatorToWorkingCapitalLoanByBothExternalIds",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/WorkingCapitalLoanOriginatorsApiResource.java",
+     "line": 173,
+     "application": "APP-007",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-INT-0022"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "detachOriginatorFromWorkingCapitalLoanByBothExternalIds",
+    "summary": "Detach originator from working capital loan by loan external ID and originator external ID",
+    "tags": [
+     "Working Capital Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "WorkingCapitalLoanOriginatorsApiResource",
+     "method": "detachOriginatorFromWorkingCapitalLoanByBothExternalIds",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/WorkingCapitalLoanOriginatorsApiResource.java",
+     "line": 257,
+     "application": "APP-007",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-INT-0021"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/working-capital-loans/external-id/{loanExternalId}/originators/{originatorId}": {
+   "post": {
+    "operationId": "attachOriginatorToWorkingCapitalLoanByLoanExternalId",
+    "summary": "Attach originator to working capital loan by loan external ID and originator ID",
+    "tags": [
+     "Working Capital Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "WorkingCapitalLoanOriginatorsApiResource",
+     "method": "attachOriginatorToWorkingCapitalLoanByLoanExternalId",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/WorkingCapitalLoanOriginatorsApiResource.java",
+     "line": 149,
+     "application": "APP-007",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-INT-0024"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "detachOriginatorFromWorkingCapitalLoanByLoanExternalId",
+    "summary": "Detach originator from working capital loan by loan external ID and originator ID",
+    "tags": [
+     "Working Capital Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "WorkingCapitalLoanOriginatorsApiResource",
+     "method": "detachOriginatorFromWorkingCapitalLoanByLoanExternalId",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/WorkingCapitalLoanOriginatorsApiResource.java",
+     "line": 234,
+     "application": "APP-007",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-INT-0023"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/working-capital-loans/{loanId}/originators": {
+   "get": {
+    "operationId": "retrieveOriginatorsByWorkingCapitalLoanId",
+    "summary": "Retrieve originators for a working capital loan by loan ID",
+    "tags": [
+     "Working Capital Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "WorkingCapitalLoanOriginatorsApiResource",
+     "method": "retrieveOriginatorsByWorkingCapitalLoanId",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/WorkingCapitalLoanOriginatorsApiResource.java",
+     "line": 73,
+     "application": "APP-007",
+     "permissions": [
+      "WORKINGCAPITALLOAN"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-FR-0008",
+      "APP-007-INT-0025"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/working-capital-loans/{loanId}/originators/external-id/{originatorExternalId}": {
+   "post": {
+    "operationId": "attachOriginatorToWorkingCapitalLoanByOriginatorExternalId",
+    "summary": "Attach originator to working capital loan by loan ID and originator external ID",
+    "tags": [
+     "Working Capital Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "WorkingCapitalLoanOriginatorsApiResource",
+     "method": "attachOriginatorToWorkingCapitalLoanByOriginatorExternalId",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/WorkingCapitalLoanOriginatorsApiResource.java",
+     "line": 129,
+     "application": "APP-007",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-INT-0027"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "detachOriginatorFromWorkingCapitalLoanByOriginatorExternalId",
+    "summary": "Detach originator from working capital loan by loan ID and originator external ID",
+    "tags": [
+     "Working Capital Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "WorkingCapitalLoanOriginatorsApiResource",
+     "method": "detachOriginatorFromWorkingCapitalLoanByOriginatorExternalId",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/WorkingCapitalLoanOriginatorsApiResource.java",
+     "line": 215,
+     "application": "APP-007",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-INT-0026"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/working-capital-loans/{loanId}/originators/{originatorId}": {
+   "post": {
+    "operationId": "attachOriginatorToWorkingCapitalLoan",
+    "summary": "Attach originator to working capital loan by IDs",
+    "tags": [
+     "Working Capital Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "WorkingCapitalLoanOriginatorsApiResource",
+     "method": "attachOriginatorToWorkingCapitalLoan",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/WorkingCapitalLoanOriginatorsApiResource.java",
+     "line": 112,
+     "application": "APP-007",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-INT-0029"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "detachOriginatorFromWorkingCapitalLoan",
+    "summary": "Detach originator from working capital loan by IDs",
+    "tags": [
+     "Working Capital Loan Originators"
+    ],
+    "x-as-is": {
+     "class": "WorkingCapitalLoanOriginatorsApiResource",
+     "method": "detachOriginatorFromWorkingCapitalLoan",
+     "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/WorkingCapitalLoanOriginatorsApiResource.java",
+     "line": 198,
+     "application": "APP-007",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-007-INT-0028"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,12 @@
+flowchart LR
+  APP_027["APP-027 Cadena de construcción, pruebas y entrega"]:::main
+  APP_027 -.-> EXT_ACTIVEMQ[("ActiveMQ / JMS")]
+  APP_027 -.-> EXT_CONTAINER_REGISTRY[("Registro de imágenes de contenedor")]
+  APP_027 -.-> EXT_GITHUB_ACTIONS[("GitHub Actions")]
+  APP_027 -.-> EXT_KAFKA[("Apache Kafka")]
+  APP_027 -.-> EXT_LOCALSTACK[("LocalStack")]
+  APP_027 -.-> EXT_MAVEN_REPOS[("Repositorios de artefactos Maven/Gradle")]
+  APP_027 -.-> EXT_OTEL[("Observabilidad")]
+  APP_027 -.-> EXT_RDBMS[("Base de datos relacional del tenant")]
+  APP_027 -.-> EXT_WEB_APP[("Mifos/Fineract Community web-app")]
+  classDef main fill:#ffecc8,stroke:#c88228

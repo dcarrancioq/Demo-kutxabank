@@ -1,0 +1,177 @@
+{
+ "asyncapi": "2.6.0",
+ "info": {
+  "title": "DOM-F01 Gestión de Parte y Cliente — eventos (PROPOSED)",
+  "version": "0.1.0-proposed"
+ },
+ "servers": {
+  "kafka": {
+   "url": "kafka:9092",
+   "protocol": "kafka",
+   "description": "Placeholder de entorno; el broker real depende del despliegue"
+  }
+ },
+ "defaultContentType": "application/avro",
+ "channels": {
+  "CentersCreateBusinessEvent": {
+   "description": "Evento heredado CentersCreateBusinessEvent (extiende GroupsBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "CentersCreateBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/event/business/domain/group/CentersCreateBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-005-INT-0103"
+      ]
+     }
+    }
+   }
+  },
+  "ClientActivateBusinessEvent": {
+   "description": "Evento heredado ClientActivateBusinessEvent (extiende ClientBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "ClientActivateBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-core/src/main/java/org/apache/fineract/infrastructure/event/business/domain/client/ClientActivateBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-005-INT-0104"
+      ]
+     }
+    }
+   }
+  },
+  "ClientCloseBusinessEvent": {
+   "description": "Evento heredado ClientCloseBusinessEvent (extiende ClientBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "ClientCloseBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-core/src/main/java/org/apache/fineract/infrastructure/event/business/domain/client/ClientCloseBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-005-INT-0105"
+      ]
+     }
+    }
+   }
+  },
+  "ClientCreateBusinessEvent": {
+   "description": "Evento heredado ClientCreateBusinessEvent (extiende ClientBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "ClientCreateBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-core/src/main/java/org/apache/fineract/infrastructure/event/business/domain/client/ClientCreateBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-005-INT-0106"
+      ]
+     }
+    }
+   }
+  },
+  "ClientReactivateBusinessEvent": {
+   "description": "Evento heredado ClientReactivateBusinessEvent (extiende ClientBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "ClientReactivateBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-core/src/main/java/org/apache/fineract/infrastructure/event/business/domain/client/ClientReactivateBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-005-INT-0107"
+      ]
+     }
+    }
+   }
+  },
+  "ClientRejectBusinessEvent": {
+   "description": "Evento heredado ClientRejectBusinessEvent (extiende ClientBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "ClientRejectBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-core/src/main/java/org/apache/fineract/infrastructure/event/business/domain/client/ClientRejectBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-005-INT-0108"
+      ]
+     }
+    }
+   }
+  },
+  "ClientUndoRejectionBusinessEvent": {
+   "description": "Evento heredado ClientUndoRejectionBusinessEvent (extiende ClientBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "ClientUndoRejectionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-core/src/main/java/org/apache/fineract/infrastructure/event/business/domain/client/ClientUndoRejectionBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-005-INT-0109"
+      ]
+     }
+    }
+   }
+  },
+  "ClientUndoWithdrawalBusinessEvent": {
+   "description": "Evento heredado ClientUndoWithdrawalBusinessEvent (extiende ClientBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "ClientUndoWithdrawalBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-core/src/main/java/org/apache/fineract/infrastructure/event/business/domain/client/ClientUndoWithdrawalBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-005-INT-0110"
+      ]
+     }
+    }
+   }
+  },
+  "ClientWithdrawBusinessEvent": {
+   "description": "Evento heredado ClientWithdrawBusinessEvent (extiende ClientBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "ClientWithdrawBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-core/src/main/java/org/apache/fineract/infrastructure/event/business/domain/client/ClientWithdrawBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-005-INT-0111"
+      ]
+     }
+    }
+   }
+  },
+  "GroupsCreateBusinessEvent": {
+   "description": "Evento heredado GroupsCreateBusinessEvent (extiende GroupsBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "GroupsCreateBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/event/business/domain/group/GroupsCreateBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-005-INT-0112"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

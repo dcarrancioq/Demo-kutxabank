@@ -1,0 +1,33 @@
+{
+ "asyncapi": "2.6.0",
+ "info": {
+  "title": "DOM-T04 Plataforma Núcleo e Ingeniería — eventos (PROPOSED)",
+  "version": "0.1.0-proposed"
+ },
+ "servers": {
+  "kafka": {
+   "url": "kafka:9092",
+   "protocol": "kafka",
+   "description": "Placeholder de entorno; el broker real depende del despliegue"
+  }
+ },
+ "defaultContentType": "application/avro",
+ "channels": {
+  "AcmeLoanExternalEvent": {
+   "description": "Evento heredado AcmeLoanExternalEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "AcmeLoanExternalEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "custom/acme/event/externalevent/src/main/java/com/acme/fineract/event/externalevent/AcmeLoanExternalEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-026-INT-0001"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

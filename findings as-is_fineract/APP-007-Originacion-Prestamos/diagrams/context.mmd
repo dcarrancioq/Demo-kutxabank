@@ -1,0 +1,13 @@
+flowchart LR
+  APP_007["APP-007 Originación de préstamos"]:::main
+  APP_005["APP-005 Clientes, grupos, centros y reuniones"] --> APP_007
+  APP_006["APP-006 Préstamos (cartera crediticia)"] --> APP_007
+  APP_008["APP-008 Préstamos de capital circulante (Working Capital Loan)"] --> APP_007
+  APP_007 --> APP_001["APP-001 Plataforma núcleo, configuración y multi-tenancy"]
+  APP_007 --> APP_002["APP-002 Seguridad, usuarios y control de acceso"]
+  APP_007 --> APP_003["APP-003 Procesamiento de comandos, maker-checker, auditoría y Batch API"]
+  APP_007 --> APP_006["APP-006 Préstamos (cartera crediticia)"]
+  APP_007 --> APP_008["APP-008 Préstamos de capital circulante (Working Capital Loan)"]
+  APP_007 --> APP_015["APP-015 Eventos de negocio internos y externos"]
+  APP_007 -.-> EXT_RDBMS[("Base de datos relacional del tenant")]
+  classDef main fill:#ffecc8,stroke:#c88228

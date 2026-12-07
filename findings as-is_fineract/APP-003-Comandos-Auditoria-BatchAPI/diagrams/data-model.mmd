@@ -1,0 +1,31 @@
+erDiagram
+  m_portfolio_command_source {
+    datetime made_on_date_utc
+    datetime checked_on_date_utc
+    VARCHAR job_name
+    VARCHAR idempotency_key
+    VARCHAR resource_external_id
+    VARCHAR subresource_external_id
+    TEXT result
+    int result_status_code
+    VARCHAR loan_external_id
+    boolean is_sanitized
+    varchar client_ip
+    BIGINT result_office_id
+  }
+  m_command {
+    bigint id PK
+    datetime created_at
+    uuid command_id
+    varchar tenant_id
+    timestamp_with_time_zone updated_at
+    timestamp_with_time_zone executed_at
+    timestamp_with_time_zone approved_at
+    timestamp_with_time_zone rejected_at
+    varchar initiated_by_username
+    text request
+    varchar idempotency_key
+    varchar executed_by_username
+  }
+  m_appuser ||--o{ m_portfolio_command_source : "FK_m_checker_m_appuser"
+  m_appuser ||--o{ m_portfolio_command_source : "FK_m_maker_m_appuser"

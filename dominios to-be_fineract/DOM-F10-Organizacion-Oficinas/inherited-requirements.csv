@@ -1,0 +1,511 @@
+requirement_id,role,mapping_type,as_is_application,requirement_type,capability,title,applicability,approval_status
+APP-004-AUTH-0001,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso ACTIVATE_HOLIDAY,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0002,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso ACTIVATE_HOLIDAY_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0003,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso ALLOCATECASHIER_TELLER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0004,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso ALLOCATECASHIER_TELLER_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0005,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso ALLOCATECASHTOCASHIER_TELLER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0006,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso ALLOCATECASHTOCASHIER_TELLER_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0007,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso CREATE_CHARGE,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0008,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso CREATE_CHARGE_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0009,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso CREATE_HOLIDAY,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0010,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso CREATE_HOLIDAY_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0011,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso CREATE_OFFICE,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0012,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso CREATE_OFFICETRANSACTION,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0013,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso CREATE_OFFICETRANSACTION_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0014,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso CREATE_OFFICE_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0015,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso CREATE_STAFF,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0016,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso CREATE_STAFF_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0017,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso CREATE_TELLER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0018,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso CREATE_TELLER_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0019,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso CREATE_TEMPLATE,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0020,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso DELETECASHIERALLOCATION_TELLER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0021,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso DELETECASHIERALLOCATION_TELLER_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0022,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso DELETE_CHARGE,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0023,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso DELETE_CHARGE_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0024,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso DELETE_HOLIDAY,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0025,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso DELETE_HOLIDAY_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0026,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso DELETE_OFFICETRANSACTION,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0027,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso DELETE_OFFICETRANSACTION_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0028,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso DELETE_OFFICE_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0029,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso DELETE_STAFF,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0030,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso DELETE_STAFF_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0031,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso DELETE_TELLER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0032,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso DELETE_TELLER_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0033,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso DELETE_TEMPLATE,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0034,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso READ_BUSINESS_DATE,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0035,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso READ_CHARGE,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0036,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso READ_DELINQUENCY_TAGS,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0037,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso READ_HOLIDAY,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0038,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso READ_OFFICE,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0039,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso READ_OFFICETRANSACTION,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0040,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso READ_STAFF,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0041,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso READ_TELLER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0042,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso READ_TEMPLATE,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0043,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso READ_WORKINGDAYS,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0044,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso SETTLECASHFROMCASHIER_TELLER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0045,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso SETTLECASHFROMCASHIER_TELLER_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0046,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso UPDATECASHIERALLOCATION_TELLER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0047,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso UPDATECASHIERALLOCATION_TELLER_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0048,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_BUSINESS_DATE,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0049,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_CHARGE,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0050,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_CHARGE_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0051,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_DELINQUENCY_TAGS,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0052,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_HOLIDAY,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0053,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_HOLIDAY_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0054,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_OFFICE,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0055,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_OFFICE_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0056,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_STAFF,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0057,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_STAFF_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0058,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_TELLER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0059,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_TELLER_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0060,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_TEMPLATE,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0061,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_WORKINGDAYS,APPLICABLE,NOT_REQUIRED
+APP-004-AUTH-0062,OWNER,CROSS_CUTTING,APP-004,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_WORKINGDAYS_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-004-BR-0001,OWNER,PRESERVED,APP-004,BR,Gestión de cajas (tellers),Regla: cashier.insufficient.amount.exception,APPLICABLE,NOT_REQUIRED
+APP-004-BR-0002,OWNER,PRESERVED,APP-004,BR,Gestión de cajas (tellers),Regla: cashier.date.range.out.of.teller.date.range.exception,APPLICABLE,NOT_REQUIRED
+APP-004-BR-0003,OWNER,PRESERVED,APP-004,BR,Festivos,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-004-BR-0004,OWNER,PRESERVED,APP-004,BR,Festivos,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-004-BR-0005,OWNER,PRESERVED,APP-004,BR,Festivos,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-004-BR-0006,OWNER,PRESERVED,APP-004,BR,Festivos,Regla: to.date.cannot.be.before.from.date,APPLICABLE,NOT_REQUIRED
+APP-004-BR-0007,OWNER,PRESERVED,APP-004,BR,Festivos,Regla: repayments.rescheduled.date.should.be.before.from.date.or.after.to.date,APPLICABLE,NOT_REQUIRED
+APP-004-BR-0008,OWNER,PRESERVED,APP-004,BR,Festivos,Regla: repayments.rescheduled.date.should.not.fall.on.non.working.day,APPLICABLE,NOT_REQUIRED
+APP-004-BR-0009,OWNER,PRESERVED,APP-004,BR,Festivos,Regla: repayments.rescheduled.to.must.be.within.range,APPLICABLE,NOT_REQUIRED
+APP-004-BR-0010,OWNER,PRESERVED,APP-004,BR,Monedas,Regla: error.msg.currency.currencyCode.inUse,APPLICABLE,NOT_REQUIRED
+APP-004-BR-0011,OWNER,PRESERVED,APP-004,BR,Gestión de oficinas,Regla: invalid sortOrder value '%s',APPLICABLE,NOT_REQUIRED
+APP-004-BR-0012,OWNER,PRESERVED,APP-004,BR,Gestión de cajas (tellers),Regla: CashierExistForTellerException,APPLICABLE,NOT_REQUIRED
+APP-004-DATA-0001,OWNER,PRESERVED,APP-004,DATA,Monedas,Estructura embeddable MonetaryCurrency,APPLICABLE,NOT_REQUIRED
+APP-004-DATA-0002,OWNER,PRESERVED,APP-004,DATA,Gestión de cajas (tellers),Tabla m_cashier_transactions (entidad CashierTransaction),APPLICABLE,NOT_REQUIRED
+APP-004-DATA-0003,OWNER,PRESERVED,APP-004,DATA,Gestión de cajas (tellers),Tabla m_cashiers (entidad Cashier),APPLICABLE,NOT_REQUIRED
+APP-004-DATA-0004,OWNER,PRESERVED,APP-004,DATA,Monedas,Tabla m_currency (entidad ApplicationCurrency),APPLICABLE,NOT_REQUIRED
+APP-004-DATA-0005,OWNER,PRESERVED,APP-004,DATA,Festivos,Tabla m_holiday (entidad Holiday),APPLICABLE,NOT_REQUIRED
+APP-004-DATA-0006,OWNER,PRESERVED,APP-004,DATA,"Organización: oficinas, personal, cajas, festivos y divisas",Tabla m_holiday_office,APPLICABLE,NOT_REQUIRED
+APP-004-DATA-0007,OWNER,PRESERVED,APP-004,DATA,Gestión de oficinas,Tabla m_office (entidad Office),APPLICABLE,NOT_REQUIRED
+APP-004-DATA-0008,OWNER,PRESERVED,APP-004,DATA,Gestión de oficinas,Tabla m_office_transaction (entidad OfficeTransaction),APPLICABLE,NOT_REQUIRED
+APP-004-DATA-0009,OWNER,PRESERVED,APP-004,DATA,Monedas,Tabla m_organisation_currency (entidad OrganisationCurrency),APPLICABLE,NOT_REQUIRED
+APP-004-DATA-0010,OWNER,PRESERVED,APP-004,DATA,Gestión de personal,Tabla m_staff (entidad Staff),APPLICABLE,NOT_REQUIRED
+APP-004-DATA-0011,OWNER,PRESERVED,APP-004,DATA,Gestión de cajas (tellers),Tabla m_tellers (entidad Teller),APPLICABLE,NOT_REQUIRED
+APP-004-DATA-0012,OWNER,PRESERVED,APP-004,DATA,Días laborables,Tabla m_working_days (entidad WorkingDays),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0001,OWNER,PRESERVED,APP-004,ERR,Gestión de cajas (tellers),Error CashierNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0002,OWNER,PRESERVED,APP-004,ERR,Gestión de cajas (tellers),Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0003,OWNER,PRESERVED,APP-004,ERR,Gestión de cajas (tellers),Error CashierAlreadyAllocated,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0004,OWNER,PRESERVED,APP-004,ERR,Gestión de cajas (tellers),Error TellerNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0005,OWNER,PRESERVED,APP-004,ERR,Gestión de cajas (tellers),Error TellerNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0006,OWNER,PRESERVED,APP-004,ERR,Gestión de cajas (tellers),Error InvalidDateInputException (error.msg.invalid.endDate),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0007,OWNER,PRESERVED,APP-004,ERR,Gestión de cajas (tellers),Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0008,OWNER,PRESERVED,APP-004,ERR,Gestión de cajas (tellers),Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0009,OWNER,PRESERVED,APP-004,ERR,Gestión de cajas (tellers),Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0010,OWNER,PRESERVED,APP-004,ERR,Gestión de cajas (tellers),Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0011,OWNER,PRESERVED,APP-004,ERR,Festivos,Error HolidayNotFoundException (error.msg.holiday.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0012,OWNER,PRESERVED,APP-004,ERR,Monedas,Error CurrencyNotFoundException (error.msg.currency.currencyCode.invalid),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0013,OWNER,PRESERVED,APP-004,ERR,Monedas,Error CurrencyNotFoundException (error.msg.currency.currencyCode.invalid),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0014,OWNER,PRESERVED,APP-004,ERR,Monedas,Error UnsupportedOperationException (currencies are different.),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0015,OWNER,PRESERVED,APP-004,ERR,Monedas,Error UnsupportedOperationException (currencies arent different),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0016,OWNER,PRESERVED,APP-004,ERR,Monedas,Error IllegalArgumentException (Money array must not be empty),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0017,OWNER,PRESERVED,APP-004,ERR,Monedas,Error IllegalArgumentException (Money iterator must not be empty),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0018,OWNER,PRESERVED,APP-004,ERR,Monedas,Error IllegalArgumentException (Tenant identifier cannot be null),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0019,OWNER,PRESERVED,APP-004,ERR,Monedas,Error IllegalStateException (No tenant context available. ),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0020,OWNER,PRESERVED,APP-004,ERR,Monedas,Error IllegalArgumentException (Invalid rounding mode value: ),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0021,OWNER,PRESERVED,APP-004,ERR,Monedas,Error UnsupportedOperationException (MoneyHelper is a utility class and cannot be instantiated),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0022,OWNER,PRESERVED,APP-004,ERR,Monedas,Error IllegalArgumentException (Tenant identifier cannot be null),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0023,OWNER,PRESERVED,APP-004,ERR,Monedas,Error IllegalStateException (Rounding mode is not initialized for tenant: ),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0024,OWNER,PRESERVED,APP-004,ERR,Monedas,Error OrganizationalCurrencyNotFoundException (error.msg.currency.currencyCode.invalid.or.not.supported),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0025,OWNER,PRESERVED,APP-004,ERR,Monedas,Error EmptyResultDataAccessException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0026,OWNER,PRESERVED,APP-004,ERR,Gestión de oficinas,Error RootOfficeParentCannotBeUpdated,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0027,OWNER,PRESERVED,APP-004,ERR,Gestión de oficinas,Error CannotUpdateOfficeWithParentOfficeSameAsSelf,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0028,OWNER,PRESERVED,APP-004,ERR,Gestión de oficinas,Error OfficeNotFoundException (error.msg.office.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0029,OWNER,PRESERVED,APP-004,ERR,Gestión de oficinas,Error OfficeNotFoundException (error.msg.office.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0030,OWNER,PRESERVED,APP-004,ERR,Gestión de personal,Error StaffNotFoundException (error.msg.staff.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0031,OWNER,PRESERVED,APP-004,ERR,Gestión de personal,Error StaffNotFoundException (error.msg.staff.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0032,OWNER,PRESERVED,APP-004,ERR,Gestión de personal,Error StaffNotFoundException (error.msg.staff.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0033,OWNER,PRESERVED,APP-004,ERR,Días laborables,Error WorkingDaysNotFoundException (error.msg.working.days.not.configured),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0034,OWNER,PRESERVED,APP-004,ERR,Festivos,Error UnrecognizedQueryParamException (command),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0035,OWNER,PRESERVED,APP-004,ERR,Festivos,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0036,OWNER,PRESERVED,APP-004,ERR,Festivos,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0037,OWNER,PRESERVED,APP-004,ERR,Festivos,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0038,OWNER,PRESERVED,APP-004,ERR,Festivos,Error HolidayNotFoundException (error.msg.holiday.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0039,OWNER,PRESERVED,APP-004,ERR,Festivos,Error OfficeNotFoundException (error.msg.office.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0040,OWNER,PRESERVED,APP-004,ERR,Festivos,Error PlatformDataIntegrityException (error.msg.holiday.duplicate.name),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0041,OWNER,PRESERVED,APP-004,ERR,Gestión de oficinas,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0042,OWNER,PRESERVED,APP-004,ERR,Gestión de oficinas,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0043,OWNER,PRESERVED,APP-004,ERR,Gestión de oficinas,Error OfficeNotFoundException (error.msg.office.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0044,OWNER,PRESERVED,APP-004,ERR,Gestión de oficinas,Error OfficeNotFoundException (error.msg.office.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0045,OWNER,PRESERVED,APP-004,ERR,Gestión de oficinas,Error RootOfficeParentCannotBeUpdated,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0046,OWNER,PRESERVED,APP-004,ERR,Gestión de oficinas,Error NoAuthorizationException (User does not have sufficient privileges to act on the provided office.),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0047,OWNER,PRESERVED,APP-004,ERR,Gestión de personal,Error StaffNotFoundException (error.msg.staff.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0048,OWNER,PRESERVED,APP-004,ERR,Gestión de personal,Error UnrecognizedQueryParamException (status),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0049,OWNER,PRESERVED,APP-004,ERR,Gestión de personal,Error OfficeNotFoundException (error.msg.office.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0050,OWNER,PRESERVED,APP-004,ERR,Gestión de personal,Error StaffNotFoundException (error.msg.staff.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0051,OWNER,PRESERVED,APP-004,ERR,Gestión de personal,Error OfficeNotFoundException (error.msg.office.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0052,OWNER,PRESERVED,APP-004,ERR,Gestión de cajas (tellers),Error StaffNotFoundException (error.msg.staff.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0053,OWNER,PRESERVED,APP-004,ERR,Gestión de cajas (tellers),Error CashierNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0054,OWNER,PRESERVED,APP-004,ERR,Gestión de cajas (tellers),Error NoAuthorizationException (User does not have sufficient priviledges to act on the provided office.),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0055,OWNER,PRESERVED,APP-004,ERR,Gestión de cajas (tellers),Error PlatformDataIntegrityException (error.msg.teller.duplicate.name),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0056,OWNER,PRESERVED,APP-004,ERR,Gestión de cajas (tellers),Error StaffNotFoundException (error.msg.staff.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0057,OWNER,PRESERVED,APP-004,ERR,Gestión de cajas (tellers),Error StaffNotFoundException (error.msg.staff.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0058,OWNER,PRESERVED,APP-004,ERR,Gestión de cajas (tellers),Error CashierNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0059,OWNER,PRESERVED,APP-004,ERR,Gestión de cajas (tellers),Error CashierNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0060,OWNER,PRESERVED,APP-004,ERR,Días laborables,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0061,OWNER,PRESERVED,APP-004,ERR,Días laborables,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0062,OWNER,PRESERVED,APP-004,ERR,Días laborables,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0063,OWNER,PRESERVED,APP-004,ERR,Días laborables,Error WorkingDaysNotFoundException (error.msg.working.days.not.configured),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0064,OWNER,PRESERVED,APP-004,ERR,Días laborables,Error PlatformDataIntegrityException (error.msg.invalid.recurring.rule),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0065,OWNER,PRESERVED,APP-004,ERR,Días laborables,Error PlatformDataIntegrityException (error.msg.recurring.rule.parsing.error),APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0066,OWNER,PRESERVED,APP-004,ERR,Gestión de cajas (tellers),Catálogo de error CashierDateRangeOutOfTellerDateRangeException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0067,OWNER,PRESERVED,APP-004,ERR,Gestión de cajas (tellers),Catálogo de error CashierExistForTellerException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0068,OWNER,PRESERVED,APP-004,ERR,Gestión de cajas (tellers),Catálogo de error CashierInsufficientAmountException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0069,OWNER,PRESERVED,APP-004,ERR,Gestión de cajas (tellers),Catálogo de error CashierNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0070,OWNER,PRESERVED,APP-004,ERR,Monedas,Catálogo de error CurrencyInUseException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0071,OWNER,PRESERVED,APP-004,ERR,Monedas,Catálogo de error CurrencyNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0072,OWNER,PRESERVED,APP-004,ERR,Festivos,Catálogo de error HolidayDateException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0073,OWNER,PRESERVED,APP-004,ERR,Festivos,Catálogo de error HolidayNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0074,OWNER,PRESERVED,APP-004,ERR,Monedas,Catálogo de error InvalidCurrencyException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0075,OWNER,PRESERVED,APP-004,ERR,Gestión de cajas (tellers),Catálogo de error InvalidDateInputException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0076,OWNER,PRESERVED,APP-004,ERR,Gestión de oficinas,Catálogo de error InvalidOfficeException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0077,OWNER,PRESERVED,APP-004,ERR,Gestión de oficinas,Catálogo de error OfficeNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0078,OWNER,PRESERVED,APP-004,ERR,Monedas,Catálogo de error OrganizationalCurrencyNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0079,OWNER,PRESERVED,APP-004,ERR,Gestión de personal,Catálogo de error StaffNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0080,OWNER,PRESERVED,APP-004,ERR,Gestión de personal,Catálogo de error StaffRoleException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0081,OWNER,PRESERVED,APP-004,ERR,Gestión de cajas (tellers),Catálogo de error TellerNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-004-ERR-0082,OWNER,PRESERVED,APP-004,ERR,Días laborables,Catálogo de error WorkingDaysNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0001,OWNER,PRESERVED,APP-004,FLD,Gestión de cajas (tellers),Campo «hourEndTime» (CashierTransactionDataValidator),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0002,OWNER,PRESERVED,APP-004,FLD,Festivos,Campo «fromDate» (Holiday),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0003,OWNER,PRESERVED,APP-004,FLD,Festivos,Campo «repaymentsRescheduledTo» (Holiday),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0004,OWNER,PRESERVED,APP-004,FLD,Festivos,Campo «toDate» (Holiday),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0005,OWNER,PRESERVED,APP-004,FLD,Festivos,Campo «fromDate» (HolidayDataValidator),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0006,OWNER,PRESERVED,APP-004,FLD,Festivos,Campo «name» (HolidayDataValidator),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0007,OWNER,PRESERVED,APP-004,FLD,Festivos,Campo «offices» (HolidayDataValidator),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0008,OWNER,PRESERVED,APP-004,FLD,Festivos,Campo «repaymentsRescheduledTo» (HolidayDataValidator),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0009,OWNER,PRESERVED,APP-004,FLD,Festivos,Campo «toDate» (HolidayDataValidator),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0010,OWNER,PRESERVED,APP-004,FLD,Gestión de oficinas,Campo «currencyCode» (OfficeTransactionCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0011,OWNER,PRESERVED,APP-004,FLD,Gestión de oficinas,Campo «description» (OfficeTransactionCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0012,OWNER,PRESERVED,APP-004,FLD,Gestión de oficinas,Campo «fromOfficeId» (OfficeTransactionCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0013,OWNER,PRESERVED,APP-004,FLD,Gestión de oficinas,Campo «toOfficeId» (OfficeTransactionCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0014,OWNER,PRESERVED,APP-004,FLD,Gestión de oficinas,Campo «transactionAmount» (OfficeTransactionCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0015,OWNER,PRESERVED,APP-004,FLD,Gestión de oficinas,Campo «transactionDate» (OfficeTransactionCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0016,OWNER,PRESERVED,APP-004,FLD,Gestión de cajas (tellers),Campo «currencyCode» (TellerCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0017,OWNER,PRESERVED,APP-004,FLD,Gestión de cajas (tellers),Campo «description» (TellerCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0018,OWNER,PRESERVED,APP-004,FLD,Gestión de cajas (tellers),Campo «endDate» (TellerCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0019,OWNER,PRESERVED,APP-004,FLD,Gestión de cajas (tellers),Campo «hourEndTime» (TellerCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0020,OWNER,PRESERVED,APP-004,FLD,Gestión de cajas (tellers),Campo «isFullDay» (TellerCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0021,OWNER,PRESERVED,APP-004,FLD,Gestión de cajas (tellers),Campo «minEndTime» (TellerCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0022,OWNER,PRESERVED,APP-004,FLD,Gestión de cajas (tellers),Campo «name» (TellerCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0023,OWNER,PRESERVED,APP-004,FLD,Gestión de cajas (tellers),Campo «officeId» (TellerCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0024,OWNER,PRESERVED,APP-004,FLD,Gestión de cajas (tellers),Campo «staffId» (TellerCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0025,OWNER,PRESERVED,APP-004,FLD,Gestión de cajas (tellers),Campo «startDate» (TellerCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0026,OWNER,PRESERVED,APP-004,FLD,Gestión de cajas (tellers),Campo «startTime» (TellerCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0027,OWNER,PRESERVED,APP-004,FLD,Gestión de cajas (tellers),Campo «status» (TellerCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0028,OWNER,PRESERVED,APP-004,FLD,Gestión de cajas (tellers),Campo «txnAmount» (TellerCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0029,OWNER,PRESERVED,APP-004,FLD,Gestión de cajas (tellers),Campo «txnDate» (TellerCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0030,OWNER,PRESERVED,APP-004,FLD,Gestión de cajas (tellers),Campo «txnNote» (TellerCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0031,OWNER,PRESERVED,APP-004,FLD,Días laborables,Campo «extendTermForDailyRepayments» (WorkingDayValidator),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0032,OWNER,PRESERVED,APP-004,FLD,Días laborables,Campo «extendTermForRepaymentsOnHolidays» (WorkingDayValidator),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0033,OWNER,PRESERVED,APP-004,FLD,Días laborables,Campo «recurrence» (WorkingDayValidator),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0034,OWNER,PRESERVED,APP-004,FLD,Días laborables,Campo «repaymentRescheduleType» (WorkingDayValidator),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0035,OWNER,PRESERVED,APP-004,FLD,Días laborables,Campo «extendTermForDailyRepayments» (WorkingDaysUpdateRequestValidator),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0036,OWNER,PRESERVED,APP-004,FLD,Días laborables,Campo «extendTermForRepaymentsOnHolidays» (WorkingDaysUpdateRequestValidator),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0037,OWNER,PRESERVED,APP-004,FLD,Días laborables,Campo «recurrence» (WorkingDaysUpdateRequestValidator),APPLICABLE,NOT_REQUIRED
+APP-004-FLD-0038,OWNER,PRESERVED,APP-004,FLD,Días laborables,Campo «repaymentRescheduleType» (WorkingDaysUpdateRequestValidator),APPLICABLE,NOT_REQUIRED
+APP-004-FR-0001,OWNER,PRESERVED,APP-004,FR,Monedas,Consultar: Retrieve Currency Configuration,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0002,OWNER,PRESERVED,APP-004,FR,Festivos,Consultar: List Holidays,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0003,OWNER,PRESERVED,APP-004,FR,Festivos,Consultar: Retrieve Holiday Template,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0004,OWNER,PRESERVED,APP-004,FR,Festivos,Consultar: Retrieve a Holiday,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0005,OWNER,PRESERVED,APP-004,FR,Gestión de oficinas,Consultar: List Offices,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0006,OWNER,PRESERVED,APP-004,FR,Gestión de oficinas,Consultar: /v1/offices/downloadtemplate,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0007,OWNER,PRESERVED,APP-004,FR,Gestión de oficinas,Consultar: Retrieve an Office using external id,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0008,OWNER,PRESERVED,APP-004,FR,Gestión de oficinas,Consultar: Retrieve Office Details Template,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0009,OWNER,PRESERVED,APP-004,FR,Gestión de oficinas,Consultar: Retrieve an Office,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0010,OWNER,PRESERVED,APP-004,FR,Gestión de oficinas,Consultar: /v1/officetransactions,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0011,OWNER,PRESERVED,APP-004,FR,Gestión de oficinas,Consultar: /v1/officetransactions/template,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0012,OWNER,PRESERVED,APP-004,FR,Gestión de personal,Consultar: Retrieve Staff,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0013,OWNER,PRESERVED,APP-004,FR,Gestión de personal,Consultar: Download bulk import template,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0014,OWNER,PRESERVED,APP-004,FR,Gestión de personal,Consultar: Retrieve a Staff Member,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0015,OWNER,PRESERVED,APP-004,FR,Gestión de cajas (tellers),Consultar: List all tellers,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0016,OWNER,PRESERVED,APP-004,FR,Gestión de cajas (tellers),Consultar: Retrieve tellers,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0017,OWNER,PRESERVED,APP-004,FR,Gestión de cajas (tellers),Consultar: List Cashiers,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0018,OWNER,PRESERVED,APP-004,FR,Gestión de cajas (tellers),Consultar: Find Cashiers,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0019,OWNER,PRESERVED,APP-004,FR,Gestión de cajas (tellers),Consultar: Retrieve a cashier,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0020,OWNER,PRESERVED,APP-004,FR,Gestión de cajas (tellers),Consultar: Retrieve Transactions With Summary For Cashier,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0021,OWNER,PRESERVED,APP-004,FR,Gestión de cajas (tellers),Consultar: Retrieve Cashier Transactions,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0022,OWNER,PRESERVED,APP-004,FR,Gestión de cajas (tellers),Consultar: Retrieve Cashier Transaction Template,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0023,OWNER,PRESERVED,APP-004,FR,Días laborables,Consultar: List Working days,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0024,OWNER,PRESERVED,APP-004,FR,Días laborables,Consultar: Working Days Template,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0025,OWNER,PRESERVED,APP-004,FR,Gestión de cajas (tellers),ALLOCATECASHTOCASHIER Teller,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0026,OWNER,PRESERVED,APP-004,FR,Gestión de cajas (tellers),ALLOCATECASHIER Teller,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0027,OWNER,PRESERVED,APP-004,FR,Gestión de cajas (tellers),CREATE Teller,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0028,OWNER,PRESERVED,APP-004,FR,Gestión de cajas (tellers),DELETECASHIERALLOCATION Teller,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0029,OWNER,PRESERVED,APP-004,FR,Gestión de cajas (tellers),DELETE Teller,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0030,OWNER,PRESERVED,APP-004,FR,Gestión de cajas (tellers),SETTLECASHFROMCASHIER Teller,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0031,OWNER,PRESERVED,APP-004,FR,Gestión de cajas (tellers),UPDATECASHIERALLOCATION Teller,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0032,OWNER,PRESERVED,APP-004,FR,Gestión de cajas (tellers),UPDATE Teller,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0033,OWNER,PRESERVED,APP-004,FR,Monedas,Procesar CurrencyUpdateRequest,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0034,OWNER,PRESERVED,APP-004,FR,Festivos,ACTIVATE Holiday,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0035,OWNER,PRESERVED,APP-004,FR,Festivos,CREATE Holiday,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0036,OWNER,PRESERVED,APP-004,FR,Festivos,DELETE Holiday,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0037,OWNER,PRESERVED,APP-004,FR,Festivos,UPDATE Holiday,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0038,OWNER,PRESERVED,APP-004,FR,Gestión de oficinas,Procesar OfficeCreateRequest,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0039,OWNER,PRESERVED,APP-004,FR,Gestión de oficinas,CREATE Officetransaction,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0040,OWNER,PRESERVED,APP-004,FR,Gestión de oficinas,DELETE Officetransaction,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0041,OWNER,PRESERVED,APP-004,FR,Gestión de oficinas,Procesar OfficeUpdateRequest,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0042,OWNER,PRESERVED,APP-004,FR,Gestión de personal,Procesar StaffCreateRequest,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0043,OWNER,PRESERVED,APP-004,FR,Gestión de personal,Procesar StaffUpdateRequest,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0044,OWNER,PRESERVED,APP-004,FR,Gestión de personal,Procesar StaffUploadRequest,APPLICABLE,NOT_REQUIRED
+APP-004-FR-0045,OWNER,PRESERVED,APP-004,FR,Días laborables,Procesar WorkingDaysUpdateRequest,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0001,OWNER,PRESERVED,APP-004,INT,Monedas,API GET /api/v1/currencies,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0002,OWNER,PRESERVED,APP-004,INT,Monedas,API PUT /api/v1/currencies,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0003,OWNER,PRESERVED,APP-004,INT,Festivos,API GET /api/v1/holidays,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0004,OWNER,PRESERVED,APP-004,INT,Festivos,API POST /api/v1/holidays,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0005,OWNER,PRESERVED,APP-004,INT,Festivos,API GET /api/v1/holidays/template,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0006,OWNER,PRESERVED,APP-004,INT,Festivos,API DELETE /api/v1/holidays/{holidayId},APPLICABLE,NOT_REQUIRED
+APP-004-INT-0007,OWNER,PRESERVED,APP-004,INT,Festivos,API GET /api/v1/holidays/{holidayId},APPLICABLE,NOT_REQUIRED
+APP-004-INT-0008,OWNER,PRESERVED,APP-004,INT,Festivos,API POST /api/v1/holidays/{holidayId},APPLICABLE,NOT_REQUIRED
+APP-004-INT-0009,OWNER,PRESERVED,APP-004,INT,Festivos,API PUT /api/v1/holidays/{holidayId},APPLICABLE,NOT_REQUIRED
+APP-004-INT-0010,OWNER,PRESERVED,APP-004,INT,Gestión de oficinas,API GET /api/v1/offices,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0011,OWNER,PRESERVED,APP-004,INT,Gestión de oficinas,API POST /api/v1/offices,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0012,OWNER,PRESERVED,APP-004,INT,Gestión de oficinas,API GET /api/v1/offices/downloadtemplate,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0013,OWNER,PRESERVED,APP-004,INT,Gestión de oficinas,API GET /api/v1/offices/external-id/{externalId},APPLICABLE,NOT_REQUIRED
+APP-004-INT-0014,OWNER,PRESERVED,APP-004,INT,Gestión de oficinas,API PUT /api/v1/offices/external-id/{externalId},APPLICABLE,NOT_REQUIRED
+APP-004-INT-0015,OWNER,PRESERVED,APP-004,INT,Gestión de oficinas,API GET /api/v1/offices/template,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0016,OWNER,PRESERVED,APP-004,INT,Gestión de oficinas,API POST /api/v1/offices/uploadtemplate,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0017,OWNER,PRESERVED,APP-004,INT,Gestión de oficinas,API GET /api/v1/offices/{officeId},APPLICABLE,NOT_REQUIRED
+APP-004-INT-0018,OWNER,PRESERVED,APP-004,INT,Gestión de oficinas,API PUT /api/v1/offices/{officeId},APPLICABLE,NOT_REQUIRED
+APP-004-INT-0019,OWNER,PRESERVED,APP-004,INT,Gestión de oficinas,API GET /api/v1/officetransactions,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0020,OWNER,PRESERVED,APP-004,INT,Gestión de oficinas,API POST /api/v1/officetransactions,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0021,OWNER,PRESERVED,APP-004,INT,Gestión de oficinas,API GET /api/v1/officetransactions/template,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0022,OWNER,PRESERVED,APP-004,INT,Gestión de oficinas,API DELETE /api/v1/officetransactions/{transactionId},APPLICABLE,NOT_REQUIRED
+APP-004-INT-0023,OWNER,PRESERVED,APP-004,INT,Gestión de personal,API GET /api/v1/staff,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0024,OWNER,PRESERVED,APP-004,INT,Gestión de personal,API POST /api/v1/staff,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0025,OWNER,PRESERVED,APP-004,INT,Gestión de personal,API GET /api/v1/staff/downloadtemplate,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0026,OWNER,PRESERVED,APP-004,INT,Gestión de personal,API POST /api/v1/staff/uploadtemplate,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0027,OWNER,PRESERVED,APP-004,INT,Gestión de personal,API GET /api/v1/staff/{staffId},APPLICABLE,NOT_REQUIRED
+APP-004-INT-0028,OWNER,PRESERVED,APP-004,INT,Gestión de personal,API PUT /api/v1/staff/{staffId},APPLICABLE,NOT_REQUIRED
+APP-004-INT-0029,OWNER,PRESERVED,APP-004,INT,Gestión de cajas (tellers),API GET /api/v1/tellers,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0030,OWNER,PRESERVED,APP-004,INT,Gestión de cajas (tellers),API POST /api/v1/tellers,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0031,OWNER,PRESERVED,APP-004,INT,Gestión de cajas (tellers),API DELETE /api/v1/tellers/{tellerId},APPLICABLE,NOT_REQUIRED
+APP-004-INT-0032,OWNER,PRESERVED,APP-004,INT,Gestión de cajas (tellers),API GET /api/v1/tellers/{tellerId},APPLICABLE,NOT_REQUIRED
+APP-004-INT-0033,OWNER,PRESERVED,APP-004,INT,Gestión de cajas (tellers),API PUT /api/v1/tellers/{tellerId},APPLICABLE,NOT_REQUIRED
+APP-004-INT-0034,OWNER,PRESERVED,APP-004,INT,Gestión de cajas (tellers),API GET /api/v1/tellers/{tellerId}/cashiers,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0035,OWNER,PRESERVED,APP-004,INT,Gestión de cajas (tellers),API POST /api/v1/tellers/{tellerId}/cashiers,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0036,OWNER,PRESERVED,APP-004,INT,Gestión de cajas (tellers),API GET /api/v1/tellers/{tellerId}/cashiers/template,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0037,OWNER,PRESERVED,APP-004,INT,Gestión de cajas (tellers),API DELETE /api/v1/tellers/{tellerId}/cashiers/{cashierId},APPLICABLE,NOT_REQUIRED
+APP-004-INT-0038,OWNER,PRESERVED,APP-004,INT,Gestión de cajas (tellers),API GET /api/v1/tellers/{tellerId}/cashiers/{cashierId},APPLICABLE,NOT_REQUIRED
+APP-004-INT-0039,OWNER,PRESERVED,APP-004,INT,Gestión de cajas (tellers),API PUT /api/v1/tellers/{tellerId}/cashiers/{cashierId},APPLICABLE,NOT_REQUIRED
+APP-004-INT-0040,OWNER,PRESERVED,APP-004,INT,Gestión de cajas (tellers),API POST /api/v1/tellers/{tellerId}/cashiers/{cashierId}/allocate,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0041,OWNER,PRESERVED,APP-004,INT,Gestión de cajas (tellers),API POST /api/v1/tellers/{tellerId}/cashiers/{cashierId}/settle,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0042,OWNER,PRESERVED,APP-004,INT,Gestión de cajas (tellers),API GET /api/v1/tellers/{tellerId}/cashiers/{cashierId}/summaryandtransactions,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0043,OWNER,PRESERVED,APP-004,INT,Gestión de cajas (tellers),API GET /api/v1/tellers/{tellerId}/cashiers/{cashierId}/transactions,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0044,OWNER,PRESERVED,APP-004,INT,Gestión de cajas (tellers),API GET /api/v1/tellers/{tellerId}/cashiers/{cashierId}/transactions/template,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0045,OWNER,PRESERVED,APP-004,INT,Días laborables,API GET /api/v1/workingdays,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0046,OWNER,PRESERVED,APP-004,INT,Días laborables,API PUT /api/v1/workingdays,APPLICABLE,NOT_REQUIRED
+APP-004-INT-0047,OWNER,PRESERVED,APP-004,INT,Días laborables,API GET /api/v1/workingdays/template,APPLICABLE,NOT_REQUIRED
+APP-004-TRX-0001,OWNER,PRESERVED,APP-004,TRX,Monedas,Límite transaccional de CurrencyUpdateCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-004-TRX-0002,OWNER,PRESERVED,APP-004,TRX,Festivos,Límite transaccional de ActivateHolidayCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-004-TRX-0003,OWNER,PRESERVED,APP-004,TRX,Festivos,Límite transaccional de CreateHolidayCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-004-TRX-0004,OWNER,PRESERVED,APP-004,TRX,Festivos,Límite transaccional de DeleteHolidayCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-004-TRX-0005,OWNER,PRESERVED,APP-004,TRX,Festivos,Límite transaccional de UpdateHolidayCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-004-TRX-0006,OWNER,PRESERVED,APP-004,TRX,Festivos,Límite transaccional de HolidayWritePlatformServiceJpaRepositoryImpl,APPLICABLE,NOT_REQUIRED
+APP-004-TRX-0007,OWNER,PRESERVED,APP-004,TRX,Monedas,Límite transaccional de CurrencyWritePlatformServiceJpaRepositoryImpl,APPLICABLE,NOT_REQUIRED
+APP-004-TRX-0008,OWNER,PRESERVED,APP-004,TRX,Gestión de oficinas,Límite transaccional de CreateOfficeCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-004-TRX-0009,OWNER,PRESERVED,APP-004,TRX,Gestión de oficinas,Límite transaccional de CreateOfficeTransactionCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-004-TRX-0010,OWNER,PRESERVED,APP-004,TRX,Gestión de oficinas,Límite transaccional de DeleteOfficeTransactionCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-004-TRX-0011,OWNER,PRESERVED,APP-004,TRX,Gestión de oficinas,Límite transaccional de UpdateOfficeCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-004-TRX-0012,OWNER,PRESERVED,APP-004,TRX,Gestión de oficinas,Límite transaccional de OfficeWritePlatformServiceJpaRepositoryImpl,APPLICABLE,NOT_REQUIRED
+APP-004-TRX-0013,OWNER,PRESERVED,APP-004,TRX,Gestión de personal,Límite transaccional de StaffImageIdAdapter,APPLICABLE,NOT_REQUIRED
+APP-004-TRX-0014,OWNER,PRESERVED,APP-004,TRX,Gestión de personal,Límite transaccional de StaffCreateCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-004-TRX-0015,OWNER,PRESERVED,APP-004,TRX,Gestión de personal,Límite transaccional de StaffUpdateCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-004-TRX-0016,OWNER,PRESERVED,APP-004,TRX,Gestión de personal,Límite transaccional de StaffUploadCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-004-TRX-0017,OWNER,PRESERVED,APP-004,TRX,Gestión de personal,Límite transaccional de StaffWriteServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-004-TRX-0018,OWNER,PRESERVED,APP-004,TRX,Gestión de cajas (tellers),Límite transaccional de TellerWritePlatformServiceJpaImpl,APPLICABLE,NOT_REQUIRED
+APP-004-TRX-0019,OWNER,PRESERVED,APP-004,TRX,Días laborables,Límite transaccional de UpdateWorkingDaysCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-004-TRX-0020,OWNER,PRESERVED,APP-004,TRX,Días laborables,Límite transaccional de WorkingDaysWritePlatformServiceJpaRepositoryImpl,APPLICABLE,NOT_REQUIRED
+APP-004-UI-0001,OWNER,PRESERVED,APP-004,UI,Interfaz de usuario,Pantallas de usuario,NOT_APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0001,OWNER,PRESERVED,APP-004,VAL,Gestión de cajas (tellers),"Validar «hourEndTime»: failWithCodeAndMessage(""must.be.after.start.time"", ""The end time of a part-day cashier must be after its start time."")",APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0002,OWNER,PRESERVED,APP-004,VAL,Gestión de cajas (tellers),"Validar «officeId»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0003,OWNER,PRESERVED,APP-004,VAL,Gestión de cajas (tellers),"Validar «name»: obligatorio y no vacío, longitud máxima 50",APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0004,OWNER,PRESERVED,APP-004,VAL,Gestión de cajas (tellers),Validar «description»: longitud máxima 100,APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0005,OWNER,PRESERVED,APP-004,VAL,Gestión de cajas (tellers),Validar «startDate»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0006,OWNER,PRESERVED,APP-004,VAL,Gestión de cajas (tellers),Validar «endDate»: opcional (se valida sólo si se informa),APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0007,OWNER,PRESERVED,APP-004,VAL,Gestión de cajas (tellers),"Validar «status»: obligatorio y no vacío, longitud máxima 50",APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0008,OWNER,PRESERVED,APP-004,VAL,Gestión de cajas (tellers),"Validar «staffId»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0009,OWNER,PRESERVED,APP-004,VAL,Gestión de cajas (tellers),Validar «description»: longitud máxima 100,APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0010,OWNER,PRESERVED,APP-004,VAL,Gestión de cajas (tellers),Validar «startDate»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0011,OWNER,PRESERVED,APP-004,VAL,Gestión de cajas (tellers),Validar «endDate»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0012,OWNER,PRESERVED,APP-004,VAL,Gestión de cajas (tellers),Validar «isFullDay»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0013,OWNER,PRESERVED,APP-004,VAL,Gestión de cajas (tellers),Validar «startTime»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0014,OWNER,PRESERVED,APP-004,VAL,Gestión de cajas (tellers),Validar «startTime»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0015,OWNER,PRESERVED,APP-004,VAL,Gestión de cajas (tellers),Validar «hourEndTime»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0016,OWNER,PRESERVED,APP-004,VAL,Gestión de cajas (tellers),Validar «minEndTime»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0017,OWNER,PRESERVED,APP-004,VAL,Gestión de cajas (tellers),Validar «txnAmount»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0018,OWNER,PRESERVED,APP-004,VAL,Gestión de cajas (tellers),Validar «txnDate»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0019,OWNER,PRESERVED,APP-004,VAL,Gestión de cajas (tellers),Validar «txnNote»: longitud máxima 200,APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0020,OWNER,PRESERVED,APP-004,VAL,Gestión de cajas (tellers),Validar «currencyCode»: longitud máxima 3,APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0021,OWNER,PRESERVED,APP-004,VAL,Festivos,"Validar «fromDate»: failWithCode(""cannot.edit.holiday.in.active.state"")",APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0022,OWNER,PRESERVED,APP-004,VAL,Festivos,Validación con código «cannot.edit.holiday.in.active.state»,APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0023,OWNER,PRESERVED,APP-004,VAL,Festivos,"Validar «toDate»: failWithCode(""cannot.edit.holiday.in.active.state"")",APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0024,OWNER,PRESERVED,APP-004,VAL,Festivos,Validación con código «cannot.edit.holiday.in.active.state»,APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0025,OWNER,PRESERVED,APP-004,VAL,Festivos,"Validar «repaymentsRescheduledTo»: failWithCode(""cannot.edit.holiday.in.active.state"")",APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0026,OWNER,PRESERVED,APP-004,VAL,Festivos,Validación con código «cannot.edit.holiday.in.active.state»,APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0027,OWNER,PRESERVED,APP-004,VAL,Festivos,"Validar «repaymentsRescheduledTo»: failWithCode(""cannot.edit.holiday.in.active.state"")",APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0028,OWNER,PRESERVED,APP-004,VAL,Festivos,Validación con código «cannot.edit.holiday.in.active.state»,APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0029,OWNER,PRESERVED,APP-004,VAL,Festivos,Validación con código «not.in.pending.for.activation.state»,APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0030,OWNER,PRESERVED,APP-004,VAL,Festivos,Validación con código «already.in.deleted.state»,APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0031,OWNER,PRESERVED,APP-004,VAL,Festivos,Validar «offices»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0032,OWNER,PRESERVED,APP-004,VAL,Festivos,Validar «offices»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0033,OWNER,PRESERVED,APP-004,VAL,Festivos,"Validar «name»: obligatorio (no nulo), longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0034,OWNER,PRESERVED,APP-004,VAL,Festivos,Validar «fromDate»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0035,OWNER,PRESERVED,APP-004,VAL,Festivos,Validar «toDate»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0036,OWNER,PRESERVED,APP-004,VAL,Festivos,Validar «repaymentsRescheduledTo»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0037,OWNER,PRESERVED,APP-004,VAL,Festivos,Validar «offices»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0038,OWNER,PRESERVED,APP-004,VAL,Festivos,Validar «offices»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0039,OWNER,PRESERVED,APP-004,VAL,Festivos,"Validar «name»: obligatorio (no nulo), longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0040,OWNER,PRESERVED,APP-004,VAL,Festivos,Validar «fromDate»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0041,OWNER,PRESERVED,APP-004,VAL,Festivos,Validar «toDate»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0042,OWNER,PRESERVED,APP-004,VAL,Festivos,Validar «repaymentsRescheduledTo»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0043,OWNER,PRESERVED,APP-004,VAL,Gestión de oficinas,"Validar «transactionAmount»: obligatorio (no nulo), importe positivo",APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0044,OWNER,PRESERVED,APP-004,VAL,Gestión de oficinas,Validar «description»: longitud máxima 100,APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0045,OWNER,PRESERVED,APP-004,VAL,Gestión de oficinas,"Validar «fromOfficeId»: opcional (se valida sólo si se informa), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0046,OWNER,PRESERVED,APP-004,VAL,Gestión de oficinas,"Validar «toOfficeId»: opcional (se valida sólo si se informa), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0047,OWNER,PRESERVED,APP-004,VAL,Gestión de oficinas,Validar «toOfficeId»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0048,OWNER,PRESERVED,APP-004,VAL,Gestión de oficinas,"Validar «fromOfficeId»: notSameAsParameter(toOfficeId, toOfficeId)",APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0049,OWNER,PRESERVED,APP-004,VAL,Gestión de oficinas,Validar «transactionDate»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0050,OWNER,PRESERVED,APP-004,VAL,Gestión de oficinas,"Validar «currencyCode»: obligatorio y no vacío, longitud máxima 3",APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0051,OWNER,PRESERVED,APP-004,VAL,Días laborables,Validar «recurrence»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0052,OWNER,PRESERVED,APP-004,VAL,Días laborables,"Validar «repaymentRescheduleType»: opcional (se valida sólo si se informa), rango [1, 4]",APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0053,OWNER,PRESERVED,APP-004,VAL,Días laborables,"Validar «extendTermForDailyRepayments»: opcional (se valida sólo si se informa), booleano válido",APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0054,OWNER,PRESERVED,APP-004,VAL,Días laborables,"Validar «extendTermForRepaymentsOnHolidays»: opcional (se valida sólo si se informa), booleano válido",APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0055,OWNER,PRESERVED,APP-004,VAL,Días laborables,Validar «recurrence»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0056,OWNER,PRESERVED,APP-004,VAL,Días laborables,"Validar «repaymentRescheduleType»: opcional (se valida sólo si se informa), rango [1, 4]",APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0057,OWNER,PRESERVED,APP-004,VAL,Días laborables,"Validar «extendTermForDailyRepayments»: opcional (se valida sólo si se informa), booleano válido",APPLICABLE,NOT_REQUIRED
+APP-004-VAL-0058,OWNER,PRESERVED,APP-004,VAL,Días laborables,"Validar «extendTermForRepaymentsOnHolidays»: opcional (se valida sólo si se informa), booleano válido",APPLICABLE,NOT_REQUIRED
+APP-001-DATA-0015,CONSUMER,RELOCATED,APP-001,DATA,Acceso a entidades por oficina,Tabla m_entity_relation (entidad FineractEntityRelation),APPLICABLE,NOT_REQUIRED
+APP-001-DATA-0017,CONSUMER,RELOCATED,APP-001,DATA,Acceso a entidades por oficina,Tabla m_entity_to_entity_mapping (entidad FineractEntityToEntityMapping),APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0133,CONSUMER,RELOCATED,APP-001,ERR,Acceso a entidades por oficina,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0134,CONSUMER,RELOCATED,APP-001,ERR,Acceso a entidades por oficina,Error LoanProductNotFoundException (error.msg.loanproduct.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0135,CONSUMER,RELOCATED,APP-001,ERR,Acceso a entidades por oficina,Error SavingsProductNotFoundException (error.msg.savingproduct.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0136,CONSUMER,RELOCATED,APP-001,ERR,Acceso a entidades por oficina,Error RoleNotFoundException (error.msg.role.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0137,CONSUMER,RELOCATED,APP-001,ERR,Acceso a entidades por oficina,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0138,CONSUMER,RELOCATED,APP-001,ERR,Acceso a entidades por oficina,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0139,CONSUMER,RELOCATED,APP-001,ERR,Acceso a entidades por oficina,Error FineractEntityAccessNotFoundException (error.msg.entityaccess.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0140,CONSUMER,RELOCATED,APP-001,ERR,Acceso a entidades por oficina,Error FineractEntityAccessNotFoundException (error.msg.entityaccess.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0141,CONSUMER,RELOCATED,APP-001,ERR,Acceso a entidades por oficina,Error FineractEntityToEntityMappingDateException (error.msg.invalid.endDate),APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0142,CONSUMER,RELOCATED,APP-001,ERR,Acceso a entidades por oficina,Error FineractEntityAccessNotFoundException (error.msg.entityaccess.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0143,CONSUMER,RELOCATED,APP-001,ERR,Acceso a entidades por oficina,Error PlatformDataIntegrityException (error.msg.duplicate.entity.mapping),APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0144,CONSUMER,RELOCATED,APP-001,ERR,Acceso a entidades por oficina,Error FineractEntityToEntityMappingDateException (error.msg.invalid.endDate),APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0172,CONSUMER,RELOCATED,APP-001,ERR,Acceso a entidades por oficina,Catálogo de error FineractEntityAccessNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0173,CONSUMER,RELOCATED,APP-001,ERR,Acceso a entidades por oficina,Catálogo de error FineractEntityMappingConfigurationException,APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0174,CONSUMER,RELOCATED,APP-001,ERR,Acceso a entidades por oficina,Catálogo de error FineractEntityToEntityMappingDateException,APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0185,CONSUMER,RELOCATED,APP-001,ERR,Acceso a entidades por oficina,Catálogo de error NotOfficeSpecificProductException,APPLICABLE,NOT_REQUIRED
+APP-001-FLD-0026,CONSUMER,RELOCATED,APP-001,FLD,Acceso a entidades por oficina,Campo «fromId» (FineractEntityDataValidator),APPLICABLE,NOT_REQUIRED
+APP-001-FLD-0027,CONSUMER,RELOCATED,APP-001,FLD,Acceso a entidades por oficina,Campo «toId» (FineractEntityDataValidator),APPLICABLE,NOT_REQUIRED
+APP-001-FR-0016,CONSUMER,RELOCATED,APP-001,FR,Acceso a entidades por oficina,Consultar: /v1/entitytoentitymapping,APPLICABLE,NOT_REQUIRED
+APP-001-FR-0017,CONSUMER,RELOCATED,APP-001,FR,Acceso a entidades por oficina,Consultar: /v1/entitytoentitymapping/{mapId},APPLICABLE,NOT_REQUIRED
+APP-001-FR-0018,CONSUMER,RELOCATED,APP-001,FR,Acceso a entidades por oficina,Consultar: /v1/entitytoentitymapping/{mapId}/{fromId}/{toId},APPLICABLE,NOT_REQUIRED
+APP-001-FR-0037,CONSUMER,RELOCATED,APP-001,FR,Acceso a entidades por oficina,CREATE Entitymapping,APPLICABLE,NOT_REQUIRED
+APP-001-FR-0038,CONSUMER,RELOCATED,APP-001,FR,Acceso a entidades por oficina,DELETE Entitymapping,APPLICABLE,NOT_REQUIRED
+APP-001-FR-0039,CONSUMER,RELOCATED,APP-001,FR,Acceso a entidades por oficina,UPDATE Entitymapping,APPLICABLE,NOT_REQUIRED
+APP-001-INT-0031,CONSUMER,RELOCATED,APP-001,INT,Acceso a entidades por oficina,API GET /api/v1/entitytoentitymapping,APPLICABLE,NOT_REQUIRED
+APP-001-INT-0032,CONSUMER,RELOCATED,APP-001,INT,Acceso a entidades por oficina,API DELETE /api/v1/entitytoentitymapping/{mapId},APPLICABLE,NOT_REQUIRED
+APP-001-INT-0033,CONSUMER,RELOCATED,APP-001,INT,Acceso a entidades por oficina,API GET /api/v1/entitytoentitymapping/{mapId},APPLICABLE,NOT_REQUIRED
+APP-001-INT-0034,CONSUMER,RELOCATED,APP-001,INT,Acceso a entidades por oficina,API PUT /api/v1/entitytoentitymapping/{mapId},APPLICABLE,NOT_REQUIRED
+APP-001-INT-0035,CONSUMER,RELOCATED,APP-001,INT,Acceso a entidades por oficina,API GET /api/v1/entitytoentitymapping/{mapId}/{fromId}/{toId},APPLICABLE,NOT_REQUIRED
+APP-001-INT-0036,CONSUMER,RELOCATED,APP-001,INT,Acceso a entidades por oficina,API POST /api/v1/entitytoentitymapping/{relId},APPLICABLE,NOT_REQUIRED
+APP-001-TRX-0021,CONSUMER,RELOCATED,APP-001,TRX,Acceso a entidades por oficina,Límite transaccional de CreateEntityToEntityMappingCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-001-TRX-0022,CONSUMER,RELOCATED,APP-001,TRX,Acceso a entidades por oficina,Límite transaccional de DeleteEntityToEntityMappingCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-001-TRX-0023,CONSUMER,RELOCATED,APP-001,TRX,Acceso a entidades por oficina,Límite transaccional de UpdateEntityToEntityMappingCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-001-TRX-0024,CONSUMER,RELOCATED,APP-001,TRX,Acceso a entidades por oficina,Límite transaccional de FineractEntityAccessUtil,APPLICABLE,NOT_REQUIRED
+APP-001-TRX-0025,CONSUMER,RELOCATED,APP-001,TRX,Acceso a entidades por oficina,Límite transaccional de FineractEntityAccessWriteServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-001-VAL-0053,CONSUMER,RELOCATED,APP-001,VAL,Acceso a entidades por oficina,"Validar «toId»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-001-VAL-0054,CONSUMER,RELOCATED,APP-001,VAL,Acceso a entidades por oficina,"Validar «fromId»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-012-BR-0008,CONSUMER,RELOCATED,APP-012,BR,Transferencia de clientes entre oficinas,Regla: TransferNotSupportedException,APPLICABLE,NOT_REQUIRED
+APP-012-BR-0009,CONSUMER,RELOCATED,APP-012,BR,Transferencia de clientes entre oficinas,Regla: TransferNotSupportedException,APPLICABLE,NOT_REQUIRED
+APP-012-BR-0010,CONSUMER,RELOCATED,APP-012,BR,Transferencia de clientes entre oficinas,Regla: error.msg.,APPLICABLE,NOT_REQUIRED
+APP-012-BR-0011,CONSUMER,RELOCATED,APP-012,BR,Transferencia de clientes entre oficinas,Regla: error.msg.client.closed,APPLICABLE,NOT_REQUIRED
+APP-012-BR-0012,CONSUMER,RELOCATED,APP-012,BR,Transferencia de clientes entre oficinas,Regla: TransferNotSupportedException,APPLICABLE,NOT_REQUIRED
+APP-012-BR-0013,CONSUMER,RELOCATED,APP-012,BR,Transferencia de clientes entre oficinas,Regla: TransferNotSupportedException,APPLICABLE,NOT_REQUIRED
+APP-012-BR-0014,CONSUMER,RELOCATED,APP-012,BR,Transferencia de clientes entre oficinas,Regla: GeneralPlatformDomainRuleException,APPLICABLE,NOT_REQUIRED
+APP-012-BR-0015,CONSUMER,RELOCATED,APP-012,BR,Transferencia de clientes entre oficinas,Regla: TransferNotSupportedException,APPLICABLE,NOT_REQUIRED
+APP-012-BR-0016,CONSUMER,RELOCATED,APP-012,BR,Transferencia de clientes entre oficinas,Regla: error.msg.group.not.active.exception,APPLICABLE,NOT_REQUIRED
+APP-012-BR-0017,CONSUMER,RELOCATED,APP-012,BR,Transferencia de clientes entre oficinas,Regla: error.msg.client.not.awaiting.transfer.approval.exception,APPLICABLE,NOT_REQUIRED
+APP-012-BR-0018,CONSUMER,RELOCATED,APP-012,BR,Transferencia de clientes entre oficinas,Regla: error.msg.client.not.awaiting.transfer.approval.exception,APPLICABLE,NOT_REQUIRED
+APP-012-BR-0019,CONSUMER,RELOCATED,APP-012,BR,Transferencia de clientes entre oficinas,Regla: error.msg.client.not.awaiting.transfer.approval.or.on.hold.exception,APPLICABLE,NOT_REQUIRED
+APP-012-BR-0020,CONSUMER,RELOCATED,APP-012,BR,Transferencia de clientes entre oficinas,Regla: error.msg.client.not.awaiting.transfer.approval.exception,APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0022,CONSUMER,RELOCATED,APP-012,ERR,Transferencia de clientes entre oficinas,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0023,CONSUMER,RELOCATED,APP-012,ERR,Transferencia de clientes entre oficinas,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0024,CONSUMER,RELOCATED,APP-012,ERR,Transferencia de clientes entre oficinas,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0025,CONSUMER,RELOCATED,APP-012,ERR,Transferencia de clientes entre oficinas,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0026,CONSUMER,RELOCATED,APP-012,ERR,Transferencia de clientes entre oficinas,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0027,CONSUMER,RELOCATED,APP-012,ERR,Transferencia de clientes entre oficinas,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0029,CONSUMER,RELOCATED,APP-012,ERR,Transferencia de clientes entre oficinas,Catálogo de error ClientNotAwaitingTransferApprovalException,APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0030,CONSUMER,RELOCATED,APP-012,ERR,Transferencia de clientes entre oficinas,Catálogo de error ClientNotAwaitingTransferApprovalOrOnHoldException,APPLICABLE,NOT_REQUIRED
+APP-012-ERR-0034,CONSUMER,RELOCATED,APP-012,ERR,Transferencia de clientes entre oficinas,Catálogo de error TransferNotSupportedException,APPLICABLE,NOT_REQUIRED
+APP-012-FLD-0023,CONSUMER,RELOCATED,APP-012,FLD,Transferencia de clientes entre oficinas,Campo «destinationGroupId» (TransfersDataValidator),APPLICABLE,NOT_REQUIRED
+APP-012-FLD-0024,CONSUMER,RELOCATED,APP-012,FLD,Transferencia de clientes entre oficinas,Campo «destinationOfficeId» (TransfersDataValidator),APPLICABLE,NOT_REQUIRED
+APP-012-FLD-0025,CONSUMER,RELOCATED,APP-012,FLD,Transferencia de clientes entre oficinas,Campo «note» (TransfersDataValidator),APPLICABLE,NOT_REQUIRED
+APP-012-FLD-0026,CONSUMER,RELOCATED,APP-012,FLD,Transferencia de clientes entre oficinas,Campo «staffId» (TransfersDataValidator),APPLICABLE,NOT_REQUIRED
+APP-012-FR-0012,CONSUMER,RELOCATED,APP-012,FR,Transferencia de clientes entre oficinas,ACCEPTTRANSFER Client,APPLICABLE,NOT_REQUIRED
+APP-012-FR-0013,CONSUMER,RELOCATED,APP-012,FR,Transferencia de clientes entre oficinas,PROPOSEANDACCEPTTRANSFER Client,APPLICABLE,NOT_REQUIRED
+APP-012-FR-0014,CONSUMER,RELOCATED,APP-012,FR,Transferencia de clientes entre oficinas,PROPOSETRANSFER Client,APPLICABLE,NOT_REQUIRED
+APP-012-FR-0015,CONSUMER,RELOCATED,APP-012,FR,Transferencia de clientes entre oficinas,REJECTTRANSFER Client,APPLICABLE,NOT_REQUIRED
+APP-012-FR-0016,CONSUMER,RELOCATED,APP-012,FR,Transferencia de clientes entre oficinas,WITHDRAWTRANSFER Client,APPLICABLE,NOT_REQUIRED
+APP-012-TRX-0012,CONSUMER,RELOCATED,APP-012,TRX,Transferencia de clientes entre oficinas,Límite transaccional de AcceptClientTransferCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-012-TRX-0013,CONSUMER,RELOCATED,APP-012,TRX,Transferencia de clientes entre oficinas,Límite transaccional de ProposeAndAcceptClientTransferCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-012-TRX-0014,CONSUMER,RELOCATED,APP-012,TRX,Transferencia de clientes entre oficinas,Límite transaccional de ProposeClientTransferCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-012-TRX-0015,CONSUMER,RELOCATED,APP-012,TRX,Transferencia de clientes entre oficinas,Límite transaccional de RejectClientTransferCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-012-TRX-0016,CONSUMER,RELOCATED,APP-012,TRX,Transferencia de clientes entre oficinas,Límite transaccional de WithdrawClientTransferCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-012-TRX-0017,CONSUMER,RELOCATED,APP-012,TRX,Transferencia de clientes entre oficinas,Límite transaccional de TransferWritePlatformServiceJpaRepositoryImpl,APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0027,CONSUMER,RELOCATED,APP-012,VAL,Transferencia de clientes entre oficinas,"Validar «staffId»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0028,CONSUMER,RELOCATED,APP-012,VAL,Transferencia de clientes entre oficinas,"Validar «destinationGroupId»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0029,CONSUMER,RELOCATED,APP-012,VAL,Transferencia de clientes entre oficinas,"Validar «destinationOfficeId»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0030,CONSUMER,RELOCATED,APP-012,VAL,Transferencia de clientes entre oficinas,"Validar «staffId»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0031,CONSUMER,RELOCATED,APP-012,VAL,Transferencia de clientes entre oficinas,"Validar «destinationGroupId»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0032,CONSUMER,RELOCATED,APP-012,VAL,Transferencia de clientes entre oficinas,Validar «note»: longitud máxima 1000,APPLICABLE,NOT_REQUIRED
+APP-012-VAL-0033,CONSUMER,RELOCATED,APP-012,VAL,Transferencia de clientes entre oficinas,"Validar «destinationOfficeId»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-020-BR-0001,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: file,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0002,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.unable.to.find.resource,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0003,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.bulk.import.file.too.large,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0004,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.dateformat.mandatory,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0005,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.unable.to.find.resource,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0006,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.given.entity.type.null,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0007,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.unable.to.find.resource,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0008,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.null,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0009,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.io.exception,APPLICABLE,NOT_REQUIRED
+APP-020-DATA-0001,CONSUMER,CONSOLIDATED,APP-020,DATA,Importación masiva,Tabla m_import_document (entidad ImportDocument),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0001,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error DocumentNotFoundException (IMPORT),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0002,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error DocumentNotFoundException (IMPORT),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0003,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error ImportTypeNotFoundException (error.msg.entity.type.invalid),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0004,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( must contain digits only),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0005,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( '),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0006,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0007,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Submitted On date cannot be after the Activation date),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0008,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( is mandatory),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0009,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Formula at row ),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0010,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Unable to parse date '),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0011,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0012,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( is mandatory),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0013,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( must be TRUE or FALSE),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0014,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Name is blank),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0015,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error NoAuthorizationException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0016,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error GLAccountNotFoundException (Account does not exist),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0017,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( must be TRUE or FALSE),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0018,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Name is blank),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0019,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error NoAuthorizationException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0020,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error InvalidAmountOfCollateralQuantity,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0021,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( '),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0022,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( is mandatory),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0023,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0024,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Account No. is mandatory),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0025,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Client Name is mandatory),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0026,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Client Name '),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0027,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error SavingsAccountNotFoundException (error.msg.saving.account.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0028,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Account '),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0029,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0030,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Unrecognised format of date value: ),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0031,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0032,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error NullPointerException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0033,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Catálogo de error CellNotANumberException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0034,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Catálogo de error ImportTypeNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-020-FR-0001,CONSUMER,CONSOLIDATED,APP-020,FR,Importación masiva,Consultar: /v1/imports,APPLICABLE,NOT_REQUIRED
+APP-020-FR-0002,CONSUMER,CONSOLIDATED,APP-020,FR,Importación masiva,Consultar: /v1/imports/downloadOutputTemplate,APPLICABLE,NOT_REQUIRED
+APP-020-FR-0003,CONSUMER,CONSOLIDATED,APP-020,FR,Importación masiva,Consultar: /v1/imports/getOutputTemplateLocation,APPLICABLE,NOT_REQUIRED
+APP-020-INT-0001,CONSUMER,CONSOLIDATED,APP-020,INT,Importación masiva,API GET /api/v1/imports,APPLICABLE,NOT_REQUIRED
+APP-020-INT-0002,CONSUMER,CONSOLIDATED,APP-020,INT,Importación masiva,API GET /api/v1/imports/downloadOutputTemplate,APPLICABLE,NOT_REQUIRED
+APP-020-INT-0003,CONSUMER,CONSOLIDATED,APP-020,INT,Importación masiva,API GET /api/v1/imports/getOutputTemplateLocation,APPLICABLE,NOT_REQUIRED

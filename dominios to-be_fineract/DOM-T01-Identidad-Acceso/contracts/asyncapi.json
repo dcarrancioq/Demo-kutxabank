@@ -1,0 +1,16 @@
+{
+ "asyncapi": "2.6.0",
+ "info": {
+  "title": "DOM-T01 Identidad y Control de Acceso — eventos (PROPOSED)",
+  "version": "0.1.0-proposed"
+ },
+ "servers": {
+  "kafka": {
+   "url": "kafka:9092",
+   "protocol": "kafka",
+   "description": "Placeholder de entorno; el broker real depende del despliegue"
+  }
+ },
+ "defaultContentType": "application/avro",
+ "channels": {}
+}

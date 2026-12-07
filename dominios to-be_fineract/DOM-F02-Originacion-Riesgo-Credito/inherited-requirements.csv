@@ -1,0 +1,272 @@
+requirement_id,role,mapping_type,as_is_application,requirement_type,capability,title,applicability,approval_status
+APP-007-AUTH-0001,OWNER,CROSS_CUTTING,APP-007,AUTH,"Usuarios, roles y permisos",Permiso ATTACH_LOAN_ORIGINATOR,APPLICABLE,NOT_REQUIRED
+APP-007-AUTH-0002,OWNER,CROSS_CUTTING,APP-007,AUTH,"Usuarios, roles y permisos",Permiso ATTACH_WORKING_CAPITAL_LOAN_ORIGINATOR,APPLICABLE,NOT_REQUIRED
+APP-007-AUTH-0003,OWNER,CROSS_CUTTING,APP-007,AUTH,"Usuarios, roles y permisos",Permiso CREATE_LOAN_ORIGINATOR,APPLICABLE,NOT_REQUIRED
+APP-007-AUTH-0004,OWNER,CROSS_CUTTING,APP-007,AUTH,"Usuarios, roles y permisos",Permiso DELETE_LOAN_ORIGINATOR,APPLICABLE,NOT_REQUIRED
+APP-007-AUTH-0005,OWNER,CROSS_CUTTING,APP-007,AUTH,"Usuarios, roles y permisos",Permiso DETACH_LOAN_ORIGINATOR,APPLICABLE,NOT_REQUIRED
+APP-007-AUTH-0006,OWNER,CROSS_CUTTING,APP-007,AUTH,"Usuarios, roles y permisos",Permiso DETACH_WORKING_CAPITAL_LOAN_ORIGINATOR,APPLICABLE,NOT_REQUIRED
+APP-007-AUTH-0007,OWNER,CROSS_CUTTING,APP-007,AUTH,"Usuarios, roles y permisos",Permiso READ_LOAN_ORIGINATOR,APPLICABLE,NOT_REQUIRED
+APP-007-AUTH-0008,OWNER,CROSS_CUTTING,APP-007,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_LOAN_ORIGINATOR,APPLICABLE,NOT_REQUIRED
+APP-007-BR-0001,OWNER,CONSOLIDATED,APP-007,BR,Originación de préstamos,Regla: error.msg.loan.originator.invalid.status,APPLICABLE,NOT_REQUIRED
+APP-007-BR-0002,OWNER,CONSOLIDATED,APP-007,BR,Originación de préstamos,Regla: error.msg.loan.originator.not.active,APPLICABLE,NOT_REQUIRED
+APP-007-BR-0003,OWNER,CONSOLIDATED,APP-007,BR,Originación de préstamos,Regla: error.msg.loan.originator.creation.not.allowed,APPLICABLE,NOT_REQUIRED
+APP-007-BR-0004,OWNER,CONSOLIDATED,APP-007,BR,Originación de préstamos,Regla: error.msg.loan.originator.not.active,APPLICABLE,NOT_REQUIRED
+APP-007-BR-0005,OWNER,CONSOLIDATED,APP-007,BR,Originación de préstamos,Regla: validation.msg.loan.originator.invalid.element,APPLICABLE,NOT_REQUIRED
+APP-007-BR-0006,OWNER,CONSOLIDATED,APP-007,BR,Originación de préstamos,Regla: error.msg.loan.originator.cannot.be.deleted.mapped.to.loan,APPLICABLE,NOT_REQUIRED
+APP-007-BR-0007,OWNER,CONSOLIDATED,APP-007,BR,Originación de préstamos,Regla: error.msg.loan.not.in.submitted.status,APPLICABLE,NOT_REQUIRED
+APP-007-BR-0008,OWNER,CONSOLIDATED,APP-007,BR,Originación de préstamos,Regla: error.msg.loan.originator.not.active,APPLICABLE,NOT_REQUIRED
+APP-007-BR-0009,OWNER,CONSOLIDATED,APP-007,BR,Originación de préstamos,Regla: error.msg.loan.originator.mapping.already.exists,APPLICABLE,NOT_REQUIRED
+APP-007-BR-0010,OWNER,CONSOLIDATED,APP-007,BR,Originación de préstamos,Regla: error.msg.loan.not.in.submitted.status,APPLICABLE,NOT_REQUIRED
+APP-007-BR-0011,OWNER,CONSOLIDATED,APP-007,BR,Originación de préstamos,Regla: error.msg.loan.originator.duplicate.external.id,APPLICABLE,NOT_REQUIRED
+APP-007-BR-0012,OWNER,CONSOLIDATED,APP-007,BR,Originación de préstamos,Regla: error.msg.wc.loan.not.in.submitted.status,APPLICABLE,NOT_REQUIRED
+APP-007-BR-0013,OWNER,CONSOLIDATED,APP-007,BR,Originación de préstamos,Regla: error.msg.loan.originator.not.active,APPLICABLE,NOT_REQUIRED
+APP-007-BR-0014,OWNER,CONSOLIDATED,APP-007,BR,Originación de préstamos,Regla: error.msg.loan.originator.mapping.already.exists,APPLICABLE,NOT_REQUIRED
+APP-007-BR-0015,OWNER,CONSOLIDATED,APP-007,BR,Originación de préstamos,Regla: error.msg.wc.loan.not.in.submitted.status,APPLICABLE,NOT_REQUIRED
+APP-007-DATA-0001,OWNER,CONSOLIDATED,APP-007,DATA,Originación de préstamos,Tabla m_loan_originator (entidad LoanOriginator),APPLICABLE,NOT_REQUIRED
+APP-007-DATA-0002,OWNER,CONSOLIDATED,APP-007,DATA,Originación de préstamos,Tabla m_loan_originator_mapping (entidad LoanOriginatorMapping),APPLICABLE,NOT_REQUIRED
+APP-007-DATA-0003,OWNER,CONSOLIDATED,APP-007,DATA,Originación de préstamos,Tabla m_wc_loan_originator_mapping (entidad WorkingCapitalLoanOriginatorMapping),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0001,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error LoanNotFoundException (error.msg.loan.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0002,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error LoanNotFoundException (error.msg.loan.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0003,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error LoanNotFoundException (error.msg.loan.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0004,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error LoanNotFoundException (error.msg.loan.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0005,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error LoanNotFoundException (error.msg.loan.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0006,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error LoanNotFoundException (error.msg.loan.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0007,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error WorkingCapitalLoanNotFoundException (error.msg.wc.loan.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0008,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error WorkingCapitalLoanNotFoundException (error.msg.wc.loan.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0009,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error WorkingCapitalLoanNotFoundException (error.msg.wc.loan.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0010,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error WorkingCapitalLoanNotFoundException (error.msg.wc.loan.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0011,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error WorkingCapitalLoanNotFoundException (error.msg.wc.loan.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0012,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error WorkingCapitalLoanNotFoundException (error.msg.wc.loan.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0013,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error IllegalArgumentException (Unknown LoanOriginatorStatus: ),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0014,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0015,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0016,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0017,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0018,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error LoanOriginatorNotFoundException (error.msg.loan.originator.id.not.found),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0019,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error LoanOriginatorNotFoundException (error.msg.loan.originator.id.not.found),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0020,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error LoanOriginatorNotFoundException (error.msg.loan.originator.id.not.found),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0021,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error LoanOriginatorNotFoundException (error.msg.loan.originator.id.not.found),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0022,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error LoanOriginatorNotFoundException (error.msg.loan.originator.id.not.found),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0023,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error LoanOriginatorNotFoundException (error.msg.loan.originator.id.not.found),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0024,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error LoanOriginatorNotFoundException (error.msg.loan.originator.id.not.found),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0025,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error LoanOriginatorNotFoundException (error.msg.loan.originator.id.not.found),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0026,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error LoanOriginatorMappingNotFoundException (error.msg.loan.originator.mapping.not.found),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0027,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error LoanOriginatorNotFoundException (error.msg.loan.originator.id.not.found),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0028,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error WorkingCapitalLoanNotFoundException (error.msg.wc.loan.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0029,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error LoanOriginatorNotFoundException (error.msg.loan.originator.id.not.found),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0030,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error WorkingCapitalLoanNotFoundException (error.msg.wc.loan.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0031,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error LoanOriginatorNotFoundException (error.msg.loan.originator.id.not.found),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0032,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Error WorkingCapitalLoanOriginatorMappingNotFoundException (error.msg.wc.loan.originator.mapping.not.found),APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0033,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Catálogo de error LoanNotInSubmittedStatusException,APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0034,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Catálogo de error LoanOriginatorCannotBeDeletedException,APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0035,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Catálogo de error LoanOriginatorCreationNotAllowedException,APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0036,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Catálogo de error LoanOriginatorDuplicateExternalIdException,APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0037,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Catálogo de error LoanOriginatorInvalidStatusException,APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0038,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Catálogo de error LoanOriginatorMappingAlreadyExistsException,APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0039,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Catálogo de error LoanOriginatorMappingNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0040,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Catálogo de error LoanOriginatorNotActiveException,APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0041,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Catálogo de error LoanOriginatorNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0042,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Catálogo de error WorkingCapitalLoanNotInSubmittedStatusForOriginationException,APPLICABLE,NOT_REQUIRED
+APP-007-ERR-0043,OWNER,CONSOLIDATED,APP-007,ERR,Originación de préstamos,Catálogo de error WorkingCapitalLoanOriginatorMappingNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-007-FLD-0001,OWNER,CONSOLIDATED,APP-007,FLD,Originación de préstamos,Campo «id» (LoanApplicationOriginatorDataValidator),APPLICABLE,NOT_REQUIRED
+APP-007-FLD-0002,OWNER,CONSOLIDATED,APP-007,FLD,Originación de préstamos,Campo «name» (LoanApplicationOriginatorDataValidator),APPLICABLE,NOT_REQUIRED
+APP-007-FLD-0003,OWNER,CONSOLIDATED,APP-007,FLD,Originación de préstamos,Campo «paramName» (LoanApplicationOriginatorDataValidator),APPLICABLE,NOT_REQUIRED
+APP-007-FLD-0004,OWNER,CONSOLIDATED,APP-007,FLD,Originación de préstamos,Campo «externalId» (LoanOriginatorDataValidator),APPLICABLE,NOT_REQUIRED
+APP-007-FLD-0005,OWNER,CONSOLIDATED,APP-007,FLD,Originación de préstamos,Campo «name» (LoanOriginatorDataValidator),APPLICABLE,NOT_REQUIRED
+APP-007-FLD-0006,OWNER,CONSOLIDATED,APP-007,FLD,Originación de préstamos,Campo «status» (LoanOriginatorDataValidator),APPLICABLE,NOT_REQUIRED
+APP-007-FR-0001,OWNER,CONSOLIDATED,APP-007,FR,Originación de préstamos,Consultar: List all loan originators,APPLICABLE,NOT_REQUIRED
+APP-007-FR-0002,OWNER,CONSOLIDATED,APP-007,FR,Originación de préstamos,Consultar: Retrieve a loan originator by external ID,APPLICABLE,NOT_REQUIRED
+APP-007-FR-0003,OWNER,CONSOLIDATED,APP-007,FR,Originación de préstamos,Consultar: Get loan originator template data,APPLICABLE,NOT_REQUIRED
+APP-007-FR-0004,OWNER,CONSOLIDATED,APP-007,FR,Originación de préstamos,Consultar: Retrieve a loan originator by ID,APPLICABLE,NOT_REQUIRED
+APP-007-FR-0005,OWNER,CONSOLIDATED,APP-007,FR,Originación de préstamos,Consultar: Retrieve originators for a loan by loan external ID,APPLICABLE,NOT_REQUIRED
+APP-007-FR-0006,OWNER,CONSOLIDATED,APP-007,FR,Originación de préstamos,Consultar: Retrieve originators for a loan by loan ID,APPLICABLE,NOT_REQUIRED
+APP-007-FR-0007,OWNER,CONSOLIDATED,APP-007,FR,Originación de préstamos,Consultar: Retrieve originators for a working capital loan by loan external ID,APPLICABLE,NOT_REQUIRED
+APP-007-FR-0008,OWNER,CONSOLIDATED,APP-007,FR,Originación de préstamos,Consultar: Retrieve originators for a working capital loan by loan ID,APPLICABLE,NOT_REQUIRED
+APP-007-FR-0009,OWNER,CONSOLIDATED,APP-007,FR,Originación de préstamos,ATTACH Loan Originator,APPLICABLE,NOT_REQUIRED
+APP-007-FR-0010,OWNER,CONSOLIDATED,APP-007,FR,Originación de préstamos,ATTACH Working Capital Loan Originator,APPLICABLE,NOT_REQUIRED
+APP-007-FR-0011,OWNER,CONSOLIDATED,APP-007,FR,Originación de préstamos,CREATE Loan Originator,APPLICABLE,NOT_REQUIRED
+APP-007-FR-0012,OWNER,CONSOLIDATED,APP-007,FR,Originación de préstamos,DELETE Loan Originator,APPLICABLE,NOT_REQUIRED
+APP-007-FR-0013,OWNER,CONSOLIDATED,APP-007,FR,Originación de préstamos,DETACH Loan Originator,APPLICABLE,NOT_REQUIRED
+APP-007-FR-0014,OWNER,CONSOLIDATED,APP-007,FR,Originación de préstamos,DETACH Working Capital Loan Originator,APPLICABLE,NOT_REQUIRED
+APP-007-FR-0015,OWNER,CONSOLIDATED,APP-007,FR,Originación de préstamos,UPDATE Loan Originator,APPLICABLE,NOT_REQUIRED
+APP-007-INT-0001,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API GET /api/v1/loan-originators,APPLICABLE,NOT_REQUIRED
+APP-007-INT-0002,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API POST /api/v1/loan-originators,APPLICABLE,NOT_REQUIRED
+APP-007-INT-0003,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API DELETE /api/v1/loan-originators/external-id/{externalId},APPLICABLE,NOT_REQUIRED
+APP-007-INT-0004,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API GET /api/v1/loan-originators/external-id/{externalId},APPLICABLE,NOT_REQUIRED
+APP-007-INT-0005,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API PUT /api/v1/loan-originators/external-id/{externalId},APPLICABLE,NOT_REQUIRED
+APP-007-INT-0006,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API GET /api/v1/loan-originators/template,APPLICABLE,NOT_REQUIRED
+APP-007-INT-0007,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API DELETE /api/v1/loan-originators/{originatorId},APPLICABLE,NOT_REQUIRED
+APP-007-INT-0008,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API GET /api/v1/loan-originators/{originatorId},APPLICABLE,NOT_REQUIRED
+APP-007-INT-0009,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API PUT /api/v1/loan-originators/{originatorId},APPLICABLE,NOT_REQUIRED
+APP-007-INT-0010,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API GET /api/v1/loans/external-id/{loanExternalId}/originators,APPLICABLE,NOT_REQUIRED
+APP-007-INT-0011,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API DELETE /api/v1/loans/external-id/{loanExternalId}/originators/external-id/{originatorExternalId},APPLICABLE,NOT_REQUIRED
+APP-007-INT-0012,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API POST /api/v1/loans/external-id/{loanExternalId}/originators/external-id/{originatorExternalId},APPLICABLE,NOT_REQUIRED
+APP-007-INT-0013,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API DELETE /api/v1/loans/external-id/{loanExternalId}/originators/{originatorId},APPLICABLE,NOT_REQUIRED
+APP-007-INT-0014,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API POST /api/v1/loans/external-id/{loanExternalId}/originators/{originatorId},APPLICABLE,NOT_REQUIRED
+APP-007-INT-0015,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API GET /api/v1/loans/{loanId}/originators,APPLICABLE,NOT_REQUIRED
+APP-007-INT-0016,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API DELETE /api/v1/loans/{loanId}/originators/external-id/{originatorExternalId},APPLICABLE,NOT_REQUIRED
+APP-007-INT-0017,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API POST /api/v1/loans/{loanId}/originators/external-id/{originatorExternalId},APPLICABLE,NOT_REQUIRED
+APP-007-INT-0018,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API DELETE /api/v1/loans/{loanId}/originators/{originatorId},APPLICABLE,NOT_REQUIRED
+APP-007-INT-0019,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API POST /api/v1/loans/{loanId}/originators/{originatorId},APPLICABLE,NOT_REQUIRED
+APP-007-INT-0020,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API GET /api/v1/working-capital-loans/external-id/{loanExternalId}/originators,APPLICABLE,NOT_REQUIRED
+APP-007-INT-0021,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API DELETE /api/v1/working-capital-loans/external-id/{loanExternalId}/originators/external-id/{originatorExternalId},APPLICABLE,NOT_REQUIRED
+APP-007-INT-0022,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API POST /api/v1/working-capital-loans/external-id/{loanExternalId}/originators/external-id/{originatorExternalId},APPLICABLE,NOT_REQUIRED
+APP-007-INT-0023,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API DELETE /api/v1/working-capital-loans/external-id/{loanExternalId}/originators/{originatorId},APPLICABLE,NOT_REQUIRED
+APP-007-INT-0024,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API POST /api/v1/working-capital-loans/external-id/{loanExternalId}/originators/{originatorId},APPLICABLE,NOT_REQUIRED
+APP-007-INT-0025,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API GET /api/v1/working-capital-loans/{loanId}/originators,APPLICABLE,NOT_REQUIRED
+APP-007-INT-0026,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API DELETE /api/v1/working-capital-loans/{loanId}/originators/external-id/{originatorExternalId},APPLICABLE,NOT_REQUIRED
+APP-007-INT-0027,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API POST /api/v1/working-capital-loans/{loanId}/originators/external-id/{originatorExternalId},APPLICABLE,NOT_REQUIRED
+APP-007-INT-0028,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API DELETE /api/v1/working-capital-loans/{loanId}/originators/{originatorId},APPLICABLE,NOT_REQUIRED
+APP-007-INT-0029,OWNER,CONSOLIDATED,APP-007,INT,Originación de préstamos,API POST /api/v1/working-capital-loans/{loanId}/originators/{originatorId},APPLICABLE,NOT_REQUIRED
+APP-007-TRX-0001,OWNER,CONSOLIDATED,APP-007,TRX,Originación de préstamos,Límite transaccional de UpdateLoanOriginatorCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-007-TRX-0002,OWNER,CONSOLIDATED,APP-007,TRX,Originación de préstamos,Límite transaccional de AbstractLoanOriginatorLinkingServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-007-TRX-0003,OWNER,CONSOLIDATED,APP-007,TRX,Originación de préstamos,Límite transaccional de LoanOriginatorHelper,APPLICABLE,NOT_REQUIRED
+APP-007-TRX-0004,OWNER,CONSOLIDATED,APP-007,TRX,Originación de préstamos,Límite transaccional de LoanOriginatorLinkingServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-007-TRX-0005,OWNER,CONSOLIDATED,APP-007,TRX,Originación de préstamos,Límite transaccional de LoanOriginatorWritePlatformServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-007-TRX-0006,OWNER,CONSOLIDATED,APP-007,TRX,Originación de préstamos,Límite transaccional de WorkingCapitalLoanOriginatorWritePlatformServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-007-UI-0001,OWNER,CONSOLIDATED,APP-007,UI,Interfaz de usuario,Pantallas de usuario,NOT_APPLICABLE,NOT_REQUIRED
+APP-007-VAL-0001,OWNER,CONSOLIDATED,APP-007,VAL,Originación de préstamos,"Validar «paramName»: failWithCode(""invalid.code.value"", ""Invalid code value id "" + codeValueId + "" for "" + codeName)",APPLICABLE,NOT_REQUIRED
+APP-007-VAL-0002,OWNER,CONSOLIDATED,APP-007,VAL,Originación de préstamos,Validación con código «invalid.code.value»,APPLICABLE,NOT_REQUIRED
+APP-007-VAL-0003,OWNER,CONSOLIDATED,APP-007,VAL,Originación de préstamos,"Validar «id»: failWithCode(""or.externalId.required"", ""Either 'id' or 'externalId' must be provided for originator"")",APPLICABLE,NOT_REQUIRED
+APP-007-VAL-0004,OWNER,CONSOLIDATED,APP-007,VAL,Originación de préstamos,Validación con código «or.externalId.required»,APPLICABLE,NOT_REQUIRED
+APP-007-VAL-0005,OWNER,CONSOLIDATED,APP-007,VAL,Originación de préstamos,"Validar «name»: opcional (se valida sólo si se informa), longitud máxima 255",APPLICABLE,NOT_REQUIRED
+APP-007-VAL-0006,OWNER,CONSOLIDATED,APP-007,VAL,Originación de préstamos,"Validar «externalId»: obligatorio y no vacío, longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-007-VAL-0007,OWNER,CONSOLIDATED,APP-007,VAL,Originación de préstamos,"Validar «name»: opcional (se valida sólo si se informa), longitud máxima 255",APPLICABLE,NOT_REQUIRED
+APP-007-VAL-0008,OWNER,CONSOLIDATED,APP-007,VAL,Originación de préstamos,Validar «status»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-007-VAL-0009,OWNER,CONSOLIDATED,APP-007,VAL,Originación de préstamos,"Validar «name»: opcional (se valida sólo si se informa), longitud máxima 255",APPLICABLE,NOT_REQUIRED
+APP-007-VAL-0010,OWNER,CONSOLIDATED,APP-007,VAL,Originación de préstamos,Validar «status»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-022-AUTH-0001,OWNER,CROSS_CUTTING,APP-022,AUTH,"Usuarios, roles y permisos",Permiso CREATE_CREDITBUREAU_CONFIGURATION,APPLICABLE,NOT_REQUIRED
+APP-022-AUTH-0002,OWNER,CROSS_CUTTING,APP-022,AUTH,"Usuarios, roles y permisos",Permiso CREATE_CREDITBUREAU_LOANPRODUCT_MAPPING,APPLICABLE,NOT_REQUIRED
+APP-022-AUTH-0003,OWNER,CROSS_CUTTING,APP-022,AUTH,"Usuarios, roles y permisos",Permiso CREATE_ORGANISATIONCREDITBUREAU,APPLICABLE,NOT_REQUIRED
+APP-022-AUTH-0004,OWNER,CROSS_CUTTING,APP-022,AUTH,"Usuarios, roles y permisos",Permiso DELETE_CREDITREPORT,APPLICABLE,NOT_REQUIRED
+APP-022-AUTH-0005,OWNER,CROSS_CUTTING,APP-022,AUTH,"Usuarios, roles y permisos",Permiso GET_CREDITREPORT,APPLICABLE,NOT_REQUIRED
+APP-022-AUTH-0006,OWNER,CROSS_CUTTING,APP-022,AUTH,"Usuarios, roles y permisos",Permiso SAVE_CREDITREPORT,APPLICABLE,NOT_REQUIRED
+APP-022-AUTH-0007,OWNER,CROSS_CUTTING,APP-022,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_CREDITBUREAU_CONFIGURATION,APPLICABLE,NOT_REQUIRED
+APP-022-AUTH-0008,OWNER,CROSS_CUTTING,APP-022,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_CREDITBUREAU_LOANPRODUCT_MAPPING,APPLICABLE,NOT_REQUIRED
+APP-022-AUTH-0009,OWNER,CROSS_CUTTING,APP-022,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_ORGANISATIONCREDITBUREAU,APPLICABLE,NOT_REQUIRED
+APP-022-BR-0001,OWNER,CONSOLIDATED,APP-022,BR,Buró de crédito,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-022-BR-0002,OWNER,CONSOLIDATED,APP-022,BR,Buró de crédito,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-022-BR-0003,OWNER,CONSOLIDATED,APP-022,BR,Buró de crédito,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-022-BR-0004,OWNER,CONSOLIDATED,APP-022,BR,Buró de crédito,Regla: creditBureau.Configuration.is.not.available,APPLICABLE,NOT_REQUIRED
+APP-022-DATA-0001,OWNER,CONSOLIDATED,APP-022,DATA,Buró de crédito,Tabla m_creditbureau (entidad CreditBureau),APPLICABLE,NOT_REQUIRED
+APP-022-DATA-0002,OWNER,CONSOLIDATED,APP-022,DATA,Buró de crédito,Tabla m_creditbureau_configuration (entidad CreditBureauConfiguration),APPLICABLE,NOT_REQUIRED
+APP-022-DATA-0003,OWNER,CONSOLIDATED,APP-022,DATA,Buró de crédito,Tabla m_creditbureau_loanproduct_mapping (entidad CreditBureauLoanProductMapping),APPLICABLE,NOT_REQUIRED
+APP-022-DATA-0004,OWNER,CONSOLIDATED,APP-022,DATA,Buró de crédito,Tabla m_creditbureau_token (entidad CreditBureauToken),APPLICABLE,NOT_REQUIRED
+APP-022-DATA-0005,OWNER,CONSOLIDATED,APP-022,DATA,Buró de crédito,Tabla m_creditreport (entidad CreditReport),APPLICABLE,NOT_REQUIRED
+APP-022-DATA-0006,OWNER,CONSOLIDATED,APP-022,DATA,Buró de crédito,Tabla m_organisation_creditbureau (entidad OrganisationCreditBureau),APPLICABLE,NOT_REQUIRED
+APP-022-ERR-0001,OWNER,CONSOLIDATED,APP-022,ERR,Buró de crédito,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-022-ERR-0002,OWNER,CONSOLIDATED,APP-022,ERR,Buró de crédito,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-022-ERR-0003,OWNER,CONSOLIDATED,APP-022,ERR,Buró de crédito,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-022-ERR-0004,OWNER,CONSOLIDATED,APP-022,ERR,Buró de crédito,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-022-ERR-0005,OWNER,CONSOLIDATED,APP-022,ERR,Buró de crédito,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-022-ERR-0006,OWNER,CONSOLIDATED,APP-022,ERR,Buró de crédito,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-022-ERR-0007,OWNER,CONSOLIDATED,APP-022,ERR,Buró de crédito,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-022-ERR-0008,OWNER,CONSOLIDATED,APP-022,ERR,Buró de crédito,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-022-ERR-0009,OWNER,CONSOLIDATED,APP-022,ERR,Buró de crédito,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-022-ERR-0010,OWNER,CONSOLIDATED,APP-022,ERR,Buró de crédito,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-022-ERR-0011,OWNER,CONSOLIDATED,APP-022,ERR,Buró de crédito,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-022-ERR-0012,OWNER,CONSOLIDATED,APP-022,ERR,Buró de crédito,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-022-ERR-0013,OWNER,CONSOLIDATED,APP-022,ERR,Buró de crédito,Error CreditReportNotFoundException (error.msg.creditreport.identifier.not.found),APPLICABLE,NOT_REQUIRED
+APP-022-ERR-0014,OWNER,CONSOLIDATED,APP-022,ERR,Buró de crédito,Error PlatformDataIntegrityException (error.url.not.parsed),APPLICABLE,NOT_REQUIRED
+APP-022-ERR-0015,OWNER,CONSOLIDATED,APP-022,ERR,Buró de crédito,Error PlatformDataIntegrityException (creditBureau.Configuration.),APPLICABLE,NOT_REQUIRED
+APP-022-ERR-0016,OWNER,CONSOLIDATED,APP-022,ERR,Buró de crédito,Error PlatformDataIntegrityException,APPLICABLE,NOT_REQUIRED
+APP-022-ERR-0017,OWNER,CONSOLIDATED,APP-022,ERR,Buró de crédito,Error PlatformDataIntegrityException,APPLICABLE,NOT_REQUIRED
+APP-022-ERR-0018,OWNER,CONSOLIDATED,APP-022,ERR,Buró de crédito,Error PlatformDataIntegrityException (error.msg.url.is.null.or.empty),APPLICABLE,NOT_REQUIRED
+APP-022-ERR-0019,OWNER,CONSOLIDATED,APP-022,ERR,Buró de crédito,Catálogo de error CreditReportNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-022-FLD-0001,OWNER,CONSOLIDATED,APP-022,FLD,Buró de crédito,Campo «alias» (CreditBureauCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-022-FLD-0002,OWNER,CONSOLIDATED,APP-022,FLD,Buró de crédito,Campo «creditBureauId» (CreditBureauCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-022-FLD-0003,OWNER,CONSOLIDATED,APP-022,FLD,Buró de crédito,Campo «isActive» (CreditBureauCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-022-FLD-0004,OWNER,CONSOLIDATED,APP-022,FLD,Buró de crédito,Campo «configkey» (CreditBureauConfigurationCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-022-FLD-0005,OWNER,CONSOLIDATED,APP-022,FLD,Buró de crédito,Campo «description» (CreditBureauConfigurationCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-022-FLD-0006,OWNER,CONSOLIDATED,APP-022,FLD,Buró de crédito,Campo «value» (CreditBureauConfigurationCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-022-FLD-0007,OWNER,CONSOLIDATED,APP-022,FLD,Buró de crédito,Campo «creditbureauLoanProductMappingId» (CreditBureauLoanProductCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-022-FLD-0008,OWNER,CONSOLIDATED,APP-022,FLD,Buró de crédito,Campo «isActive» (CreditBureauLoanProductCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-022-FLD-0009,OWNER,CONSOLIDATED,APP-022,FLD,Buró de crédito,Campo «isCreditcheckMandatory» (CreditBureauLoanProductCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-022-FLD-0010,OWNER,CONSOLIDATED,APP-022,FLD,Buró de crédito,Campo «loanProductId» (CreditBureauLoanProductCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-022-FLD-0011,OWNER,CONSOLIDATED,APP-022,FLD,Buró de crédito,Campo «skipCreditcheckInFailure» (CreditBureauLoanProductCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-022-FLD-0012,OWNER,CONSOLIDATED,APP-022,FLD,Buró de crédito,Campo «stalePeriod» (CreditBureauLoanProductCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-022-FLD-0013,OWNER,CONSOLIDATED,APP-022,FLD,Buró de crédito,Campo «.expires» (CreditBureauTokenCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-022-FLD-0014,OWNER,CONSOLIDATED,APP-022,FLD,Buró de crédito,Campo «.issued» (CreditBureauTokenCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-022-FLD-0015,OWNER,CONSOLIDATED,APP-022,FLD,Buró de crédito,Campo «access_token» (CreditBureauTokenCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-022-FLD-0016,OWNER,CONSOLIDATED,APP-022,FLD,Buró de crédito,Campo «expires_in» (CreditBureauTokenCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-022-FLD-0017,OWNER,CONSOLIDATED,APP-022,FLD,Buró de crédito,Campo «password» (CreditBureauTokenCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-022-FLD-0018,OWNER,CONSOLIDATED,APP-022,FLD,Buró de crédito,Campo «subscriptionId» (CreditBureauTokenCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-022-FLD-0019,OWNER,CONSOLIDATED,APP-022,FLD,Buró de crédito,Campo «subscriptionKey» (CreditBureauTokenCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-022-FLD-0020,OWNER,CONSOLIDATED,APP-022,FLD,Buró de crédito,Campo «token_type» (CreditBureauTokenCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-022-FLD-0021,OWNER,CONSOLIDATED,APP-022,FLD,Buró de crédito,Campo «userName» (CreditBureauTokenCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-022-FR-0001,OWNER,CONSOLIDATED,APP-022,FR,Buró de crédito,Consultar: /v1/CreditBureauConfiguration,APPLICABLE,NOT_REQUIRED
+APP-022-FR-0002,OWNER,CONSOLIDATED,APP-022,FR,Buró de crédito,Consultar: /v1/CreditBureauConfiguration/config/{organisationCreditBureauId},APPLICABLE,NOT_REQUIRED
+APP-022-FR-0003,OWNER,CONSOLIDATED,APP-022,FR,Buró de crédito,Consultar: /v1/CreditBureauConfiguration/loanProduct,APPLICABLE,NOT_REQUIRED
+APP-022-FR-0004,OWNER,CONSOLIDATED,APP-022,FR,Buró de crédito,Consultar: /v1/CreditBureauConfiguration/loanProduct/{loanProductId},APPLICABLE,NOT_REQUIRED
+APP-022-FR-0005,OWNER,CONSOLIDATED,APP-022,FR,Buró de crédito,Consultar: /v1/CreditBureauConfiguration/mappings,APPLICABLE,NOT_REQUIRED
+APP-022-FR-0006,OWNER,CONSOLIDATED,APP-022,FR,Buró de crédito,Consultar: /v1/CreditBureauConfiguration/organisationCreditBureau,APPLICABLE,NOT_REQUIRED
+APP-022-FR-0007,OWNER,CONSOLIDATED,APP-022,FR,Buró de crédito,Consultar: /v1/creditBureauIntegration/creditReport/{creditBureauId},APPLICABLE,NOT_REQUIRED
+APP-022-FR-0008,OWNER,CONSOLIDATED,APP-022,FR,Buró de crédito,CREATE Creditbureau Configuration,APPLICABLE,NOT_REQUIRED
+APP-022-FR-0009,OWNER,CONSOLIDATED,APP-022,FR,Buró de crédito,CREATE Organisationcreditbureau,APPLICABLE,NOT_REQUIRED
+APP-022-FR-0010,OWNER,CONSOLIDATED,APP-022,FR,Buró de crédito,CREATE Creditbureau Loanproduct Mapping,APPLICABLE,NOT_REQUIRED
+APP-022-FR-0011,OWNER,CONSOLIDATED,APP-022,FR,Buró de crédito,DELETE Creditreport,APPLICABLE,NOT_REQUIRED
+APP-022-FR-0012,OWNER,CONSOLIDATED,APP-022,FR,Buró de crédito,GET Creditreport,APPLICABLE,NOT_REQUIRED
+APP-022-FR-0013,OWNER,CONSOLIDATED,APP-022,FR,Buró de crédito,SAVE Creditreport,APPLICABLE,NOT_REQUIRED
+APP-022-FR-0014,OWNER,CONSOLIDATED,APP-022,FR,Buró de crédito,UPDATE Organisationcreditbureau,APPLICABLE,NOT_REQUIRED
+APP-022-FR-0015,OWNER,CONSOLIDATED,APP-022,FR,Buró de crédito,UPDATE Creditbureau Configuration,APPLICABLE,NOT_REQUIRED
+APP-022-FR-0016,OWNER,CONSOLIDATED,APP-022,FR,Buró de crédito,UPDATE Creditbureau Loanproduct Mapping,APPLICABLE,NOT_REQUIRED
+APP-022-INT-0001,OWNER,CONSOLIDATED,APP-022,INT,Buró de crédito,API GET /api/v1/CreditBureauConfiguration,APPLICABLE,NOT_REQUIRED
+APP-022-INT-0002,OWNER,CONSOLIDATED,APP-022,INT,Buró de crédito,API GET /api/v1/CreditBureauConfiguration/config/{organisationCreditBureauId},APPLICABLE,NOT_REQUIRED
+APP-022-INT-0003,OWNER,CONSOLIDATED,APP-022,INT,Buró de crédito,API PUT /api/v1/CreditBureauConfiguration/configuration/{configurationId},APPLICABLE,NOT_REQUIRED
+APP-022-INT-0004,OWNER,CONSOLIDATED,APP-022,INT,Buró de crédito,API POST /api/v1/CreditBureauConfiguration/configuration/{creditBureauId},APPLICABLE,NOT_REQUIRED
+APP-022-INT-0005,OWNER,CONSOLIDATED,APP-022,INT,Buró de crédito,API GET /api/v1/CreditBureauConfiguration/loanProduct,APPLICABLE,NOT_REQUIRED
+APP-022-INT-0006,OWNER,CONSOLIDATED,APP-022,INT,Buró de crédito,API GET /api/v1/CreditBureauConfiguration/loanProduct/{loanProductId},APPLICABLE,NOT_REQUIRED
+APP-022-INT-0007,OWNER,CONSOLIDATED,APP-022,INT,Buró de crédito,API GET /api/v1/CreditBureauConfiguration/mappings,APPLICABLE,NOT_REQUIRED
+APP-022-INT-0008,OWNER,CONSOLIDATED,APP-022,INT,Buró de crédito,API PUT /api/v1/CreditBureauConfiguration/mappings,APPLICABLE,NOT_REQUIRED
+APP-022-INT-0009,OWNER,CONSOLIDATED,APP-022,INT,Buró de crédito,API POST /api/v1/CreditBureauConfiguration/mappings/{organisationCreditBureauId},APPLICABLE,NOT_REQUIRED
+APP-022-INT-0010,OWNER,CONSOLIDATED,APP-022,INT,Buró de crédito,API GET /api/v1/CreditBureauConfiguration/organisationCreditBureau,APPLICABLE,NOT_REQUIRED
+APP-022-INT-0011,OWNER,CONSOLIDATED,APP-022,INT,Buró de crédito,API PUT /api/v1/CreditBureauConfiguration/organisationCreditBureau,APPLICABLE,NOT_REQUIRED
+APP-022-INT-0012,OWNER,CONSOLIDATED,APP-022,INT,Buró de crédito,API POST /api/v1/CreditBureauConfiguration/organisationCreditBureau/{organisationCreditBureauId},APPLICABLE,NOT_REQUIRED
+APP-022-INT-0013,OWNER,CONSOLIDATED,APP-022,INT,Buró de crédito,API POST /api/v1/creditBureauIntegration/addCreditReport,APPLICABLE,NOT_REQUIRED
+APP-022-INT-0014,OWNER,CONSOLIDATED,APP-022,INT,Buró de crédito,API POST /api/v1/creditBureauIntegration/creditReport,APPLICABLE,NOT_REQUIRED
+APP-022-INT-0015,OWNER,CONSOLIDATED,APP-022,INT,Buró de crédito,API GET /api/v1/creditBureauIntegration/creditReport/{creditBureauId},APPLICABLE,NOT_REQUIRED
+APP-022-INT-0016,OWNER,CONSOLIDATED,APP-022,INT,Buró de crédito,API DELETE /api/v1/creditBureauIntegration/deleteCreditReport/{creditBureauId},APPLICABLE,NOT_REQUIRED
+APP-022-INT-0017,OWNER,CONSOLIDATED,APP-022,INT,Buró de crédito,API POST /api/v1/creditBureauIntegration/saveCreditReport,APPLICABLE,NOT_REQUIRED
+APP-022-INT-0018,OWNER,CROSS_CUTTING,APP-022,INT,Integración externa,Integración con Buró de crédito ThitsaWorks (Myanmar),APPLICABLE,NOT_REQUIRED
+APP-022-TRX-0001,OWNER,CONSOLIDATED,APP-022,TRX,Buró de crédito,Límite transaccional de AddCreditBureauConfigurationDataCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-022-TRX-0002,OWNER,CONSOLIDATED,APP-022,TRX,Buró de crédito,Límite transaccional de GetCreditReportCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-022-TRX-0003,OWNER,CONSOLIDATED,APP-022,TRX,Buró de crédito,Límite transaccional de UpdateCreditBureauCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-022-TRX-0004,OWNER,CONSOLIDATED,APP-022,TRX,Buró de crédito,Límite transaccional de UpdateCreditBureauConfigurationDataCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-022-TRX-0005,OWNER,CONSOLIDATED,APP-022,TRX,Buró de crédito,Límite transaccional de UpdateCreditBureauLoanProductMappingCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-022-TRX-0006,OWNER,CONSOLIDATED,APP-022,TRX,Buró de crédito,Límite transaccional de CreditBureauConfigurationWritePlatformServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-022-TRX-0007,OWNER,CONSOLIDATED,APP-022,TRX,Buró de crédito,Límite transaccional de CreditBureauLoanProductMappingWritePlatformServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-022-TRX-0008,OWNER,CONSOLIDATED,APP-022,TRX,Buró de crédito,Límite transaccional de CreditReportWritePlatformServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-022-TRX-0009,OWNER,CONSOLIDATED,APP-022,TRX,Buró de crédito,Límite transaccional de ExternalCreditBureauIntegrationWritePlatformServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-022-TRX-0010,OWNER,CONSOLIDATED,APP-022,TRX,Buró de crédito,Límite transaccional de OrganisationCreditBureauWritePlatflormServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-022-UI-0001,OWNER,CONSOLIDATED,APP-022,UI,Interfaz de usuario,Pantallas de usuario,NOT_APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0001,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «isActive»: obligatorio (no nulo), obligatorio y no vacío, booleano obligatorio",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0002,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «alias»: obligatorio (no nulo), obligatorio y no vacío, longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0003,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «isActive»: obligatorio (no nulo), obligatorio y no vacío, booleano obligatorio",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0004,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «creditBureauId»: obligatorio (no nulo), obligatorio y no vacío, entero largo > 0",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0005,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «description»: obligatorio y no vacío, longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0006,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «configkey»: obligatorio y no vacío, longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0007,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «value»: obligatorio y no vacío, longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0008,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «description»: obligatorio y no vacío, longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0009,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «value»: obligatorio y no vacío, longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0010,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «stalePeriod»: obligatorio y no vacío, entero > 0",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0011,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «stalePeriod»: obligatorio y no vacío, entero > 0",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0012,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «isActive»: obligatorio y no vacío, booleano obligatorio",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0013,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «creditbureauLoanProductMappingId»: obligatorio (no nulo), obligatorio y no vacío, entero largo > 0",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0014,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «isActive»: obligatorio (no nulo), obligatorio y no vacío, booleano obligatorio",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0015,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «loanProductId»: obligatorio y no vacío, entero > 0",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0016,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «isCreditcheckMandatory»: obligatorio y no vacío, booleano obligatorio",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0017,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «isCreditcheckMandatory»: obligatorio y no vacío, booleano obligatorio",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0018,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «skipCreditcheckInFailure»: obligatorio y no vacío, booleano obligatorio",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0019,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «skipCreditcheckInFailure»: obligatorio y no vacío, booleano obligatorio",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0020,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «userName»: obligatorio y no vacío, longitud máxima 1000",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0021,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «password»: obligatorio y no vacío, longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0022,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «subscriptionId»: obligatorio y no vacío, longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0023,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «subscriptionKey»: obligatorio y no vacío, longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0024,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «access_token»: obligatorio y no vacío, longitud máxima 1000",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0025,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «token_type»: obligatorio y no vacío, longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0026,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «expires_in»: obligatorio y no vacío, longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0027,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «userName»: obligatorio y no vacío, longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0028,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «.issued»: obligatorio y no vacío, longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0029,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,"Validar «.expires»: obligatorio y no vacío, longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0030,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,Validación con código «creditBureau.configuration.»,APPLICABLE,NOT_REQUIRED
+APP-022-VAL-0031,OWNER,CONSOLIDATED,APP-022,VAL,Buró de crédito,Validación con código «creditBureau.configuration.is.not.available»,APPLICABLE,NOT_REQUIRED

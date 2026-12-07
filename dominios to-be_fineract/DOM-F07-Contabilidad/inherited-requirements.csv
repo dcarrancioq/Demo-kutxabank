@@ -1,0 +1,669 @@
+requirement_id,role,mapping_type,as_is_application,requirement_type,capability,title,applicability,approval_status
+APP-011-AUTH-0001,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso CREATE_ACCOUNTINGRULE,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0002,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso CREATE_FINANCIALACTIVITYACCOUNT,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0003,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso CREATE_GLACCOUNT,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0004,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso CREATE_GLCLOSURE,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0005,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso CREATE_JOURNALENTRY,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0006,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso CREATE_JOURNALENTRY_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0007,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso CREATE_PROVISIONCATEGORY,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0008,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso DEFINEOPENINGBALANCE_JOURNALENTRY,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0009,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso DEFINEOPENINGBALANCE_JOURNALENTRY_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0010,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso DELETE_ACCOUNTINGRULE,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0011,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso DELETE_FINANCIALACTIVITYACCOUNT,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0012,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso DELETE_GLACCOUNT,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0013,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso DELETE_GLCLOSURE,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0014,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso DELETE_PROVISIONCATEGORY,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0015,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso EXECUTEFORSAVINGS,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0016,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso EXECUTE_PERIODICACCRUALACCOUNTING,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0017,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso READ_ACCOUNTINGRULE,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0018,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso READ_FINANCIALACTIVITYACCOUNT,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0019,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso READ_GLACCOUNT,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0020,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso READ_GLCLOSURE,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0021,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso READ_JOURNALENTRY,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0022,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso READ_PROVISIONCATEGORY,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0023,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso REVERSE_JOURNALENTRY,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0024,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso UPDATEOPENINGBALANCE_JOURNALENTRY,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0025,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso UPDATEOPENINGBALANCE_JOURNALENTRY_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0026,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso UPDATERUNNINGBALANCE_JOURNALENTRY,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0027,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_ACCOUNTINGRULE,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0028,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_FINANCIALACTIVITYACCOUNT,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0029,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_GLACCOUNT,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0030,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_GLCLOSURE,APPLICABLE,NOT_REQUIRED
+APP-011-AUTH-0031,OWNER,CROSS_CUTTING,APP-011,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_PROVISIONCATEGORY,APPLICABLE,NOT_REQUIRED
+APP-011-BAT-0001,OWNER,CROSS_CUTTING,APP-011,BAT,"Contabilidad general, cierres y provisiones",Job «Update Accounting Running Balances» (ACCOUNTING_RUNNING_BALANCE_UPDATE),APPLICABLE,NOT_REQUIRED
+APP-011-BAT-0002,OWNER,CROSS_CUTTING,APP-011,BAT,Plan de cuentas contable,Job «Update Trial Balance Details» (UPDATE_TRIAL_BALANCE_DETAILS),APPLICABLE,NOT_REQUIRED
+APP-011-BR-0001,OWNER,PRESERVED,APP-011,BR,Cierres contables,Regla: error.msg.glclosure.invalid.delete,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0002,OWNER,PRESERVED,APP-011,BR,Cierres contables,Regla: error.msg.glclosure.glcode.duplicate,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0003,OWNER,PRESERVED,APP-011,BR,Cierres contables,Regla: GLClosureInvalidException,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0004,OWNER,PRESERVED,APP-011,BR,Cierres contables,Regla: GLClosureInvalidException,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0005,OWNER,PRESERVED,APP-011,BR,Cuentas de actividad financiera,Regla: Mapping for activity already exists ,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0006,OWNER,PRESERVED,APP-011,BR,Cuentas de actividad financiera,Regla: Financial Activity ',APPLICABLE,NOT_REQUIRED
+APP-011-BR-0007,OWNER,PRESERVED,APP-011,BR,Plan de cuentas contable,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0008,OWNER,PRESERVED,APP-011,BR,Plan de cuentas contable,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0009,OWNER,PRESERVED,APP-011,BR,Plan de cuentas contable,Regla: error.msg.glaccount.usage.invalid,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0010,OWNER,PRESERVED,APP-011,BR,Plan de cuentas contable,Regla: error.msg.glaccount.usage.invalid,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0011,OWNER,PRESERVED,APP-011,BR,Plan de cuentas contable,Regla: error.msg.glaccount.id.and.parentid.must.not.same,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0012,OWNER,PRESERVED,APP-011,BR,Plan de cuentas contable,Regla: GLAccountInvalidUpdateException,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0013,OWNER,PRESERVED,APP-011,BR,Plan de cuentas contable,Regla: error.msg.glaccount.attached.to.product,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0014,OWNER,PRESERVED,APP-011,BR,Plan de cuentas contable,Regla: GLAccountInvalidDeleteException,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0015,OWNER,PRESERVED,APP-011,BR,Plan de cuentas contable,Regla: GLAccountInvalidDeleteException,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0016,OWNER,PRESERVED,APP-011,BR,Plan de cuentas contable,Regla: GLAccountInvalidDeleteException,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0017,OWNER,PRESERVED,APP-011,BR,Plan de cuentas contable,Regla: error.msg.glaccount.parent.invalid,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0018,OWNER,PRESERVED,APP-011,BR,Plan de cuentas contable,Regla: error.msg.glaccount.glcode.duplicate,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0019,OWNER,PRESERVED,APP-011,BR,Asientos contables,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0020,OWNER,PRESERVED,APP-011,BR,Mapeo producto-cuenta contable,Regla: payment.type.id.is.mandatory,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0021,OWNER,PRESERVED,APP-011,BR,Mapeo producto-cuenta contable,Regla: fund.source.account.id.is.mandatory,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0022,OWNER,PRESERVED,APP-011,BR,Mapeo producto-cuenta contable,Regla: charge.id.is.mandatory,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0023,OWNER,PRESERVED,APP-011,BR,Mapeo producto-cuenta contable,Regla: income.account.id.is.mandatory,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0024,OWNER,PRESERVED,APP-011,BR,Mapeo producto-cuenta contable,Regla: .is.mandatory,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0025,OWNER,PRESERVED,APP-011,BR,Mapeo producto-cuenta contable,Regla: expense.gl.account.id.is.mandatory,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0026,OWNER,PRESERVED,APP-011,BR,Mapeo producto-cuenta contable,Regla: error.msg.,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0027,OWNER,PRESERVED,APP-011,BR,Mapeo producto-cuenta contable,Regla: error.msg.,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0028,OWNER,PRESERVED,APP-011,BR,Mapeo producto-cuenta contable,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0029,OWNER,PRESERVED,APP-011,BR,Mapeo producto-cuenta contable,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0030,OWNER,PRESERVED,APP-011,BR,Provisiones por pérdidas,Regla: error.msg.provisioningentry.cannot.be.created,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0031,OWNER,PRESERVED,APP-011,BR,Reglas contables,Regla: error.msg.accounting.rule.,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0032,OWNER,PRESERVED,APP-011,BR,Reglas contables,Regla: error.msg.accounting.rule.,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0033,OWNER,PRESERVED,APP-011,BR,Reglas contables,Regla: error.msg.accounting.rule.,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0034,OWNER,PRESERVED,APP-011,BR,Reglas contables,Regla: error.msg.accounting.rule.,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0035,OWNER,PRESERVED,APP-011,BR,Reglas contables,Regla: error.msg.accounting.rule.duplicate,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0036,OWNER,PRESERVED,APP-011,BR,Reglas contables,Regla: error.msg.accounting.rule.duplicate,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0037,OWNER,PRESERVED,APP-011,BR,"Contabilidad general, cierres y provisiones",Regla:  or ,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0038,OWNER,PRESERVED,APP-011,BR,Devengos,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0039,OWNER,PRESERVED,APP-011,BR,Asientos contables,Regla: JournalEntryInvalidException,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0040,OWNER,PRESERVED,APP-011,BR,Asientos contables,Regla: error.msg.financial.activity.mapping.opening.balance.contra.account.cannot.be.null,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0041,OWNER,PRESERVED,APP-011,BR,Asientos contables,Regla: error.msg.configuration.opening.balance.contra.account.value.is.invalid.account.type,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0042,OWNER,PRESERVED,APP-011,BR,Asientos contables,Regla: error.msg.glJournalEntry.asset.externalization.not.enabled,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0043,OWNER,PRESERVED,APP-011,BR,Asientos contables,Regla: JournalEntryInvalidException,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0044,OWNER,PRESERVED,APP-011,BR,Asientos contables,Regla: JournalEntryInvalidException,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0045,OWNER,PRESERVED,APP-011,BR,Asientos contables,Regla: JournalEntryInvalidException,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0046,OWNER,PRESERVED,APP-011,BR,Asientos contables,Regla: JournalEntryInvalidException,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0047,OWNER,PRESERVED,APP-011,BR,Asientos contables,Regla: error.msg.glJournalEntry.invalid.credits,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0048,OWNER,PRESERVED,APP-011,BR,Asientos contables,Regla: error.msg.glJournalEntry.invalid.debits,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0049,OWNER,PRESERVED,APP-011,BR,Asientos contables,Regla: JournalEntryInvalidException,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0050,OWNER,PRESERVED,APP-011,BR,Asientos contables,Regla: JournalEntryInvalidException,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0051,OWNER,PRESERVED,APP-011,BR,Asientos contables,Regla: JournalEntryInvalidException,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0052,OWNER,PRESERVED,APP-011,BR,Asientos contables,Regla: JournalEntryInvalidException,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0053,OWNER,PRESERVED,APP-011,BR,Asientos contables,Regla: JournalEntryInvalidException,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0054,OWNER,PRESERVED,APP-011,BR,Asientos contables,Regla: JournalEntryInvalidException,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0055,OWNER,PRESERVED,APP-011,BR,Asientos contables,Regla: JournalEntryInvalidException,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0056,OWNER,PRESERVED,APP-011,BR,Asientos contables,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0057,OWNER,PRESERVED,APP-011,BR,Asientos contables,Regla: JournalEntryInvalidException,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0058,OWNER,PRESERVED,APP-011,BR,Asientos contables,Regla: JournalEntryInvalidException,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0059,OWNER,PRESERVED,APP-011,BR,Asientos contables,Regla: JournalEntryInvalidException,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0060,OWNER,PRESERVED,APP-011,BR,Asientos contables,Regla: error.msg.financial.activity.mapping.opening.balance.contra.account.cannot.be.null,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0061,OWNER,PRESERVED,APP-011,BR,Asientos contables,Regla: error.msg.configuration.opening.balance.contra.account.value.is.invalid.account.type,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0062,OWNER,PRESERVED,APP-011,BR,Asientos contables,Regla: error.msg.journalentry.defining.openingbalance.not.allowed,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0063,OWNER,PRESERVED,APP-011,BR,Provisiones por pérdidas,Regla: error.msg.provisioningcriteria.cannot.be.updated,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0064,OWNER,PRESERVED,APP-011,BR,Provisiones por pérdidas,Regla: error.msg.provisioningcriteria.cannot.be.created,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0065,OWNER,PRESERVED,APP-011,BR,Provisiones por pérdidas,Regla: error.msg.provisioningcategory.cannot.be.deleted.it.is.already.used.in.loanproduct,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0066,OWNER,PRESERVED,APP-011,BR,Provisiones por pérdidas,Regla: error.msg.provisioningcriteria.definition.category.not.found,APPLICABLE,NOT_REQUIRED
+APP-011-BR-0067,OWNER,PRESERVED,APP-011,BR,Provisiones por pérdidas,Regla: error.msg.provisioningcriteria.id.usedin.provisioning.entries,APPLICABLE,NOT_REQUIRED
+APP-011-CFG-0001,OWNER,CROSS_CUTTING,APP-011,CFG,Configuración global y servicios externos,Configuración global «account-mapping-for-charge»,APPLICABLE,NOT_REQUIRED
+APP-011-CFG-0002,OWNER,CROSS_CUTTING,APP-011,CFG,Configuración global y servicios externos,Configuración global «account-mapping-for-payment-type»,APPLICABLE,NOT_REQUIRED
+APP-011-CFG-0003,OWNER,CROSS_CUTTING,APP-011,CFG,Configuración global y servicios externos,Configuración global «income-expense-gl-accounts»,APPLICABLE,NOT_REQUIRED
+APP-011-CFG-0004,OWNER,CROSS_CUTTING,APP-011,CFG,Configuración global y servicios externos,Configuración global «office-opening-balances-contra-account»,APPLICABLE,NOT_REQUIRED
+APP-011-CFG-0005,OWNER,CROSS_CUTTING,APP-011,CFG,Configuración global y servicios externos,Configuración global «retained-gl-account»,APPLICABLE,NOT_REQUIRED
+APP-011-DATA-0001,OWNER,PRESERVED,APP-011,DATA,Reglas contables,Tabla acc_accounting_rule (entidad AccountingRule),APPLICABLE,NOT_REQUIRED
+APP-011-DATA-0002,OWNER,PRESERVED,APP-011,DATA,Plan de cuentas contable,Tabla acc_gl_account (entidad GLAccount),APPLICABLE,NOT_REQUIRED
+APP-011-DATA-0003,OWNER,PRESERVED,APP-011,DATA,Cierres contables,Tabla acc_gl_closure (entidad GLClosure),APPLICABLE,NOT_REQUIRED
+APP-011-DATA-0004,OWNER,PRESERVED,APP-011,DATA,Cuentas de actividad financiera,Tabla acc_gl_financial_activity_account (entidad FinancialActivityAccount),APPLICABLE,NOT_REQUIRED
+APP-011-DATA-0005,OWNER,PRESERVED,APP-011,DATA,Asientos contables,Tabla acc_gl_journal_entry (entidad JournalEntry),APPLICABLE,NOT_REQUIRED
+APP-011-DATA-0006,OWNER,PRESERVED,APP-011,DATA,Resultados retenidos,Tabla acc_gl_journal_entry_annual_summary (entidad AccountGLJournalEntryAnnualSummary),APPLICABLE,NOT_REQUIRED
+APP-011-DATA-0007,OWNER,PRESERVED,APP-011,DATA,Mapeo producto-cuenta contable,Tabla acc_product_mapping (entidad ProductToGLAccountMapping),APPLICABLE,NOT_REQUIRED
+APP-011-DATA-0008,OWNER,PRESERVED,APP-011,DATA,Reglas contables,Tabla acc_rule_tags (entidad AccountingTagRule),APPLICABLE,NOT_REQUIRED
+APP-011-DATA-0009,OWNER,PRESERVED,APP-011,DATA,Provisiones por pérdidas,Tabla m_loanproduct_provisioning_entry (entidad LoanProductProvisioningEntry),APPLICABLE,NOT_REQUIRED
+APP-011-DATA-0010,OWNER,PRESERVED,APP-011,DATA,Provisiones por pérdidas,Tabla m_loanproduct_provisioning_mapping (entidad LoanProductProvisionCriteria),APPLICABLE,NOT_REQUIRED
+APP-011-DATA-0011,OWNER,PRESERVED,APP-011,DATA,Provisiones por pérdidas,Tabla m_provision_category (entidad ProvisioningCategory),APPLICABLE,NOT_REQUIRED
+APP-011-DATA-0012,OWNER,PRESERVED,APP-011,DATA,Provisiones por pérdidas,Tabla m_provisioning_criteria (entidad ProvisioningCriteria),APPLICABLE,NOT_REQUIRED
+APP-011-DATA-0013,OWNER,PRESERVED,APP-011,DATA,Provisiones por pérdidas,Tabla m_provisioning_criteria_definition (entidad ProvisioningCriteriaDefinition),APPLICABLE,NOT_REQUIRED
+APP-011-DATA-0014,OWNER,PRESERVED,APP-011,DATA,Provisiones por pérdidas,Tabla m_provisioning_history (entidad ProvisioningEntry),APPLICABLE,NOT_REQUIRED
+APP-011-DATA-0015,OWNER,PRESERVED,APP-011,DATA,Plan de cuentas contable,Tabla m_trial_balance (entidad TrialBalance),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0001,OWNER,PRESERVED,APP-011,ERR,Devengos,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0002,OWNER,PRESERVED,APP-011,ERR,Devengos,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0003,OWNER,PRESERVED,APP-011,ERR,Cierres contables,Error GLClosureNotFoundException (error.msg.glclosure.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0004,OWNER,PRESERVED,APP-011,ERR,Cierres contables,Error GLClosureNotFoundException (error.msg.glclosure.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0005,OWNER,PRESERVED,APP-011,ERR,Cierres contables,Error GLClosureNotFoundException (error.msg.glclosure.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0006,OWNER,PRESERVED,APP-011,ERR,Cuentas de actividad financiera,Error FinancialActivityAccountNotFoundException (Financial Activity account with Id ),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0007,OWNER,PRESERVED,APP-011,ERR,Cuentas de actividad financiera,Error FinancialActivityAccountNotFoundException (Financial Activity account with Id ),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0008,OWNER,PRESERVED,APP-011,ERR,Cuentas de actividad financiera,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0009,OWNER,PRESERVED,APP-011,ERR,Cuentas de actividad financiera,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0010,OWNER,PRESERVED,APP-011,ERR,Cuentas de actividad financiera,Error FinancialActivityAccountNotFoundException (Financial Activity account with Id ),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0011,OWNER,PRESERVED,APP-011,ERR,Plan de cuentas contable,Error TrialBalanceNotFoundException (error.msg.trial.balance.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0012,OWNER,PRESERVED,APP-011,ERR,Plan de cuentas contable,Error IllegalStateException (Unsupported transaction date type ),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0013,OWNER,PRESERVED,APP-011,ERR,Plan de cuentas contable,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0014,OWNER,PRESERVED,APP-011,ERR,Plan de cuentas contable,Error GLAccountNotFoundException (error.msg.glaccount.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0015,OWNER,PRESERVED,APP-011,ERR,Plan de cuentas contable,Error GLAccountNotFoundException (error.msg.glaccount.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0016,OWNER,PRESERVED,APP-011,ERR,Plan de cuentas contable,Error GLAccountNotFoundException (error.msg.glaccount.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0017,OWNER,PRESERVED,APP-011,ERR,Plan de cuentas contable,Error GLAccountNotFoundException (error.msg.glaccount.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0018,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0019,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0020,OWNER,PRESERVED,APP-011,ERR,Mapeo producto-cuenta contable,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0021,OWNER,PRESERVED,APP-011,ERR,Mapeo producto-cuenta contable,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0022,OWNER,PRESERVED,APP-011,ERR,Mapeo producto-cuenta contable,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0023,OWNER,PRESERVED,APP-011,ERR,Mapeo producto-cuenta contable,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0024,OWNER,PRESERVED,APP-011,ERR,Mapeo producto-cuenta contable,Error ProductToGLAccountMappingNotFoundException (error.msg.productToAccountMapping.not.found),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0025,OWNER,PRESERVED,APP-011,ERR,Mapeo producto-cuenta contable,Error IllegalStateException (Unexpected value: ),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0026,OWNER,PRESERVED,APP-011,ERR,Mapeo producto-cuenta contable,Error PaymentTypeNotFoundException (error.msg.payment.type.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0027,OWNER,PRESERVED,APP-011,ERR,Mapeo producto-cuenta contable,Error IllegalStateException (Unexpected value: ),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0028,OWNER,PRESERVED,APP-011,ERR,Mapeo producto-cuenta contable,Error IllegalStateException (Unexpected value: ),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0029,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Error UnrecognizedQueryParamException (command),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0030,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0031,OWNER,PRESERVED,APP-011,ERR,Reglas contables,Error AccountingRuleNotFoundException (error.msg.accounting.rule.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0032,OWNER,PRESERVED,APP-011,ERR,Reglas contables,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0033,OWNER,PRESERVED,APP-011,ERR,Reglas contables,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0034,OWNER,PRESERVED,APP-011,ERR,Reglas contables,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0035,OWNER,PRESERVED,APP-011,ERR,Reglas contables,Error AccountingRuleNotFoundException (error.msg.accounting.rule.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0036,OWNER,PRESERVED,APP-011,ERR,Reglas contables,Error AccountingRuleNotFoundException (error.msg.accounting.rule.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0037,OWNER,PRESERVED,APP-011,ERR,Reglas contables,Error CodeValueNotFoundException (error.msg.codevalue.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0038,OWNER,PRESERVED,APP-011,ERR,Plan de cuentas contable,Error GLAccountNotFoundException (error.msg.glaccount.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0039,OWNER,PRESERVED,APP-011,ERR,Plan de cuentas contable,Error GLAccountNotFoundException (error.msg.glaccount.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0040,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Error UnrecognizedQueryParamException (command),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0041,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Error UnrecognizedQueryParamException (entrySource),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0042,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Error IllegalStateException (GL account not found for tax liability entry: ),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0043,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Error IllegalStateException (GL account not found for tax liability debit entry: ),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0044,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Error ProductToGLAccountMappingNotFoundException (error.msg.productToAccountMapping.not.found),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0045,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Error PlatformDataIntegrityException (Recent Portfolio changes w.r.t Charges for shares have Broken the accounting code),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0046,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Error PlatformDataIntegrityException (Recent Portfolio changes w.r.t Charges for shares have Broken the accounting code),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0047,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Error ProductToGLAccountMappingNotFoundException (error.msg.productToAccountMapping.not.found),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0048,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Error PlatformDataIntegrityException (error.msg.chargeRefundChargeType.can.only.be.P.or.F),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0049,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Error PlatformDataIntegrityException (Meltdown in advanced accounting...sum of all charges is not equal to the fee charge for a transaction),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0050,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Error PlatformDataIntegrityException (Meltdown in advanced accounting...sum of all charge credits does not equal the total transaction amount),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0051,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Error PlatformDataIntegrityException (Meltdown in advanced accounting...sum of all charge debits does not equal the total transaction amount),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0052,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Error PlatformDataIntegrityException (Recent Portfolio changes w.r.t Charges for Savings have Broken the accounting code),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0053,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Error NotImplementedException (Post Journal Entries is not implemented yet for ),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0054,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Error IllegalStateException (Charge adjustment transaction ),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0055,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Error JournalEntriesNotFoundException (error.msg.journalEntries.transactionId.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0056,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Error JournalEntriesNotFoundException (error.msg.journalEntries.transactionId.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0057,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Error ExternalAssetOwnerNotFoundException (error.msg.external.asset.owner.external.id),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0058,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Error AccountingRuleNotFoundException (error.msg.accounting.rule.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0059,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Error JournalEntriesNotFoundException (error.msg.journalEntries.transactionId.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0060,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Error GLAccountNotFoundException (error.msg.glaccount.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0061,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Error GLAccountNotFoundException (error.msg.glaccount.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0062,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Error GLAccountNotFoundException (error.msg.glaccount.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0063,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Error ProvisioningJournalEntriesCannotbeCreatedException (error.msg.provisioning.journalentries.cannot.be.created),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0064,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Error NoProvisioningCriteriaDefinitionFound,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0065,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Error ProvisioningEntryAlreadyCreatedException (error.msg.provisioningentry.already.exists.for.this.date),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0066,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Error ProvisioningEntryNotfoundException (error.msg.provisioningentry.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0067,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Error LoanProductNotFoundException (error.msg.loanproduct.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0068,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Error OfficeNotFoundException (error.msg.office.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0069,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Error GLAccountNotFoundException (error.msg.glaccount.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0070,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Error GLAccountNotFoundException (error.msg.glaccount.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0071,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Error ProvisioningEntryNotfoundException (error.msg.provisioningentry.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0072,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0073,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0074,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0075,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0076,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0077,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0078,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Error PlatformDataIntegrityException (error.msg.provisioning.duplicate.categoryname),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0079,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Error ProvisioningCategoryNotFoundException (error.msg.provisioning.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0080,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Error ProvisioningCategoryNotFoundException (error.msg.provisioning.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0081,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Error ProvisioningCriteriaOverlappingDefinitionException (error.msg.provisioning.criteria.definitions.are.overlapping),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0082,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Error ProvisioningCriteriaNotFoundException (error.msg.provisioning.criteria.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0083,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Error ProvisioningCategoryNotFoundException (error.msg.provisioning.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0084,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Error PlatformDataIntegrityException (error.msg.provisioning.duplicate.criterianame),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0085,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Error PlatformDataIntegrityException (error.msg.provisioning.product.id(s).already.associated.existing.criteria),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0086,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Error ProvisioningCriteriaNotFoundException (error.msg.provisioning.criteria.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0087,OWNER,PRESERVED,APP-011,ERR,Reglas contables,Catálogo de error AccountingRuleDataException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0088,OWNER,PRESERVED,APP-011,ERR,Reglas contables,Catálogo de error AccountingRuleDuplicateException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0089,OWNER,PRESERVED,APP-011,ERR,Reglas contables,Catálogo de error AccountingRuleNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0090,OWNER,PRESERVED,APP-011,ERR,Cuentas de actividad financiera,Catálogo de error DuplicateFinancialActivityAccountFoundException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0091,OWNER,PRESERVED,APP-011,ERR,Cuentas de actividad financiera,Catálogo de error FinancialActivityAccountInvalidException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0092,OWNER,PRESERVED,APP-011,ERR,Cuentas de actividad financiera,Catálogo de error FinancialActivityAccountNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0093,OWNER,PRESERVED,APP-011,ERR,Plan de cuentas contable,Catálogo de error GLAccountDisableException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0094,OWNER,PRESERVED,APP-011,ERR,Plan de cuentas contable,Catálogo de error GLAccountDuplicateException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0095,OWNER,PRESERVED,APP-011,ERR,Plan de cuentas contable,Catálogo de error GLAccountInvalidClassificationException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0096,OWNER,PRESERVED,APP-011,ERR,Plan de cuentas contable,Catálogo de error GLAccountInvalidDeleteException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0097,OWNER,PRESERVED,APP-011,ERR,Plan de cuentas contable,Catálogo de error GLAccountInvalidParentException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0098,OWNER,PRESERVED,APP-011,ERR,Plan de cuentas contable,Catálogo de error GLAccountInvalidUpdateException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0099,OWNER,PRESERVED,APP-011,ERR,Plan de cuentas contable,Catálogo de error GLAccountNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0100,OWNER,PRESERVED,APP-011,ERR,Cierres contables,Catálogo de error GLClosureDuplicateException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0101,OWNER,PRESERVED,APP-011,ERR,Cierres contables,Catálogo de error GLClosureInvalidDeleteException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0102,OWNER,PRESERVED,APP-011,ERR,Cierres contables,Catálogo de error GLClosureInvalidException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0103,OWNER,PRESERVED,APP-011,ERR,Cierres contables,Catálogo de error GLClosureNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0104,OWNER,PRESERVED,APP-011,ERR,Plan de cuentas contable,Catálogo de error InvalidParentGLAccountHeadException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0105,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Catálogo de error JournalEntriesNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0106,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Catálogo de error JournalEntryInvalidException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0107,OWNER,PRESERVED,APP-011,ERR,Asientos contables,Catálogo de error JournalEntryRuntimeException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0108,OWNER,PRESERVED,APP-011,ERR,Mapeo producto-cuenta contable,Catálogo de error ProductToGLAccountMappingInvalidException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0109,OWNER,PRESERVED,APP-011,ERR,Mapeo producto-cuenta contable,Catálogo de error ProductToGLAccountMappingNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0110,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Catálogo de error ProvisioningCategoryCannotBeDeletedException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0111,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Catálogo de error ProvisioningCategoryNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0112,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Catálogo de error ProvisioningCriteriaCannotBeCreatedException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0113,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Catálogo de error ProvisioningCriteriaCannotBeDeletedException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0114,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Catálogo de error ProvisioningCriteriaNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0115,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Catálogo de error ProvisioningCriteriaOverlappingDefinitionException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0116,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Catálogo de error ProvisioningEntryAlreadyCreatedException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0117,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Catálogo de error ProvisioningEntryNotfoundException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0118,OWNER,PRESERVED,APP-011,ERR,Provisiones por pérdidas,Catálogo de error ProvisioningJournalEntriesCannotbeCreatedException,APPLICABLE,NOT_REQUIRED
+APP-011-ERR-0119,OWNER,PRESERVED,APP-011,ERR,Balance de comprobación,Catálogo de error TrialBalanceNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0001,OWNER,PRESERVED,APP-011,FLD,Reglas contables,Campo «AccountingRuleJsonInputParams.ACCOUNT_TO_CREDIT.getValue()» (AccountingRuleCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0002,OWNER,PRESERVED,APP-011,FLD,Reglas contables,Campo «AccountingRuleJsonInputParams.ACCOUNT_TO_DEBIT.getValue()» (AccountingRuleCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0003,OWNER,PRESERVED,APP-011,FLD,Reglas contables,Campo «AccountingRuleJsonInputParams.ALLOW_MULTIPLE_CREDIT_ENTRIES.getValue()» (AccountingRuleCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0004,OWNER,PRESERVED,APP-011,FLD,Reglas contables,Campo «AccountingRuleJsonInputParams.ALLOW_MULTIPLE_DEBIT_ENTRIES.getValue()» (AccountingRuleCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0005,OWNER,PRESERVED,APP-011,FLD,Reglas contables,Campo «AccountingRuleJsonInputParams.CREDIT_ACCOUNT_TAGS.getValue()» (AccountingRuleCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0006,OWNER,PRESERVED,APP-011,FLD,Reglas contables,Campo «AccountingRuleJsonInputParams.DEBIT_ACCOUNT_TAGS.getValue()» (AccountingRuleCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0007,OWNER,PRESERVED,APP-011,FLD,Reglas contables,Campo «AccountingRuleJsonInputParams.DESCRIPTION.getValue()» (AccountingRuleCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0008,OWNER,PRESERVED,APP-011,FLD,Reglas contables,Campo «AccountingRuleJsonInputParams.NAME.getValue()» (AccountingRuleCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0009,OWNER,PRESERVED,APP-011,FLD,Reglas contables,Campo «AccountingRuleJsonInputParams.OFFICE_ID.getValue()» (AccountingRuleCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0010,OWNER,PRESERVED,APP-011,FLD,Reglas contables,Campo «parameter» (AccountingRuleCommandFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0011,OWNER,PRESERVED,APP-011,FLD,Devengos,Campo «tillDate» (AccrualAccountingDataValidator),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0012,OWNER,PRESERVED,APP-011,FLD,Cuentas de actividad financiera,Campo «paramNameForFinancialActivity» (FinancialActivityAccountDataValidator),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0013,OWNER,PRESERVED,APP-011,FLD,Cuentas de actividad financiera,Campo «paramNameForGLAccount» (FinancialActivityAccountDataValidator),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0014,OWNER,PRESERVED,APP-011,FLD,Plan de cuentas contable,Campo «GLAccountJsonInputParams.DESCRIPTION.getValue()» (GLAccountCommand),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0015,OWNER,PRESERVED,APP-011,FLD,Plan de cuentas contable,Campo «GLAccountJsonInputParams.DISABLED.getValue()» (GLAccountCommand),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0016,OWNER,PRESERVED,APP-011,FLD,Plan de cuentas contable,Campo «GLAccountJsonInputParams.GL_CODE.getValue()» (GLAccountCommand),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0017,OWNER,PRESERVED,APP-011,FLD,Plan de cuentas contable,Campo «GLAccountJsonInputParams.MANUAL_ENTRIES_ALLOWED.getValue()» (GLAccountCommand),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0018,OWNER,PRESERVED,APP-011,FLD,Plan de cuentas contable,Campo «GLAccountJsonInputParams.NAME.getValue()» (GLAccountCommand),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0019,OWNER,PRESERVED,APP-011,FLD,Plan de cuentas contable,Campo «GLAccountJsonInputParams.PARENT_ID.getValue()» (GLAccountCommand),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0020,OWNER,PRESERVED,APP-011,FLD,Plan de cuentas contable,Campo «GLAccountJsonInputParams.TAGID.getValue()» (GLAccountCommand),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0021,OWNER,PRESERVED,APP-011,FLD,Plan de cuentas contable,Campo «GLAccountJsonInputParams.TYPE.getValue()» (GLAccountCommand),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0022,OWNER,PRESERVED,APP-011,FLD,Plan de cuentas contable,Campo «GLAccountJsonInputParams.USAGE.getValue()» (GLAccountCommand),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0023,OWNER,PRESERVED,APP-011,FLD,Asientos contables,Campo «JournalEntryJsonInputParams.CURRENCY_CODE.getValue()» (JournalEntryCommand),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0024,OWNER,PRESERVED,APP-011,FLD,Asientos contables,Campo «JournalEntryJsonInputParams.EXTERNAL_ASSET_OWNER.getValue()» (JournalEntryCommand),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0025,OWNER,PRESERVED,APP-011,FLD,Asientos contables,Campo «accountingRule» (JournalEntryCommand),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0026,OWNER,PRESERVED,APP-011,FLD,Asientos contables,Campo «amount» (JournalEntryCommand),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0027,OWNER,PRESERVED,APP-011,FLD,Asientos contables,Campo «comments» (JournalEntryCommand),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0028,OWNER,PRESERVED,APP-011,FLD,Asientos contables,Campo «officeId» (JournalEntryCommand),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0029,OWNER,PRESERVED,APP-011,FLD,Asientos contables,"Campo «paramSuffix + ""["" + arrayPos + ""].amount""» (JournalEntryCommand)",APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0030,OWNER,PRESERVED,APP-011,FLD,Asientos contables,"Campo «paramSuffix + ""["" + arrayPos + ""].glAccountId""» (JournalEntryCommand)",APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0031,OWNER,PRESERVED,APP-011,FLD,Asientos contables,Campo «paymentTypeId» (JournalEntryCommand),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0032,OWNER,PRESERVED,APP-011,FLD,Asientos contables,Campo «referenceNumber» (JournalEntryCommand),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0033,OWNER,PRESERVED,APP-011,FLD,Asientos contables,Campo «transactionDate» (JournalEntryCommand),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0034,OWNER,PRESERVED,APP-011,FLD,Asientos contables,Campo «JournalEntryJsonInputParams.OFFICE_ID.getValue()» (JournalEntryDataValidator),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0035,OWNER,PRESERVED,APP-011,FLD,Asientos contables,Campo «comments» (JournalEntryWritePlatformServiceImpl),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0036,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «LoanProductAccountingParams.FEES_RECEIVABLE.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0037,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «LoanProductAccountingParams.FUND_SOURCE.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0038,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «LoanProductAccountingParams.INCOME_FROM_FEES.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0039,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «LoanProductAccountingParams.INCOME_FROM_PENALTIES.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0040,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «LoanProductAccountingParams.INCOME_FROM_RECOVERY.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0041,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «LoanProductAccountingParams.INTEREST_ON_LOANS.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0042,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «LoanProductAccountingParams.INTEREST_RECEIVABLE.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0043,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «LoanProductAccountingParams.LOAN_PORTFOLIO.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0044,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «LoanProductAccountingParams.LOSSES_WRITTEN_OFF.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0045,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «LoanProductAccountingParams.OVERPAYMENT.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0046,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «LoanProductAccountingParams.PENALTIES_RECEIVABLE.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0047,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «LoanProductAccountingParams.TRANSFERS_SUSPENSE.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0048,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «SavingProductAccountingParams.ESCHEAT_LIABILITY.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0049,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «SavingProductAccountingParams.FEES_RECEIVABLE.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0050,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «SavingProductAccountingParams.INCOME_FROM_FEES.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0051,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «SavingProductAccountingParams.INCOME_FROM_INTEREST.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0052,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «SavingProductAccountingParams.INCOME_FROM_PENALTIES.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0053,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «SavingProductAccountingParams.INTEREST_ON_SAVINGS.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0054,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «SavingProductAccountingParams.INTEREST_PAYABLE.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0055,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «SavingProductAccountingParams.LOSSES_WRITTEN_OFF.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0056,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «SavingProductAccountingParams.OVERDRAFT_PORTFOLIO_CONTROL.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0057,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «SavingProductAccountingParams.PENALTIES_RECEIVABLE.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0058,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «SavingProductAccountingParams.SAVINGS_CONTROL.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0059,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «SavingProductAccountingParams.SAVINGS_REFERENCE.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0060,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «SavingProductAccountingParams.TRANSFERS_SUSPENSE.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0061,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «SharesProductAccountingParams.INCOME_FROM_FEES.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0062,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «SharesProductAccountingParams.SHARES_EQUITY.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0063,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «SharesProductAccountingParams.SHARES_REFERENCE.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0064,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «SharesProductAccountingParams.SHARES_SUSPENSE.getValue()» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0065,OWNER,PRESERVED,APP-011,FLD,Mapeo producto-cuenta contable,Campo «accountingRule» (ProductToGLAccountMappingFromApiJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0066,OWNER,PRESERVED,APP-011,FLD,Provisiones por pérdidas,Campo «categoryname» (ProvisioningCategoryDefinitionJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0067,OWNER,PRESERVED,APP-011,FLD,Provisiones por pérdidas,Campo «criteriaName» (ProvisioningCriteriaDefinitionJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0068,OWNER,PRESERVED,APP-011,FLD,Provisiones por pérdidas,Campo «definitions» (ProvisioningCriteriaDefinitionJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0069,OWNER,PRESERVED,APP-011,FLD,Provisiones por pérdidas,Campo «expenseAccount» (ProvisioningCriteriaDefinitionJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0070,OWNER,PRESERVED,APP-011,FLD,Provisiones por pérdidas,Campo «liabilityAccount» (ProvisioningCriteriaDefinitionJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0071,OWNER,PRESERVED,APP-011,FLD,Provisiones por pérdidas,Campo «loanProducts» (ProvisioningCriteriaDefinitionJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0072,OWNER,PRESERVED,APP-011,FLD,Provisiones por pérdidas,Campo «maxAge» (ProvisioningCriteriaDefinitionJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0073,OWNER,PRESERVED,APP-011,FLD,Provisiones por pérdidas,Campo «minAge» (ProvisioningCriteriaDefinitionJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0074,OWNER,PRESERVED,APP-011,FLD,Provisiones por pérdidas,Campo «provisioningPercentage» (ProvisioningCriteriaDefinitionJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0075,OWNER,PRESERVED,APP-011,FLD,Provisiones por pérdidas,Campo «createjournalentries» (ProvisioningEntriesDefinitionJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0076,OWNER,PRESERVED,APP-011,FLD,Provisiones por pérdidas,Campo «date» (ProvisioningEntriesDefinitionJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0077,OWNER,PRESERVED,APP-011,FLD,Provisiones por pérdidas,Campo «dateFormat» (ProvisioningEntriesDefinitionJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FLD-0078,OWNER,PRESERVED,APP-011,FLD,Provisiones por pérdidas,Campo «locale» (ProvisioningEntriesDefinitionJsonDeserializer),APPLICABLE,NOT_REQUIRED
+APP-011-FR-0001,OWNER,PRESERVED,APP-011,FR,Plan de cuentas contable,Consultar: List General Ledger Account,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0002,OWNER,PRESERVED,APP-011,FR,Plan de cuentas contable,Consultar: /v1/glaccounts/downloadtemplate,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0003,OWNER,PRESERVED,APP-011,FR,Plan de cuentas contable,Consultar: Retrieve GL Accounts Template,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0004,OWNER,PRESERVED,APP-011,FR,Plan de cuentas contable,Consultar: Retrieve a General Ledger Account,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0005,OWNER,PRESERVED,APP-011,FR,Provisiones por pérdidas,Consultar: /v1/provisioningcategory,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0006,OWNER,PRESERVED,APP-011,FR,Provisiones por pérdidas,Consultar: Retrieves all created Provisioning Criterias,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0007,OWNER,PRESERVED,APP-011,FR,Provisiones por pérdidas,Consultar: /v1/provisioningcriteria/template,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0008,OWNER,PRESERVED,APP-011,FR,Provisiones por pérdidas,Consultar: Retrieves a Provisioning Criteria,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0009,OWNER,PRESERVED,APP-011,FR,Devengos,EXECUTE Periodicaccrualaccounting,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0010,OWNER,PRESERVED,APP-011,FR,Cierres contables,Procesar GLClosureCreateRequest,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0011,OWNER,PRESERVED,APP-011,FR,Cierres contables,Procesar GLClosureDeleteRequest,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0012,OWNER,PRESERVED,APP-011,FR,Cierres contables,Procesar GLClosureUpdateRequest,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0013,OWNER,PRESERVED,APP-011,FR,Cuentas de actividad financiera,CREATE Financialactivityaccount,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0014,OWNER,PRESERVED,APP-011,FR,Cuentas de actividad financiera,DELETE Financialactivityaccount,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0015,OWNER,PRESERVED,APP-011,FR,Cuentas de actividad financiera,UPDATE Financialactivityaccount,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0016,OWNER,PRESERVED,APP-011,FR,Plan de cuentas contable,CREATE Glaccount,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0017,OWNER,PRESERVED,APP-011,FR,Plan de cuentas contable,DELETE Glaccount,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0018,OWNER,PRESERVED,APP-011,FR,Plan de cuentas contable,UPDATE Glaccount,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0019,OWNER,PRESERVED,APP-011,FR,Reglas contables,CREATE Accountingrule,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0020,OWNER,PRESERVED,APP-011,FR,Reglas contables,DELETE Accountingrule,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0021,OWNER,PRESERVED,APP-011,FR,Reglas contables,UPDATE Accountingrule,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0022,OWNER,PRESERVED,APP-011,FR,Asientos contables,CREATE Journalentry,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0023,OWNER,PRESERVED,APP-011,FR,Asientos contables,DEFINEOPENINGBALANCE Journalentry,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0024,OWNER,PRESERVED,APP-011,FR,Asientos contables,REVERSE Journalentry,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0025,OWNER,PRESERVED,APP-011,FR,Asientos contables,UPDATERUNNINGBALANCE Journalentry,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0026,OWNER,PRESERVED,APP-011,FR,Provisiones por pérdidas,CREATE Provisionentries,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0027,OWNER,PRESERVED,APP-011,FR,Provisiones por pérdidas,CREATE Provisionjournalentries,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0028,OWNER,PRESERVED,APP-011,FR,Provisiones por pérdidas,RECREATE Provisionentries,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0029,OWNER,PRESERVED,APP-011,FR,Provisiones por pérdidas,CREATE Provisioncategory,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0030,OWNER,PRESERVED,APP-011,FR,Provisiones por pérdidas,CREATE Provisioncriteria,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0031,OWNER,PRESERVED,APP-011,FR,Provisiones por pérdidas,DELETE Provisioncategory,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0032,OWNER,PRESERVED,APP-011,FR,Provisiones por pérdidas,DELETE Provisioncriteria,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0033,OWNER,PRESERVED,APP-011,FR,Provisiones por pérdidas,UPDATE Provisioncategory,APPLICABLE,NOT_REQUIRED
+APP-011-FR-0034,OWNER,PRESERVED,APP-011,FR,Provisiones por pérdidas,UPDATE Provisioncriteria,APPLICABLE,NOT_REQUIRED
+APP-011-INT-0001,OWNER,PRESERVED,APP-011,INT,Plan de cuentas contable,API GET /api/v1/glaccounts,APPLICABLE,NOT_REQUIRED
+APP-011-INT-0002,OWNER,PRESERVED,APP-011,INT,Plan de cuentas contable,API POST /api/v1/glaccounts,APPLICABLE,NOT_REQUIRED
+APP-011-INT-0003,OWNER,PRESERVED,APP-011,INT,Plan de cuentas contable,API GET /api/v1/glaccounts/downloadtemplate,APPLICABLE,NOT_REQUIRED
+APP-011-INT-0004,OWNER,PRESERVED,APP-011,INT,Plan de cuentas contable,API GET /api/v1/glaccounts/template,APPLICABLE,NOT_REQUIRED
+APP-011-INT-0005,OWNER,PRESERVED,APP-011,INT,Plan de cuentas contable,API POST /api/v1/glaccounts/uploadtemplate,APPLICABLE,NOT_REQUIRED
+APP-011-INT-0006,OWNER,PRESERVED,APP-011,INT,Plan de cuentas contable,API DELETE /api/v1/glaccounts/{glAccountId},APPLICABLE,NOT_REQUIRED
+APP-011-INT-0007,OWNER,PRESERVED,APP-011,INT,Plan de cuentas contable,API GET /api/v1/glaccounts/{glAccountId},APPLICABLE,NOT_REQUIRED
+APP-011-INT-0008,OWNER,PRESERVED,APP-011,INT,Plan de cuentas contable,API PUT /api/v1/glaccounts/{glAccountId},APPLICABLE,NOT_REQUIRED
+APP-011-INT-0009,OWNER,PRESERVED,APP-011,INT,Provisiones por pérdidas,API GET /api/v1/provisioningcategory,APPLICABLE,NOT_REQUIRED
+APP-011-INT-0010,OWNER,PRESERVED,APP-011,INT,Provisiones por pérdidas,API POST /api/v1/provisioningcategory,APPLICABLE,NOT_REQUIRED
+APP-011-INT-0011,OWNER,PRESERVED,APP-011,INT,Provisiones por pérdidas,API DELETE /api/v1/provisioningcategory/{categoryId},APPLICABLE,NOT_REQUIRED
+APP-011-INT-0012,OWNER,PRESERVED,APP-011,INT,Provisiones por pérdidas,API PUT /api/v1/provisioningcategory/{categoryId},APPLICABLE,NOT_REQUIRED
+APP-011-INT-0013,OWNER,PRESERVED,APP-011,INT,Provisiones por pérdidas,API GET /api/v1/provisioningcriteria,APPLICABLE,NOT_REQUIRED
+APP-011-INT-0014,OWNER,PRESERVED,APP-011,INT,Provisiones por pérdidas,API POST /api/v1/provisioningcriteria,APPLICABLE,NOT_REQUIRED
+APP-011-INT-0015,OWNER,PRESERVED,APP-011,INT,Provisiones por pérdidas,API GET /api/v1/provisioningcriteria/template,APPLICABLE,NOT_REQUIRED
+APP-011-INT-0016,OWNER,PRESERVED,APP-011,INT,Provisiones por pérdidas,API DELETE /api/v1/provisioningcriteria/{criteriaId},APPLICABLE,NOT_REQUIRED
+APP-011-INT-0017,OWNER,PRESERVED,APP-011,INT,Provisiones por pérdidas,API GET /api/v1/provisioningcriteria/{criteriaId},APPLICABLE,NOT_REQUIRED
+APP-011-INT-0018,OWNER,PRESERVED,APP-011,INT,Provisiones por pérdidas,API PUT /api/v1/provisioningcriteria/{criteriaId},APPLICABLE,NOT_REQUIRED
+APP-011-INT-0019,OWNER,PRESERVED,APP-011,INT,Devengos,API POST /api/v1/runaccruals,APPLICABLE,NOT_REQUIRED
+APP-011-INT-0020,OWNER,CROSS_CUTTING,APP-011,INT,Eventos de negocio,Evento de negocio JournalEntryCreatedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0001,OWNER,PRESERVED,APP-011,TRX,Devengos,Límite transaccional de ExecutePeriodicAccrualCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0002,OWNER,PRESERVED,APP-011,TRX,Cierres contables,Límite transaccional de GLClosureCreateCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0003,OWNER,PRESERVED,APP-011,TRX,Cierres contables,Límite transaccional de GLClosureDeleteCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0004,OWNER,PRESERVED,APP-011,TRX,Cierres contables,Límite transaccional de GLClosureUpdateCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0005,OWNER,PRESERVED,APP-011,TRX,Cierres contables,Límite transaccional de GLClosureWritePlatformServiceJpaRepositoryImpl,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0006,OWNER,PRESERVED,APP-011,TRX,Cuentas de actividad financiera,Límite transaccional de CreateFinancialActivityAccountHandler,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0007,OWNER,PRESERVED,APP-011,TRX,Cuentas de actividad financiera,Límite transaccional de DeleteFinancialActivityAccountCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0008,OWNER,PRESERVED,APP-011,TRX,Cuentas de actividad financiera,Límite transaccional de UpdateFinancialActivityAccountCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0009,OWNER,PRESERVED,APP-011,TRX,Plan de cuentas contable,Límite transaccional de CreateGLAccountCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0010,OWNER,PRESERVED,APP-011,TRX,Plan de cuentas contable,Límite transaccional de DeleteGLAccountCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0011,OWNER,PRESERVED,APP-011,TRX,Plan de cuentas contable,Límite transaccional de UpdateGLAccountCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0012,OWNER,PRESERVED,APP-011,TRX,Plan de cuentas contable,Límite transaccional de GLAccountWritePlatformServiceJpaRepositoryImpl,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0013,OWNER,PRESERVED,APP-011,TRX,Reglas contables,Límite transaccional de CreateAccountingRuleCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0014,OWNER,PRESERVED,APP-011,TRX,Reglas contables,Límite transaccional de DeleteAccountingRuleCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0015,OWNER,PRESERVED,APP-011,TRX,Reglas contables,Límite transaccional de UpdateAccountingRuleCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0016,OWNER,PRESERVED,APP-011,TRX,Reglas contables,Límite transaccional de AccountingRuleWritePlatformServiceJpaRepositoryImpl,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0017,OWNER,PRESERVED,APP-011,TRX,Asientos contables,Límite transaccional de CreateJournalEntryCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0018,OWNER,PRESERVED,APP-011,TRX,Asientos contables,Límite transaccional de ReverseJournalEntryCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0019,OWNER,PRESERVED,APP-011,TRX,Asientos contables,Límite transaccional de JournalEntryWritePlatformServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0020,OWNER,PRESERVED,APP-011,TRX,"Contabilidad general, cierres y provisiones",Límite transaccional de ProductToGLAccountMappingWritePlatformServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0021,OWNER,PRESERVED,APP-011,TRX,Provisiones por pérdidas,Límite transaccional de CreateProvisioningEntriesRequestCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0022,OWNER,PRESERVED,APP-011,TRX,Provisiones por pérdidas,Límite transaccional de CreateProvisioningJournalEntriesRequestCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0023,OWNER,PRESERVED,APP-011,TRX,Provisiones por pérdidas,Límite transaccional de ReCreateProvisioningEntryRequestCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0024,OWNER,PRESERVED,APP-011,TRX,Provisiones por pérdidas,Límite transaccional de CreateProvisioningCategoryRequestCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0025,OWNER,PRESERVED,APP-011,TRX,Provisiones por pérdidas,Límite transaccional de CreateProvisioningCriteriaRequestCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0026,OWNER,PRESERVED,APP-011,TRX,Provisiones por pérdidas,Límite transaccional de DeleteProvisioningCategoryRequestCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0027,OWNER,PRESERVED,APP-011,TRX,Provisiones por pérdidas,Límite transaccional de DeleteProvisioningCriteriaRequestCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0028,OWNER,PRESERVED,APP-011,TRX,Provisiones por pérdidas,Límite transaccional de UpdateProvisioningCategoryRequestCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-011-TRX-0029,OWNER,PRESERVED,APP-011,TRX,Provisiones por pérdidas,Límite transaccional de UpdateProvisioningCriteriaRequestCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-011-UI-0001,OWNER,PRESERVED,APP-011,UI,Interfaz de usuario,Pantallas de usuario,NOT_APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0001,OWNER,PRESERVED,APP-011,VAL,Devengos,"Validar «tillDate»: obligatorio (no nulo), fecha anterior a DateUtils.getBusinessLocalDate()",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0002,OWNER,PRESERVED,APP-011,VAL,Cuentas de actividad financiera,"Validar «paramNameForFinancialActivity»: obligatorio (no nulo), valor en {FinancialActivity.ASSET_TRANSFER.getValue(), FinancialActivity.LIABILITY_TRANSFER.getVa",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0003,OWNER,PRESERVED,APP-011,VAL,Cuentas de actividad financiera,"Validar «paramNameForGLAccount»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0004,OWNER,PRESERVED,APP-011,VAL,Cuentas de actividad financiera,"Validar «paramNameForFinancialActivity»: opcional (se valida sólo si se informa), valor en {FinancialActivity.ASSET_TRANSFER.getValue(), FinancialActivity.LIABIL",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0005,OWNER,PRESERVED,APP-011,VAL,Cuentas de actividad financiera,"Validar «paramNameForGLAccount»: opcional (se valida sólo si se informa), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0006,OWNER,PRESERVED,APP-011,VAL,Plan de cuentas contable,"Validar «GLAccountJsonInputParams.TAGID.getValue()»: opcional (se valida sólo si se informa), entero largo > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0007,OWNER,PRESERVED,APP-011,VAL,Plan de cuentas contable,"Validar «GLAccountJsonInputParams.NAME.getValue()»: obligatorio y no vacío, longitud máxima 200",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0008,OWNER,PRESERVED,APP-011,VAL,Plan de cuentas contable,"Validar «GLAccountJsonInputParams.GL_CODE.getValue()»: obligatorio y no vacío, longitud máxima 45",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0009,OWNER,PRESERVED,APP-011,VAL,Plan de cuentas contable,"Validar «GLAccountJsonInputParams.PARENT_ID.getValue()»: opcional (se valida sólo si se informa), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0010,OWNER,PRESERVED,APP-011,VAL,Plan de cuentas contable,"Validar «GLAccountJsonInputParams.TYPE.getValue()»: obligatorio (no nulo), rango [GLAccountType.getMinValue(), GLAccountType.getMaxValue()]",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0011,OWNER,PRESERVED,APP-011,VAL,Plan de cuentas contable,"Validar «GLAccountJsonInputParams.USAGE.getValue()»: rango [GLAccountUsage.getMinValue(), GLAccountUsage.getMaxValue()]",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0012,OWNER,PRESERVED,APP-011,VAL,Plan de cuentas contable,"Validar «GLAccountJsonInputParams.DESCRIPTION.getValue()»: opcional (se valida sólo si se informa), longitud máxima 500",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0013,OWNER,PRESERVED,APP-011,VAL,Plan de cuentas contable,Validar «GLAccountJsonInputParams.MANUAL_ENTRIES_ALLOWED.getValue()»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0014,OWNER,PRESERVED,APP-011,VAL,Plan de cuentas contable,"Validar «GLAccountJsonInputParams.TAGID.getValue()»: opcional (se valida sólo si se informa), entero largo > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0015,OWNER,PRESERVED,APP-011,VAL,Plan de cuentas contable,"Validar «GLAccountJsonInputParams.NAME.getValue()»: opcional (se valida sólo si se informa), obligatorio y no vacío, longitud máxima 200",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0016,OWNER,PRESERVED,APP-011,VAL,Plan de cuentas contable,"Validar «GLAccountJsonInputParams.GL_CODE.getValue()»: obligatorio y no vacío, longitud máxima 45",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0017,OWNER,PRESERVED,APP-011,VAL,Plan de cuentas contable,"Validar «GLAccountJsonInputParams.PARENT_ID.getValue()»: opcional (se valida sólo si se informa), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0018,OWNER,PRESERVED,APP-011,VAL,Plan de cuentas contable,"Validar «GLAccountJsonInputParams.TYPE.getValue()»: opcional (se valida sólo si se informa), rango [GLAccountType.getMinValue(), GLAccountType.getMaxValue()]",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0019,OWNER,PRESERVED,APP-011,VAL,Plan de cuentas contable,"Validar «GLAccountJsonInputParams.USAGE.getValue()»: opcional (se valida sólo si se informa), rango [GLAccountUsage.getMinValue(), GLAccountUsage.getMaxValue()]",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0020,OWNER,PRESERVED,APP-011,VAL,Plan de cuentas contable,"Validar «GLAccountJsonInputParams.DESCRIPTION.getValue()»: opcional (se valida sólo si se informa), obligatorio y no vacío, longitud máxima 500",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0021,OWNER,PRESERVED,APP-011,VAL,Plan de cuentas contable,Validar «GLAccountJsonInputParams.DISABLED.getValue()»: opcional (se valida sólo si se informa),APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0022,OWNER,PRESERVED,APP-011,VAL,Asientos contables,"Validar «amount»: opcional (se valida sólo si se informa), importe ≥ 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0023,OWNER,PRESERVED,APP-011,VAL,Asientos contables,"Validar «paramSuffix + ""["" + arrayPos + ""].glAccountId""»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0024,OWNER,PRESERVED,APP-011,VAL,Asientos contables,"Validar «paramSuffix + ""["" + arrayPos + ""].amount""»: obligatorio (no nulo)",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0025,OWNER,PRESERVED,APP-011,VAL,Asientos contables,Validar «transactionDate»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0026,OWNER,PRESERVED,APP-011,VAL,Asientos contables,"Validar «officeId»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0027,OWNER,PRESERVED,APP-011,VAL,Asientos contables,Validar «JournalEntryJsonInputParams.CURRENCY_CODE.getValue()»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0028,OWNER,PRESERVED,APP-011,VAL,Asientos contables,"Validar «comments»: opcional (se valida sólo si se informa), longitud máxima 500",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0029,OWNER,PRESERVED,APP-011,VAL,Asientos contables,"Validar «referenceNumber»: opcional (se valida sólo si se informa), longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0030,OWNER,PRESERVED,APP-011,VAL,Asientos contables,"Validar «accountingRule»: opcional (se valida sólo si se informa), entero largo > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0031,OWNER,PRESERVED,APP-011,VAL,Asientos contables,"Validar «paymentTypeId»: opcional (se valida sólo si se informa), entero largo > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0032,OWNER,PRESERVED,APP-011,VAL,Asientos contables,"Validar «JournalEntryJsonInputParams.EXTERNAL_ASSET_OWNER.getValue()»: opcional (se valida sólo si se informa), longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0033,OWNER,PRESERVED,APP-011,VAL,Asientos contables,"Validar «JournalEntryJsonInputParams.OFFICE_ID.getValue()»: opcional (se valida sólo si se informa), entero largo > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0034,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «LoanProductAccountingParams.INTEREST_ON_LOANS.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0035,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «LoanProductAccountingParams.INCOME_FROM_FEES.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0036,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «LoanProductAccountingParams.INCOME_FROM_PENALTIES.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0037,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «LoanProductAccountingParams.INCOME_FROM_RECOVERY.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0038,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «LoanProductAccountingParams.LOSSES_WRITTEN_OFF.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0039,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «LoanProductAccountingParams.OVERPAYMENT.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0040,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «LoanProductAccountingParams.TRANSFERS_SUSPENSE.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0041,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «LoanProductAccountingParams.INTEREST_RECEIVABLE.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0042,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «LoanProductAccountingParams.FEES_RECEIVABLE.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0043,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «LoanProductAccountingParams.PENALTIES_RECEIVABLE.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0044,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «accountingRule»: obligatorio (no nulo), rango [1, 3]",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0045,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «SavingProductAccountingParams.SAVINGS_CONTROL.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0046,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «SavingProductAccountingParams.SAVINGS_REFERENCE.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0047,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «SavingProductAccountingParams.TRANSFERS_SUSPENSE.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0048,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «SavingProductAccountingParams.INTEREST_ON_SAVINGS.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0049,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «SavingProductAccountingParams.INCOME_FROM_FEES.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0050,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «SavingProductAccountingParams.INCOME_FROM_PENALTIES.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0051,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «SavingProductAccountingParams.ESCHEAT_LIABILITY.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0052,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «SavingProductAccountingParams.OVERDRAFT_PORTFOLIO_CONTROL.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0053,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «SavingProductAccountingParams.INCOME_FROM_INTEREST.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0054,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «SavingProductAccountingParams.LOSSES_WRITTEN_OFF.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0055,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «SavingProductAccountingParams.FEES_RECEIVABLE.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0056,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «SavingProductAccountingParams.PENALTIES_RECEIVABLE.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0057,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «SavingProductAccountingParams.INTEREST_PAYABLE.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0058,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «accountingRule»: obligatorio (no nulo), rango [1, 3]",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0059,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «SharesProductAccountingParams.SHARES_REFERENCE.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0060,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «SharesProductAccountingParams.SHARES_SUSPENSE.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0061,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «SharesProductAccountingParams.INCOME_FROM_FEES.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0062,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «SharesProductAccountingParams.SHARES_EQUITY.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0063,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «accountingRule»: obligatorio (no nulo), rango [1, 4]",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0064,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «LoanProductAccountingParams.FUND_SOURCE.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0065,OWNER,PRESERVED,APP-011,VAL,Mapeo producto-cuenta contable,"Validar «LoanProductAccountingParams.LOAN_PORTFOLIO.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0066,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,Validar «locale»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0067,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,Validar «dateFormat»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0068,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,Validar «date»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0069,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,Validar «date»: fecha ≤ DateUtils.getBusinessLocalDate(),APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0070,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,Validar «createjournalentries»: booleano válido,APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0071,OWNER,PRESERVED,APP-011,VAL,Reglas contables,"Validar «AccountingRuleJsonInputParams.ALLOW_MULTIPLE_CREDIT_ENTRIES.getValue()»: opcional (se valida sólo si se informa), obligatorio y no vacío",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0072,OWNER,PRESERVED,APP-011,VAL,Reglas contables,Validar «AccountingRuleJsonInputParams.ALLOW_MULTIPLE_CREDIT_ENTRIES.getValue()»: opcional (se valida sólo si se informa),APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0073,OWNER,PRESERVED,APP-011,VAL,Reglas contables,"Validar «AccountingRuleJsonInputParams.ALLOW_MULTIPLE_DEBIT_ENTRIES.getValue()»: opcional (se valida sólo si se informa), obligatorio y no vacío",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0074,OWNER,PRESERVED,APP-011,VAL,Reglas contables,Validar «AccountingRuleJsonInputParams.ALLOW_MULTIPLE_DEBIT_ENTRIES.getValue()»: opcional (se valida sólo si se informa),APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0075,OWNER,PRESERVED,APP-011,VAL,Reglas contables,"Validar «parameter»: opcional (se valida sólo si se informa), obligatorio y no vacío, entero largo > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0076,OWNER,PRESERVED,APP-011,VAL,Reglas contables,"Validar «AccountingRuleJsonInputParams.ACCOUNT_TO_DEBIT.getValue()»: opcional (se valida sólo si se informa), obligatorio y no vacío, entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0077,OWNER,PRESERVED,APP-011,VAL,Reglas contables,"Validar «AccountingRuleJsonInputParams.ACCOUNT_TO_CREDIT.getValue()»: opcional (se valida sólo si se informa), obligatorio y no vacío, entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0078,OWNER,PRESERVED,APP-011,VAL,Reglas contables,"Validar «AccountingRuleJsonInputParams.OFFICE_ID.getValue()»: opcional (se valida sólo si se informa), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0079,OWNER,PRESERVED,APP-011,VAL,Reglas contables,"Validar «AccountingRuleJsonInputParams.NAME.getValue()»: opcional (se valida sólo si se informa), obligatorio y no vacío, longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0080,OWNER,PRESERVED,APP-011,VAL,Reglas contables,"Validar «AccountingRuleJsonInputParams.DESCRIPTION.getValue()»: opcional (se valida sólo si se informa), longitud máxima 500",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0081,OWNER,PRESERVED,APP-011,VAL,Reglas contables,"Validar «AccountingRuleJsonInputParams.CREDIT_ACCOUNT_TAGS.getValue()»: opcional (se valida sólo si se informa), lista no vacía",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0082,OWNER,PRESERVED,APP-011,VAL,Reglas contables,"Validar «AccountingRuleJsonInputParams.DEBIT_ACCOUNT_TAGS.getValue()»: opcional (se valida sólo si se informa), lista no vacía",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0083,OWNER,PRESERVED,APP-011,VAL,Reglas contables,"Validar «AccountingRuleJsonInputParams.ALLOW_MULTIPLE_CREDIT_ENTRIES.getValue()»: opcional (se valida sólo si se informa), obligatorio y no vacío",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0084,OWNER,PRESERVED,APP-011,VAL,Reglas contables,Validar «AccountingRuleJsonInputParams.ALLOW_MULTIPLE_CREDIT_ENTRIES.getValue()»: opcional (se valida sólo si se informa),APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0085,OWNER,PRESERVED,APP-011,VAL,Reglas contables,"Validar «AccountingRuleJsonInputParams.ALLOW_MULTIPLE_DEBIT_ENTRIES.getValue()»: opcional (se valida sólo si se informa), obligatorio y no vacío",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0086,OWNER,PRESERVED,APP-011,VAL,Reglas contables,Validar «AccountingRuleJsonInputParams.ALLOW_MULTIPLE_DEBIT_ENTRIES.getValue()»: opcional (se valida sólo si se informa),APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0087,OWNER,PRESERVED,APP-011,VAL,Reglas contables,"Validar «AccountingRuleJsonInputParams.ACCOUNT_TO_DEBIT.getValue()»: opcional (se valida sólo si se informa), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0088,OWNER,PRESERVED,APP-011,VAL,Reglas contables,"Validar «AccountingRuleJsonInputParams.ACCOUNT_TO_CREDIT.getValue()»: opcional (se valida sólo si se informa), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0089,OWNER,PRESERVED,APP-011,VAL,Reglas contables,"Validar «AccountingRuleJsonInputParams.OFFICE_ID.getValue()»: obligatorio (no nulo), entero > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0090,OWNER,PRESERVED,APP-011,VAL,Reglas contables,"Validar «AccountingRuleJsonInputParams.NAME.getValue()»: obligatorio y no vacío, longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0091,OWNER,PRESERVED,APP-011,VAL,Reglas contables,"Validar «AccountingRuleJsonInputParams.DESCRIPTION.getValue()»: opcional (se valida sólo si se informa), longitud máxima 500",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0092,OWNER,PRESERVED,APP-011,VAL,Reglas contables,"Validar «AccountingRuleJsonInputParams.CREDIT_ACCOUNT_TAGS.getValue()»: opcional (se valida sólo si se informa), lista no vacía",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0093,OWNER,PRESERVED,APP-011,VAL,Reglas contables,"Validar «AccountingRuleJsonInputParams.DEBIT_ACCOUNT_TAGS.getValue()»: opcional (se valida sólo si se informa), lista no vacía",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0094,OWNER,PRESERVED,APP-011,VAL,Asientos contables,Validar «comments»: longitud máxima 500,APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0095,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,"Validar «categoryname»: obligatorio y no vacío, longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0096,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,"Validar «categoryname»: obligatorio y no vacío, longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0097,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,Validar «definitions»: jsonArrayNotEmpty(),APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0098,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,"Validar «definitions»: obligatorio (no nulo), entero largo > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0099,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,"Validar «minAge»: obligatorio (no nulo), entero largo ≥ 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0100,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,"Validar «maxAge»: obligatorio (no nulo), longGreaterThanNumber(minAge, minimumAge, (i + 1))",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0101,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,"Validar «provisioningPercentage»: obligatorio (no nulo), importe ≥ 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0102,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,"Validar «liabilityAccount»: obligatorio (no nulo), entero largo > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0103,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,"Validar «expenseAccount»: obligatorio (no nulo), entero largo > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0104,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,"Validar «criteriaName»: obligatorio y no vacío, longitud máxima 200",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0105,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,Validar «loanProducts»: jsonArrayNotEmpty(),APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0106,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,"Validar «loanProducts»: obligatorio (no nulo), entero largo > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0107,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,Validar «definitions»: jsonArrayNotEmpty(),APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0108,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,"Validar «definitions»: obligatorio (no nulo), entero largo > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0109,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,"Validar «definitions»: obligatorio (no nulo), entero largo ≥ 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0110,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,"Validar «maxAge»: obligatorio (no nulo), longGreaterThanNumber(minAge, minimumAge, (i + 1))",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0111,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,"Validar «definitions»: obligatorio (no nulo), importe ≥ 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0112,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,"Validar «definitions»: obligatorio (no nulo), entero largo > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0113,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,"Validar «definitions»: obligatorio (no nulo), entero largo > 0",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0114,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,"Validar «criteriaName»: obligatorio y no vacío, longitud máxima 200",APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0115,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,Validar «loanProducts»: jsonArrayNotEmpty(),APPLICABLE,NOT_REQUIRED
+APP-011-VAL-0116,OWNER,PRESERVED,APP-011,VAL,Provisiones por pérdidas,"Validar «loanProducts»: obligatorio (no nulo), entero largo > 0",APPLICABLE,NOT_REQUIRED
+APP-013-BR-0014,CONSUMER,PRESERVED,APP-013,BR,Impuestos,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-013-DATA-0008,CONSUMER,PRESERVED,APP-013,DATA,Impuestos,Tabla m_tax_component (entidad TaxComponent),APPLICABLE,NOT_REQUIRED
+APP-013-DATA-0009,CONSUMER,PRESERVED,APP-013,DATA,Impuestos,Tabla m_tax_component_history (entidad TaxComponentHistory),APPLICABLE,NOT_REQUIRED
+APP-013-DATA-0010,CONSUMER,PRESERVED,APP-013,DATA,Impuestos,Tabla m_tax_group (entidad TaxGroup),APPLICABLE,NOT_REQUIRED
+APP-013-DATA-0011,CONSUMER,PRESERVED,APP-013,DATA,Impuestos,Tabla m_tax_group_mappings (entidad TaxGroupMappings),APPLICABLE,NOT_REQUIRED
+APP-013-ERR-0043,CONSUMER,PRESERVED,APP-013,ERR,Impuestos,Error PlatformDataIntegrityException (error.msg.),APPLICABLE,NOT_REQUIRED
+APP-013-ERR-0051,CONSUMER,PRESERVED,APP-013,ERR,Impuestos,Error TaxComponentNotFoundException (error.msg.tax.component.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-013-ERR-0052,CONSUMER,PRESERVED,APP-013,ERR,Impuestos,Error TaxMappingNotFoundException (error.msg.tax.group.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-013-ERR-0053,CONSUMER,PRESERVED,APP-013,ERR,Impuestos,Error TaxGroupNotFoundException (error.msg.tax.group.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-013-ERR-0054,CONSUMER,PRESERVED,APP-013,ERR,Impuestos,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-013-ERR-0055,CONSUMER,PRESERVED,APP-013,ERR,Impuestos,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-013-ERR-0056,CONSUMER,PRESERVED,APP-013,ERR,Impuestos,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-013-ERR-0057,CONSUMER,PRESERVED,APP-013,ERR,Impuestos,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-013-ERR-0058,CONSUMER,PRESERVED,APP-013,ERR,Impuestos,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-013-ERR-0082,CONSUMER,PRESERVED,APP-013,ERR,Impuestos,Catálogo de error TaxComponentNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-013-ERR-0083,CONSUMER,PRESERVED,APP-013,ERR,Impuestos,Catálogo de error TaxGroupNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-013-ERR-0084,CONSUMER,PRESERVED,APP-013,ERR,Impuestos,Catálogo de error TaxMappingNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-013-FLD-0012,CONSUMER,PRESERVED,APP-013,FLD,Impuestos,Campo «accountId» (TaxAssembler),APPLICABLE,NOT_REQUIRED
+APP-013-FLD-0013,CONSUMER,PRESERVED,APP-013,FLD,Impuestos,Campo «TaxApiConstants.taxComponentsParamName + AT_INDEX + i» (TaxValidator),APPLICABLE,NOT_REQUIRED
+APP-013-FLD-0014,CONSUMER,PRESERVED,APP-013,FLD,Impuestos,Campo «TaxApiConstants.taxComponentsParamName + DOT + TaxApiConstants.endDateParamName + AT_INDEX + i» (TaxValidator),APPLICABLE,NOT_REQUIRED
+APP-013-FLD-0015,CONSUMER,PRESERVED,APP-013,FLD,Impuestos,Campo «TaxApiConstants.taxComponentsParamName + DOT + TaxApiConstants.idParamName + AT_INDEX + i» (TaxValidator),APPLICABLE,NOT_REQUIRED
+APP-013-FLD-0016,CONSUMER,PRESERVED,APP-013,FLD,Impuestos,Campo «TaxApiConstants.taxComponentsParamName + DOT + TaxApiConstants.taxComponentIdParamName + AT_INDEX + i» (TaxValidator),APPLICABLE,NOT_REQUIRED
+APP-013-FLD-0017,CONSUMER,PRESERVED,APP-013,FLD,Impuestos,Campo «accountId» (TaxValidator),APPLICABLE,NOT_REQUIRED
+APP-013-FLD-0018,CONSUMER,PRESERVED,APP-013,FLD,Impuestos,Campo «accountType» (TaxValidator),APPLICABLE,NOT_REQUIRED
+APP-013-FLD-0019,CONSUMER,PRESERVED,APP-013,FLD,Impuestos,Campo «component» (TaxValidator),APPLICABLE,NOT_REQUIRED
+APP-013-FLD-0020,CONSUMER,PRESERVED,APP-013,FLD,Impuestos,Campo «component.start.date» (TaxValidator),APPLICABLE,NOT_REQUIRED
+APP-013-FLD-0021,CONSUMER,PRESERVED,APP-013,FLD,Impuestos,Campo «endDate» (TaxValidator),APPLICABLE,NOT_REQUIRED
+APP-013-FLD-0022,CONSUMER,PRESERVED,APP-013,FLD,Impuestos,Campo «name» (TaxValidator),APPLICABLE,NOT_REQUIRED
+APP-013-FLD-0023,CONSUMER,PRESERVED,APP-013,FLD,Impuestos,Campo «paramenter» (TaxValidator),APPLICABLE,NOT_REQUIRED
+APP-013-FLD-0024,CONSUMER,PRESERVED,APP-013,FLD,Impuestos,Campo «parameterName» (TaxValidator),APPLICABLE,NOT_REQUIRED
+APP-013-FLD-0025,CONSUMER,PRESERVED,APP-013,FLD,Impuestos,Campo «percentage» (TaxValidator),APPLICABLE,NOT_REQUIRED
+APP-013-FLD-0026,CONSUMER,PRESERVED,APP-013,FLD,Impuestos,Campo «startDate» (TaxValidator),APPLICABLE,NOT_REQUIRED
+APP-013-FLD-0027,CONSUMER,PRESERVED,APP-013,FLD,Impuestos,Campo «taxComponentId» (TaxValidator),APPLICABLE,NOT_REQUIRED
+APP-013-FLD-0028,CONSUMER,PRESERVED,APP-013,FLD,Impuestos,Campo «taxComponents» (TaxValidator),APPLICABLE,NOT_REQUIRED
+APP-013-FR-0012,CONSUMER,PRESERVED,APP-013,FR,Impuestos,Consultar: List Tax Components,APPLICABLE,NOT_REQUIRED
+APP-013-FR-0013,CONSUMER,PRESERVED,APP-013,FR,Impuestos,Consultar: Retrieve Tax Component Template,APPLICABLE,NOT_REQUIRED
+APP-013-FR-0014,CONSUMER,PRESERVED,APP-013,FR,Impuestos,Consultar: Retrieve Tax Component,APPLICABLE,NOT_REQUIRED
+APP-013-FR-0015,CONSUMER,PRESERVED,APP-013,FR,Impuestos,Consultar: List Tax Group,APPLICABLE,NOT_REQUIRED
+APP-013-FR-0016,CONSUMER,PRESERVED,APP-013,FR,Impuestos,Consultar: Retrieve Tax Group Template,APPLICABLE,NOT_REQUIRED
+APP-013-FR-0017,CONSUMER,PRESERVED,APP-013,FR,Impuestos,Consultar: Retrieve Tax Group,APPLICABLE,NOT_REQUIRED
+APP-013-FR-0030,CONSUMER,PRESERVED,APP-013,FR,Impuestos,CREATE Taxcomponent,APPLICABLE,NOT_REQUIRED
+APP-013-FR-0031,CONSUMER,PRESERVED,APP-013,FR,Impuestos,CREATE Taxgroup,APPLICABLE,NOT_REQUIRED
+APP-013-FR-0032,CONSUMER,PRESERVED,APP-013,FR,Impuestos,UPDATE Taxcomponent,APPLICABLE,NOT_REQUIRED
+APP-013-FR-0033,CONSUMER,PRESERVED,APP-013,FR,Impuestos,UPDATE Taxgroup,APPLICABLE,NOT_REQUIRED
+APP-013-INT-0024,CONSUMER,PRESERVED,APP-013,INT,Impuestos,API GET /api/v1/taxes/component,APPLICABLE,NOT_REQUIRED
+APP-013-INT-0025,CONSUMER,PRESERVED,APP-013,INT,Impuestos,API POST /api/v1/taxes/component,APPLICABLE,NOT_REQUIRED
+APP-013-INT-0026,CONSUMER,PRESERVED,APP-013,INT,Impuestos,API GET /api/v1/taxes/component/template,APPLICABLE,NOT_REQUIRED
+APP-013-INT-0027,CONSUMER,PRESERVED,APP-013,INT,Impuestos,API GET /api/v1/taxes/component/{taxComponentId},APPLICABLE,NOT_REQUIRED
+APP-013-INT-0028,CONSUMER,PRESERVED,APP-013,INT,Impuestos,API PUT /api/v1/taxes/component/{taxComponentId},APPLICABLE,NOT_REQUIRED
+APP-013-INT-0029,CONSUMER,PRESERVED,APP-013,INT,Impuestos,API GET /api/v1/taxes/group,APPLICABLE,NOT_REQUIRED
+APP-013-INT-0030,CONSUMER,PRESERVED,APP-013,INT,Impuestos,API POST /api/v1/taxes/group,APPLICABLE,NOT_REQUIRED
+APP-013-INT-0031,CONSUMER,PRESERVED,APP-013,INT,Impuestos,API GET /api/v1/taxes/group/template,APPLICABLE,NOT_REQUIRED
+APP-013-INT-0032,CONSUMER,PRESERVED,APP-013,INT,Impuestos,API GET /api/v1/taxes/group/{taxGroupId},APPLICABLE,NOT_REQUIRED
+APP-013-INT-0033,CONSUMER,PRESERVED,APP-013,INT,Impuestos,API PUT /api/v1/taxes/group/{taxGroupId},APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0022,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,"Validar «accountId»: failWithCode(""not.a.valid.account"")",APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0023,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validación con código «not.a.valid.account»,APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0024,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validar «name»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0025,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,"Validar «percentage»: obligatorio y no vacío, importe positivo, ≤ BigDecimal.valueOf(100)",APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0026,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,"Validar «accountType»: opcional (se valida sólo si se informa), valor en {GLAccountType.ASSET.getValue(), GLAccountType.LIABILITY.getValue(), G",APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0027,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validar «accountId»: entero largo > 0,APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0028,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validar «accountType»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0029,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validar «accountId»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0030,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validar «name»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0031,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,"Validar «percentage»: obligatorio y no vacío, importe positivo, ≤ BigDecimal.valueOf(100)",APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0032,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validar «name»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0033,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validar «taxComponents»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0034,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validar «taxComponents»: entero > 0,APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0035,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,"Validar «taxComponents»: obligatorio (no nulo), entero largo > 0",APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0036,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validar «name»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0037,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validar «taxComponents»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0038,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,"Validar «TaxApiConstants.taxComponentsParamName + DOT + TaxApiConstants.taxComponentIdParamName + AT_INDEX + i»: obligatorio (no nulo), entero largo > 0",APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0039,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validar «TaxApiConstants.taxComponentsParamName + DOT + TaxApiConstants.taxComponentIdParamName + AT_INDEX + i»: entero largo > 0,APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0040,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validar «TaxApiConstants.taxComponentsParamName + DOT + TaxApiConstants.idParamName + AT_INDEX + i»: entero largo > 0,APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0041,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,"Validar «TaxApiConstants.taxComponentsParamName + DOT + TaxApiConstants.endDateParamName + AT_INDEX + i»: opcional (se valida sólo si se informa), fecha posterior a DateUtils.getBusinessLocalDate()",APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0042,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,"Validar «TaxApiConstants.taxComponentsParamName + AT_INDEX + i»: failWithCode(""start.date.end.date.both.should.not.be.present"", startDate, endDate)",APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0043,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validación con código «start.date.end.date.both.should.not.be.present»,APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0044,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,"Validar «startDate»: failWithCode(""cannot.be.modified.for.linked.tax.group"")",APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0045,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validación con código «cannot.be.modified.for.linked.tax.group»,APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0046,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,"Validar «startDate»: failWithCode(""cannot.be.modified.after.activation"")",APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0047,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validación con código «cannot.be.modified.after.activation»,APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0048,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validar «startDate»: fecha ≥ today,APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0049,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,"Validar «startDate»: failWithCode(""must.be.before.end.date"", effectiveEndDate)",APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0050,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validación con código «must.be.before.end.date»,APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0051,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,"Validar «endDate»: opcional (se valida sólo si se informa), fecha posterior a effectiveStartDate",APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0052,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,"Validar «taxComponentId»: failWithCode(""update.not.supported"")",APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0053,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validación con código «update.not.supported»,APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0054,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,"Validar «endDate»: failWithCode(""not.supported.for.new.association"")",APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0055,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validación con código «not.supported.for.new.association»,APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0056,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,"Validar «parameterName»: failWithCode(""cannot.be.modified.for.linked.tax.component"")",APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0057,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validación con código «cannot.be.modified.for.linked.tax.component»,APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0058,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validar «startDate»: fecha posterior a DateUtils.getBusinessLocalDate(),APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0059,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validar «startDate»: fecha posterior a taxComponent.getStartDate(),APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0060,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,"Validar «startDate»: failWithCode(""cannot.be.modified.after.activation"")",APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0061,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validación con código «cannot.be.modified.after.activation»,APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0062,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,"Validar «startDate»: obligatorio (no nulo), fecha posterior a today",APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0063,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,"Validar «startDate»: failWithCode(""must.be.after.previous.rate.start.date"", previousRate.startDate())",APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0064,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validación con código «must.be.after.previous.rate.start.date»,APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0065,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validar «component»: failWithCode(dates.are.overlapping),APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0066,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validar «component.start.date»: fecha posterior a groupMappings.endDate(),APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0067,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validar «component.start.date»: fecha posterior a groupMappingsOne.endDate(),APPLICABLE,NOT_REQUIRED
+APP-013-VAL-0068,CONSUMER,PRESERVED,APP-013,VAL,Impuestos,Validar «paramenter»: ≤ BigDecimal.valueOf(100),APPLICABLE,NOT_REQUIRED
+APP-020-BR-0001,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: file,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0002,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.unable.to.find.resource,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0003,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.bulk.import.file.too.large,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0004,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.dateformat.mandatory,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0005,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.unable.to.find.resource,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0006,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.given.entity.type.null,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0007,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.unable.to.find.resource,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0008,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.null,APPLICABLE,NOT_REQUIRED
+APP-020-BR-0009,CONSUMER,CONSOLIDATED,APP-020,BR,Importación masiva,Regla: error.msg.io.exception,APPLICABLE,NOT_REQUIRED
+APP-020-DATA-0001,CONSUMER,CONSOLIDATED,APP-020,DATA,Importación masiva,Tabla m_import_document (entidad ImportDocument),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0001,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error DocumentNotFoundException (IMPORT),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0002,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error DocumentNotFoundException (IMPORT),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0003,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error ImportTypeNotFoundException (error.msg.entity.type.invalid),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0004,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( must contain digits only),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0005,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( '),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0006,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0007,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Submitted On date cannot be after the Activation date),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0008,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( is mandatory),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0009,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Formula at row ),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0010,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Unable to parse date '),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0011,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0012,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( is mandatory),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0013,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( must be TRUE or FALSE),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0014,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Name is blank),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0015,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error NoAuthorizationException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0016,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error GLAccountNotFoundException (Account does not exist),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0017,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( must be TRUE or FALSE),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0018,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Name is blank),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0019,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error NoAuthorizationException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0020,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error InvalidAmountOfCollateralQuantity,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0021,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( '),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0022,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException ( is mandatory),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0023,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0024,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Account No. is mandatory),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0025,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Client Name is mandatory),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0026,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Client Name '),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0027,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error SavingsAccountNotFoundException (error.msg.saving.account.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0028,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Account '),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0029,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0030,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException (Unrecognised format of date value: ),APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0031,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error IllegalArgumentException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0032,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Error NullPointerException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0033,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Catálogo de error CellNotANumberException,APPLICABLE,NOT_REQUIRED
+APP-020-ERR-0034,CONSUMER,CONSOLIDATED,APP-020,ERR,Importación masiva,Catálogo de error ImportTypeNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-020-FR-0001,CONSUMER,CONSOLIDATED,APP-020,FR,Importación masiva,Consultar: /v1/imports,APPLICABLE,NOT_REQUIRED
+APP-020-FR-0002,CONSUMER,CONSOLIDATED,APP-020,FR,Importación masiva,Consultar: /v1/imports/downloadOutputTemplate,APPLICABLE,NOT_REQUIRED
+APP-020-FR-0003,CONSUMER,CONSOLIDATED,APP-020,FR,Importación masiva,Consultar: /v1/imports/getOutputTemplateLocation,APPLICABLE,NOT_REQUIRED
+APP-020-INT-0001,CONSUMER,CONSOLIDATED,APP-020,INT,Importación masiva,API GET /api/v1/imports,APPLICABLE,NOT_REQUIRED
+APP-020-INT-0002,CONSUMER,CONSOLIDATED,APP-020,INT,Importación masiva,API GET /api/v1/imports/downloadOutputTemplate,APPLICABLE,NOT_REQUIRED
+APP-020-INT-0003,CONSUMER,CONSOLIDATED,APP-020,INT,Importación masiva,API GET /api/v1/imports/getOutputTemplateLocation,APPLICABLE,NOT_REQUIRED

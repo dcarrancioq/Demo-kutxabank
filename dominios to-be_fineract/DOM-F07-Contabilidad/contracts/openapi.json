@@ -1,0 +1,812 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "DOM-F07 Contabilidad Financiera — API heredada (PROPOSED)",
+  "version": "0.1.0-proposed",
+  "description": "Superficie de API heredada de apache/fineract@0c1124ac75b8. Rutas preservadas; contrato propuesto, no implementado."
+ },
+ "servers": [
+  {
+   "url": "/fineract-provider/api",
+   "description": "Base path AS-IS"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "basicAuth": {
+    "type": "http",
+    "scheme": "basic"
+   },
+   "oauth2": {
+    "type": "oauth2",
+    "flows": {}
+   }
+  },
+  "parameters": {
+   "tenant": {
+    "name": "Fineract-Platform-TenantId",
+    "in": "header",
+    "required": true,
+    "schema": {
+     "type": "string"
+    }
+   }
+  }
+ },
+ "security": [
+  {
+   "basicAuth": []
+  },
+  {
+   "oauth2": []
+  }
+ ],
+ "paths": {
+  "/v1/glaccounts": {
+   "get": {
+    "operationId": "retrieveAllAccounts",
+    "summary": "List General Ledger Account",
+    "tags": [
+     "General Ledger Account"
+    ],
+    "x-as-is": {
+     "class": "GLAccountsApiResource",
+     "method": "retrieveAllAccounts",
+     "file": "fineract-accounting/src/main/java/org/apache/fineract/accounting/glaccount/api/GLAccountsApiResource.java",
+     "line": 140,
+     "application": "APP-011",
+     "permissions": [
+      "GLACCOUNT"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-011-FR-0001",
+      "APP-011-INT-0001"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "disabled",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "fetchRunningBalance",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "manualEntriesAllowed",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "searchParam",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "type",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "usage",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createGLAccount",
+    "summary": "Create a General Ledger Account",
+    "tags": [
+     "General Ledger Account"
+    ],
+    "x-as-is": {
+     "class": "GLAccountsApiResource",
+     "method": "createGLAccount",
+     "file": "fineract-accounting/src/main/java/org/apache/fineract/accounting/glaccount/api/GLAccountsApiResource.java",
+     "line": 191,
+     "application": "APP-011",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-011-INT-0002"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/glaccounts/downloadtemplate": {
+   "get": {
+    "operationId": "getGlAccountsTemplate",
+    "summary": "getGlAccountsTemplate",
+    "tags": [
+     "General Ledger Account"
+    ],
+    "x-as-is": {
+     "class": "GLAccountsApiResource",
+     "method": "getGlAccountsTemplate",
+     "file": "fineract-accounting/src/main/java/org/apache/fineract/accounting/glaccount/api/GLAccountsApiResource.java",
+     "line": 229,
+     "application": "APP-011",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-011-FR-0002",
+      "APP-011-INT-0003"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "dateFormat",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/glaccounts/template": {
+   "get": {
+    "operationId": "retrieveNewAccountDetails",
+    "summary": "Retrieve GL Accounts Template",
+    "tags": [
+     "General Ledger Account"
+    ],
+    "x-as-is": {
+     "class": "GLAccountsApiResource",
+     "method": "retrieveNewAccountDetails",
+     "file": "fineract-accounting/src/main/java/org/apache/fineract/accounting/glaccount/api/GLAccountsApiResource.java",
+     "line": 118,
+     "application": "APP-011",
+     "permissions": [
+      "GLACCOUNT"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-011-FR-0003",
+      "APP-011-INT-0004"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "type",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/glaccounts/uploadtemplate": {
+   "post": {
+    "operationId": "postGlAccountsTemplate",
+    "summary": "postGlAccountsTemplate",
+    "tags": [
+     "General Ledger Account"
+    ],
+    "x-as-is": {
+     "class": "GLAccountsApiResource",
+     "method": "postGlAccountsTemplate",
+     "file": "fineract-accounting/src/main/java/org/apache/fineract/accounting/glaccount/api/GLAccountsApiResource.java",
+     "line": 238,
+     "application": "APP-011",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-011-INT-0005"
+     ],
+     "consumes": "@Consumes(MediaType.MULTIPART_FORM_DATA)"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/glaccounts/{glAccountId}": {
+   "get": {
+    "operationId": "retreiveAccount",
+    "summary": "Retrieve a General Ledger Account",
+    "tags": [
+     "General Ledger Account"
+    ],
+    "x-as-is": {
+     "class": "GLAccountsApiResource",
+     "method": "retreiveAccount",
+     "file": "fineract-accounting/src/main/java/org/apache/fineract/accounting/glaccount/api/GLAccountsApiResource.java",
+     "line": 168,
+     "application": "APP-011",
+     "permissions": [
+      "GLACCOUNT"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-011-FR-0004",
+      "APP-011-INT-0007"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "fetchRunningBalance",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateGLAccount",
+    "summary": "Update a GL Account",
+    "tags": [
+     "General Ledger Account"
+    ],
+    "x-as-is": {
+     "class": "GLAccountsApiResource",
+     "method": "updateGLAccount",
+     "file": "fineract-accounting/src/main/java/org/apache/fineract/accounting/glaccount/api/GLAccountsApiResource.java",
+     "line": 206,
+     "application": "APP-011",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-011-INT-0008"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteGLAccount",
+    "summary": "Delete a GL Account",
+    "tags": [
+     "General Ledger Account"
+    ],
+    "x-as-is": {
+     "class": "GLAccountsApiResource",
+     "method": "deleteGLAccount",
+     "file": "fineract-accounting/src/main/java/org/apache/fineract/accounting/glaccount/api/GLAccountsApiResource.java",
+     "line": 220,
+     "application": "APP-011",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-011-INT-0006"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/provisioningcategory": {
+   "get": {
+    "operationId": "retrieveAll_8",
+    "summary": "retrieveAll",
+    "tags": [
+     "Provisioning Category"
+    ],
+    "x-as-is": {
+     "class": "ProvisioningCategoryApiResource",
+     "method": "retrieveAll",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/organisation/provisioning/api/ProvisioningCategoryApiResource.java",
+     "line": 58,
+     "application": "APP-011",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-011-FR-0005",
+      "APP-011-INT-0009"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createProvisioningCategory",
+    "summary": "createProvisioningCategory",
+    "tags": [
+     "Provisioning Category"
+    ],
+    "x-as-is": {
+     "class": "ProvisioningCategoryApiResource",
+     "method": "createProvisioningCategory",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/organisation/provisioning/api/ProvisioningCategoryApiResource.java",
+     "line": 66,
+     "application": "APP-011",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-011-INT-0010"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/provisioningcategory/{categoryId}": {
+   "put": {
+    "operationId": "updateProvisioningCategory",
+    "summary": "updateProvisioningCategory",
+    "tags": [
+     "Provisioning Category"
+    ],
+    "x-as-is": {
+     "class": "ProvisioningCategoryApiResource",
+     "method": "updateProvisioningCategory",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/organisation/provisioning/api/ProvisioningCategoryApiResource.java",
+     "line": 76,
+     "application": "APP-011",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-011-INT-0012"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteProvisioningCategory",
+    "summary": "deleteProvisioningCategory",
+    "tags": [
+     "Provisioning Category"
+    ],
+    "x-as-is": {
+     "class": "ProvisioningCategoryApiResource",
+     "method": "deleteProvisioningCategory",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/organisation/provisioning/api/ProvisioningCategoryApiResource.java",
+     "line": 87,
+     "application": "APP-011",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-011-INT-0011"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/provisioningcriteria": {
+   "get": {
+    "operationId": "retrieveAllProvisioningCriteria",
+    "summary": "Retrieves all created Provisioning Criterias",
+    "tags": [
+     "Provisioning Criteria"
+    ],
+    "x-as-is": {
+     "class": "ProvisioningCriteriaApiResource",
+     "method": "retrieveAllProvisioningCriterias",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/organisation/provisioning/api/ProvisioningCriteriaApiResource.java",
+     "line": 99,
+     "application": "APP-011",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-011-FR-0006",
+      "APP-011-INT-0013"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createProvisioningCriteria",
+    "summary": "Create a new Provisioning Criteria",
+    "tags": [
+     "Provisioning Criteria"
+    ],
+    "x-as-is": {
+     "class": "ProvisioningCriteriaApiResource",
+     "method": "createProvisioningCriteria",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/organisation/provisioning/api/ProvisioningCriteriaApiResource.java",
+     "line": 111,
+     "application": "APP-011",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-011-INT-0014"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/provisioningcriteria/template": {
+   "get": {
+    "operationId": "retrieveTemplate_1",
+    "summary": "retrieveTemplate",
+    "tags": [
+     "Provisioning Criteria"
+    ],
+    "x-as-is": {
+     "class": "ProvisioningCriteriaApiResource",
+     "method": "retrieveTemplate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/organisation/provisioning/api/ProvisioningCriteriaApiResource.java",
+     "line": 72,
+     "application": "APP-011",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-011-FR-0007",
+      "APP-011-INT-0015"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/provisioningcriteria/{criteriaId}": {
+   "get": {
+    "operationId": "retrieveOneProvisioningCriteria",
+    "summary": "Retrieves a Provisioning Criteria",
+    "tags": [
+     "Provisioning Criteria"
+    ],
+    "x-as-is": {
+     "class": "ProvisioningCriteriaApiResource",
+     "method": "retrieveProvisioningCriteria",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/organisation/provisioning/api/ProvisioningCriteriaApiResource.java",
+     "line": 83,
+     "application": "APP-011",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-011-FR-0008",
+      "APP-011-INT-0017"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateProvisioningCriteria",
+    "summary": "Updates a new Provisioning Criteria",
+    "tags": [
+     "Provisioning Criteria"
+    ],
+    "x-as-is": {
+     "class": "ProvisioningCriteriaApiResource",
+     "method": "updateProvisioningCriteria",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/organisation/provisioning/api/ProvisioningCriteriaApiResource.java",
+     "line": 125,
+     "application": "APP-011",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-011-INT-0018"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteProvisioningCriteria",
+    "summary": "Deletes Provisioning Criteria",
+    "tags": [
+     "Provisioning Criteria"
+    ],
+    "x-as-is": {
+     "class": "ProvisioningCriteriaApiResource",
+     "method": "deleteProvisioningCriteria",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/organisation/provisioning/api/ProvisioningCriteriaApiResource.java",
+     "line": 139,
+     "application": "APP-011",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-011-INT-0016"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/runaccruals": {
+   "post": {
+    "operationId": "executePeriodicAccrualAccounting",
+    "summary": "Executes Periodic Accrual Accounting",
+    "tags": [
+     "Periodic Accrual Accounting"
+    ],
+    "x-as-is": {
+     "class": "AccrualAccountingApiResource",
+     "method": "executePeriodicAccrualAccounting",
+     "file": "fineract-accounting/src/main/java/org/apache/fineract/accounting/accrual/api/AccrualAccountingApiResource.java",
+     "line": 61,
+     "application": "APP-011",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-011-INT-0019"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  }
+ }
+}

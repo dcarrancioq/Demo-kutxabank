@@ -1,0 +1,24 @@
+flowchart LR
+  APP_008["APP-008 Préstamos de capital circulante (Working Capital Loan)"]:::main
+  APP_003["APP-003 Procesamiento de comandos, maker-checker, auditoría y Batch API"] --> APP_008
+  APP_005["APP-005 Clientes, grupos, centros y reuniones"] --> APP_008
+  APP_006["APP-006 Préstamos (cartera crediticia)"] --> APP_008
+  APP_007["APP-007 Originación de préstamos"] --> APP_008
+  APP_011["APP-011 Contabilidad general, cierres y provisiones"] --> APP_008
+  APP_012["APP-012 Transferencias entre cuentas e instrucciones permanentes"] --> APP_008
+  APP_014["APP-014 Close-of-Business (COB) y planificación de jobs"] --> APP_008
+  APP_015["APP-015 Eventos de negocio internos y externos"] --> APP_008
+  APP_008 --> APP_001["APP-001 Plataforma núcleo, configuración y multi-tenancy"]
+  APP_008 --> APP_002["APP-002 Seguridad, usuarios y control de acceso"]
+  APP_008 --> APP_003["APP-003 Procesamiento de comandos, maker-checker, auditoría y Batch API"]
+  APP_008 --> APP_004["APP-004 Organización: oficinas, personal, cajas, festivos y divisas"]
+  APP_008 --> APP_005["APP-005 Clientes, grupos, centros y reuniones"]
+  APP_008 --> APP_006["APP-006 Préstamos (cartera crediticia)"]
+  APP_008 --> APP_007["APP-007 Originación de préstamos"]
+  APP_008 --> APP_011["APP-011 Contabilidad general, cierres y provisiones"]
+  APP_008 --> APP_013["APP-013 Parametrización financiera: cargos, impuestos, tipos, fondos y medios de pago"]
+  APP_008 --> APP_014["APP-014 Close-of-Business (COB) y planificación de jobs"]
+  APP_008 --> APP_015["APP-015 Eventos de negocio internos y externos"]
+  APP_008 --> APP_018["APP-018 Informes, consultas ad-hoc y tablas de datos"]
+  APP_008 -.-> EXT_RDBMS[("Base de datos relacional del tenant")]
+  classDef main fill:#ffecc8,stroke:#c88228
