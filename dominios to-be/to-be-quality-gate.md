@@ -2,9 +2,9 @@
 
 | Métrica | Valor |
 |---|---|
-| Coverage accounted for | 1018/1018 |
-| Functional preservation coverage | 343/958 requisitos confirmados en código con destino (el resto son documentales pendientes de validación) |
-| Implementation readiness | 635/1717 requisitos TO-BE READY |
+| Coverage accounted for | 1294/1294 |
+| Functional preservation coverage | 619/1234 requisitos confirmados en código con destino (el resto son documentales pendientes de validación) |
+| Implementation readiness | 1160/2242 requisitos TO-BE READY |
 | DOCX válidos | True |
 | IDs únicos | True |
 

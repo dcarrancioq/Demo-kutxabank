@@ -1,34 +1,54 @@
 flowchart LR
   A["APP-019 crm-comercial-360"]
-  n0["originacion-hipotecas-bpm"]
-  A -->|HTTP| n0
-  n1["plataforma-ml-genai-gobierno"]
-  n1 -->|UNKNOWN| A
-  n2["banca-privada-patrimonios"]
-  n2 -->|HTTP| A
-  n3["api-gateway-config"]
-  n3 -->|HTTP| A
-  n4["oficinas-terminal-financiero"]
-  n4 -->|UNKNOWN| A
-  n5["contact-center-ivr-bots"]
-  n5 -->|HTTP| A
-  n6["esb-orquestacion-soa"]
-  A -->|HTTP| n6
-  n7["mdm-dato-maestro-cliente"]
-  n7 -->|UNKNOWN| A
-  n8["oficinas-terminal-financiero"]
-  n8 -->|HTTP| A
-  n9["esb-orquestacion-soa"]
-  A -->|REST| n9
-  n10["esb-orquestacion-soa"]
-  A -->|SOAP+MQ| n10
-  n11["plataforma-datos-lakehouse"]
+  n0["esb-orquestacion-soa"]
+  A -->|SOAP+REST| n0
+  n1["oficinas-terminal-financiero"]
+  n1 -->|HTTP| A
+  n2["plataforma-datos-lakehouse"]
+  n2 -->|UNKNOWN| A
+  n3["contact-center-ivr-bots"]
+  n3 -->|REST/JSON| A
+  n4["bff-canales-digitales"]
+  n4 -->|REST/JSON| A
+  n5["banca-online-web"]
+  n5 -->|REST/JSON| A
+  n6["oficinas-terminal-financiero"]
+  n6 -->|UNKNOWN| A
+  n7["gestion-documental-ecm"]
+  A -->|REST/CMIS| n7
+  n8["esb-orquestacion-soa"]
+  A -->|SOAP+MQ| n8
+  n9["banca-privada-patrimonios"]
+  n9 -->|REST/JSON| A
+  n10["contact-center-ivr-bots"]
+  n10 -->|HTTP| A
+  n11["mdm-dato-maestro-cliente"]
   n11 -->|UNKNOWN| A
   n12["event-streaming-platform"]
   n12 -->|Kafka| A
-  n13["bff-canales-digitales"]
-  n13 -->|HTTP| A
-  n14["esb-orquestacion-soa"]
-  A -->|IBM-MQ| n14
-  n15["esb-orquestacion-soa"]
-  A -->|SOAP+REST| n15
+  n13["originacion-hipotecas-bpm"]
+  A -->|HTTP| n13
+  n14["oficinas-terminal-financiero"]
+  n14 -->|REST/JSON| A
+  n15["plataforma-ml-genai-gobierno"]
+  n15 -->|UNKNOWN| A
+  n16["bff-canales-digitales"]
+  n16 -->|HTTP| A
+  n17["esb-orquestacion-soa"]
+  A -->|HTTP| n17
+  n18["esb-orquestacion-soa"]
+  A -->|SOAP/REST| n18
+  n19["onboarding-digital-kyc"]
+  n19 -->|REST/JSON| A
+  n20["orquestacion-bpm-reglas"]
+  A -->|REST/JSON| n20
+  n21["mdm-dato-maestro-cliente"]
+  A -->|REST/JSON| n21
+  n22["esb-orquestacion-soa"]
+  A -->|IBM-MQ| n22
+  n23["esb-orquestacion-soa"]
+  A -->|REST| n23
+  n24["banca-privada-patrimonios"]
+  n24 -->|HTTP| A
+  n25["api-gateway-config"]
+  n25 -->|HTTP| A

@@ -22,7 +22,7 @@ APP-016,TEC-20,Dependencia de sistemas operativos específicos.,UNKNOWN,,Sin evi
 APP-016,TEC-21,Dependencia de software propietario.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,TEC-22,Componentes sin alternativa tecnológica directa.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,TEC-23,Vendor lock-in.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
-APP-016,TEC-24,Restricciones de licenciamiento ante una migración.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002,Interfaces/endpoints observados.
+APP-016,TEC-24,Restricciones de licenciamiento ante una migración.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002; APP-016-INT-000003; APP-016-INT-000004; APP-016-INT-000005,Interfaces/endpoints observados.
 APP-016,TEC-25,Disponibilidad de profesionales con conocimiento de estas tecnologías.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,TEC-26,Compatibilidad del stack con plataformas destino.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,TEC-27,Existencia de un inventario tecnológico o SBOM actualizado.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
@@ -54,8 +54,8 @@ APP-016,ARQ-24,Uso de parámetros hardcodeados.,UNKNOWN,,Sin evidencia en el có
 APP-016,ARQ-25,Existencia de puntos únicos de fallo (SPOF).,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,ARQ-26,Dependencias de servicios corporativos comunes.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,ARQ-27,Existencia de límites de dominio de negocio identificables.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
-APP-016,ARQ-28,Posibilidad de separar componentes sin afectar al resto.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002,Interfaces/endpoints observados.
-APP-016,ARQ-29,Existencia de arquitecturas orientadas a eventos.,CONFIRMED,IF-0087; IF-0109,Integraciones de eventos observadas.
+APP-016,ARQ-28,Posibilidad de separar componentes sin afectar al resto.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002; APP-016-INT-000003; APP-016-INT-000004; APP-016-INT-000005,Interfaces/endpoints observados.
+APP-016,ARQ-29,Existencia de arquitecturas orientadas a eventos.,CONFIRMED,IF-0087; IF-0109; IF-0344; IF-0382; IF-0540,Integraciones de eventos observadas.
 APP-016,ARQ-30,Existencia de mecanismos de extensibilidad.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,ARQ-31,Cumplimiento de los estándares de arquitectura corporativa.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,ARQ-32,Desviaciones entre la arquitectura documentada y la arquitectura real.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
@@ -80,11 +80,11 @@ APP-016,COD-18,Gestión incorrecta de recursos.,UNKNOWN,,Sin evidencia en el có
 APP-016,COD-19,Fugas de memoria.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,COD-20,Condiciones de carrera y problemas de concurrencia.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,COD-21,Dependencias hardcodeadas.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
-APP-016,COD-22,Uso de APIs y funciones deprecadas.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002,Interfaces/endpoints observados.
+APP-016,COD-22,Uso de APIs y funciones deprecadas.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002; APP-016-INT-000003; APP-016-INT-000004; APP-016-INT-000005,Interfaces/endpoints observados.
 APP-016,COD-23,Dependencias sobre código nativo o ensamblador.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,COD-24,Dependencias sobre componentes binarios.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,COD-25,Funciones o programas con excesivas responsabilidades.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
-APP-016,COD-26,Inexistencia de interfaces y contratos internos.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002,Interfaces/endpoints observados.
+APP-016,COD-26,Inexistencia de interfaces y contratos internos.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002; APP-016-INT-000003; APP-016-INT-000004; APP-016-INT-000005,Interfaces/endpoints observados.
 APP-016,COD-27,Uso de reflexión o invocaciones dinámicas.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,COD-28,Código específico de una plataforma.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,COD-29,Nivel de cumplimiento de estándares de codificación.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
@@ -139,16 +139,16 @@ APP-016,EXT-02,Integraciones con partners de negocio.,UNKNOWN,,Sin evidencia en 
 APP-016,EXT-03,Integraciones con organismos públicos y reguladores.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,EXT-04,Integraciones con entidades financieras.,CONFIRMED,CORE.CUENTAS_SALDOS; WS-CUENTA-REG (CPYCUENT),Entidades/estructuras de datos observadas.
 APP-016,EXT-05,Dependencias sobre plataformas SaaS.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
-APP-016,EXT-06,Dependencias sobre APIs comerciales.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002,Interfaces/endpoints observados.
+APP-016,EXT-06,Dependencias sobre APIs comerciales.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002; APP-016-INT-000003; APP-016-INT-000004; APP-016-INT-000005,Interfaces/endpoints observados.
 APP-016,EXT-07,Dependencias sobre servicios de pago.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,EXT-08,Dependencias sobre proveedores de identidad externos.,CONFIRMED,CORE.CUENTAS_SALDOS; WS-CUENTA-REG (CPYCUENT),Entidades/estructuras de datos observadas.
-APP-016,EXT-09,Contratos técnicos y funcionales con terceros.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002,Interfaces/endpoints observados.
+APP-016,EXT-09,Contratos técnicos y funcionales con terceros.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002; APP-016-INT-000003; APP-016-INT-000004; APP-016-INT-000005,Interfaces/endpoints observados.
 APP-016,EXT-10,SLA comprometidos por terceros.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,EXT-11,Ventanas de disponibilidad de servicios externos.,CONFIRMED,JCLEOD01; EODCIER03; MFTXFER,Jobs/transferencias planificadas observadas.
-APP-016,EXT-12,Restricciones de conectividad y direccionamiento IP.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002,Interfaces/endpoints observados.
+APP-016,EXT-12,Restricciones de conectividad y direccionamiento IP.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002; APP-016-INT-000003; APP-016-INT-000004; APP-016-INT-000005,Interfaces/endpoints observados.
 APP-016,EXT-13,"Dependencias sobre VPN, MPLS o conexiones dedicadas.",UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,EXT-14,Dependencias sobre certificados emitidos por terceros.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
-APP-016,EXT-15,"Restricciones de consumo, cuotas y rate limits.",CONFIRMED,APP-016-INT-000001; APP-016-INT-000002,Interfaces/endpoints observados.
+APP-016,EXT-15,"Restricciones de consumo, cuotas y rate limits.",CONFIRMED,APP-016-INT-000001; APP-016-INT-000002; APP-016-INT-000003; APP-016-INT-000004; APP-016-INT-000005,Interfaces/endpoints observados.
 APP-016,EXT-16,Costes asociados a transacciones externas.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,EXT-17,Versionado y políticas de deprecación de APIs externas.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,EXT-18,Disponibilidad de sandboxes externos.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
@@ -159,32 +159,32 @@ APP-016,EXT-22,Dependencias sobre protocolos propietarios.,UNKNOWN,,Sin evidenci
 APP-016,EXT-23,Tratamiento de información por terceros.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,EXT-24,Riesgo de interrupción de servicios externos.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,EXT-25,Existencia de proveedores o servicios alternativos.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
-APP-016,EXT-26,"Restricciones contractuales de migración, portabilidad y salida.",CONFIRMED,APP-016-INT-000001; APP-016-INT-000002,Interfaces/endpoints observados.
+APP-016,EXT-26,"Restricciones contractuales de migración, portabilidad y salida.",CONFIRMED,APP-016-INT-000001; APP-016-INT-000002; APP-016-INT-000003; APP-016-INT-000004; APP-016-INT-000005,Interfaces/endpoints observados.
 APP-016,INT-01,Inventario completo de interfaces inbound y outbound.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
-APP-016,INT-02,Número de APIs expuestas y consumidas.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002,Interfaces/endpoints observados.
-APP-016,INT-03,APIs REST.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002,Interfaces/endpoints observados.
-APP-016,INT-04,Web Services SOAP.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002,Interfaces/endpoints observados.
+APP-016,INT-02,Número de APIs expuestas y consumidas.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002; APP-016-INT-000003; APP-016-INT-000004; APP-016-INT-000005,Interfaces/endpoints observados.
+APP-016,INT-03,APIs REST.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002; APP-016-INT-000003; APP-016-INT-000004; APP-016-INT-000005,Interfaces/endpoints observados.
+APP-016,INT-04,Web Services SOAP.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002; APP-016-INT-000003; APP-016-INT-000004; APP-016-INT-000005,Interfaces/endpoints observados.
 APP-016,INT-05,Servicios gRPC y RPC.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,INT-06,"Interfaces CORBA, RMI, COM y DCOM.",UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
-APP-016,INT-07,"Integraciones mediante IBM MQ, Kafka, RabbitMQ u otros brokers.",CONFIRMED,IF-0021; IF-0084; IF-0159; IF-0276,Integraciones MQ observadas.
+APP-016,INT-07,"Integraciones mediante IBM MQ, Kafka, RabbitMQ u otros brokers.",CONFIRMED,IF-0021; IF-0084; IF-0159; IF-0276; IF-0284,Integraciones MQ observadas.
 APP-016,INT-08,Integraciones mediante ESB o plataformas iPaaS.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,INT-09,"Integraciones mediante FTP, SFTP y FTPS.",CONFIRMED,IF-0075; IF-0103; IF-0104; IF-0107; IF-0108,Transferencias de ficheros observadas.
 APP-016,INT-10,Integraciones mediante sistemas de ficheros compartidos.,CONFIRMED,IF-0075; IF-0103; IF-0104; IF-0107; IF-0108,Transferencias de ficheros observadas.
 APP-016,INT-11,Integraciones mediante acceso directo a bases de datos.,CONFIRMED,APP-016-FND-SEC-001,Hallazgos de seguridad relacionados.
-APP-016,INT-12,"Integraciones mediante ETL, ELT y CDC.",CONFIRMED,IF-0087; IF-0109,Integraciones de eventos observadas.
+APP-016,INT-12,"Integraciones mediante ETL, ELT y CDC.",CONFIRMED,IF-0087; IF-0109; IF-0344; IF-0382; IF-0540,Integraciones de eventos observadas.
 APP-016,INT-13,Integraciones mediante sockets TCP/IP.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,INT-14,Integraciones mediante protocolos propietarios.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
-APP-016,INT-15,Integraciones mediante screen scraping.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002,Interfaces/endpoints observados.
+APP-016,INT-15,Integraciones mediante screen scraping.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002; APP-016-INT-000003; APP-016-INT-000004; APP-016-INT-000005,Interfaces/endpoints observados.
 APP-016,INT-16,Integraciones mediante correo electrónico.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,INT-17,Integraciones mediante webhooks.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,INT-18,Integraciones mediante RPA.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,INT-19,"Formatos de datos: JSON, XML, CSV, EDI, EBCDIC, binario, etc.",UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,INT-20,Esquemas y contratos de datos.,CONFIRMED,CORE.CUENTAS_SALDOS; WS-CUENTA-REG (CPYCUENT),Entidades/estructuras de datos observadas.
-APP-016,INT-21,"Disponibilidad de especificaciones OpenAPI, WSDL o AsyncAPI.",CONFIRMED,APP-016-INT-000001; APP-016-INT-000002,Interfaces/endpoints observados.
+APP-016,INT-21,"Disponibilidad de especificaciones OpenAPI, WSDL o AsyncAPI.",CONFIRMED,APP-016-INT-000001; APP-016-INT-000002; APP-016-INT-000003; APP-016-INT-000004; APP-016-INT-000005,Interfaces/endpoints observados.
 APP-016,INT-22,Versionado de interfaces.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,INT-23,Compatibilidad hacia atrás y hacia delante.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
-APP-016,INT-24,Endpoints y direcciones IP hardcodeados.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002,Interfaces/endpoints observados.
-APP-016,INT-25,Frecuencia de invocación por interfaz.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002,Interfaces/endpoints observados.
+APP-016,INT-24,Endpoints y direcciones IP hardcodeados.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002; APP-016-INT-000003; APP-016-INT-000004; APP-016-INT-000005,Interfaces/endpoints observados.
+APP-016,INT-25,Frecuencia de invocación por interfaz.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002; APP-016-INT-000003; APP-016-INT-000004; APP-016-INT-000005,Interfaces/endpoints observados.
 APP-016,INT-26,Volumen de datos intercambiados.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,INT-27,Tamaño medio y máximo de los mensajes.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,INT-28,Latencia actual y máxima permitida.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
@@ -202,14 +202,14 @@ APP-016,INT-39,Capacidad de reprocesamiento de mensajes.,UNKNOWN,,Sin evidencia 
 APP-016,INT-40,Gestión de transacciones distribuidas.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,INT-41,Mecanismos de compensación transaccional.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,INT-42,Monitorización y trazabilidad de integraciones.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
-APP-016,INT-43,Existencia de API Gateway.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002,Interfaces/endpoints observados.
-APP-016,INT-44,Existencia de un catálogo corporativo de APIs.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002,Interfaces/endpoints observados.
-APP-016,INT-45,Mecanismos de autenticación por interfaz.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002,Interfaces/endpoints observados.
-APP-016,INT-46,Mecanismos de autorización por interfaz.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002,Interfaces/endpoints observados.
+APP-016,INT-43,Existencia de API Gateway.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002; APP-016-INT-000003; APP-016-INT-000004; APP-016-INT-000005,Interfaces/endpoints observados.
+APP-016,INT-44,Existencia de un catálogo corporativo de APIs.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002; APP-016-INT-000003; APP-016-INT-000004; APP-016-INT-000005,Interfaces/endpoints observados.
+APP-016,INT-45,Mecanismos de autenticación por interfaz.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002; APP-016-INT-000003; APP-016-INT-000004; APP-016-INT-000005,Interfaces/endpoints observados.
+APP-016,INT-46,Mecanismos de autorización por interfaz.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002; APP-016-INT-000003; APP-016-INT-000004; APP-016-INT-000005,Interfaces/endpoints observados.
 APP-016,INT-47,Cifrado de las comunicaciones.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,INT-48,Dependencias sobre transformaciones realizadas en middleware.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,INT-49,Reglas de negocio implementadas en la capa de integración.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
-APP-016,INT-50,Impacto de cambios de contrato sobre los consumidores.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002,Interfaces/endpoints observados.
+APP-016,INT-50,Impacto de cambios de contrato sobre los consumidores.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002; APP-016-INT-000003; APP-016-INT-000004; APP-016-INT-000005,Interfaces/endpoints observados.
 APP-016,INT-51,Disponibilidad de mocks y stubs de servicios.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,INT-52,Existencia de pruebas automatizadas de contratos.,CONFIRMED,APP-016-FND-COD-003,No se han localizado tests en el código propio (INFERRED: ausencia de evidencia).
 APP-016,INT-53,Interfaces sin propietario identificado.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
@@ -249,7 +249,7 @@ APP-016,DAT-32,Datos históricos y archivados.,UNKNOWN,,Sin evidencia en el cód
 APP-016,DAT-33,Políticas de retención.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,DAT-34,Políticas de purgado.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,DAT-35,Replicación de datos.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
-APP-016,DAT-36,Change Data Capture (CDC).,CONFIRMED,IF-0087; IF-0109,Integraciones de eventos observadas.
+APP-016,DAT-36,Change Data Capture (CDC).,CONFIRMED,IF-0087; IF-0109; IF-0344; IF-0382; IF-0540,Integraciones de eventos observadas.
 APP-016,DAT-37,Mecanismos de sincronización de datos.,CONFIRMED,JCLEOD01; EODCIER03; MFTXFER,Jobs/transferencias planificadas observadas.
 APP-016,DAT-38,Consistencia fuerte o eventual.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,DAT-39,Procesos de conciliación de datos.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
@@ -274,7 +274,7 @@ APP-016,BAT-03,Herramientas de scheduling utilizadas.,UNKNOWN,,Sin evidencia en 
 APP-016,BAT-04,Dependencias entre jobs.,CONFIRMED,JCLEOD01; EODCIER03; MFTXFER,Jobs/transferencias planificadas observadas.
 APP-016,BAT-05,Dependencias entre cadenas batch de distintas aplicaciones.,CONFIRMED,JCLEOD01; EODCIER03; MFTXFER,Jobs/transferencias planificadas observadas.
 APP-016,BAT-06,Procesos batch síncronos y asíncronos.,CONFIRMED,JCLEOD01; EODCIER03; MFTXFER,Jobs/transferencias planificadas observadas.
-APP-016,BAT-07,Procesos activados por eventos.,CONFIRMED,IF-0087; IF-0109,Integraciones de eventos observadas.
+APP-016,BAT-07,Procesos activados por eventos.,CONFIRMED,IF-0087; IF-0109; IF-0344; IF-0382; IF-0540,Integraciones de eventos observadas.
 APP-016,BAT-08,Procesos activados por llegada de ficheros.,CONFIRMED,IF-0075; IF-0103; IF-0104; IF-0107; IF-0108,Transferencias de ficheros observadas.
 APP-016,BAT-09,Procesos activados manualmente.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,BAT-10,Ventanas de ejecución batch.,CONFIRMED,JCLEOD01; EODCIER03; MFTXFER,Jobs/transferencias planificadas observadas.
@@ -288,7 +288,7 @@ APP-016,BAT-17,Dependencias sobre utilidades propietarias.,UNKNOWN,,Sin evidenci
 APP-016,BAT-18,Volumen de registros procesados.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,BAT-19,"Consumo de CPU, memoria e I/O.",UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,BAT-20,Gestión de errores y códigos de retorno.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
-APP-016,BAT-21,Mecanismos de checkpoint y restart.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002,Interfaces/endpoints observados.
+APP-016,BAT-21,Mecanismos de checkpoint y restart.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002; APP-016-INT-000003; APP-016-INT-000004; APP-016-INT-000005,Interfaces/endpoints observados.
 APP-016,BAT-22,Capacidad de reiniciar un job parcialmente ejecutado.,CONFIRMED,JCLEOD01; EODCIER03; MFTXFER,Jobs/transferencias planificadas observadas.
 APP-016,BAT-23,Capacidad de reprocesamiento sin duplicidades.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,BAT-24,Dependencias entre procesamiento online y batch.,CONFIRMED,JCLEOD01; EODCIER03; MFTXFER,Jobs/transferencias planificadas observadas.
@@ -337,6 +337,6 @@ APP-016,INF-32,Compatibilidad con Kubernetes u otros orquestadores.,CONFIRMED,in
 APP-016,INF-33,Posibilidad de utilización de servicios gestionados.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,INF-34,Dependencias sobre agentes instalados en servidores.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
 APP-016,INF-35,Capacidad de automatización del aprovisionamiento.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.
-APP-016,INF-36,Restricciones de conectividad híbrida.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002,Interfaces/endpoints observados.
+APP-016,INF-36,Restricciones de conectividad híbrida.,CONFIRMED,APP-016-INT-000001; APP-016-INT-000002; APP-016-INT-000003; APP-016-INT-000004; APP-016-INT-000005,Interfaces/endpoints observados.
 APP-016,INF-37,Costes de infraestructura y licenciamiento.,CONFIRMED,infra-observabilidad-iac/cmdb/service-catalog.yaml#L27,Runtime declarado en CMDB: mainframe-zos (Tier 0).
 APP-016,INF-38,Existencia de recursos sobredimensionados o infrautilizados.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): Bank-of-Z.

@@ -2,8 +2,8 @@
 
 Propuesta de arquitectura orientada a dominios inspirada en BIAN, derivada requisito a requisito del AS-IS (`../findings as-is`). Quality gate: **PASS_WITH_DOCUMENTED_LIMITATIONS**.
 
-- Dominios: 14 · requisitos TO-BE: 1717 · integraciones TO-BE: 74
-- Disposiciones de los 1018 requisitos AS-IS: CONTEXT 46, TRANSFORM 37, PLATFORM_CAPABILITY 78, PRESERVE_PENDING_VALIDATION 615, PRESERVE 228, RETIRE_CANDIDATE 14
+- Dominios: 14 · requisitos TO-BE: 2242 · integraciones TO-BE: 89
+- Disposiciones de los 1294 requisitos AS-IS: CONTEXT 46, TRANSFORM 37, PLATFORM_CAPABILITY 208, PRESERVE_PENDING_VALIDATION 615, PRESERVE 374, RETIRE_CANDIDATE 14
 - `to-be-landscape.html` (interactivo con Sankey), `modernization-progress.html`, `domain-inventory.csv`, `domain-mapping.csv`, `as-is-to-to-be-traceability.csv`, `requirements-master.jsonl`, `domain-dependencies.json`, `integration-master.json`, `data-ownership-matrix.csv`, `architecture-decisions.md`, `bian-reference.md`, `unassigned-requirements.csv`, `modernization-coverage.json`, `to-be-quality-gate.md`
 
 | Dominio | Tipo | Aplicaciones AS-IS |

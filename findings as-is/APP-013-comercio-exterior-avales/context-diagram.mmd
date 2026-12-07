@@ -1,10 +1,12 @@
 flowchart LR
   A["APP-013 comercio-exterior-avales"]
-  n0["esb-orquestacion-soa"]
-  n0 -->|SWIFT-MT700+SOAP| A
-  n1["hub-pagos-iso20022"]
-  A -->|HTTP| n1
-  n2["antifraude-aml-engine"]
-  A -->|HTTP| n2
+  n0["hub-pagos-iso20022"]
+  A -->|HTTP| n0
+  n1["esb-orquestacion-soa"]
+  n1 -->|SWIFT-MT700+SOAP| A
+  n2["hub-pagos-iso20022"]
+  A -->|REST/SWIFT| n2
   n3["esb-orquestacion-soa"]
   A -->|ISO20022-MQ| n3
+  n4["antifraude-aml-engine"]
+  A -->|HTTP| n4

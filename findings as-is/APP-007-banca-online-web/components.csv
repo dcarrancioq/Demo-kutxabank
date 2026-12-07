@@ -11,4 +11,5 @@ banca-online-web/src/pages/PosicionGlobalPage.tsx,custom,TypeScript/React,15,,
 banca-online-web/src/pages/TarjetasPage.tsx,custom,TypeScript/React,15,,
 banca-online-web/src/pages/TransferenciasPagosPage.tsx,custom,TypeScript/React,19,,
 banca-online-web/src/services/apiClient.ts,custom,TypeScript,27,,
+banca-online-web/web-app/src/app/core/banking-integrations/banking-landscape.service.ts,custom,TypeScript,55,,
 banca-online-web/web-app,upstream,TypeScript; JSON; HTML; SCSS; Markdown,809697,1.0.0,PARTIALLY_ANALYZED

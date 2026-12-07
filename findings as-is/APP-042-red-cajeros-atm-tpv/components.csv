@@ -1,4 +1,5 @@
 component,type,language,lines,version,analysis_status
 red-cajeros-atm-tpv/README.md,custom,Markdown,4,,
+red-cajeros-atm-tpv/jPOS/jpos/src/main/java/org/jpos/banking/AtmTpvBankingBridge.java,custom,Java,35,,
 red-cajeros-atm-tpv/src/atm_ndc_controller.c,custom,C,12,,
 red-cajeros-atm-tpv/jPOS,upstream,Java; XML; .graffle; .adoc; .svg,248887,binding.variables.get(,PARTIALLY_ANALYZED

@@ -1,23 +1,26 @@
 [
   {
-    "id": "TIF-0040",
+    "id": "TIF-0049",
     "provider": "DOM-005",
     "consumer": "DOM-008",
     "source_domain": "DOM-008",
     "target_domain": "DOM-005",
     "interaction_style": "SYNC_REQUEST",
     "asis_protocols": [
-      "HTTP"
+      "HTTP",
+      "REST/SWIFT"
     ],
     "asis_integrations": [
-      "IF-0152"
+      "IF-0152",
+      "IF-0424",
+      "IF-0577"
     ],
     "asis_dependency_count": 1,
     "status": "PROPOSED",
     "note": "Estilo de interacción derivado del AS-IS; la tecnología concreta queda abierta (no especificada por el usuario)."
   },
   {
-    "id": "TIF-0041",
+    "id": "TIF-0050",
     "provider": "DOM-009",
     "consumer": "DOM-008",
     "source_domain": "DOM-008",
@@ -34,7 +37,7 @@
     "note": "Estilo de interacción derivado del AS-IS; la tecnología concreta queda abierta (no especificada por el usuario)."
   },
   {
-    "id": "TIF-0042",
+    "id": "TIF-0051",
     "provider": "DOM-013",
     "consumer": "DOM-008",
     "source_domain": "DOM-008",
@@ -51,7 +54,7 @@
     "note": "Estilo de interacción derivado del AS-IS; la tecnología concreta queda abierta (no especificada por el usuario)."
   },
   {
-    "id": "TIF-0066",
+    "id": "TIF-0080",
     "provider": "DOM-008",
     "consumer": "DOM-013",
     "source_domain": "DOM-013",

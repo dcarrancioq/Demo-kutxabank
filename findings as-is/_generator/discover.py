@@ -15,6 +15,9 @@ def ls_files():
     out = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"], capture_output=True).stdout.decode("utf-8", "replace")
     return [p for p in out.split("\0") if p and p.split("/")[0] not in EXCLUDE_TOP]
 
+from banking_descriptors import descriptor_files
+DESCRIPTORS = set(descriptor_files())
+
 def classify(p):
     parts = p.split("/")
     top = parts[0]
@@ -22,6 +25,8 @@ def classify(p):
         return top, "root", None
     if top in DOCS:
         return top, "documentation", None
+    if p in DESCRIPTORS:
+        return top, "custom", None
     if len(parts) > 2 and parts[1] in UPSTREAM_DIRS:
         return top, "upstream", parts[1]
     if len(parts) > 2 and parts[1] in {"airflow", "dbt", "spark"} and top == "plataforma-datos-lakehouse":
@@ -153,6 +158,9 @@ def main():
             r.update(x for x in e["refs"] if x != folder)
             for m in ([] if re.search(r"xmlns|targetNamespace", e["snippet"]) else host_rx.finditer(e["snippet"])):
                 h = m.group(1)
+                prev = re.search(r"([\w-]+)\.$", e["snippet"][:m.start()])
+                if prev and prev.group(1) in app_folders:
+                    continue
                 if h in app_folders and h != folder:
                     r.add(h)
                 elif h not in app_folders:

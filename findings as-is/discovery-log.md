@@ -1,6 +1,6 @@
 # Discovery log
 
-Repositorio https://github.com/dcarrancioq/Demo-kutxabank · commit `6c431b05d7c438a0add851e3ea241a9b5b464fd1` · generado 2026-12-06
+Repositorio https://github.com/dcarrancioq/Demo-kutxabank · commit `043a6487905c39eeaedd5131999a723f409b34e1` · generado 2026-12-07
 
 ## Iteración 1 — Descubrimiento inicial desde semillas, documentación y dependencias directas
 - Nuevas aplicaciones: **43** (antifraude-aml-engine, banca-empresas-instituciones, banca-movil-app, banca-online-web, banca-privada-patrimonios, bancaseguros-vida-novida, bff-canales-digitales, bi-cuadros-mando-analitica, ciberseguridad-siem-soc, comercio-exterior-avales, contabilidad-erp-connector, contact-center-ivr-bots, core-bancario-cobol, corporativo-rrhh-compras-legal, criptografia-hsm-claves, crm-comercial-360, custodia-valores-broker, data-warehouse-corporativo, devsecops-entrega-continua, event-streaming-platform, financiacion-consumo-pos, gestion-activos-pensiones-seguros, gestion-documental-ecm, gestion-hipotecaria-core, gobierno-seguridad-resiliencia, hub-pagos-iso20022, iam-autenticacion-sca, mdm-dato-maestro-cliente, motor-riesgos-scoring, oficinas-terminal-financiero, onboarding-digital-kyc, originacion-hipotecas-bpm, orquestacion-bpm-reglas, planes-pensiones-prevision, plataforma-datos-lakehouse, plataforma-ml-genai-gobierno, portal-open-banking-psd2, recobros-morosidad-adjudicados, red-cajeros-atm-tpv, reporting-regulatorio-batch, tarjetas-medios-pago, tesoreria-mercados-adapter, transferencia-ficheros-mft)

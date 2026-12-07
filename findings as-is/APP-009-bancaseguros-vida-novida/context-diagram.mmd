@@ -1,12 +1,12 @@
 flowchart LR
   A["APP-009 bancaseguros-vida-novida"]
   n0["esb-orquestacion-soa"]
-  A -->|CMIS+REST| n0
-  n1["esb-orquestacion-soa"]
-  n1 -->|REST+SOAP| A
+  A -->|HTTP| n0
+  n1["gestion-documental-ecm"]
+  A -->|HTTP| n1
   n2["api-gateway-config"]
   n2 -->|HTTP| A
   n3["esb-orquestacion-soa"]
-  A -->|HTTP| n3
-  n4["gestion-documental-ecm"]
-  A -->|HTTP| n4
+  A -->|CMIS+REST| n3
+  n4["esb-orquestacion-soa"]
+  n4 -->|REST+SOAP| A

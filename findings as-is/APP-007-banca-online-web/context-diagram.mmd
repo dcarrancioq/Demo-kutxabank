@@ -1,14 +1,42 @@
 flowchart LR
   A["APP-007 banca-online-web"]
-  n0["iam-autenticacion-sca"]
-  n0 -->|HTTPS| A
-  n1["api-gateway-config"]
-  n1 -->|UNKNOWN| A
-  n2["bff-canales-digitales"]
-  A -->|UNKNOWN| n2
-  n3["api-gateway-config"]
-  A -->|HTTPS / OAuth2| n3
+  n0["core-bancario-cobol"]
+  A -->|REST via BFF/CICS| n0
+  n1["antifraude-aml-engine"]
+  A -->|REST/JSON| n1
+  n2["api-gateway-config"]
+  n2 -->|UNKNOWN| A
+  n3["gestion-hipotecaria-core"]
+  A -->|REST/JSON| n3
   n4["api-gateway-config"]
-  A -->|UNKNOWN| n4
-  n5["iam-autenticacion-sca"]
-  A -->|UNKNOWN| n5
+  n4 -->|HTTPS| A
+  n5["tarjetas-medios-pago"]
+  A -->|REST/JSON| n5
+  n6["onboarding-digital-kyc"]
+  A -->|REST/JSON| n6
+  n7["crm-comercial-360"]
+  A -->|REST/JSON| n7
+  n8["api-gateway-config"]
+  A -->|HTTPS/OAuth2| n8
+  n9["api-gateway-config"]
+  A -->|UNKNOWN| n9
+  n10["gestion-documental-ecm"]
+  A -->|REST/CMIS| n10
+  n11["bff-canales-digitales"]
+  A -->|UNKNOWN| n11
+  n12["event-streaming-platform"]
+  n12 -->|SSE/WebSocket| A
+  n13["hub-pagos-iso20022"]
+  A -->|REST/ISO20022| n13
+  n14["iam-autenticacion-sca"]
+  A -->|OIDC/SCA| n14
+  n15["iam-autenticacion-sca"]
+  A -->|UNKNOWN| n15
+  n16["iam-autenticacion-sca"]
+  n16 -->|HTTPS| A
+  n17["bff-canales-digitales"]
+  A -->|REST/JSON| n17
+  n18["banca-privada-patrimonios"]
+  A -->|REST/JSON| n18
+  n19["api-gateway-config"]
+  A -->|HTTPS / OAuth2| n19

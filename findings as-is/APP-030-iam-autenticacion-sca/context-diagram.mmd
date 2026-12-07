@@ -1,28 +1,48 @@
 flowchart LR
   A["APP-030 iam-autenticacion-sca"]
-  n0["banca-online-web"]
-  A -->|HTTPS| n0
-  n1["banca-movil-app"]
-  A -->|UNKNOWN| n1
-  n2["oficinas-terminal-financiero"]
+  n0["onboarding-digital-kyc"]
+  n0 -->|OIDC/REST| A
+  n1["onboarding-digital-kyc"]
+  n1 -->|UNKNOWN| A
+  n2["portal-open-banking-psd2"]
   A -->|UNKNOWN| n2
-  n3["onboarding-digital-kyc"]
-  n3 -->|HTTP| A
-  n4["banca-movil-app"]
-  n4 -->|UNKNOWN| A
-  n5["portal-open-banking-psd2"]
-  A -->|UNKNOWN| n5
-  n6["criptografia-hsm-claves"]
+  n3["criptografia-hsm-claves"]
+  A -->|PKCS#11/HSM| n3
+  n4["bff-canales-digitales"]
+  n4 -->|HTTP| A
+  n5["api-gateway-config"]
+  n5 -->|OIDC-Introspect| A
+  n6["banca-movil-app"]
   n6 -->|UNKNOWN| A
-  n7["corporativo-rrhh-compras-legal"]
-  n7 -->|MFT/fichero| A
-  n8["onboarding-digital-kyc"]
-  n8 -->|UNKNOWN| A
-  n9["bff-canales-digitales"]
-  n9 -->|HTTP| A
-  n10["portal-open-banking-psd2"]
-  n10 -->|HTTP| A
-  n11["banca-online-web"]
-  n11 -->|UNKNOWN| A
-  n12["api-gateway-config"]
-  n12 -->|HTTP| A
+  n7["banca-online-web"]
+  n7 -->|OIDC/SCA| A
+  n8["corporativo-rrhh-compras-legal"]
+  n8 -->|MFT/fichero| A
+  n9["oficinas-terminal-financiero"]
+  A -->|UNKNOWN| n9
+  n10["banca-online-web"]
+  n10 -->|UNKNOWN| A
+  n11["api-gateway-config"]
+  n11 -->|HTTP| A
+  n12["portal-open-banking-psd2"]
+  n12 -->|OIDC/FAPI| A
+  n13["banca-online-web"]
+  A -->|HTTPS| n13
+  n14["portal-open-banking-psd2"]
+  n14 -->|HTTP| A
+  n15["banca-movil-app"]
+  n15 -->|OIDC/Biometría| A
+  n16["mdm-dato-maestro-cliente"]
+  n16 -->|OIDC/SCIM| A
+  n17["criptografia-hsm-claves"]
+  n17 -->|UNKNOWN| A
+  n18["banca-movil-app"]
+  A -->|UNKNOWN| n18
+  n19["onboarding-digital-kyc"]
+  n19 -->|OIDC/AdminAPI| A
+  n20["bff-canales-digitales"]
+  n20 -->|OIDC| A
+  n21["onboarding-digital-kyc"]
+  n21 -->|HTTP| A
+  n22["ciberseguridad-siem-soc"]
+  A -->|Syslog/CEF| n22

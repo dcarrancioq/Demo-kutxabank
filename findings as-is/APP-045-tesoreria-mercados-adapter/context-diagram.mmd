@@ -1,18 +1,30 @@
 flowchart LR
   A["APP-045 tesoreria-mercados-adapter"]
-  n0["esb-orquestacion-soa"]
-  n0 -->|FIX+SOAP| A
-  n1["contabilidad-erp-connector"]
-  A -->|MFT/fichero| n1
-  n2["plataforma-datos-lakehouse"]
-  n2 -->|MFT/fichero| A
-  n3["custodia-valores-broker"]
-  n3 -->|HTTP| A
-  n4["plataforma-datos-lakehouse"]
-  A -->|MFT/fichero| n4
-  n5["motor-riesgos-scoring"]
-  A -->|MFT/fichero| n5
-  n6["esb-orquestacion-soa"]
-  A -->|MFT-BATCH| n6
-  n7["contabilidad-erp-connector"]
-  A -->|UNKNOWN| n7
+  n0["contabilidad-erp-connector"]
+  A -->|UNKNOWN| n0
+  n1["core-bancario-cobol"]
+  A -->|IBM-MQ| n1
+  n2["esb-orquestacion-soa"]
+  n2 -->|FIX+SOAP| A
+  n3["plataforma-datos-lakehouse"]
+  A -->|MFT/fichero| n3
+  n4["esb-orquestacion-soa"]
+  n4 -->|FIX/SOAP| A
+  n5["plataforma-datos-lakehouse"]
+  n5 -->|MFT/fichero| A
+  n6["plataforma-datos-lakehouse"]
+  A -->|Batch/Kafka| n6
+  n7["custodia-valores-broker"]
+  n7 -->|REST/FIX| A
+  n8["contabilidad-erp-connector"]
+  A -->|MFT/fichero| n8
+  n9["motor-riesgos-scoring"]
+  A -->|REST/JSON| n9
+  n10["custodia-valores-broker"]
+  n10 -->|HTTP| A
+  n11["esb-orquestacion-soa"]
+  A -->|MFT-BATCH| n11
+  n12["motor-riesgos-scoring"]
+  A -->|MFT/fichero| n12
+  n13["contabilidad-erp-connector"]
+  A -->|MFT/Batch| n13

@@ -1,6 +1,7 @@
 """Inventario de integraciones, dependencias, entidades de datos y jobs desde configuración y código propio."""
 import re, xml.etree.ElementTree as ET
 from common import *
+from banking_descriptors import registry, descriptor_files, parse_descriptor, REGISTRY
 
 def main():
     apps = rjson(GEN / "_work/apps.json"); evid = rjson(GEN / "_work/evidence.json")
@@ -78,7 +79,8 @@ def main():
     add("core-bancario-cobol", "event-streaming-platform", "CDC (Debezium DB2)", "Change Data Capture", dp, 8, "Tablas CORE.CUENTAS_SALDOS, CORE.MOVIMIENTOS_DIA, CORE.HIPOTECAS_MAESTRO → prefijo bank.core", sync="ASYNC")
     # 7 code constants (URL / file routes / repo lists)
     seen = {(x["source"], x["target"]) for x in ints}
-    cfgpaths = {kp, ep, tp, mp, jp, dp}
+    descs = set(descriptor_files())
+    cfgpaths = {kp, ep, tp, mp, jp, dp} | descs
     for e in evid:
         if e["path"] in cfgpaths or e["app_folder"] in ("docs-arquitectura-funcional",) or e["path"].endswith(("README.md", ".md")):
             continue
@@ -115,8 +117,47 @@ def main():
                     add(s, t, cols[2], "Documentación", dm, i, f"Documentado: {cols[3]}" + (" — el código usa https://api.banco-tradicional.local/api/v2/mobile, que coincide con la ruta Kong `/api/v2/mobile` (inferencia, confianza media)" if inferred else ""),
                         "CONFIRMED" if codeok else "INFERRED" if inferred else "CONFLICTING", sync="UNKNOWN",
                         extra={"doc_vs_code": "COINCIDE" if codeok else "COINCIDE_INFERIDO" if inferred else "SOLO_DOCUMENTADO"})
+    # 9 descriptores de integración bancaria en código propio inyectado en los componentes upstream
+    def sync_of(proto):
+        p = (proto or "").upper()
+        return ("ASYNC" if re.search(r"KAFKA|MQ|CDC|SSE|WEBSOCKET|PUSH|EVENT", p) else "BATCH" if re.search(r"SFTP|MFT|BATCH|FICHERO|FILE", p)
+                else "SYNC" if re.search(r"REST|HTTP|SOAP|OIDC|SAML|CICS|GRPC|FIX|ISO|PKCS|JDBC|SQL|LDAP|TCP|SCA|JSON", p) else "UNKNOWN")
+    code_pairs = set()
+    for path in sorted(descs):
+        src = path.split("/")[0]
+        for direction, peer, proto, endp, purp, ln in parse_descriptor(path, fid):
+            s_, t_ = (src, peer) if direction == "OUTBOUND" else (peer, src)
+            code_pairs.add((s_, t_, direction, src))
+            add(s_, t_, proto or "UNKNOWN", "Descriptor de integración en código (inyectado en componente upstream)", path, ln,
+                f"{'Saliente' if direction == 'OUTBOUND' else 'Entrante'} declarado por {src}: {proto} {endp or ''} — {purp or ''}".strip(),
+                sync=sync_of(proto), direction=direction,
+                extra={"declared_in": src, "endpoint": endp, "purpose": purp, "duplicate_of_config": (s_, t_) in seen})
+    # 10 registro CMDB de integraciones bancarias
+    _, reg = registry()
+    for x in reg:
+        s_, t_ = (x["app"], x["peer"]) if x["direction"] == "OUTBOUND" else (x["peer"], x["app"])
+        incode = (s_, t_, x["direction"], x["app"]) in code_pairs
+        add(s_, t_, x["protocol"] or "UNKNOWN", "Registro CMDB de integraciones", REGISTRY, x["line"],
+            f"CMDB: {x['app']} ({x['upstream_repo']}) {'→' if x['direction'] == 'OUTBOUND' else '←'} {x['peer']} [{x['protocol']}] {x.get('endpoint') or ''} — {x['purpose'] or ''}".strip(),
+            "CONFIRMED" if incode else "CONFLICTING", sync=sync_of(x["protocol"]), direction=x["direction"],
+            extra={"declared_in": x["app"], "endpoint": x.get("endpoint"), "purpose": x["purpose"],
+                   "registry_vs_code": "COINCIDE" if incode else "SOLO_REGISTRO", "code_file": x["file"]})
+    # simetría: cada extremo debería declarar la relación
+    decl = {}
+    for r in ints:
+        if r["mechanism"].startswith("Descriptor"):
+            decl.setdefault((r["source"], r["target"]), set()).add(r["declared_in"])
+    for r in ints:
+        if r["mechanism"].startswith("Descriptor"):
+            other = r["target"] if r["declared_in"] == r["source"] else r["source"]
+            r["counterpart_declared"] = other in decl[(r["source"], r["target"])] if other in fid else None
     for n, r in enumerate(ints, 1):
         r["id"] = f"IF-{n:04d}"
+    wcsv(ASIS / "dependency-declaration-consistency.csv",
+         [{"integration_id": r["id"], "source": r["source"], "target": r["target"], "declared_in": r["declared_in"], "protocol": r["protocol"],
+           "counterpart": r["target"] if r["declared_in"] == r["source"] else r["source"], "counterpart_declared": r["counterpart_declared"],
+           "evidence_path": r["evidence_path"], "evidence_line": r["evidence_line"], "permalink": r["permalink"]}
+          for r in ints if r["mechanism"].startswith("Descriptor")])
     wjson(GEN / "_work/integrations.json", ints)
     deps = {}
     for r in ints:

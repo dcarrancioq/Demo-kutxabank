@@ -1,13 +1,13 @@
 [
   {
-    "id": "EVD-000497",
+    "id": "EVD-000674",
     "app_folder": "ciberseguridad-siem-soc",
     "path": "ciberseguridad-siem-soc/README.md",
     "line_start": 1,
     "line_end": 1,
     "type": "REPO_REFERENCE",
     "snippet": "# ciberseguridad-siem-soc",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/ciberseguridad-siem-soc/README.md#L1",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/ciberseguridad-siem-soc/README.md#L1",
     "status": "CONFIRMED",
     "refs": [
       "ciberseguridad-siem-soc"
@@ -15,14 +15,14 @@
     "app_id": "APP-012"
   },
   {
-    "id": "EVD-000498",
+    "id": "EVD-000675",
     "app_folder": "ciberseguridad-siem-soc",
     "path": "ciberseguridad-siem-soc/README.md",
     "line_start": 3,
     "line_end": 3,
     "type": "REPO_REFERENCE",
     "snippet": "Ingiere telemetría de `api-gateway-config`, `iam-autenticacion-sca`, `bff-canales-digitales`, `core-bancario-cobol` e `infra-observabilidad-iac`.",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/ciberseguridad-siem-soc/README.md#L3",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/ciberseguridad-siem-soc/README.md#L3",
     "status": "CONFIRMED",
     "refs": [
       "api-gateway-config",
@@ -34,53 +34,53 @@
     "app_id": "APP-012"
   },
   {
-    "id": "EVD-000499",
+    "id": "EVD-000676",
     "app_folder": "ciberseguridad-siem-soc",
     "path": "ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml",
     "line_start": 1,
     "line_end": 1,
     "type": "CODE_LINE",
     "snippet": "siem_rules:",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml#L1",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml#L1",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-012"
   },
   {
-    "id": "EVD-000500",
+    "id": "EVD-000677",
     "app_folder": "ciberseguridad-siem-soc",
     "path": "ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml",
     "line_start": 2,
     "line_end": 2,
     "type": "CODE_LINE",
     "snippet": "- id: SOC-001",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml#L2",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml#L2",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-012"
   },
   {
-    "id": "EVD-000501",
+    "id": "EVD-000678",
     "app_folder": "ciberseguridad-siem-soc",
     "path": "ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml",
     "line_start": 3,
     "line_end": 3,
     "type": "CONFIG",
     "snippet": "name: Intento_SQLi_Oficinas",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml#L3",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml#L3",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-012"
   },
   {
-    "id": "EVD-000502",
+    "id": "EVD-000679",
     "app_folder": "ciberseguridad-siem-soc",
     "path": "ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml",
     "line_start": 4,
     "line_end": 4,
     "type": "CONFIG|REPO_REFERENCE",
     "snippet": "source: oficinas-terminal-financiero",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml#L4",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml#L4",
     "status": "CONFIRMED",
     "refs": [
       "oficinas-terminal-financiero"
@@ -88,53 +88,53 @@
     "app_id": "APP-012"
   },
   {
-    "id": "EVD-000503",
+    "id": "EVD-000680",
     "app_folder": "ciberseguridad-siem-soc",
     "path": "ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml",
     "line_start": 5,
     "line_end": 5,
     "type": "CONFIG",
     "snippet": "severity: CRITICAL",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml#L5",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml#L5",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-012"
   },
   {
-    "id": "EVD-000504",
+    "id": "EVD-000681",
     "app_folder": "ciberseguridad-siem-soc",
     "path": "ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml",
     "line_start": 6,
     "line_end": 6,
     "type": "CODE_LINE",
     "snippet": "- id: SOC-002",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml#L6",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml#L6",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-012"
   },
   {
-    "id": "EVD-000505",
+    "id": "EVD-000682",
     "app_folder": "ciberseguridad-siem-soc",
     "path": "ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml",
     "line_start": 7,
     "line_end": 7,
     "type": "CONFIG",
     "snippet": "name: Exposicion_Endpoint_Debug_Gateway",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml#L7",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml#L7",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-012"
   },
   {
-    "id": "EVD-000506",
+    "id": "EVD-000683",
     "app_folder": "ciberseguridad-siem-soc",
     "path": "ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml",
     "line_start": 8,
     "line_end": 8,
     "type": "CONFIG|REPO_REFERENCE",
     "snippet": "source: api-gateway-config",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml#L8",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml#L8",
     "status": "CONFIRMED",
     "refs": [
       "api-gateway-config"
@@ -142,53 +142,53 @@
     "app_id": "APP-012"
   },
   {
-    "id": "EVD-000507",
+    "id": "EVD-000684",
     "app_folder": "ciberseguridad-siem-soc",
     "path": "ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml",
     "line_start": 9,
     "line_end": 9,
     "type": "CONFIG",
     "snippet": "severity: HIGH",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml#L9",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml#L9",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-012"
   },
   {
-    "id": "EVD-000508",
+    "id": "EVD-000685",
     "app_folder": "ciberseguridad-siem-soc",
     "path": "ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml",
     "line_start": 10,
     "line_end": 10,
     "type": "CODE_LINE",
     "snippet": "- id: SOC-003",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml#L10",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml#L10",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-012"
   },
   {
-    "id": "EVD-000509",
+    "id": "EVD-000686",
     "app_folder": "ciberseguridad-siem-soc",
     "path": "ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml",
     "line_start": 11,
     "line_end": 11,
     "type": "CONFIG",
     "snippet": "name: Acceso_Bucket_Lakehouse_Publico",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml#L11",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml#L11",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-012"
   },
   {
-    "id": "EVD-000510",
+    "id": "EVD-000687",
     "app_folder": "ciberseguridad-siem-soc",
     "path": "ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml",
     "line_start": 12,
     "line_end": 12,
     "type": "CONFIG|REPO_REFERENCE",
     "snippet": "source: infra-observabilidad-iac",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml#L12",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml#L12",
     "status": "CONFIRMED",
     "refs": [
       "infra-observabilidad-iac"
@@ -196,20 +196,20 @@
     "app_id": "APP-012"
   },
   {
-    "id": "EVD-000511",
+    "id": "EVD-000688",
     "app_folder": "ciberseguridad-siem-soc",
     "path": "ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml",
     "line_start": 13,
     "line_end": 13,
     "type": "CONFIG",
     "snippet": "severity: CRITICAL",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml#L13",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/ciberseguridad-siem-soc/rules/siem-banking-alerts.yaml#L13",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-012"
   },
   {
-    "id": "EVD-001333",
+    "id": "EVD-003545",
     "app_folder": "ciberseguridad-siem-soc",
     "app_id": "APP-012",
     "path": "docs-arquitectura-funcional/sdd/ciberseguridad-siem-soc-sdd.html",
@@ -217,7 +217,7 @@
     "line_end": 11,
     "type": "DOCUMENTATION_SDD",
     "snippet": "Identidad única SSO/OIDC y autorización por rol. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla/validación documentada: Toda e",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/ciberseguridad-siem-soc-sdd.html#L11",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/docs-arquitectura-funcional/sdd/ciberseguridad-siem-soc-sdd.html#L11",
     "status": "CONFIRMED",
     "refs": []
   }

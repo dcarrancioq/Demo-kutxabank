@@ -2,9 +2,25 @@ flowchart LR
   A["APP-026 gestion-documental-ecm"]
   n0["bancaseguros-vida-novida"]
   n0 -->|HTTP| A
-  n1["corporativo-rrhh-compras-legal"]
-  n1 -->|MFT/fichero| A
-  n2["banca-empresas-instituciones"]
-  n2 -->|HTTP| A
+  n1["esb-orquestacion-soa"]
+  n1 -->|CMIS/REST| A
+  n2["mdm-dato-maestro-cliente"]
+  A -->|REST/JSON| n2
   n3["esb-orquestacion-soa"]
   n3 -->|CMIS+REST| A
+  n4["corporativo-rrhh-compras-legal"]
+  n4 -->|MFT/fichero| A
+  n5["banca-online-web"]
+  n5 -->|REST/CMIS| A
+  n6["crm-comercial-360"]
+  n6 -->|REST/CMIS| A
+  n7["onboarding-digital-kyc"]
+  n7 -->|CMIS/REST| A
+  n8["gestion-hipotecaria-core"]
+  n8 -->|CMIS/REST| A
+  n9["criptografia-hsm-claves"]
+  A -->|PKCS#11/TSA| n9
+  n10["banca-empresas-instituciones"]
+  n10 -->|HTTP| A
+  n11["orquestacion-bpm-reglas"]
+  n11 -->|CMIS/REST| A

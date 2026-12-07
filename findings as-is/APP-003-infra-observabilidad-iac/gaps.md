@@ -1,52 +1,58 @@
 # Gaps de conocimiento — APP-003 infra-observabilidad-iac
 
 - **APP-003-FR-000001**: Descripción declarativa del README; su implementación se verifica en requisitos de código.
-- **APP-003-CFG-000001**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000002**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000003**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000004**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000005**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000006**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000007**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000008**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000009**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000010**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000011**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000012**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000013**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000014**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000015**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000016**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000017**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000018**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000019**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000020**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000021**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000022**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000023**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000024**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000025**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000026**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000027**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000028**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000029**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000030**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000031**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000032**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000033**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000034**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000035**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000036**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000037**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000038**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000039**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000040**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000041**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000042**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000043**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000044**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000045**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
-- **APP-003-CFG-000046**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000021**: Endpoint/destino codificado en el fuente; protocolo de seguridad y contrato no observados.
+- **APP-003-CFG-000031**: Endpoint/destino codificado en el fuente; protocolo de seguridad y contrato no observados.
+- **APP-003-CFG-000080**: Endpoint/destino codificado en el fuente; protocolo de seguridad y contrato no observados.
+- **APP-003-CFG-000085**: Endpoint/destino codificado en el fuente; protocolo de seguridad y contrato no observados.
+- **APP-003-CFG-000090**: Endpoint/destino codificado en el fuente; protocolo de seguridad y contrato no observados.
+- **APP-003-CFG-000105**: Endpoint/destino codificado en el fuente; protocolo de seguridad y contrato no observados.
+- **APP-003-CFG-000119**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000120**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000121**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000122**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000123**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000124**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000125**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000126**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000127**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000128**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000129**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000130**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000131**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000132**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000133**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000134**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000135**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000136**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000137**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000138**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000139**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000140**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000141**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000142**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000143**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000144**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000145**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000146**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000147**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000148**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000149**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000150**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000151**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000152**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000153**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000154**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000155**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000156**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000157**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000158**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000159**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000160**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000161**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000162**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000163**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
+- **APP-003-CFG-000164**: Declaración de configuración; la ejecución en runtime no es observable en el repositorio.
 - **APP-003-FR-000002**: Requisito documentado; no se ha localizado implementación equivalente en el código propio (evidencia de código: NOT_FOUND). Puede residir en el componente upstream embebido (pendiente lote U).
 - **APP-003-FR-000003**: Requisito documentado; no se ha localizado implementación equivalente en el código propio (evidencia de código: NOT_FOUND). Puede residir en el componente upstream embebido (pendiente lote U).
 - **APP-003-FR-000004**: Requisito documentado; no se ha localizado implementación equivalente en el código propio (evidencia de código: NOT_FOUND). Puede residir en el componente upstream embebido (pendiente lote U).
@@ -54,9 +60,6 @@
 - **APP-003-FR-000006**: Requisito documentado; no se ha localizado implementación equivalente en el código propio (evidencia de código: NOT_FOUND). Puede residir en el componente upstream embebido (pendiente lote U).
 - **APP-003-FR-000007**: Requisito documentado; no se ha localizado implementación equivalente en el código propio (evidencia de código: NOT_FOUND). Puede residir en el componente upstream embebido (pendiente lote U).
 - **APP-003-BR-000001**: Requisito documentado; no se ha localizado implementación equivalente en el código propio (evidencia de código: NOT_FOUND). Puede residir en el componente upstream embebido (pendiente lote U).
-- **APP-003-BR-000002**: Requisito documentado; no se ha localizado implementación equivalente en el código propio (evidencia de código: NOT_FOUND). Puede residir en el componente upstream embebido (pendiente lote U).
-- **APP-003-BR-000003**: Requisito documentado; no se ha localizado implementación equivalente en el código propio (evidencia de código: NOT_FOUND). Puede residir en el componente upstream embebido (pendiente lote U).
-- **APP-003-BR-000004**: Requisito documentado; no se ha localizado implementación equivalente en el código propio (evidencia de código: NOT_FOUND). Puede residir en el componente upstream embebido (pendiente lote U).
 
 ## Componentes upstream pendientes
 Ninguno.

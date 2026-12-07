@@ -1,182 +1,218 @@
 flowchart LR
   A["APP-002 esb-orquestacion-soa"]
   n0["financiacion-consumo-pos"]
-  n0 -->|MQ+BATCH| A
-  n1["gestion-hipotecaria-core"]
-  A -->|CICS-CTG+REST| n1
-  n2["portal-open-banking-psd2"]
-  n2 -->|HTTP| A
-  n3["oficinas-terminal-financiero"]
-  n3 -->|UNKNOWN| A
-  n4["onboarding-digital-kyc"]
-  n4 -->|MQ| A
+  n0 -->|HTTP| A
+  n1["gestion-documental-ecm"]
+  A -->|CMIS/REST| n1
+  n2["gestion-documental-ecm"]
+  A -->|CMIS+REST| n2
+  n3["core-bancario-cobol"]
+  A -->|IBM-MQ| n3
+  n4["tesoreria-mercados-adapter"]
+  n4 -->|MFT-BATCH| A
   n5["oficinas-terminal-financiero"]
-  n5 -->|SOAP / IBM MQ| A
-  n6["oficinas-terminal-financiero"]
-  n6 -->|SWIFT-MT700+SOAP| A
-  n7["custodia-valores-broker"]
-  A -->|SWIFT-MT+SOAP| n7
-  n8["orquestacion-bpm-reglas"]
-  n8 -->|CICS-CTG+REST| A
-  n9["originacion-hipotecas-bpm"]
-  n9 -->|UNKNOWN| A
+  n5 -->|SOAP+REST| A
+  n6["red-cajeros-atm-tpv"]
+  n6 -->|CICS-CTG| A
+  n7["crm-comercial-360"]
+  n7 -->|SOAP+MQ| A
+  n8["gobierno-seguridad-resiliencia"]
+  n8 -->|UNKNOWN| A
+  n9["onboarding-digital-kyc"]
+  n9 -->|MQ| A
   n10["bff-canales-digitales"]
-  n10 -->|REST+SOAP| A
-  n11["core-bancario-cobol"]
-  A -->|UNKNOWN| n11
-  n12["oficinas-terminal-financiero"]
-  n12 -->|SOAP+MFT| A
-  n13["oficinas-terminal-financiero"]
-  n13 -->|CMIS+REST| A
-  n14["financiacion-consumo-pos"]
-  n14 -->|HTTP| A
-  n15["banca-privada-patrimonios"]
-  n15 -->|SWIFT-MT+SOAP| A
-  n16["transferencia-ficheros-mft"]
-  A -->|MFT-BATCH| n16
-  n17["core-bancario-cobol"]
-  n17 -->|MQ| A
-  n18["oficinas-terminal-financiero"]
-  n18 -->|HTTP| A
-  n19["onboarding-digital-kyc"]
-  n19 -->|UNKNOWN| A
-  n20["bff-canales-digitales"]
-  n20 -->|SOAP+MFT| A
-  n21["oficinas-terminal-financiero"]
-  n21 -->|SWIFT-MT+SOAP| A
+  n10 -->|CICS-CTG| A
+  n11["planes-pensiones-prevision"]
+  n11 -->|MFT-BATCH| A
+  n12["bff-canales-digitales"]
+  n12 -->|HTTP| A
+  n13["tarjetas-medios-pago"]
+  A -->|ISO8583-BRIDGE| n13
+  n14["custodia-valores-broker"]
+  A -->|SWIFT-MT+SOAP| n14
+  n15["bff-canales-digitales"]
+  n15 -->|SOAP/REST| A
+  n16["bff-canales-digitales"]
+  n16 -->|SOAP/MQ| A
+  n17["oficinas-terminal-financiero"]
+  n17 -->|ISO8583-BRIDGE| A
+  n18["orquestacion-bpm-reglas"]
+  n18 -->|MQ| A
+  n19["orquestacion-bpm-reglas"]
+  n19 -->|CICS-CTG+REST| A
+  n20["banca-privada-patrimonios"]
+  n20 -->|SWIFT-MT+SOAP| A
+  n21["gestion-hipotecaria-core"]
+  A -->|CICS/REST| n21
   n22["originacion-hipotecas-bpm"]
-  n22 -->|CMIS+REST| A
+  n22 -->|CICS-CTG+REST| A
   n23["oficinas-terminal-financiero"]
-  n23 -->|IBM-MQ| A
-  n24["oficinas-terminal-financiero"]
-  n24 -->|SOAP+REST| A
-  n25["hub-pagos-iso20022"]
-  n25 -->|MFT-BATCH| A
-  n26["custodia-valores-broker"]
-  n26 -->|FIX+SOAP| A
-  n27["oficinas-terminal-financiero"]
-  n27 -->|CICS-CTG| A
-  n28["crm-comercial-360"]
-  n28 -->|SOAP+MQ| A
-  n29["comercio-exterior-avales"]
-  n29 -->|ISO20022-MQ| A
-  n30["oficinas-terminal-financiero"]
-  n30 -->|ISO8583-BRIDGE| A
-  n31["portal-open-banking-psd2"]
-  n31 -->|CICS-CTG| A
-  n32["orquestacion-bpm-reglas"]
-  n32 -->|MQ| A
-  n33["bff-canales-digitales"]
-  n33 -->|HTTP| A
-  n34["originacion-hipotecas-bpm"]
-  n34 -->|HTTP| A
-  n35["bancaseguros-vida-novida"]
-  A -->|REST+SOAP| n35
-  n36["red-cajeros-atm-tpv"]
-  n36 -->|CICS-CTG| A
-  n37["bff-canales-digitales"]
-  n37 -->|UNKNOWN| A
-  n38["red-cajeros-atm-tpv"]
-  n38 -->|ISO8583-BRIDGE| A
-  n39["onboarding-digital-kyc"]
-  n39 -->|CMIS+REST| A
-  n40["core-bancario-cobol"]
-  A -->|IBM-MQ| n40
-  n41["gestion-hipotecaria-core"]
-  n41 -->|MQ+BATCH| A
-  n42["tesoreria-mercados-adapter"]
-  A -->|FIX+SOAP| n42
-  n43["oficinas-terminal-financiero"]
-  n43 -->|ISO20022-MQ| A
-  n44["portal-open-banking-psd2"]
-  n44 -->|ISO20022-MQ| A
-  n45["core-bancario-cobol"]
-  A -->|CICS-CTG| n45
-  n46["comercio-exterior-avales"]
-  A -->|SWIFT-MT700+SOAP| n46
-  n47["oficinas-terminal-financiero"]
-  n47 -->|FIX+SOAP| A
+  n23 -->|SWIFT-MT+SOAP| A
+  n24["portal-open-banking-psd2"]
+  n24 -->|CICS-CTG| A
+  n25["onboarding-digital-kyc"]
+  n25 -->|HTTP| A
+  n26["portal-open-banking-psd2"]
+  n26 -->|HTTP| A
+  n27["comercio-exterior-avales"]
+  n27 -->|ISO20022-MQ| A
+  n28["hub-pagos-iso20022"]
+  A -->|ISO20022-MQ| n28
+  n29["oficinas-terminal-financiero"]
+  n29 -->|IBM-MQ| A
+  n30["onboarding-digital-kyc"]
+  n30 -->|IBM-MQ/REST| A
+  n31["core-bancario-cobol"]
+  A -->|UNKNOWN| n31
+  n32["oficinas-terminal-financiero"]
+  n32 -->|REST| A
+  n33["oficinas-terminal-financiero"]
+  n33 -->|REST+SOAP| A
+  n34["banca-privada-patrimonios"]
+  n34 -->|SOAP+MFT| A
+  n35["onboarding-digital-kyc"]
+  n35 -->|UNKNOWN| A
+  n36["orquestacion-bpm-reglas"]
+  n36 -->|SOAP/REST| A
+  n37["transferencia-ficheros-mft"]
+  A -->|MFT-BATCH| n37
+  n38["hub-pagos-iso20022"]
+  n38 -->|IBM-MQ/ISO20022| A
+  n39["core-bancario-cobol"]
+  A -->|MQ| n39
+  n40["oficinas-terminal-financiero"]
+  n40 -->|SOAP+MFT| A
+  n41["oficinas-terminal-financiero"]
+  n41 -->|ISO20022-MQ| A
+  n42["core-bancario-cobol"]
+  n42 -->|MQ| A
+  n43["tesoreria-mercados-adapter"]
+  A -->|FIX+SOAP| n43
+  n44["oficinas-terminal-financiero"]
+  n44 -->|SOAP+MQ| A
+  n45["crm-comercial-360"]
+  n45 -->|HTTP| A
+  n46["originacion-hipotecas-bpm"]
+  n46 -->|UNKNOWN| A
+  n47["crm-comercial-360"]
+  n47 -->|SOAP/REST| A
   n48["onboarding-digital-kyc"]
-  n48 -->|HTTP| A
-  n49["orquestacion-bpm-reglas"]
-  n49 -->|REST| A
-  n50["crm-comercial-360"]
-  n50 -->|REST| A
-  n51["oficinas-terminal-financiero"]
-  n51 -->|CICS-CTG+REST| A
+  n48 -->|CMIS+REST| A
+  n49["hub-pagos-iso20022"]
+  A -->|REST/MQ| n49
+  n50["bff-canales-digitales"]
+  n50 -->|REST+SOAP| A
+  n51["bff-canales-digitales"]
+  n51 -->|SOAP+REST| A
   n52["core-bancario-cobol"]
-  n52 -->|MFT-BATCH| A
-  n53["planes-pensiones-prevision"]
-  A -->|SOAP+MQ| n53
-  n54["corporativo-rrhh-compras-legal"]
-  n54 -->|CMIS+REST| A
-  n55["planes-pensiones-prevision"]
-  n55 -->|MQ| A
-  n56["core-bancario-cobol"]
-  A -->|CICS TG / MQ| n56
-  n57["bff-canales-digitales"]
-  n57 -->|SOAP+REST| A
-  n58["banca-empresas-instituciones"]
-  n58 -->|SWIFT-MT700+SOAP| A
-  n59["bff-canales-digitales"]
-  n59 -->|CICS-CTG+REST| A
-  n60["originacion-hipotecas-bpm"]
-  n60 -->|CICS-CTG+REST| A
-  n61["tarjetas-medios-pago"]
-  A -->|ISO8583-BRIDGE| n61
-  n62["bff-canales-digitales"]
-  n62 -->|CICS-CTG| A
+  A -->|CICS-CTG| n52
+  n53["recobros-morosidad-adjudicados"]
+  A -->|MQ+BATCH| n53
+  n54["bff-canales-digitales"]
+  n54 -->|ISO20022-MQ| A
+  n55["oficinas-terminal-financiero"]
+  n55 -->|UNKNOWN| A
+  n56["red-cajeros-atm-tpv"]
+  n56 -->|ISO8583-BRIDGE| A
+  n57["hub-pagos-iso20022"]
+  n57 -->|MFT-BATCH| A
+  n58["portal-open-banking-psd2"]
+  n58 -->|SOAP/XML| A
+  n59["originacion-hipotecas-bpm"]
+  n59 -->|CMIS+REST| A
+  n60["oficinas-terminal-financiero"]
+  n60 -->|SWIFT-MT700+SOAP| A
+  n61["bancaseguros-vida-novida"]
+  n61 -->|HTTP| A
+  n62["tesoreria-mercados-adapter"]
+  A -->|FIX/SOAP| n62
   n63["bff-canales-digitales"]
   n63 -->|ISO8583-BRIDGE| A
-  n64["bancaseguros-vida-novida"]
-  n64 -->|CMIS+REST| A
-  n65["recobros-morosidad-adjudicados"]
-  A -->|MQ+BATCH| n65
-  n66["oficinas-terminal-financiero"]
-  n66 -->|SOAP+MQ| A
-  n67["tesoreria-mercados-adapter"]
-  n67 -->|MFT-BATCH| A
-  n68["oficinas-terminal-financiero"]
-  n68 -->|REST+SOAP| A
-  n69["bff-canales-digitales"]
-  n69 -->|ISO20022-MQ| A
-  n70["corporativo-rrhh-compras-legal"]
-  n70 -->|MFT-BATCH| A
-  n71["hub-pagos-iso20022"]
-  A -->|ISO20022-MQ| n71
-  n72["banca-empresas-instituciones"]
-  n72 -->|HTTP| A
-  n73["gestion-activos-pensiones-seguros"]
-  A -->|SOAP+MFT| n73
-  n74["bancaseguros-vida-novida"]
-  n74 -->|HTTP| A
-  n75["crm-comercial-360"]
-  n75 -->|HTTP| A
-  n76["crm-comercial-360"]
-  n76 -->|IBM-MQ| A
-  n77["banca-privada-patrimonios"]
-  n77 -->|SOAP+MFT| A
-  n78["crm-comercial-360"]
-  n78 -->|SOAP+REST| A
-  n79["banca-empresas-instituciones"]
-  A -->|SOAP+REST| n79
-  n80["bff-canales-digitales"]
-  n80 -->|SOAP+MQ| A
-  n81["banca-empresas-instituciones"]
-  n81 -->|MQ+BATCH| A
-  n82["originacion-hipotecas-bpm"]
-  n82 -->|REST+SOAP| A
-  n83["gobierno-seguridad-resiliencia"]
-  n83 -->|UNKNOWN| A
-  n84["planes-pensiones-prevision"]
-  n84 -->|MFT-BATCH| A
-  n85["core-bancario-cobol"]
-  A -->|MQ| n85
-  n86["financiacion-consumo-pos"]
-  A -->|REST| n86
-  n87["gestion-documental-ecm"]
-  A -->|CMIS+REST| n87
-  n88["oficinas-terminal-financiero"]
-  n88 -->|REST| A
-  n89["custodia-valores-broker"]
-  n89 -->|MFT-BATCH| A
+  n64["gestion-hipotecaria-core"]
+  A -->|CICS-CTG+REST| n64
+  n65["oficinas-terminal-financiero"]
+  n65 -->|CICS-CTG+REST| A
+  n66["custodia-valores-broker"]
+  n66 -->|FIX+SOAP| A
+  n67["originacion-hipotecas-bpm"]
+  n67 -->|HTTP| A
+  n68["portal-open-banking-psd2"]
+  n68 -->|ISO20022-MQ| A
+  n69["hub-pagos-iso20022"]
+  A -->|ISO20022/MQ| n69
+  n70["planes-pensiones-prevision"]
+  n70 -->|MQ| A
+  n71["corporativo-rrhh-compras-legal"]
+  n71 -->|CMIS+REST| A
+  n72["planes-pensiones-prevision"]
+  A -->|SOAP+MQ| n72
+  n73["gestion-hipotecaria-core"]
+  n73 -->|MQ+BATCH| A
+  n74["gestion-hipotecaria-core"]
+  A -->|REST/CICS| n74
+  n75["oficinas-terminal-financiero"]
+  n75 -->|CICS-CTG| A
+  n76["gestion-activos-pensiones-seguros"]
+  A -->|SOAP+MFT| n76
+  n77["financiacion-consumo-pos"]
+  A -->|REST| n77
+  n78["oficinas-terminal-financiero"]
+  n78 -->|HTTP| A
+  n79["bff-canales-digitales"]
+  n79 -->|CICS-CTG+REST| A
+  n80["bancaseguros-vida-novida"]
+  n80 -->|CMIS+REST| A
+  n81["crm-comercial-360"]
+  n81 -->|SOAP+REST| A
+  n82["tarjetas-medios-pago"]
+  A -->|ISO8583/MQ| n82
+  n83["oficinas-terminal-financiero"]
+  n83 -->|SOAP/MQ| A
+  n84["bff-canales-digitales"]
+  n84 -->|SOAP+MFT| A
+  n85["custodia-valores-broker"]
+  n85 -->|MFT-BATCH| A
+  n86["banca-empresas-instituciones"]
+  n86 -->|SWIFT-MT700+SOAP| A
+  n87["banca-empresas-instituciones"]
+  n87 -->|MQ+BATCH| A
+  n88["bff-canales-digitales"]
+  n88 -->|SOAP+MQ| A
+  n89["onboarding-digital-kyc"]
+  n89 -->|IBM-MQ| A
+  n90["financiacion-consumo-pos"]
+  n90 -->|MQ+BATCH| A
+  n91["corporativo-rrhh-compras-legal"]
+  n91 -->|MFT-BATCH| A
+  n92["core-bancario-cobol"]
+  n92 -->|MFT-BATCH| A
+  n93["transferencia-ficheros-mft"]
+  A -->|SFTP/MFT| n93
+  n94["comercio-exterior-avales"]
+  A -->|SWIFT-MT700+SOAP| n94
+  n95["banca-empresas-instituciones"]
+  A -->|SOAP+REST| n95
+  n96["core-bancario-cobol"]
+  A -->|CICS TG / MQ| n96
+  n97["orquestacion-bpm-reglas"]
+  n97 -->|REST| A
+  n98["oficinas-terminal-financiero"]
+  n98 -->|CMIS+REST| A
+  n99["oficinas-terminal-financiero"]
+  n99 -->|SOAP / IBM MQ| A
+  n100["bancaseguros-vida-novida"]
+  A -->|REST+SOAP| n100
+  n101["oficinas-terminal-financiero"]
+  n101 -->|FIX+SOAP| A
+  n102["bff-canales-digitales"]
+  n102 -->|UNKNOWN| A
+  n103["originacion-hipotecas-bpm"]
+  n103 -->|REST+SOAP| A
+  n104["crm-comercial-360"]
+  n104 -->|IBM-MQ| A
+  n105["core-bancario-cobol"]
+  A -->|CICS-CTG/MQ| n105
+  n106["banca-empresas-instituciones"]
+  n106 -->|HTTP| A
+  n107["crm-comercial-360"]
+  n107 -->|REST| A

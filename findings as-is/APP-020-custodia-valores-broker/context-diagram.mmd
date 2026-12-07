@@ -1,14 +1,18 @@
 flowchart LR
   A["APP-020 custodia-valores-broker"]
-  n0["contabilidad-erp-connector"]
-  A -->|MFT/fichero| n0
-  n1["tesoreria-mercados-adapter"]
-  A -->|HTTP| n1
+  n0["esb-orquestacion-soa"]
+  A -->|FIX+SOAP| n0
+  n1["contabilidad-erp-connector"]
+  A -->|MFT/fichero| n1
   n2["esb-orquestacion-soa"]
-  A -->|FIX+SOAP| n2
-  n3["banca-privada-patrimonios"]
-  n3 -->|HTTP| A
-  n4["esb-orquestacion-soa"]
-  n4 -->|SWIFT-MT+SOAP| A
-  n5["esb-orquestacion-soa"]
-  A -->|MFT-BATCH| n5
+  A -->|MFT-BATCH| n2
+  n3["esb-orquestacion-soa"]
+  n3 -->|SWIFT-MT+SOAP| A
+  n4["tesoreria-mercados-adapter"]
+  A -->|REST/FIX| n4
+  n5["banca-privada-patrimonios"]
+  n5 -->|HTTP| A
+  n6["tesoreria-mercados-adapter"]
+  A -->|HTTP| n6
+  n7["banca-privada-patrimonios"]
+  n7 -->|REST/JSON| A

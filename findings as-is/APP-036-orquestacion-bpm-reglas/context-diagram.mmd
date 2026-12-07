@@ -2,11 +2,23 @@ flowchart LR
   A["APP-036 orquestacion-bpm-reglas"]
   n0["esb-orquestacion-soa"]
   A -->|MQ| n0
-  n1["originacion-hipotecas-bpm"]
-  A -->|UNKNOWN| n1
-  n2["esb-orquestacion-soa"]
-  A -->|CICS-CTG+REST| n2
-  n3["esb-orquestacion-soa"]
-  A -->|REST| n3
-  n4["financiacion-consumo-pos"]
-  A -->|UNKNOWN| n4
+  n1["esb-orquestacion-soa"]
+  A -->|CICS-CTG+REST| n1
+  n2["financiacion-consumo-pos"]
+  A -->|UNKNOWN| n2
+  n3["originacion-hipotecas-bpm"]
+  A -->|UNKNOWN| n3
+  n4["esb-orquestacion-soa"]
+  A -->|SOAP/REST| n4
+  n5["esb-orquestacion-soa"]
+  A -->|REST| n5
+  n6["crm-comercial-360"]
+  n6 -->|REST/JSON| A
+  n7["originacion-hipotecas-bpm"]
+  n7 -->|DMN/REST| A
+  n8["motor-riesgos-scoring"]
+  A -->|REST/JSON| n8
+  n9["antifraude-aml-engine"]
+  A -->|REST/JSON| n9
+  n10["gestion-documental-ecm"]
+  A -->|CMIS/REST| n10

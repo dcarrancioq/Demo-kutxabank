@@ -1,13 +1,13 @@
 [
   {
-    "id": "EVD-000618",
+    "id": "EVD-000884",
     "app_folder": "corporativo-rrhh-compras-legal",
     "path": "corporativo-rrhh-compras-legal/README.md",
     "line_start": 1,
     "line_end": 1,
     "type": "REPO_REFERENCE",
     "snippet": "# corporativo-rrhh-compras-legal",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/corporativo-rrhh-compras-legal/README.md#L1",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/corporativo-rrhh-compras-legal/README.md#L1",
     "status": "CONFIRMED",
     "refs": [
       "corporativo-rrhh-compras-legal"
@@ -15,14 +15,14 @@
     "app_id": "APP-017"
   },
   {
-    "id": "EVD-000619",
+    "id": "EVD-000885",
     "app_folder": "corporativo-rrhh-compras-legal",
     "path": "corporativo-rrhh-compras-legal/README.md",
     "line_start": 3,
     "line_end": 3,
     "type": "REPO_REFERENCE",
     "snippet": "Integrado con `contabilidad-erp-connector` (asientos de gasto/nómina), `iam-autenticacion-sca` (altas/bajas de empleados) y `gestion-documental-ecm`.",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/corporativo-rrhh-compras-legal/README.md#L3",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/corporativo-rrhh-compras-legal/README.md#L3",
     "status": "CONFIRMED",
     "refs": [
       "contabilidad-erp-connector",
@@ -32,40 +32,40 @@
     "app_id": "APP-017"
   },
   {
-    "id": "EVD-000620",
+    "id": "EVD-000886",
     "app_folder": "corporativo-rrhh-compras-legal",
     "path": "corporativo-rrhh-compras-legal/src/corporate_erp_bridge.py",
     "line_start": 1,
     "line_end": 1,
     "type": "CODE_LINE",
     "snippet": "\"\"\"Puente de sistemas corporativos (RRHH, Compras/Proveedores, Legal) hacia ERP e IAM.\"\"\"",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/corporativo-rrhh-compras-legal/src/corporate_erp_bridge.py#L1",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/corporativo-rrhh-compras-legal/src/corporate_erp_bridge.py#L1",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-017"
   },
   {
-    "id": "EVD-000621",
+    "id": "EVD-000887",
     "app_folder": "corporativo-rrhh-compras-legal",
     "path": "corporativo-rrhh-compras-legal/src/corporate_erp_bridge.py",
     "line_start": 3,
     "line_end": 3,
     "type": "CODE_LINE",
     "snippet": "INTEGRATIONS = {",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/corporativo-rrhh-compras-legal/src/corporate_erp_bridge.py#L3",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/corporativo-rrhh-compras-legal/src/corporate_erp_bridge.py#L3",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-017"
   },
   {
-    "id": "EVD-000622",
+    "id": "EVD-000888",
     "app_folder": "corporativo-rrhh-compras-legal",
     "path": "corporativo-rrhh-compras-legal/src/corporate_erp_bridge.py",
     "line_start": 4,
     "line_end": 4,
     "type": "FILE_ROUTE|REPO_REFERENCE",
     "snippet": "\"iam_employee_sync\": \"iam-autenticacion-sca:/api/employees/sync\",",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/corporativo-rrhh-compras-legal/src/corporate_erp_bridge.py#L4",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/corporativo-rrhh-compras-legal/src/corporate_erp_bridge.py#L4",
     "status": "CONFIRMED",
     "refs": [
       "iam-autenticacion-sca"
@@ -73,14 +73,14 @@
     "app_id": "APP-017"
   },
   {
-    "id": "EVD-000623",
+    "id": "EVD-000889",
     "app_folder": "corporativo-rrhh-compras-legal",
     "path": "corporativo-rrhh-compras-legal/src/corporate_erp_bridge.py",
     "line_start": 5,
     "line_end": 5,
     "type": "FILE_ROUTE|REPO_REFERENCE",
     "snippet": "\"erp_expenses\": \"contabilidad-erp-connector:/mft/inbound/corp-expenses\",",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/corporativo-rrhh-compras-legal/src/corporate_erp_bridge.py#L5",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/corporativo-rrhh-compras-legal/src/corporate_erp_bridge.py#L5",
     "status": "CONFIRMED",
     "refs": [
       "contabilidad-erp-connector"
@@ -88,14 +88,14 @@
     "app_id": "APP-017"
   },
   {
-    "id": "EVD-000624",
+    "id": "EVD-000890",
     "app_folder": "corporativo-rrhh-compras-legal",
     "path": "corporativo-rrhh-compras-legal/src/corporate_erp_bridge.py",
     "line_start": 6,
     "line_end": 6,
     "type": "FILE_ROUTE|REPO_REFERENCE",
     "snippet": "\"ecm_contracts\": \"gestion-documental-ecm:/api/ecm/proveedores\",",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/corporativo-rrhh-compras-legal/src/corporate_erp_bridge.py#L6",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/corporativo-rrhh-compras-legal/src/corporate_erp_bridge.py#L6",
     "status": "CONFIRMED",
     "refs": [
       "gestion-documental-ecm"
@@ -103,20 +103,20 @@
     "app_id": "APP-017"
   },
   {
-    "id": "EVD-000625",
+    "id": "EVD-000891",
     "app_folder": "corporativo-rrhh-compras-legal",
     "path": "corporativo-rrhh-compras-legal/src/corporate_erp_bridge.py",
     "line_start": 7,
     "line_end": 7,
     "type": "CODE_LINE",
     "snippet": "}",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/corporativo-rrhh-compras-legal/src/corporate_erp_bridge.py#L7",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/corporativo-rrhh-compras-legal/src/corporate_erp_bridge.py#L7",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-017"
   },
   {
-    "id": "EVD-001338",
+    "id": "EVD-003550",
     "app_folder": "corporativo-rrhh-compras-legal",
     "app_id": "APP-017",
     "path": "docs-arquitectura-funcional/sdd/corporativo-rrhh-compras-legal-sdd.html",
@@ -124,7 +124,7 @@
     "line_end": 11,
     "type": "DOCUMENTATION_SDD",
     "snippet": "Cálculo de scoring, modelos regulatorios y alertas en tiempo real. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla/validación d",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/corporativo-rrhh-compras-legal-sdd.html#L11",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/docs-arquitectura-funcional/sdd/corporativo-rrhh-compras-legal-sdd.html#L11",
     "status": "CONFIRMED",
     "refs": []
   }

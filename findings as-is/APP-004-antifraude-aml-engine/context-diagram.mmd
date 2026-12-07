@@ -1,22 +1,44 @@
 flowchart LR
   A["APP-004 antifraude-aml-engine"]
   n0["onboarding-digital-kyc"]
-  n0 -->|UNKNOWN| A
-  n1["event-streaming-platform"]
-  A -->|Kafka| n1
+  n0 -->|HTTP| A
+  n1["banca-online-web"]
+  n1 -->|REST/JSON| A
   n2["hub-pagos-iso20022"]
-  n2 -->|UNKNOWN| A
-  n3["plataforma-ml-genai-gobierno"]
+  n2 -->|REST/JSON| A
+  n3["onboarding-digital-kyc"]
   n3 -->|UNKNOWN| A
-  n4["reporting-regulatorio-batch"]
-  n4 -->|Kafka| A
-  n5["comercio-exterior-avales"]
-  n5 -->|HTTP| A
-  n6["hub-pagos-iso20022"]
-  n6 -->|REST tiempo real| A
-  n7["onboarding-digital-kyc"]
+  n4["plataforma-ml-genai-gobierno"]
+  n4 -->|UNKNOWN| A
+  n5["reporting-regulatorio-batch"]
+  n5 -->|Kafka| A
+  n6["event-streaming-platform"]
+  A -->|Kafka| n6
+  n7["comercio-exterior-avales"]
   n7 -->|HTTP| A
-  n8["event-streaming-platform"]
-  n8 -->|Kafka| A
-  n9["hub-pagos-iso20022"]
-  n9 -->|HTTP| A
+  n8["hub-pagos-iso20022"]
+  n8 -->|REST tiempo real| A
+  n9["ciberseguridad-siem-soc"]
+  A -->|Syslog/REST| n9
+  n10["portal-open-banking-psd2"]
+  n10 -->|REST/JSON| A
+  n11["event-streaming-platform"]
+  n11 -->|Kafka| A
+  n12["onboarding-digital-kyc"]
+  n12 -->|REST/JSON| A
+  n13["hub-pagos-iso20022"]
+  n13 -->|HTTP| A
+  n14["core-bancario-cobol"]
+  A -->|IBM-MQ| n14
+  n15["orquestacion-bpm-reglas"]
+  n15 -->|REST/JSON| A
+  n16["reporting-regulatorio-batch"]
+  A -->|Batch/XML| n16
+  n17["red-cajeros-atm-tpv"]
+  n17 -->|REST/JSON| A
+  n18["hub-pagos-iso20022"]
+  n18 -->|UNKNOWN| A
+  n19["banca-movil-app"]
+  n19 -->|REST/JSON| A
+  n20["tarjetas-medios-pago"]
+  n20 -->|REST/Kafka| A

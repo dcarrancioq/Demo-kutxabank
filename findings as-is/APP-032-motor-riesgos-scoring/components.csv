@@ -1,4 +1,5 @@
 component,type,language,lines,version,analysis_status
 motor-riesgos-scoring/README.md,custom,Markdown,4,,
+motor-riesgos-scoring/Strata/modules/calc/src/main/java/com/opengamma/strata/banking/RiskEngineBankingClients.java,custom,Java,38,,
 motor-riesgos-scoring/src/scoring_engine.py,custom,Python,15,,
 motor-riesgos-scoring/Strata,upstream,Java; .csv; XML; .ini; .txt,888127,2.9.2,PARTIALLY_ANALYZED

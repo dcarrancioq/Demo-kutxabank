@@ -2,19 +2,33 @@ flowchart LR
   A["APP-040 portal-open-banking-psd2"]
   n0["esb-orquestacion-soa"]
   A -->|CICS-CTG| n0
-  n1["api-gateway-config"]
-  n1 -->|HTTP| A
-  n2["esb-orquestacion-soa"]
-  A -->|ISO20022-MQ| n2
+  n1["hub-pagos-iso20022"]
+  A -->|HTTP| n1
+  n2["hub-pagos-iso20022"]
+  A -->|REST/ISO20022| n2
   n3["iam-autenticacion-sca"]
   n3 -->|UNKNOWN| A
-  n4["esb-orquestacion-soa"]
-  A -->|HTTP| n4
-  n5["criptografia-hsm-claves"]
-  n5 -->|UNKNOWN| A
-  n6["hub-pagos-iso20022"]
+  n4["core-bancario-cobol"]
+  A -->|CICS via ESB| n4
+  n5["esb-orquestacion-soa"]
+  A -->|ISO20022-MQ| n5
+  n6["esb-orquestacion-soa"]
   A -->|HTTP| n6
-  n7["iam-autenticacion-sca"]
-  A -->|HTTP| n7
+  n7["hub-pagos-iso20022"]
+  A -->|REST/JSON| n7
   n8["api-gateway-config"]
-  n8 -->|UNKNOWN| A
+  n8 -->|HTTPS/mTLS| A
+  n9["iam-autenticacion-sca"]
+  A -->|OIDC/FAPI| n9
+  n10["antifraude-aml-engine"]
+  A -->|REST/JSON| n10
+  n11["api-gateway-config"]
+  n11 -->|UNKNOWN| A
+  n12["esb-orquestacion-soa"]
+  A -->|SOAP/XML| n12
+  n13["criptografia-hsm-claves"]
+  n13 -->|UNKNOWN| A
+  n14["iam-autenticacion-sca"]
+  A -->|HTTP| n14
+  n15["api-gateway-config"]
+  n15 -->|HTTP| A

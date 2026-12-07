@@ -1,5 +1,5 @@
 app_id,check_id,check,status,evidence,observation
-APP-002,TEC-01,Lenguajes de programación y versiones.,CONFIRMED,Markdown; WSDL; XML,"Lenguajes del código propio: Markdown, WSDL, XML"
+APP-002,TEC-01,Lenguajes de programación y versiones.,CONFIRMED,Java; Markdown; WSDL; XML,"Lenguajes del código propio: Java, Markdown, WSDL, XML"
 APP-002,TEC-02,Frameworks de desarrollo y versiones.,CONFIRMED,esb-orquestacion-soa/camel-examples/pom.xml v4.25.0-SNAPSHOT,Manifiestos: esb-orquestacion-soa/camel-examples/pom.xml v4.25.0-SNAPSHOT
 APP-002,TEC-03,"Runtimes, máquinas virtuales e intérpretes.",CONFIRMED,infra-observabilidad-iac/cmdb/service-catalog.yaml#L22,Runtime declarado en CMDB: onprem-esb (Tier 0).
 APP-002,TEC-04,Compiladores y sus versiones.,INFERRED,esb-orquestacion-soa/camel-examples/pom.xml v4.25.0-SNAPSHOT,Versiones declaradas en manifiestos; la vigencia de soporte (EOL) no se verifica sin fuente oficial.
@@ -61,7 +61,7 @@ APP-002,ARQ-31,Cumplimiento de los estándares de arquitectura corporativa.,UNKN
 APP-002,ARQ-32,Desviaciones entre la arquitectura documentada y la arquitectura real.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): camel-examples.
 APP-002,COD-01,Número de repositorios de código.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): camel-examples.
 APP-002,COD-02,Líneas de código totales (LOC).,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): camel-examples.
-APP-002,COD-03,Líneas de código por lenguaje y módulo.,CONFIRMED,Markdown; WSDL; XML,"Lenguajes del código propio: Markdown, WSDL, XML"
+APP-002,COD-03,Líneas de código por lenguaje y módulo.,CONFIRMED,Java; Markdown; WSDL; XML,"Lenguajes del código propio: Java, Markdown, WSDL, XML"
 APP-002,COD-04,Código generado automáticamente.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): camel-examples.
 APP-002,COD-05,Código duplicado.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): camel-examples.
 APP-002,COD-06,Código muerto o no utilizado.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): camel-examples.

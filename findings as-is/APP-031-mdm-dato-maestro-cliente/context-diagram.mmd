@@ -1,16 +1,44 @@
 flowchart LR
   A["APP-031 mdm-dato-maestro-cliente"]
-  n0["bi-cuadros-mando-analitica"]
-  n0 -->|UNKNOWN| A
+  n0["banca-privada-patrimonios"]
+  A -->|UNKNOWN| n0
   n1["plataforma-datos-lakehouse"]
-  n1 -->|UNKNOWN| A
-  n2["core-bancario-cobol"]
+  A -->|SQL/Metadata| n1
+  n2["onboarding-digital-kyc"]
   n2 -->|UNKNOWN| A
-  n3["banca-privada-patrimonios"]
-  A -->|UNKNOWN| n3
-  n4["motor-riesgos-scoring"]
-  A -->|UNKNOWN| n4
-  n5["crm-comercial-360"]
-  A -->|UNKNOWN| n5
-  n6["onboarding-digital-kyc"]
-  n6 -->|UNKNOWN| A
+  n3["core-bancario-cobol"]
+  n3 -->|UNKNOWN| A
+  n4["core-bancario-cobol"]
+  A -->|DB2-ReadOnly| n4
+  n5["motor-riesgos-scoring"]
+  n5 -->|REST/JSON| A
+  n6["motor-riesgos-scoring"]
+  A -->|UNKNOWN| n6
+  n7["event-streaming-platform"]
+  n7 -->|Kafka/OpenLineage| A
+  n8["contabilidad-erp-connector"]
+  n8 -->|REST/JSON| A
+  n9["onboarding-digital-kyc"]
+  n9 -->|REST/JSON| A
+  n10["gestion-documental-ecm"]
+  n10 -->|REST/JSON| A
+  n11["crm-comercial-360"]
+  A -->|UNKNOWN| n11
+  n12["bi-cuadros-mando-analitica"]
+  n12 -->|UNKNOWN| A
+  n13["core-bancario-cobol"]
+  A -->|JDBC-DB2-ReadOnly| n13
+  n14["iam-autenticacion-sca"]
+  A -->|OIDC/SCIM| n14
+  n15["plataforma-datos-lakehouse"]
+  n15 -->|UNKNOWN| A
+  n16["bi-cuadros-mando-analitica"]
+  n16 -->|REST/SQL| A
+  n17["onboarding-digital-kyc"]
+  A -->|REST/JSON| n17
+  n18["data-warehouse-corporativo"]
+  A -->|JDBC/SQL| n18
+  n19["crm-comercial-360"]
+  n19 -->|REST/JSON| A
+  n20["event-streaming-platform"]
+  n20 -->|OpenLineage| A

@@ -166,7 +166,7 @@ APP-033,INT-03,APIs REST.,CONFIRMED,APP-033-INT-000001; APP-033-INT-000002,Inter
 APP-033,INT-04,Web Services SOAP.,CONFIRMED,APP-033-INT-000001; APP-033-INT-000002,Interfaces/endpoints observados.
 APP-033,INT-05,Servicios gRPC y RPC.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-033,INT-06,"Interfaces CORBA, RMI, COM y DCOM.",UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
-APP-033,INT-07,"Integraciones mediante IBM MQ, Kafka, RabbitMQ u otros brokers.",CONFIRMED,IF-0019; IF-0044; IF-0052; IF-0275,Integraciones MQ observadas.
+APP-033,INT-07,"Integraciones mediante IBM MQ, Kafka, RabbitMQ u otros brokers.",CONFIRMED,IF-0019; IF-0044; IF-0052; IF-0275; IF-0376,Integraciones MQ observadas.
 APP-033,INT-08,Integraciones mediante ESB o plataformas iPaaS.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-033,INT-09,"Integraciones mediante FTP, SFTP y FTPS.",CONFIRMED,IF-0040,Transferencias de ficheros observadas.
 APP-033,INT-10,Integraciones mediante sistemas de ficheros compartidos.,CONFIRMED,IF-0040,Transferencias de ficheros observadas.

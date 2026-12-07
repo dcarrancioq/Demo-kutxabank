@@ -1,22 +1,44 @@
 flowchart LR
   A["APP-044 tarjetas-medios-pago"]
-  n0["esb-orquestacion-soa"]
-  n0 -->|ISO8583-BRIDGE| A
-  n1["core-bancario-cobol"]
-  n1 -->|UNKNOWN| A
-  n2["red-cajeros-atm-tpv"]
-  n2 -->|TCP| A
-  n3["bff-canales-digitales"]
-  n3 -->|UNKNOWN| A
-  n4["event-streaming-platform"]
-  A -->|Kafka| n4
-  n5["core-bancario-cobol"]
-  A -->|UNKNOWN| n5
+  n0["core-bancario-cobol"]
+  n0 -->|UNKNOWN| A
+  n1["red-cajeros-atm-tpv"]
+  A -->|ISO8583/TCP| n1
+  n2["esb-orquestacion-soa"]
+  n2 -->|ISO8583/MQ| A
+  n3["core-bancario-cobol"]
+  A -->|CICS/Batch| n3
+  n4["banca-online-web"]
+  n4 -->|REST/JSON| A
+  n5["contabilidad-erp-connector"]
+  A -->|MFT/Batch| n5
   n6["red-cajeros-atm-tpv"]
-  n6 -->|UNKNOWN| A
-  n7["criptografia-hsm-claves"]
+  n6 -->|ISO8583/TCP| A
+  n7["gobierno-seguridad-resiliencia"]
   n7 -->|UNKNOWN| A
-  n8["gobierno-seguridad-resiliencia"]
+  n8["red-cajeros-atm-tpv"]
   n8 -->|UNKNOWN| A
   n9["bff-canales-digitales"]
   n9 -->|HTTP| A
+  n10["criptografia-hsm-claves"]
+  A -->|PKCS#11/HSM| n10
+  n11["hub-pagos-iso20022"]
+  n11 -->|REST/ISO8583| A
+  n12["esb-orquestacion-soa"]
+  n12 -->|ISO8583-BRIDGE| A
+  n13["bff-canales-digitales"]
+  n13 -->|UNKNOWN| A
+  n14["event-streaming-platform"]
+  A -->|Kafka| n14
+  n15["red-cajeros-atm-tpv"]
+  n15 -->|TCP| A
+  n16["core-bancario-cobol"]
+  A -->|UNKNOWN| n16
+  n17["antifraude-aml-engine"]
+  A -->|REST/Kafka| n17
+  n18["bff-canales-digitales"]
+  n18 -->|REST/JSON| A
+  n19["criptografia-hsm-claves"]
+  n19 -->|UNKNOWN| A
+  n20["banca-movil-app"]
+  n20 -->|REST/JSON| A

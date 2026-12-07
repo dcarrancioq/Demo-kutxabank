@@ -1,6 +1,8 @@
 flowchart LR
   A["APP-011 bi-cuadros-mando-analitica"]
   n0["mdm-dato-maestro-cliente"]
-  A -->|UNKNOWN| n0
-  n1["data-warehouse-corporativo"]
+  A -->|REST/SQL| n0
+  n1["mdm-dato-maestro-cliente"]
   A -->|UNKNOWN| n1
+  n2["data-warehouse-corporativo"]
+  A -->|UNKNOWN| n2

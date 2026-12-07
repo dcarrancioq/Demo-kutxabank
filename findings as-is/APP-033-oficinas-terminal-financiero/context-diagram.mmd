@@ -1,48 +1,52 @@
 flowchart LR
   A["APP-033 oficinas-terminal-financiero"]
   n0["esb-orquestacion-soa"]
-  A -->|FIX+SOAP| n0
-  n1["iam-autenticacion-sca"]
-  n1 -->|UNKNOWN| A
-  n2["ciberseguridad-siem-soc"]
-  n2 -->|UNKNOWN| A
+  A -->|SOAP/MQ| n0
+  n1["originacion-hipotecas-bpm"]
+  A -->|UNKNOWN| n1
+  n2["crm-comercial-360"]
+  A -->|HTTP| n2
   n3["esb-orquestacion-soa"]
-  A -->|HTTP| n3
+  A -->|UNKNOWN| n3
   n4["esb-orquestacion-soa"]
-  A -->|SOAP+MQ| n4
+  A -->|IBM-MQ| n4
   n5["esb-orquestacion-soa"]
-  A -->|SWIFT-MT+SOAP| n5
-  n6["esb-orquestacion-soa"]
+  A -->|SWIFT-MT700+SOAP| n5
+  n6["core-bancario-cobol"]
   A -->|UNKNOWN| n6
   n7["esb-orquestacion-soa"]
-  A -->|IBM-MQ| n7
+  A -->|REST| n7
   n8["esb-orquestacion-soa"]
-  A -->|REST+SOAP| n8
+  A -->|SOAP+REST| n8
   n9["esb-orquestacion-soa"]
-  A -->|SOAP+REST| n9
-  n10["esb-orquestacion-soa"]
-  A -->|SOAP / IBM MQ| n10
-  n11["esb-orquestacion-soa"]
-  A -->|CICS-CTG+REST| n11
+  A -->|REST+SOAP| n9
+  n10["crm-comercial-360"]
+  A -->|UNKNOWN| n10
+  n11["ciberseguridad-siem-soc"]
+  n11 -->|UNKNOWN| A
   n12["esb-orquestacion-soa"]
-  A -->|CICS-CTG| n12
+  A -->|CICS-CTG+REST| n12
   n13["esb-orquestacion-soa"]
-  A -->|SWIFT-MT700+SOAP| n13
-  n14["crm-comercial-360"]
-  A -->|HTTP| n14
+  A -->|SOAP+MFT| n13
+  n14["iam-autenticacion-sca"]
+  n14 -->|UNKNOWN| A
   n15["esb-orquestacion-soa"]
-  A -->|ISO8583-BRIDGE| n15
+  A -->|ISO20022-MQ| n15
   n16["crm-comercial-360"]
-  A -->|UNKNOWN| n16
-  n17["core-bancario-cobol"]
-  A -->|UNKNOWN| n17
+  A -->|REST/JSON| n16
+  n17["esb-orquestacion-soa"]
+  A -->|CMIS+REST| n17
   n18["esb-orquestacion-soa"]
-  A -->|SOAP+MFT| n18
+  A -->|SOAP+MQ| n18
   n19["esb-orquestacion-soa"]
-  A -->|CMIS+REST| n19
+  A -->|ISO8583-BRIDGE| n19
   n20["esb-orquestacion-soa"]
-  A -->|ISO20022-MQ| n20
+  A -->|SOAP / IBM MQ| n20
   n21["esb-orquestacion-soa"]
-  A -->|REST| n21
-  n22["originacion-hipotecas-bpm"]
-  A -->|UNKNOWN| n22
+  A -->|FIX+SOAP| n21
+  n22["esb-orquestacion-soa"]
+  A -->|CICS-CTG| n22
+  n23["esb-orquestacion-soa"]
+  A -->|HTTP| n23
+  n24["esb-orquestacion-soa"]
+  A -->|SWIFT-MT+SOAP| n24

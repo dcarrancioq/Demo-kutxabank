@@ -1,28 +1,48 @@
 flowchart LR
   A["APP-014 contabilidad-erp-connector"]
-  n0["tesoreria-mercados-adapter"]
+  n0["custodia-valores-broker"]
   n0 -->|MFT/fichero| A
-  n1["core-bancario-cobol"]
-  n1 -->|MFT| A
-  n2["corporativo-rrhh-compras-legal"]
-  n2 -->|MFT/fichero| A
-  n3["custodia-valores-broker"]
-  n3 -->|MFT/fichero| A
+  n1["gestion-hipotecaria-core"]
+  n1 -->|UNKNOWN| A
+  n2["hub-pagos-iso20022"]
+  n2 -->|MFT/REST| A
+  n3["reporting-regulatorio-batch"]
+  n3 -->|UNKNOWN| A
   n4["gestion-hipotecaria-core"]
-  n4 -->|UNKNOWN| A
-  n5["recobros-morosidad-adjudicados"]
-  n5 -->|UNKNOWN| A
-  n6["reporting-regulatorio-batch"]
-  n6 -->|UNKNOWN| A
-  n7["gestion-activos-pensiones-seguros"]
-  n7 -->|UNKNOWN| A
-  n8["core-bancario-cobol"]
-  n8 -->|UNKNOWN| A
-  n9["hub-pagos-iso20022"]
-  n9 -->|UNKNOWN| A
-  n10["planes-pensiones-prevision"]
-  n10 -->|UNKNOWN| A
-  n11["core-bancario-cobol"]
-  n11 -->|MFT Batch EOD| A
-  n12["tesoreria-mercados-adapter"]
+  n4 -->|REST/MFT| A
+  n5["tarjetas-medios-pago"]
+  n5 -->|MFT/Batch| A
+  n6["tesoreria-mercados-adapter"]
+  n6 -->|MFT/fichero| A
+  n7["core-bancario-cobol"]
+  n7 -->|MFT| A
+  n8["corporativo-rrhh-compras-legal"]
+  n8 -->|MFT/fichero| A
+  n9["transferencia-ficheros-mft"]
+  n9 -->|SFTP/Batch| A
+  n10["data-warehouse-corporativo"]
+  A -->|JDBC/Batch| n10
+  n11["mdm-dato-maestro-cliente"]
+  A -->|REST/JSON| n11
+  n12["hub-pagos-iso20022"]
   n12 -->|UNKNOWN| A
+  n13["core-bancario-cobol"]
+  n13 -->|MFT/MQ| A
+  n14["tesoreria-mercados-adapter"]
+  n14 -->|MFT/Batch| A
+  n15["tesoreria-mercados-adapter"]
+  n15 -->|UNKNOWN| A
+  n16["gestion-activos-pensiones-seguros"]
+  n16 -->|UNKNOWN| A
+  n17["core-bancario-cobol"]
+  n17 -->|UNKNOWN| A
+  n18["reporting-regulatorio-batch"]
+  A -->|SQL/MFT| n18
+  n19["hub-pagos-iso20022"]
+  n19 -->|REST/JSON| A
+  n20["planes-pensiones-prevision"]
+  n20 -->|UNKNOWN| A
+  n21["recobros-morosidad-adjudicados"]
+  n21 -->|UNKNOWN| A
+  n22["core-bancario-cobol"]
+  n22 -->|MFT Batch EOD| A

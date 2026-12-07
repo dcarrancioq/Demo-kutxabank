@@ -43,7 +43,7 @@ APP-043,ARQ-13,Componentes escalables de forma independiente.,UNKNOWN,,Sin evide
 APP-043,ARQ-14,Gestión de estado: stateful vs. stateless.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-043,ARQ-15,Uso de variables globales y memoria compartida.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-043,ARQ-16,Gestión de sesiones de usuario.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
-APP-043,ARQ-17,Dependencias de sistemas de ficheros locales.,CONFIRMED,IF-0106,Transferencias de ficheros observadas.
+APP-043,ARQ-17,Dependencias de sistemas de ficheros locales.,CONFIRMED,IF-0106; IF-0335; IF-0651,Transferencias de ficheros observadas.
 APP-043,ARQ-18,Dependencias de almacenamiento compartido.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-043,ARQ-19,Gestión de la concurrencia.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-043,ARQ-20,Gestión de transacciones locales y distribuidas.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
@@ -168,8 +168,8 @@ APP-043,INT-05,Servicios gRPC y RPC.,UNKNOWN,,Sin evidencia en el código propio
 APP-043,INT-06,"Interfaces CORBA, RMI, COM y DCOM.",UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-043,INT-07,"Integraciones mediante IBM MQ, Kafka, RabbitMQ u otros brokers.",UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-043,INT-08,Integraciones mediante ESB o plataformas iPaaS.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
-APP-043,INT-09,"Integraciones mediante FTP, SFTP y FTPS.",CONFIRMED,IF-0106,Transferencias de ficheros observadas.
-APP-043,INT-10,Integraciones mediante sistemas de ficheros compartidos.,CONFIRMED,IF-0106,Transferencias de ficheros observadas.
+APP-043,INT-09,"Integraciones mediante FTP, SFTP y FTPS.",CONFIRMED,IF-0106; IF-0335; IF-0651,Transferencias de ficheros observadas.
+APP-043,INT-10,Integraciones mediante sistemas de ficheros compartidos.,CONFIRMED,IF-0106; IF-0335; IF-0651,Transferencias de ficheros observadas.
 APP-043,INT-11,Integraciones mediante acceso directo a bases de datos.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-043,INT-12,"Integraciones mediante ETL, ELT y CDC.",CONFIRMED,IF-0100; IF-0266,Integraciones de eventos observadas.
 APP-043,INT-13,Integraciones mediante sockets TCP/IP.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
@@ -257,7 +257,7 @@ APP-043,DAT-40,Linaje de datos (Data Lineage).,UNKNOWN,,Sin evidencia en el cód
 APP-043,DAT-41,Dependencias de procesos analíticos y de reporting.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-043,DAT-42,Uso de caches y gestión de su invalidación.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-043,DAT-43,Dependencias sobre almacenamiento de objetos.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
-APP-043,DAT-44,"Ficheros planos, secuenciales y de acceso indexado.",CONFIRMED,IF-0106,Transferencias de ficheros observadas.
+APP-043,DAT-44,"Ficheros planos, secuenciales y de acceso indexado.",CONFIRMED,IF-0106; IF-0335; IF-0651,Transferencias de ficheros observadas.
 APP-043,DAT-45,Codificación de caracteres.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-043,DAT-46,Precisión y representación de datos numéricos.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-043,DAT-47,"Tratamiento de fechas, calendarios y zonas horarias.",UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
@@ -275,7 +275,7 @@ APP-043,BAT-04,Dependencias entre jobs.,UNKNOWN,,Sin evidencia en el código pro
 APP-043,BAT-05,Dependencias entre cadenas batch de distintas aplicaciones.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-043,BAT-06,Procesos batch síncronos y asíncronos.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-043,BAT-07,Procesos activados por eventos.,CONFIRMED,IF-0100; IF-0266,Integraciones de eventos observadas.
-APP-043,BAT-08,Procesos activados por llegada de ficheros.,CONFIRMED,IF-0106,Transferencias de ficheros observadas.
+APP-043,BAT-08,Procesos activados por llegada de ficheros.,CONFIRMED,IF-0106; IF-0335; IF-0651,Transferencias de ficheros observadas.
 APP-043,BAT-09,Procesos activados manualmente.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-043,BAT-10,Ventanas de ejecución batch.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-043,BAT-11,Duración media y máxima de cada proceso.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
@@ -299,7 +299,7 @@ APP-043,BAT-28,Intervenciones manuales necesarias.,UNKNOWN,,Sin evidencia en el 
 APP-043,BAT-29,Dependencias sobre operadores especializados.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-043,BAT-30,SLA de finalización de cadenas batch.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-043,BAT-31,Procesos con incumplimientos recurrentes de sus ventanas.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
-APP-043,BAT-32,Dependencias sobre ficheros temporales e intermedios.,CONFIRMED,IF-0106,Transferencias de ficheros observadas.
+APP-043,BAT-32,Dependencias sobre ficheros temporales e intermedios.,CONFIRMED,IF-0106; IF-0335; IF-0651,Transferencias de ficheros observadas.
 APP-043,BAT-33,Transferencia de datos a sistemas externos tras el batch.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-043,BAT-34,Mecanismos de recuperación ante fallos parciales.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-043,INF-01,"Modelo de hosting: on-premise, cloud, híbrido, mainframe, etc.",CONFIRMED,infra-observabilidad-iac/cmdb/service-catalog.yaml#L47,Runtime declarado en CMDB: onprem-batch (Tier 1).

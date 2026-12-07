@@ -1,14 +1,32 @@
 flowchart LR
   A["APP-006 banca-movil-app"]
-  n0["iam-autenticacion-sca"]
-  n0 -->|UNKNOWN| A
-  n1["api-gateway-config"]
-  A -->|HTTPS / OAuth2| n1
+  n0["hub-pagos-iso20022"]
+  A -->|UNKNOWN| n0
+  n1["hub-pagos-iso20022"]
+  A -->|REST/ISO20022| n1
   n2["iam-autenticacion-sca"]
-  A -->|UNKNOWN| n2
-  n3["hub-pagos-iso20022"]
-  A -->|UNKNOWN| n3
-  n4["event-streaming-platform"]
-  n4 -->|Kafka| A
+  n2 -->|UNKNOWN| A
+  n3["event-streaming-platform"]
+  n3 -->|Kafka -> Push| A
+  n4["onboarding-digital-kyc"]
+  A -->|REST/JSON| n4
   n5["api-gateway-config"]
-  n5 -->|UNKNOWN| A
+  A -->|HTTPS / OAuth2| n5
+  n6["bff-canales-digitales"]
+  A -->|REST/JSON| n6
+  n7["api-gateway-config"]
+  n7 -->|UNKNOWN| A
+  n8["api-gateway-config"]
+  A -->|HTTPS/OAuth2| n8
+  n9["antifraude-aml-engine"]
+  A -->|REST/JSON| n9
+  n10["iam-autenticacion-sca"]
+  A -->|UNKNOWN| n10
+  n11["event-streaming-platform"]
+  n11 -->|Kafka| A
+  n12["core-bancario-cobol"]
+  A -->|REST via BFF| n12
+  n13["iam-autenticacion-sca"]
+  A -->|OIDC/Biometría| n13
+  n14["tarjetas-medios-pago"]
+  A -->|REST/JSON| n14

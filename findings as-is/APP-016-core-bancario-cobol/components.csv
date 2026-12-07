@@ -1,4 +1,5 @@
 component,type,language,lines,version,analysis_status
+core-bancario-cobol/Bank-of-Z/src/cobol/integrations/ZBNKINTG.cbl,custom,COBOL,47,,
 core-bancario-cobol/README.md,custom,Markdown,5,,
 core-bancario-cobol/copybooks/CPYCUENT.cpy,custom,COBOL copybook,12,,
 core-bancario-cobol/jcl/JCLEOD01.jcl,custom,JCL,12,,

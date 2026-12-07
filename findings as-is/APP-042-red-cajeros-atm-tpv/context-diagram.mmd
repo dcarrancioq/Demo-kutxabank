@@ -1,18 +1,26 @@
 flowchart LR
   A["APP-042 red-cajeros-atm-tpv"]
-  n0["criptografia-hsm-claves"]
-  A -->|TCP| n0
-  n1["tarjetas-medios-pago"]
-  A -->|TCP| n1
-  n2["esb-orquestacion-soa"]
-  A -->|CICS-CTG| n2
-  n3["criptografia-hsm-claves"]
+  n0["tarjetas-medios-pago"]
+  n0 -->|ISO8583/TCP| A
+  n1["esb-orquestacion-soa"]
+  A -->|CICS-CTG| n1
+  n2["criptografia-hsm-claves"]
+  A -->|PKCS#11/HSM| n2
+  n3["gobierno-seguridad-resiliencia"]
   n3 -->|UNKNOWN| A
-  n4["gobierno-seguridad-resiliencia"]
-  n4 -->|UNKNOWN| A
+  n4["criptografia-hsm-claves"]
+  A -->|TCP| n4
   n5["criptografia-hsm-claves"]
   A -->|UNKNOWN| n5
-  n6["tarjetas-medios-pago"]
-  A -->|UNKNOWN| n6
-  n7["esb-orquestacion-soa"]
-  A -->|ISO8583-BRIDGE| n7
+  n6["esb-orquestacion-soa"]
+  A -->|ISO8583-BRIDGE| n6
+  n7["tarjetas-medios-pago"]
+  A -->|TCP| n7
+  n8["tarjetas-medios-pago"]
+  A -->|ISO8583/TCP| n8
+  n9["tarjetas-medios-pago"]
+  A -->|UNKNOWN| n9
+  n10["antifraude-aml-engine"]
+  A -->|REST/JSON| n10
+  n11["criptografia-hsm-claves"]
+  n11 -->|UNKNOWN| A

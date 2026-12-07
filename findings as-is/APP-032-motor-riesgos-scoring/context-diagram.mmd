@@ -1,22 +1,38 @@
 flowchart LR
   A["APP-032 motor-riesgos-scoring"]
-  n0["banca-empresas-instituciones"]
-  n0 -->|HTTP| A
-  n1["reporting-regulatorio-batch"]
+  n0["mdm-dato-maestro-cliente"]
+  A -->|REST/JSON| n0
+  n1["originacion-hipotecas-bpm"]
   n1 -->|UNKNOWN| A
-  n2["plataforma-datos-lakehouse"]
+  n2["mdm-dato-maestro-cliente"]
   n2 -->|UNKNOWN| A
-  n3["originacion-hipotecas-bpm"]
-  n3 -->|HTTP| A
-  n4["mdm-dato-maestro-cliente"]
-  n4 -->|UNKNOWN| A
+  n3["reporting-regulatorio-batch"]
+  A -->|UNKNOWN| n3
+  n4["financiacion-consumo-pos"]
+  n4 -->|HTTP| A
   n5["reporting-regulatorio-batch"]
-  A -->|UNKNOWN| n5
-  n6["financiacion-consumo-pos"]
-  n6 -->|HTTP| A
-  n7["tesoreria-mercados-adapter"]
-  n7 -->|MFT/fichero| A
+  n5 -->|UNKNOWN| A
+  n6["gestion-hipotecaria-core"]
+  n6 -->|REST/JSON| A
+  n7["originacion-hipotecas-bpm"]
+  n7 -->|HTTP| A
   n8["originacion-hipotecas-bpm"]
-  n8 -->|UNKNOWN| A
-  n9["recobros-morosidad-adjudicados"]
-  n9 -->|UNKNOWN| A
+  n8 -->|REST/JSON| A
+  n9["banca-privada-patrimonios"]
+  n9 -->|REST/JSON| A
+  n10["reporting-regulatorio-batch"]
+  A -->|Batch/SQL| n10
+  n11["recobros-morosidad-adjudicados"]
+  n11 -->|UNKNOWN| A
+  n12["orquestacion-bpm-reglas"]
+  n12 -->|REST/JSON| A
+  n13["tesoreria-mercados-adapter"]
+  n13 -->|REST/JSON| A
+  n14["data-warehouse-corporativo"]
+  A -->|JDBC/SQL| n14
+  n15["tesoreria-mercados-adapter"]
+  n15 -->|MFT/fichero| A
+  n16["plataforma-datos-lakehouse"]
+  n16 -->|UNKNOWN| A
+  n17["banca-empresas-instituciones"]
+  n17 -->|HTTP| A
