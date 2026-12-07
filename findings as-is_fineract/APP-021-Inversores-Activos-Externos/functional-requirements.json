@@ -1,0 +1,2195 @@
+[
+ {
+  "requirement_id": "APP-021-FR-0001",
+  "application_id": "APP-021",
+  "capability": "Propietarios externos de activos",
+  "kind": "query",
+  "actor": "Gestor de inversores",
+  "operation": "consultar el listado de los propietarios externos de activos",
+  "statement": "El gestor de inversores puede consultar el listado de los propietarios externos de activos.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un gestor de inversores autenticado y datos existentes",
+    "solicita consultar el listado de los propietarios externos de activos",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-021-FR-0001"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los propietarios externos de activos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-021-FR-0001"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/external-asset-owners"
+  ],
+  "component": "ExternalAssetOwnersApiResource.retrieveExternalAssetOwners",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ExternalAssetOwnersApiResource.retrieveExternalAssetOwners",
+   "ExternalAssetOwnersReadServiceImpl.retrieveAllExternalOwners"
+  ],
+  "events": [],
+  "linked": {
+   "APP-021-INT-0001": "contrato"
+  },
+  "contract_ids": [
+   "APP-021-INT-0001"
+  ],
+  "evidence_ids": [
+   "EVD-002447"
+  ]
+ },
+ {
+  "requirement_id": "APP-021-FR-0002",
+  "application_id": "APP-021",
+  "capability": "Propietarios externos de activos",
+  "kind": "query",
+  "actor": "Administrador de producto",
+  "operation": "obtener la plantilla (valores por defecto y opciones) para el atributo de producto de préstamo de propietario externo de activos",
+  "statement": "El administrador de producto puede obtener la plantilla (valores por defecto y opciones) para el atributo de producto de préstamo de propietario externo de activos.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de producto autenticado y datos existentes",
+    "solicita obtener la plantilla (valores por defecto y opciones) para el atributo de producto de préstamo de propietario externo de activos",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-021-FR-0002"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita obtener la plantilla (valores por defecto y opciones) para el atributo de producto de préstamo de propietario externo de activos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-021-FR-0002"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/external-asset-owners/loan-product/template"
+  ],
+  "component": "ExternalAssetOwnerLoanProductAttributesApiResource.getExternalAssetOwnerLoanProductAttributesTemplate",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ExternalAssetOwnerLoanProductAttributesApiResource.getExternalAssetOwnerLoanProductAttributesTemplate",
+   "ExternalAssetOwnerLoanProductAttributesReadServiceImpl.retrieveExternalAssetOwnerLoanProductAttributesTemplate",
+   "ExternalAssetOwnerLoanProductAttributeProvider.retrieveAll",
+   "ExternalAssetOwnerLoanProductAttributesReadServiceImpl.addAttributeValues"
+  ],
+  "events": [],
+  "linked": {
+   "APP-021-INT-0003": "contrato"
+  },
+  "contract_ids": [
+   "APP-021-INT-0003"
+  ],
+  "evidence_ids": [
+   "EVD-002449"
+  ]
+ },
+ {
+  "requirement_id": "APP-021-FR-0003",
+  "application_id": "APP-021",
+  "capability": "Propietarios externos de activos",
+  "kind": "query",
+  "actor": "Administrador de producto",
+  "operation": "consultar el listado de los atributos de producto de préstamo de propietario externo de activos",
+  "statement": "El administrador de producto puede consultar el listado de los atributos de producto de préstamo de propietario externo de activos.",
+  "inputs": [
+   [
+    "attributeKey",
+    "criterio opcional de consulta"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-021-ERR-0009",
+    "Si no se informa identificador de producto de préstamo («loanProductId»), el sistema rechaza la operación con el aviso «At least one of the following parameters must be provided: loanProductId»."
+   ],
+   [
+    "APP-021-ERR-0010",
+    "Si no se encuentra el producto de préstamo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de producto autenticado y datos existentes",
+    "solicita consultar el listado de los atributos de producto de préstamo de propietario externo de activos",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-021-FR-0003"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los atributos de producto de préstamo de propietario externo de activos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-021-FR-0003"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/external-asset-owners/loan-product/{loanProductId}/attributes"
+  ],
+  "component": "ExternalAssetOwnerLoanProductAttributesApiResource.getExternalAssetOwnerLoanProductAttributes",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ExternalAssetOwnerLoanProductAttributesApiResource.getExternalAssetOwnerLoanProductAttributes",
+   "ExternalAssetOwnerLoanProductAttributesReadServiceImpl.retrieveAllLoanProductAttributesByLoanProductId",
+   "ExternalAssetOwnerLoanProductAttributesReadServiceImpl.validateLoanProduct",
+   "ExternalAssetOwnerLoanProductAttributesReadServiceImpl.retrieveLoanProductAttributesByLoanProductIdAndAttributeKeySpecification"
+  ],
+  "events": [],
+  "linked": {
+   "APP-021-ERR-0009": "regla",
+   "APP-021-ERR-0010": "regla",
+   "APP-021-INT-0004": "contrato"
+  },
+  "contract_ids": [
+   "APP-021-INT-0004"
+  ],
+  "evidence_ids": [
+   "EVD-002450"
+  ]
+ },
+ {
+  "requirement_id": "APP-021-FR-0004",
+  "application_id": "APP-021",
+  "capability": "Propietarios externos de activos",
+  "kind": "query",
+  "actor": "Gestor de inversores",
+  "operation": "consultar el listado de los atributos de préstamo por el identificador externo de préstamo por identificador externo",
+  "statement": "El gestor de inversores puede consultar el listado de los atributos de préstamo por el identificador externo de préstamo por identificador externo.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-021-ERR-0007",
+    "Si no se encuentra el préstamo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un gestor de inversores autenticado y datos existentes",
+    "solicita consultar el listado de los atributos de préstamo por el identificador externo de préstamo por identificador externo",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-021-FR-0004"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los atributos de préstamo por el identificador externo de préstamo por identificador externo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-021-FR-0004"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/external-asset-owners/loans/external-id/{loanExternalId}/attributes"
+  ],
+  "component": "ExternalAssetOwnersApiResource.retrieveLoanAttributesByLoanExternalId",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ExternalAssetOwnersApiResource.retrieveLoanAttributesByLoanExternalId",
+   "LoanReadPlatformServiceImpl.getLoanIdByLoanExternalId",
+   "ExternalAssetOwnerLoanAttributesReadServiceImpl.retrieveLoanAttributes",
+   "LoanIdentifierResolverServiceImpl.getLoanIdByLoanExternalId",
+   "ExternalAssetOwnerLoanAttributesReadServiceImpl.toData"
+  ],
+  "events": [],
+  "linked": {
+   "APP-021-ERR-0007": "regla",
+   "APP-006-ERR-0250": "regla",
+   "APP-021-INT-0008": "contrato"
+  },
+  "contract_ids": [
+   "APP-021-INT-0008"
+  ],
+  "evidence_ids": [
+   "EVD-002451"
+  ]
+ },
+ {
+  "requirement_id": "APP-021-FR-0005",
+  "application_id": "APP-021",
+  "capability": "Propietarios externos de activos",
+  "kind": "query",
+  "actor": "Gestor de inversores",
+  "operation": "consultar el listado de los atributos de préstamo",
+  "statement": "El gestor de inversores puede consultar el listado de los atributos de préstamo.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-021-ERR-0007",
+    "Si no se encuentra el préstamo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un gestor de inversores autenticado y datos existentes",
+    "solicita consultar el listado de los atributos de préstamo",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-021-FR-0005"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los atributos de préstamo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-021-FR-0005"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/external-asset-owners/loans/{loanId}/attributes"
+  ],
+  "component": "ExternalAssetOwnersApiResource.retrieveLoanAttributes",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ExternalAssetOwnersApiResource.retrieveLoanAttributes",
+   "ExternalAssetOwnerLoanAttributesReadServiceImpl.retrieveLoanAttributes",
+   "ExternalAssetOwnerLoanAttributesReadServiceImpl.toData"
+  ],
+  "events": [],
+  "linked": {
+   "APP-021-ERR-0007": "regla",
+   "APP-021-INT-0009": "contrato"
+  },
+  "contract_ids": [
+   "APP-021-INT-0009"
+  ],
+  "evidence_ids": [
+   "EVD-002452"
+  ]
+ },
+ {
+  "requirement_id": "APP-021-FR-0006",
+  "application_id": "APP-021",
+  "capability": "Propietarios externos de activos",
+  "kind": "query",
+  "actor": "Gestor de inversores",
+  "operation": "consultar el listado de los asientos contables del propietario por identificador externo",
+  "statement": "El gestor de inversores puede consultar el listado de los asientos contables del propietario por identificador externo.",
+  "inputs": [
+   [
+    "limit",
+    "criterio opcional de consulta (número máximo de resultados)"
+   ],
+   [
+    "offset",
+    "criterio opcional de consulta (desplazamiento de paginación)"
+   ]
+  ],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un gestor de inversores autenticado y datos existentes",
+    "solicita consultar el listado de los asientos contables del propietario por identificador externo",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-021-FR-0006"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los asientos contables del propietario por identificador externo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-021-FR-0006"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/external-asset-owners/owners/external-id/{ownerExternalId}/journal-entries"
+  ],
+  "component": "ExternalAssetOwnersApiResource.getJournalEntriesOfOwner",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ExternalAssetOwnersApiResource.getJournalEntriesOfOwner",
+   "ExternalAssetOwnersReadServiceImpl.retrieveJournalEntriesOfOwner",
+   "ExternalAssetOwnersReadServiceImpl.getPageRequest"
+  ],
+  "events": [],
+  "linked": {
+   "APP-021-INT-0011": "contrato"
+  },
+  "contract_ids": [
+   "APP-021-INT-0011"
+  ],
+  "evidence_ids": [
+   "EVD-002453"
+  ]
+ },
+ {
+  "requirement_id": "APP-021-FR-0007",
+  "application_id": "APP-021",
+  "capability": "Propietarios externos de activos",
+  "kind": "query",
+  "actor": "Gestor de inversores",
+  "operation": "consultar el listado de las transferencias",
+  "statement": "El gestor de inversores puede consultar el listado de las transferencias.",
+  "inputs": [
+   [
+    "limit",
+    "criterio opcional de consulta (número máximo de resultados)"
+   ],
+   [
+    "loanExternalId",
+    "criterio opcional de consulta"
+   ],
+   [
+    "loanId",
+    "criterio opcional de consulta (préstamo)"
+   ],
+   [
+    "offset",
+    "criterio opcional de consulta (desplazamiento de paginación)"
+   ],
+   [
+    "transferExternalId",
+    "criterio opcional de consulta"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-021-ERR-0015",
+    "Si no se encuentra la transferencia de propietario externo de activos indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-021-ERR-0016",
+    "El sistema rechaza la operación cuando se da la situación «At least one of the following parameters must be provided: loanId, externalLoanId, transferExternalId»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un gestor de inversores autenticado y datos existentes",
+    "solicita consultar el listado de las transferencias",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-021-FR-0007"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las transferencias",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-021-FR-0007"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/external-asset-owners/transfers"
+  ],
+  "component": "ExternalAssetOwnersApiResource.getTransfers",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ExternalAssetOwnersApiResource.getTransfers",
+   "ExternalAssetOwnersReadServiceImpl.retrieveTransferData",
+   "ExternalAssetOwnersReadServiceImpl.getPageRequest"
+  ],
+  "events": [],
+  "linked": {
+   "APP-021-ERR-0015": "regla",
+   "APP-021-ERR-0016": "regla",
+   "APP-021-INT-0013": "contrato"
+  },
+  "contract_ids": [
+   "APP-021-INT-0013"
+  ],
+  "evidence_ids": [
+   "EVD-002455"
+  ]
+ },
+ {
+  "requirement_id": "APP-021-FR-0008",
+  "application_id": "APP-021",
+  "capability": "Propietarios externos de activos",
+  "kind": "query",
+  "actor": "Gestor de inversores",
+  "operation": "consultar el listado de las transferencias activas",
+  "statement": "El gestor de inversores puede consultar el listado de las transferencias activas.",
+  "inputs": [
+   [
+    "loanExternalId",
+    "criterio opcional de consulta"
+   ],
+   [
+    "loanId",
+    "criterio opcional de consulta (préstamo)"
+   ],
+   [
+    "transferExternalId",
+    "criterio opcional de consulta"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-021-ERR-0017",
+    "El sistema rechaza la operación cuando se da la situación «At least one of the following parameters must be provided: loanId, externalLoanId, transferExternalId»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un gestor de inversores autenticado y datos existentes",
+    "solicita consultar el listado de las transferencias activas",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-021-FR-0008"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las transferencias activas",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-021-FR-0008"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/external-asset-owners/transfers/active-transfer"
+  ],
+  "component": "ExternalAssetOwnersApiResource.getActiveTransfer",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ExternalAssetOwnersApiResource.getActiveTransfer",
+   "ExternalAssetOwnersReadServiceImpl.retrieveActiveTransferData"
+  ],
+  "events": [],
+  "linked": {
+   "APP-021-ERR-0017": "regla",
+   "APP-021-INT-0014": "contrato"
+  },
+  "contract_ids": [
+   "APP-021-INT-0014"
+  ],
+  "evidence_ids": [
+   "EVD-002456"
+  ]
+ },
+ {
+  "requirement_id": "APP-021-FR-0009",
+  "application_id": "APP-021",
+  "capability": "Propietarios externos de activos",
+  "kind": "query",
+  "actor": "Gestor de inversores",
+  "operation": "consultar el listado de los asientos contables de la transferencia",
+  "statement": "El gestor de inversores puede consultar el listado de los asientos contables de la transferencia.",
+  "inputs": [
+   [
+    "limit",
+    "criterio opcional de consulta (número máximo de resultados)"
+   ],
+   [
+    "offset",
+    "criterio opcional de consulta (desplazamiento de paginación)"
+   ]
+  ],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un gestor de inversores autenticado y datos existentes",
+    "solicita consultar el listado de los asientos contables de la transferencia",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-021-FR-0009"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los asientos contables de la transferencia",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-021-FR-0009"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/external-asset-owners/transfers/{transferId}/journal-entries"
+  ],
+  "component": "ExternalAssetOwnersApiResource.getJournalEntriesOfTransfer",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ExternalAssetOwnersApiResource.getJournalEntriesOfTransfer",
+   "ExternalAssetOwnersReadServiceImpl.retrieveJournalEntriesOfTransfer",
+   "ExternalAssetOwnersReadServiceImpl.getPageRequest"
+  ],
+  "events": [],
+  "linked": {
+   "APP-021-INT-0019": "contrato"
+  },
+  "contract_ids": [
+   "APP-021-INT-0019"
+  ],
+  "evidence_ids": [
+   "EVD-002461"
+  ]
+ },
+ {
+  "requirement_id": "APP-021-FR-0010",
+  "application_id": "APP-021",
+  "capability": "Propietarios externos de activos",
+  "kind": "command",
+  "actor": "Gestor de inversores",
+  "operation": "recomprar el préstamo",
+  "statement": "El gestor de inversores puede recomprar el préstamo.",
+  "inputs": [
+   [
+    "transferExternalId",
+    "opcional (se valida sólo si se informa), longitud máxima 100"
+   ],
+   [
+    "settlementDate",
+    "obligatorio (no nulo)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-021-BR-0009",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-021-ERR-0020",
+    "Si no se encuentra el préstamo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-021-ERR-0044",
+    "El sistema rechaza la operación cuando se da la situación «Settlement date cannot be in the past»."
+   ],
+   [
+    "APP-021-ERR-0019",
+    "El sistema rechaza la operación cuando se da la situación «Already existing an asset transfer with the provided transfer external id: …»."
+   ],
+   [
+    "APP-021-ERR-0030",
+    "Si la transferencias efectivas está vacía, el sistema rechaza la operación con el aviso «This loan cannot be bought back, it is not owned by an external asset owner»."
+   ],
+   [
+    "APP-021-ERR-0031",
+    "El sistema rechaza la operación cuando se da la situación «This loan cannot be bought back, external asset owner buyback transfer is already in progress»."
+   ],
+   [
+    "APP-021-ERR-0032",
+    "El sistema rechaza la operación cuando se da la situación «This loan cannot be bought back, effective transfer is not in right state: …»."
+   ],
+   [
+    "APP-021-ERR-0033",
+    "El sistema rechaza la operación cuando se da la situación «This loan cannot be bought back, settlement date is earlier than effective transfer settlement date: …»."
+   ],
+   [
+    "APP-021-ERR-0035",
+    "El sistema rechaza la operación cuando se da la situación «This loan cannot be bought back, external asset owner sale is pending»."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-021-AUTH-0009",
+    "Solo los usuarios cuyo rol incluye el permiso «BUYBACK_LOAN» (o ALL_FUNCTIONS) pueden recomprar el préstamo."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un gestor de inversores autenticado con el permiso BUYBACK_LOAN y datos de entrada válidos",
+    "solicita recomprar el préstamo",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-021-FR-0010"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un gestor de inversores autenticado con el permiso BUYBACK_LOAN que no informa «settlementDate»",
+    "solicita recomprar el préstamo",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-021-VAL-0014"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso BUYBACK_LOAN y la situación descrita en la regla APP-021-ERR-0020",
+    "solicita recomprar el préstamo",
+    "si no se encuentra el préstamo indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-021-ERR-0020"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso BUYBACK_LOAN y la situación descrita en la regla APP-021-ERR-0044",
+    "solicita recomprar el préstamo",
+    "el sistema rechaza la operación cuando se da la situación «Settlement date cannot be in the past»; no se guarda ningún cambio",
+    "APP-021-ERR-0044"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso BUYBACK_LOAN y la situación descrita en la regla APP-021-ERR-0019",
+    "solicita recomprar el préstamo",
+    "el sistema rechaza la operación cuando se da la situación «Already existing an asset transfer with the provided transfer external id: …»; no se guarda ningún cambio",
+    "APP-021-ERR-0019"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso BUYBACK_LOAN y la situación descrita en la regla APP-021-ERR-0030",
+    "solicita recomprar el préstamo",
+    "si la transferencias efectivas está vacía, el sistema rechaza la operación con el aviso «This loan cannot be bought back, it is not owned by an external asset owner»; no se guarda ningún cambio",
+    "APP-021-ERR-0030"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso BUYBACK_LOAN y la situación descrita en la regla APP-021-ERR-0031",
+    "solicita recomprar el préstamo",
+    "el sistema rechaza la operación cuando se da la situación «This loan cannot be bought back, external asset owner buyback transfer is already in progress»; no se guarda ningún cambio",
+    "APP-021-ERR-0031"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso BUYBACK_LOAN y la situación descrita en la regla APP-021-ERR-0032",
+    "solicita recomprar el préstamo",
+    "el sistema rechaza la operación cuando se da la situación «This loan cannot be bought back, effective transfer is not in right state: …»; no se guarda ningún cambio",
+    "APP-021-ERR-0032"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso BUYBACK_LOAN y la situación descrita en la regla APP-021-ERR-0033",
+    "solicita recomprar el préstamo",
+    "el sistema rechaza la operación cuando se da la situación «This loan cannot be bought back, settlement date is earlier than effective transfer settlement date: …»; no se guarda ningún cambio",
+    "APP-021-ERR-0033"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso BUYBACK_LOAN y la situación descrita en la regla APP-021-ERR-0035",
+    "solicita recomprar el préstamo",
+    "el sistema rechaza la operación cuando se da la situación «This loan cannot be bought back, external asset owner sale is pending»; no se guarda ningún cambio",
+    "APP-021-ERR-0035"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso BUYBACK_LOAN",
+    "un usuario solicita recomprar el préstamo",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-021-FR-0010"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita recomprar el préstamo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-021-AUTH-0009"
+   ]
+  ],
+  "endpoints": [
+   "Comando /api/v1/external-asset-owners/transfers/loans/{loanId} (comando BUYBACK, CommandWrapperBuilder.buybackLoanToExternalAssetOwner)"
+  ],
+  "component": "BuybackLoanFromExternalAssetOwnerHandler",
+  "service": "ExternalAssetOwnersWriteServiceImpl.buybackLoanByLoanId",
+  "validators": [
+   "ExternalAssetOwnersWriteServiceImpl.validateBuybackRequestBody"
+  ],
+  "call_chain": [
+   "ExternalAssetOwnersWriteServiceImpl.buybackLoanByLoanId",
+   "ExternalAssetOwnersWriteServiceImpl.validateBuybackRequestBody",
+   "ExternalAssetOwnersWriteServiceImpl.fetchAndValidateLoanDataForExternalTransfer",
+   "ExternalAssetOwnersWriteServiceImpl.getSettlementDateFromJson",
+   "ExternalAssetOwnersWriteServiceImpl.getTransferExternalIdFromJson",
+   "ExternalAssetOwnersWriteServiceImpl.validateSettlementDate",
+   "ExternalAssetOwnersWriteServiceImpl.validateExternalId",
+   "ExternalAssetOwnersWriteServiceImpl.fetchAndValidateEffectiveTransferForBuyback",
+   "ExternalAssetOwnersWriteServiceImpl.createBuybackTransfer",
+   "ExternalAssetOwnersWriteServiceImpl.buildResponseData",
+   "DelayedSettlementAttributeServiceImpl.isEnabled",
+   "ExternalAssetOwnersWriteServiceImpl.fetchAndValidateEffectiveTransferForBuybackWithDelayedSettlement",
+   "ExternalAssetOwnersWriteServiceImpl.determineStatusAfterBuyback"
+  ],
+  "events": [],
+  "linked": {
+   "APP-021-VAL-0014": "dato",
+   "APP-021-VAL-0015": "dato",
+   "APP-021-BR-0009": "regla",
+   "APP-021-ERR-0020": "regla",
+   "APP-021-ERR-0044": "regla",
+   "APP-021-ERR-0019": "regla",
+   "APP-021-ERR-0030": "regla",
+   "APP-021-ERR-0031": "regla",
+   "APP-021-ERR-0032": "regla",
+   "APP-021-ERR-0033": "regla",
+   "APP-021-ERR-0034": "regla",
+   "APP-021-ERR-0035": "regla",
+   "APP-021-ERR-0036": "regla",
+   "APP-021-ERR-0037": "regla",
+   "APP-021-ERR-0038": "regla",
+   "APP-021-ERR-0043": "regla",
+   "APP-021-AUTH-0009": "permiso"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001785",
+   "EVD-001786",
+   "EVD-001787",
+   "EVD-001788"
+  ]
+ },
+ {
+  "requirement_id": "APP-021-FR-0011",
+  "application_id": "APP-021",
+  "capability": "Propietarios externos de activos",
+  "kind": "command",
+  "actor": "Gestor de inversores",
+  "operation": "cancelar la transacción de propietario de activos",
+  "statement": "El gestor de inversores puede cancelar la transacción de propietario de activos.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-021-ERR-0039",
+    "El sistema rechaza la operación cuando se da la situación «This loan cannot be cancelled, transfer with id … does not exist»."
+   ],
+   [
+    "APP-021-ERR-0040",
+    "El sistema rechaza la operación cuando se da la situación «This loan cannot be cancelled, there is no effective transfer for this loan»."
+   ],
+   [
+    "APP-021-ERR-0041",
+    "El sistema rechaza la operación cuando se da la situación «This loan cannot be cancelled, selected transfer is not the latest»."
+   ],
+   [
+    "APP-021-ERR-0042",
+    "El sistema rechaza la operación cuando se da la situación «This loan cannot be cancelled, the selected transfer status is not pending or buyback»."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-021-AUTH-0013",
+    "Solo los usuarios cuyo rol incluye el permiso «CANCEL_ASSET_OWNER_TRANSACTION» (o ALL_FUNCTIONS) pueden cancelar la transacción de propietario de activos."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un gestor de inversores autenticado con el permiso CANCEL_ASSET_OWNER_TRANSACTION y datos de entrada válidos",
+    "solicita cancelar la transacción de propietario de activos",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-021-FR-0011"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso CANCEL_ASSET_OWNER_TRANSACTION y la situación descrita en la regla APP-021-ERR-0039",
+    "solicita cancelar la transacción de propietario de activos",
+    "el sistema rechaza la operación cuando se da la situación «This loan cannot be cancelled, transfer with id … does not exist»; no se guarda ningún cambio",
+    "APP-021-ERR-0039"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso CANCEL_ASSET_OWNER_TRANSACTION y la situación descrita en la regla APP-021-ERR-0040",
+    "solicita cancelar la transacción de propietario de activos",
+    "el sistema rechaza la operación cuando se da la situación «This loan cannot be cancelled, there is no effective transfer for this loan»; no se guarda ningún cambio",
+    "APP-021-ERR-0040"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso CANCEL_ASSET_OWNER_TRANSACTION y la situación descrita en la regla APP-021-ERR-0041",
+    "solicita cancelar la transacción de propietario de activos",
+    "el sistema rechaza la operación cuando se da la situación «This loan cannot be cancelled, selected transfer is not the latest»; no se guarda ningún cambio",
+    "APP-021-ERR-0041"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso CANCEL_ASSET_OWNER_TRANSACTION y la situación descrita en la regla APP-021-ERR-0042",
+    "solicita cancelar la transacción de propietario de activos",
+    "el sistema rechaza la operación cuando se da la situación «This loan cannot be cancelled, the selected transfer status is not pending or buyback»; no se guarda ningún cambio",
+    "APP-021-ERR-0042"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CANCEL_ASSET_OWNER_TRANSACTION",
+    "un usuario solicita cancelar la transacción de propietario de activos",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-021-FR-0011"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita cancelar la transacción de propietario de activos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-021-AUTH-0013"
+   ]
+  ],
+  "endpoints": [
+   "Comando /api/v1/external-asset-owners/transfers/{id} (comando CANCEL, CommandWrapperBuilder.cancelTransactionByIdToExternalAssetOwner)"
+  ],
+  "component": "CancelLoanFromExternalAssetOwnerHandler",
+  "service": "ExternalAssetOwnersWriteServiceImpl.cancelTransactionById",
+  "validators": [],
+  "call_chain": [
+   "ExternalAssetOwnersWriteServiceImpl.cancelTransactionById",
+   "ExternalAssetOwnersWriteServiceImpl.fetchAndValidateEffectiveTransferForCancel",
+   "ExternalAssetOwnersWriteServiceImpl.createCancelTransfer",
+   "ExternalAssetOwnersWriteServiceImpl.buildResponseData"
+  ],
+  "events": [],
+  "linked": {
+   "APP-021-ERR-0039": "regla",
+   "APP-021-ERR-0040": "regla",
+   "APP-021-ERR-0041": "regla",
+   "APP-021-ERR-0042": "regla",
+   "APP-021-AUTH-0013": "permiso"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001789",
+   "EVD-001790",
+   "EVD-001791",
+   "EVD-001792"
+  ]
+ },
+ {
+  "requirement_id": "APP-021-FR-0012",
+  "application_id": "APP-021",
+  "capability": "Propietarios externos de activos",
+  "kind": "command",
+  "actor": "Gestor de inversores",
+  "operation": "cancelar el préstamo",
+  "statement": "El gestor de inversores puede cancelar el préstamo.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-021-ERR-0039",
+    "El sistema rechaza la operación cuando se da la situación «This loan cannot be cancelled, transfer with id … does not exist»."
+   ],
+   [
+    "APP-021-ERR-0040",
+    "El sistema rechaza la operación cuando se da la situación «This loan cannot be cancelled, there is no effective transfer for this loan»."
+   ],
+   [
+    "APP-021-ERR-0041",
+    "El sistema rechaza la operación cuando se da la situación «This loan cannot be cancelled, selected transfer is not the latest»."
+   ],
+   [
+    "APP-021-ERR-0042",
+    "El sistema rechaza la operación cuando se da la situación «This loan cannot be cancelled, the selected transfer status is not pending or buyback»."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «CANCEL_LOAN» (o ALL_FUNCTIONS)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un gestor de inversores autenticado con el permiso CANCEL_LOAN y datos de entrada válidos",
+    "solicita cancelar el préstamo",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-021-FR-0012"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso CANCEL_LOAN y la situación descrita en la regla APP-021-ERR-0039",
+    "solicita cancelar el préstamo",
+    "el sistema rechaza la operación cuando se da la situación «This loan cannot be cancelled, transfer with id … does not exist»; no se guarda ningún cambio",
+    "APP-021-ERR-0039"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso CANCEL_LOAN y la situación descrita en la regla APP-021-ERR-0040",
+    "solicita cancelar el préstamo",
+    "el sistema rechaza la operación cuando se da la situación «This loan cannot be cancelled, there is no effective transfer for this loan»; no se guarda ningún cambio",
+    "APP-021-ERR-0040"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso CANCEL_LOAN y la situación descrita en la regla APP-021-ERR-0041",
+    "solicita cancelar el préstamo",
+    "el sistema rechaza la operación cuando se da la situación «This loan cannot be cancelled, selected transfer is not the latest»; no se guarda ningún cambio",
+    "APP-021-ERR-0041"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso CANCEL_LOAN y la situación descrita en la regla APP-021-ERR-0042",
+    "solicita cancelar el préstamo",
+    "el sistema rechaza la operación cuando se da la situación «This loan cannot be cancelled, the selected transfer status is not pending or buyback»; no se guarda ningún cambio",
+    "APP-021-ERR-0042"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita cancelar el préstamo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-021-FR-0012"
+   ]
+  ],
+  "endpoints": [],
+  "component": "CancelTransactionFromExternalAssetOwnerHandler",
+  "service": "ExternalAssetOwnersWriteServiceImpl.cancelTransactionById",
+  "validators": [],
+  "call_chain": [
+   "ExternalAssetOwnersWriteServiceImpl.cancelTransactionById",
+   "ExternalAssetOwnersWriteServiceImpl.fetchAndValidateEffectiveTransferForCancel",
+   "ExternalAssetOwnersWriteServiceImpl.createCancelTransfer",
+   "ExternalAssetOwnersWriteServiceImpl.buildResponseData"
+  ],
+  "events": [],
+  "linked": {
+   "APP-021-ERR-0039": "regla",
+   "APP-021-ERR-0040": "regla",
+   "APP-021-ERR-0041": "regla",
+   "APP-021-ERR-0042": "regla"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001793",
+   "EVD-001792"
+  ]
+ },
+ {
+  "requirement_id": "APP-021-FR-0013",
+  "application_id": "APP-021",
+  "capability": "Propietarios externos de activos",
+  "kind": "command",
+  "actor": "Gestor de inversores",
+  "operation": "dar de alta el propietario externo de activos",
+  "statement": "El gestor de inversores puede dar de alta el propietario externo de activos.",
+  "inputs": [
+   [
+    "ownerExternalId",
+    "obligatorio (no nulo)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-021-BR-0010",
+    "El sistema rechaza la operación cuando se da la situación «provided external id already exists»."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-021-AUTH-0027",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_EXTERNAL_ASSET_OWNER» (o ALL_FUNCTIONS) pueden dar de alta el propietario externo de activos."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un gestor de inversores autenticado con el permiso CREATE_EXTERNAL_ASSET_OWNER y datos de entrada válidos",
+    "solicita dar de alta el propietario externo de activos",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-021-FR-0013"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un gestor de inversores autenticado con el permiso CREATE_EXTERNAL_ASSET_OWNER que no informa «ownerExternalId»",
+    "solicita dar de alta el propietario externo de activos",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-021-VAL-0003"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso CREATE_EXTERNAL_ASSET_OWNER y la situación descrita en la regla APP-021-BR-0010",
+    "solicita dar de alta el propietario externo de activos",
+    "el sistema rechaza la operación cuando se da la situación «provided external id already exists»; no se guarda ningún cambio",
+    "APP-021-BR-0010"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_EXTERNAL_ASSET_OWNER",
+    "un usuario solicita dar de alta el propietario externo de activos",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-021-FR-0013"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta el propietario externo de activos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-021-AUTH-0027"
+   ]
+  ],
+  "endpoints": [
+   "Comando /api/v1/external-asset-owners (comando CREATE, CommandWrapperBuilder.createExternalAssetOwner)"
+  ],
+  "component": "CreateExternalAssetOwnerHandler",
+  "service": "ExternalAssetOwnersWriteServiceImpl.createExternalAssetOwner",
+  "validators": [
+   "ExternalAssetOwnerValidator.validateForCreate"
+  ],
+  "call_chain": [
+   "ExternalAssetOwnersWriteServiceImpl.createExternalAssetOwner",
+   "ExternalAssetOwnerValidator.validateForCreate",
+   "ExternalAssetOwnersWriteServiceImpl.createAndGetAssetOwner"
+  ],
+  "events": [],
+  "linked": {
+   "APP-021-VAL-0003": "dato",
+   "APP-021-BR-0010": "regla",
+   "APP-021-AUTH-0027": "permiso"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001794",
+   "EVD-001795",
+   "EVD-001796",
+   "EVD-001797"
+  ]
+ },
+ {
+  "requirement_id": "APP-021-FR-0014",
+  "application_id": "APP-021",
+  "capability": "Propietarios externos de activos",
+  "kind": "command",
+  "actor": "Administrador de producto",
+  "operation": "dar de alta el atributo de producto de préstamo de propietario externo de activos",
+  "statement": "El administrador de producto puede dar de alta el atributo de producto de préstamo de propietario externo de activos.",
+  "inputs": [
+   [
+    "attributeKey",
+    "obligatorio y no vacío, longitud máxima ATTRIBUTE_KEY_MAX_LENGTH"
+   ],
+   [
+    "attributeValue",
+    "obligatorio y no vacío, longitud máxima ATTRIBUTE_VALUE_MAX_LENGTH"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-021-BR-0002",
+    "El sistema rechaza la operación cuando se da la situación «The given attribute value is not valid for the attribute key:»."
+   ],
+   [
+    "APP-021-BR-0003",
+    "El sistema rechaza la operación cuando se da la situación «The given attribute key or attribute value is not valid»."
+   ],
+   [
+    "APP-021-ERR-0005",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-021-ERR-0011",
+    "Si no se encuentra el producto de préstamo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-021-BR-0004",
+    "El sistema rechaza la operación cuando se da la situación «Use PUT call to UPDATE the attribute»."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-021-AUTH-0028",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_EXTERNAL_ASSET_OWNER_LOAN_PRODUCT_ATTRIBUTE» (o ALL_FUNCTIONS) pueden dar de alta el atributo de producto de préstamo de propietario externo de activos."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de producto autenticado con el permiso CREATE_EXTERNAL_ASSET_OWNER_LOAN_PRODUCT_ATTRIBUTE y datos de entrada válidos",
+    "solicita dar de alta el atributo de producto de préstamo de propietario externo de activos",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-021-FR-0014"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador de producto autenticado con el permiso CREATE_EXTERNAL_ASSET_OWNER_LOAN_PRODUCT_ATTRIBUTE que no informa «attributeKey», «attributeValue»",
+    "solicita dar de alta el atributo de producto de préstamo de propietario externo de activos",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-021-FLD-0001"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado con el permiso CREATE_EXTERNAL_ASSET_OWNER_LOAN_PRODUCT_ATTRIBUTE y la situación descrita en la regla APP-021-BR-0002",
+    "solicita dar de alta el atributo de producto de préstamo de propietario externo de activos",
+    "el sistema rechaza la operación cuando se da la situación «The given attribute value is not valid for the attribute key:»; no se guarda ningún cambio",
+    "APP-021-BR-0002"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado con el permiso CREATE_EXTERNAL_ASSET_OWNER_LOAN_PRODUCT_ATTRIBUTE y la situación descrita en la regla APP-021-BR-0003",
+    "solicita dar de alta el atributo de producto de préstamo de propietario externo de activos",
+    "el sistema rechaza la operación cuando se da la situación «The given attribute key or attribute value is not valid»; no se guarda ningún cambio",
+    "APP-021-BR-0003"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado con el permiso CREATE_EXTERNAL_ASSET_OWNER_LOAN_PRODUCT_ATTRIBUTE y la situación descrita en la regla APP-021-ERR-0011",
+    "solicita dar de alta el atributo de producto de préstamo de propietario externo de activos",
+    "si no se encuentra el producto de préstamo indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-021-ERR-0011"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado con el permiso CREATE_EXTERNAL_ASSET_OWNER_LOAN_PRODUCT_ATTRIBUTE y la situación descrita en la regla APP-021-BR-0004",
+    "solicita dar de alta el atributo de producto de préstamo de propietario externo de activos",
+    "el sistema rechaza la operación cuando se da la situación «Use PUT call to UPDATE the attribute»; no se guarda ningún cambio",
+    "APP-021-BR-0004"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_EXTERNAL_ASSET_OWNER_LOAN_PRODUCT_ATTRIBUTE",
+    "un usuario solicita dar de alta el atributo de producto de préstamo de propietario externo de activos",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-021-FR-0014"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta el atributo de producto de préstamo de propietario externo de activos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-021-AUTH-0028"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/external-asset-owners/loan-product/{loanProductId}/attributes"
+  ],
+  "component": "CreateExternalAssetOwnerLoanProductAttributeHandler",
+  "service": "ExternalAssetOwnerLoanProductAttributesWriteServiceImpl.createExternalAssetOwnerLoanProductAttribute",
+  "validators": [
+   "ExternalAssetOwnerAttributeValidator.validateAndNormalize",
+   "ExternalAssetOwnerAttributeValidator.validateRequest"
+  ],
+  "call_chain": [
+   "ExternalAssetOwnerLoanProductAttributesWriteServiceImpl.createExternalAssetOwnerLoanProductAttribute",
+   "ExternalAssetOwnerAttributeValidator.validateAndNormalize",
+   "ExternalAssetOwnerAttributeValidator.validateRequest",
+   "ExternalAssetOwnerLoanProductAttributesWriteServiceImpl.validateLoanProductExistsAndAttributeDoesNotExist",
+   "ExternalAssetOwnerLoanProductAttributesWriteServiceImpl.buildResponseData",
+   "ExternalAssetOwnerLoanProductAttributeProvider.retrieveAll",
+   "ExternalAssetOwnerLoanProductAttributesWriteServiceImpl.validateLoanProductExists",
+   "ExternalAssetOwnerLoanProductAttributesWriteServiceImpl.validateLoanProductAttributeDoesNotExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-021-FLD-0001": "dato",
+   "APP-021-FLD-0002": "dato",
+   "APP-021-VAL-0001": "dato",
+   "APP-021-VAL-0002": "dato",
+   "APP-021-BR-0002": "regla",
+   "APP-021-BR-0003": "regla",
+   "APP-021-ERR-0005": "regla",
+   "APP-021-ERR-0011": "regla",
+   "APP-021-BR-0004": "regla",
+   "APP-021-AUTH-0028": "permiso",
+   "APP-021-INT-0005": "contrato"
+  },
+  "contract_ids": [
+   "APP-021-INT-0005"
+  ],
+  "evidence_ids": [
+   "EVD-001798",
+   "EVD-001799",
+   "EVD-001800",
+   "EVD-001801",
+   "EVD-001802"
+  ]
+ },
+ {
+  "requirement_id": "APP-021-FR-0015",
+  "application_id": "APP-021",
+  "capability": "Propietarios externos de activos",
+  "kind": "command",
+  "actor": "Administrador de producto",
+  "operation": "eliminar el atributo de producto de préstamo de propietario externo de activos",
+  "statement": "El administrador de producto puede eliminar el atributo de producto de préstamo de propietario externo de activos.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-021-ERR-0011",
+    "Si no se encuentra el producto de préstamo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-021-ERR-0012",
+    "Si no se encuentra el atributo de producto de préstamo de propietario externo de activos indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-021-BR-0005",
+    "El sistema rechaza la operación cuando se da la situación «The requested attribute does not belong to the loan product id»."
+   ]
+  ],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "APP-021-AUTH-0034",
+    "Solo los usuarios cuyo rol incluye el permiso «DELETE_EXTERNAL_ASSET_OWNER_LOAN_PRODUCT_ATTRIBUTE» (o ALL_FUNCTIONS) pueden eliminar el atributo de producto de préstamo de propietario externo de activos."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de producto autenticado con el permiso DELETE_EXTERNAL_ASSET_OWNER_LOAN_PRODUCT_ATTRIBUTE y datos de entrada válidos",
+    "solicita eliminar el atributo de producto de préstamo de propietario externo de activos",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-021-FR-0015"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado con el permiso DELETE_EXTERNAL_ASSET_OWNER_LOAN_PRODUCT_ATTRIBUTE y la situación descrita en la regla APP-021-ERR-0011",
+    "solicita eliminar el atributo de producto de préstamo de propietario externo de activos",
+    "si no se encuentra el producto de préstamo indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-021-ERR-0011"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado con el permiso DELETE_EXTERNAL_ASSET_OWNER_LOAN_PRODUCT_ATTRIBUTE y la situación descrita en la regla APP-021-ERR-0012",
+    "solicita eliminar el atributo de producto de préstamo de propietario externo de activos",
+    "si no se encuentra el atributo de producto de préstamo de propietario externo de activos indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-021-ERR-0012"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de producto autenticado con el permiso DELETE_EXTERNAL_ASSET_OWNER_LOAN_PRODUCT_ATTRIBUTE y la situación descrita en la regla APP-021-BR-0005",
+    "solicita eliminar el atributo de producto de préstamo de propietario externo de activos",
+    "el sistema rechaza la operación cuando se da la situación «The requested attribute does not belong to the loan product id»; no se guarda ningún cambio",
+    "APP-021-BR-0005"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso DELETE_EXTERNAL_ASSET_OWNER_LOAN_PRODUCT_ATTRIBUTE",
+    "un usuario solicita eliminar el atributo de producto de préstamo de propietario externo de activos",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-021-FR-0015"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar el atributo de producto de préstamo de propietario externo de activos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-021-AUTH-0034"
+   ]
+  ],
+  "endpoints": [
+   "DELETE /api/v1/external-asset-owners/loan-product/{loanProductId}/attributes/{id}"
+  ],
+  "component": "DeleteExternalAssetOwnerLoanProductAttributeHandler",
+  "service": "ExternalAssetOwnerLoanProductAttributesWriteServiceImpl.deleteExternalAssetOwnerLoanProductAttribute",
+  "validators": [],
+  "call_chain": [
+   "ExternalAssetOwnerLoanProductAttributesWriteServiceImpl.deleteExternalAssetOwnerLoanProductAttribute",
+   "ExternalAssetOwnerLoanProductAttributesWriteServiceImpl.validateLoanProductExists",
+   "ExternalAssetOwnerLoanProductAttributesWriteServiceImpl.getLoanProductAttribute",
+   "ExternalAssetOwnerLoanProductAttributesWriteServiceImpl.validateLoanProductAttributeBelongsToLoanProduct",
+   "ExternalAssetOwnerLoanProductAttributesWriteServiceImpl.buildResponseData"
+  ],
+  "events": [],
+  "linked": {
+   "APP-021-ERR-0011": "regla",
+   "APP-021-ERR-0012": "regla",
+   "APP-021-BR-0005": "regla",
+   "APP-021-AUTH-0034": "permiso",
+   "APP-021-INT-0006": "contrato"
+  },
+  "contract_ids": [
+   "APP-021-INT-0006"
+  ],
+  "evidence_ids": [
+   "EVD-001803",
+   "EVD-001804",
+   "EVD-001805",
+   "EVD-001806",
+   "EVD-001807"
+  ]
+ },
+ {
+  "requirement_id": "APP-021-FR-0016",
+  "application_id": "APP-021",
+  "capability": "Propietarios externos de activos",
+  "kind": "command",
+  "actor": "Gestor de inversores",
+  "operation": "realizar una venta intermedia del préstamo",
+  "statement": "El gestor de inversores puede realizar una venta intermedia del préstamo.",
+  "inputs": [
+   [
+    "ownerExternalId",
+    "obligatorio y no vacío, longitud máxima 100"
+   ],
+   [
+    "transferExternalId",
+    "opcional (se valida sólo si se informa), longitud máxima 100"
+   ],
+   [
+    "purchasePriceRatio",
+    "obligatorio y no vacío, longitud máxima 50"
+   ],
+   [
+    "settlementDate",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "transferExternalGroupId",
+    "opcional (se valida sólo si se informa), longitud máxima 100"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-021-ERR-0018",
+    "El sistema rechaza la operación cuando se da la situación «Delayed Settlement Configuration is not enabled for the loan product: …»."
+   ],
+   [
+    "APP-021-BR-0008",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-021-ERR-0020",
+    "Si no se encuentra el préstamo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-021-ERR-0019",
+    "El sistema rechaza la operación cuando se da la situación «Already existing an asset transfer with the provided transfer external id: …»."
+   ],
+   [
+    "APP-021-ERR-0046",
+    "El sistema rechaza la operación cuando se da la situación «Loan status … is not valid for transfer»."
+   ],
+   [
+    "APP-021-ERR-0044",
+    "El sistema rechaza la operación cuando se da la situación «Settlement date cannot be in the past»."
+   ],
+   [
+    "APP-021-ERR-0027",
+    "El sistema rechaza la operación cuando se da la situación «This loan cannot be sold, there is already an in progress transfer»."
+   ],
+   [
+    "APP-021-ERR-0028",
+    "El sistema rechaza la operación cuando se da la situación «External asset owner transfer is already in PENDING_INTERMEDIATE state for this loan»."
+   ],
+   [
+    "APP-021-ERR-0029",
+    "El sistema rechaza la operación cuando se da la situación «This loan cannot be sold, because it is incorrect state! transfer id = …)»."
+   ],
+   [
+    "APP-021-ERR-0017",
+    "El sistema rechaza la operación cuando se da la situación «At least one of the following parameters must be provided: loanId, externalLoanId, transferExternalId»."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-021-AUTH-0050",
+    "Solo los usuarios cuyo rol incluye el permiso «INTERMEDIARYSALE_LOAN» (o ALL_FUNCTIONS) pueden realizar una venta intermedia del préstamo."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un gestor de inversores autenticado con el permiso INTERMEDIARYSALE_LOAN y datos de entrada válidos",
+    "solicita realizar una venta intermedia del préstamo",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-021-FR-0016"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un gestor de inversores autenticado con el permiso INTERMEDIARYSALE_LOAN que no informa «ownerExternalId», «purchasePriceRatio», «settlementDate»",
+    "solicita realizar una venta intermedia del préstamo",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-021-VAL-0009"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso INTERMEDIARYSALE_LOAN y la situación descrita en la regla APP-021-ERR-0018",
+    "solicita realizar una venta intermedia del préstamo",
+    "el sistema rechaza la operación cuando se da la situación «Delayed Settlement Configuration is not enabled for the loan product: …»; no se guarda ningún cambio",
+    "APP-021-ERR-0018"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso INTERMEDIARYSALE_LOAN y la situación descrita en la regla APP-021-ERR-0020",
+    "solicita realizar una venta intermedia del préstamo",
+    "si no se encuentra el préstamo indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-021-ERR-0020"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso INTERMEDIARYSALE_LOAN y la situación descrita en la regla APP-021-ERR-0019",
+    "solicita realizar una venta intermedia del préstamo",
+    "el sistema rechaza la operación cuando se da la situación «Already existing an asset transfer with the provided transfer external id: …»; no se guarda ningún cambio",
+    "APP-021-ERR-0019"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso INTERMEDIARYSALE_LOAN y la situación descrita en la regla APP-021-ERR-0046",
+    "solicita realizar una venta intermedia del préstamo",
+    "el sistema rechaza la operación cuando se da la situación «Loan status … is not valid for transfer»; no se guarda ningún cambio",
+    "APP-021-ERR-0046"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso INTERMEDIARYSALE_LOAN y la situación descrita en la regla APP-021-ERR-0044",
+    "solicita realizar una venta intermedia del préstamo",
+    "el sistema rechaza la operación cuando se da la situación «Settlement date cannot be in the past»; no se guarda ningún cambio",
+    "APP-021-ERR-0044"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso INTERMEDIARYSALE_LOAN y la situación descrita en la regla APP-021-ERR-0027",
+    "solicita realizar una venta intermedia del préstamo",
+    "el sistema rechaza la operación cuando se da la situación «This loan cannot be sold, there is already an in progress transfer»; no se guarda ningún cambio",
+    "APP-021-ERR-0027"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso INTERMEDIARYSALE_LOAN y la situación descrita en la regla APP-021-ERR-0028",
+    "solicita realizar una venta intermedia del préstamo",
+    "el sistema rechaza la operación cuando se da la situación «External asset owner transfer is already in PENDING_INTERMEDIATE state for this loan»; no se guarda ningún cambio",
+    "APP-021-ERR-0028"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso INTERMEDIARYSALE_LOAN y la situación descrita en la regla APP-021-ERR-0029",
+    "solicita realizar una venta intermedia del préstamo",
+    "el sistema rechaza la operación cuando se da la situación «This loan cannot be sold, because it is incorrect state! transfer id = …)»; no se guarda ningún cambio",
+    "APP-021-ERR-0029"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso INTERMEDIARYSALE_LOAN y la situación descrita en la regla APP-021-ERR-0017",
+    "solicita realizar una venta intermedia del préstamo",
+    "el sistema rechaza la operación cuando se da la situación «At least one of the following parameters must be provided: loanId, externalLoanId, transferExternalId»; no se guarda ningún cambio",
+    "APP-021-ERR-0017"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso INTERMEDIARYSALE_LOAN",
+    "un usuario solicita realizar una venta intermedia del préstamo",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-021-FR-0016"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita realizar una venta intermedia del préstamo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-021-AUTH-0050"
+   ]
+  ],
+  "endpoints": [
+   "Comando /api/v1/external-asset-owners/transfers/loans/{loanId} (comando INTERMEDIARYSALE, CommandWrapperBuilder.intermediarySaleLoanToExternalAssetOwner)"
+  ],
+  "component": "IntermediarySaleToExternalAssetOwnerHandler",
+  "service": "ExternalAssetOwnersWriteServiceImpl.intermediarySaleLoanByLoanId",
+  "validators": [
+   "ExternalAssetOwnersWriteServiceImpl.validateIntermediarySaleRequestBody"
+  ],
+  "call_chain": [
+   "ExternalAssetOwnersWriteServiceImpl.intermediarySaleLoanByLoanId",
+   "ExternalAssetOwnerLoanAttributesWriteServiceImpl.lockLoanLevelCopy",
+   "DelayedSettlementAttributeServiceImpl.isEnabled",
+   "ExternalAssetOwnersWriteServiceImpl.validateIntermediarySaleRequestBody",
+   "ExternalAssetOwnersWriteServiceImpl.fetchAndValidateLoanDataForExternalTransfer",
+   "ExternalAssetOwnersWriteServiceImpl.getTransferExternalIdFromJson",
+   "ExternalAssetOwnersWriteServiceImpl.validateExternalId",
+   "ExternalAssetOwnersWriteServiceImpl.validateLoanStatusIntermediarySale",
+   "ExternalAssetOwnersWriteServiceImpl.createIntermediarySaleTransfer",
+   "ExternalAssetOwnersWriteServiceImpl.validateIntermediarySale",
+   "ExternalAssetOwnersWriteServiceImpl.buildResponseData",
+   "ExternalAssetOwnersWriteServiceImpl.getAllowedLoanStatuses",
+   "ExternalAssetOwnersWriteServiceImpl.getOwner",
+   "ExternalAssetOwnersWriteServiceImpl.getPurchasePriceRatioFromJson",
+   "ExternalAssetOwnersWriteServiceImpl.getSettlementDateFromJson",
+   "ExternalAssetOwnersWriteServiceImpl.getTransferExternalGroupIdFromJson",
+   "ExternalAssetOwnersWriteServiceImpl.findPreviousAssetOwner",
+   "ExternalAssetOwnersWriteServiceImpl.validateSettlementDate",
+   "ExternalAssetOwnersWriteServiceImpl.validateEffectiveTransferForIntermediarySale",
+   "ExternalAssetOwnersWriteServiceImpl.findOrCreateOwnerId",
+   "ExternalAssetOwnersReadServiceImpl.retrieveActiveTransferData"
+  ],
+  "events": [],
+  "linked": {
+   "APP-021-VAL-0009": "dato",
+   "APP-021-VAL-0010": "dato",
+   "APP-021-VAL-0011": "dato",
+   "APP-021-VAL-0012": "dato",
+   "APP-021-VAL-0013": "dato",
+   "APP-021-ERR-0018": "regla",
+   "APP-021-BR-0008": "regla",
+   "APP-021-ERR-0020": "regla",
+   "APP-021-ERR-0019": "regla",
+   "APP-021-ERR-0046": "regla",
+   "APP-021-ERR-0044": "regla",
+   "APP-021-ERR-0027": "regla",
+   "APP-021-ERR-0028": "regla",
+   "APP-021-ERR-0029": "regla",
+   "APP-021-ERR-0017": "regla",
+   "APP-021-AUTH-0050": "permiso"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001808",
+   "EVD-001809",
+   "EVD-001810",
+   "EVD-001811"
+  ]
+ },
+ {
+  "requirement_id": "APP-021-FR-0017",
+  "application_id": "APP-021",
+  "capability": "Propietarios externos de activos",
+  "kind": "command",
+  "actor": "Gestor de inversores",
+  "operation": "vender el préstamo",
+  "statement": "El gestor de inversores puede vender el préstamo.",
+  "inputs": [
+   [
+    "ownerExternalId",
+    "obligatorio y no vacío, longitud máxima 100"
+   ],
+   [
+    "transferExternalId",
+    "opcional (se valida sólo si se informa), longitud máxima 100"
+   ],
+   [
+    "purchasePriceRatio",
+    "obligatorio y no vacío, longitud máxima 50"
+   ],
+   [
+    "settlementDate",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "transferExternalGroupId",
+    "opcional (se valida sólo si se informa), longitud máxima 100"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-021-BR-0007",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-021-ERR-0020",
+    "Si no se encuentra el préstamo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-021-ERR-0019",
+    "El sistema rechaza la operación cuando se da la situación «Already existing an asset transfer with the provided transfer external id: …»."
+   ],
+   [
+    "APP-021-ERR-0045",
+    "El sistema rechaza la operación cuando se da la situación «Loan status … is not valid for transfer»."
+   ],
+   [
+    "APP-021-ERR-0044",
+    "El sistema rechaza la operación cuando se da la situación «Settlement date cannot be in the past»."
+   ],
+   [
+    "APP-021-ERR-0024",
+    "El sistema rechaza la operación cuando se da la situación «This loan cannot be sold, there is already an in progress transfer»."
+   ],
+   [
+    "APP-021-ERR-0025",
+    "El sistema rechaza la operación cuando se da la situación «This loan cannot be sold, because it is not in ACTIVE-INTERMEDIATE state»."
+   ],
+   [
+    "APP-021-ERR-0026",
+    "El sistema rechaza la operación cuando se da la situación «This loan cannot be sold, no effective transfer found»."
+   ],
+   [
+    "APP-021-ERR-0022",
+    "El sistema rechaza la operación cuando se da la situación «External asset owner transfer is already in PENDING state for this loan»."
+   ],
+   [
+    "APP-021-ERR-0023",
+    "El sistema rechaza la operación cuando se da la situación «This loan cannot be sold, because it is incorrect state! transfer id = …)»."
+   ],
+   [
+    "APP-021-ERR-0017",
+    "El sistema rechaza la operación cuando se da la situación «At least one of the following parameters must be provided: loanId, externalLoanId, transferExternalId»."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-021-AUTH-0075",
+    "Solo los usuarios cuyo rol incluye el permiso «SALE_LOAN» (o ALL_FUNCTIONS) pueden vender el préstamo."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un gestor de inversores autenticado con el permiso SALE_LOAN y datos de entrada válidos",
+    "solicita vender el préstamo",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-021-FR-0017"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un gestor de inversores autenticado con el permiso SALE_LOAN que no informa «ownerExternalId», «purchasePriceRatio», «settlementDate»",
+    "solicita vender el préstamo",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-021-VAL-0004"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso SALE_LOAN y la situación descrita en la regla APP-021-ERR-0020",
+    "solicita vender el préstamo",
+    "si no se encuentra el préstamo indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-021-ERR-0020"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso SALE_LOAN y la situación descrita en la regla APP-021-ERR-0019",
+    "solicita vender el préstamo",
+    "el sistema rechaza la operación cuando se da la situación «Already existing an asset transfer with the provided transfer external id: …»; no se guarda ningún cambio",
+    "APP-021-ERR-0019"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso SALE_LOAN y la situación descrita en la regla APP-021-ERR-0045",
+    "solicita vender el préstamo",
+    "el sistema rechaza la operación cuando se da la situación «Loan status … is not valid for transfer»; no se guarda ningún cambio",
+    "APP-021-ERR-0045"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso SALE_LOAN y la situación descrita en la regla APP-021-ERR-0044",
+    "solicita vender el préstamo",
+    "el sistema rechaza la operación cuando se da la situación «Settlement date cannot be in the past»; no se guarda ningún cambio",
+    "APP-021-ERR-0044"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso SALE_LOAN y la situación descrita en la regla APP-021-ERR-0024",
+    "solicita vender el préstamo",
+    "el sistema rechaza la operación cuando se da la situación «This loan cannot be sold, there is already an in progress transfer»; no se guarda ningún cambio",
+    "APP-021-ERR-0024"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso SALE_LOAN y la situación descrita en la regla APP-021-ERR-0025",
+    "solicita vender el préstamo",
+    "el sistema rechaza la operación cuando se da la situación «This loan cannot be sold, because it is not in ACTIVE-INTERMEDIATE state»; no se guarda ningún cambio",
+    "APP-021-ERR-0025"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso SALE_LOAN y la situación descrita en la regla APP-021-ERR-0026",
+    "solicita vender el préstamo",
+    "el sistema rechaza la operación cuando se da la situación «This loan cannot be sold, no effective transfer found»; no se guarda ningún cambio",
+    "APP-021-ERR-0026"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso SALE_LOAN y la situación descrita en la regla APP-021-ERR-0022",
+    "solicita vender el préstamo",
+    "el sistema rechaza la operación cuando se da la situación «External asset owner transfer is already in PENDING state for this loan»; no se guarda ningún cambio",
+    "APP-021-ERR-0022"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso SALE_LOAN y la situación descrita en la regla APP-021-ERR-0023",
+    "solicita vender el préstamo",
+    "el sistema rechaza la operación cuando se da la situación «This loan cannot be sold, because it is incorrect state! transfer id = …)»; no se guarda ningún cambio",
+    "APP-021-ERR-0023"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso SALE_LOAN y la situación descrita en la regla APP-021-ERR-0017",
+    "solicita vender el préstamo",
+    "el sistema rechaza la operación cuando se da la situación «At least one of the following parameters must be provided: loanId, externalLoanId, transferExternalId»; no se guarda ningún cambio",
+    "APP-021-ERR-0017"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso SALE_LOAN",
+    "un usuario solicita vender el préstamo",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-021-FR-0017"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita vender el préstamo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-021-AUTH-0075"
+   ]
+  ],
+  "endpoints": [
+   "Comando /api/v1/external-asset-owners/transfers/loans/{loanId} (comando SALE, CommandWrapperBuilder.saleLoanToExternalAssetOwner)"
+  ],
+  "component": "SaleLoanToExternalAssetOwnerHandler",
+  "service": "ExternalAssetOwnersWriteServiceImpl.saleLoanByLoanId",
+  "validators": [
+   "ExternalAssetOwnersWriteServiceImpl.validateSaleRequestBody"
+  ],
+  "call_chain": [
+   "ExternalAssetOwnersWriteServiceImpl.saleLoanByLoanId",
+   "ExternalAssetOwnerLoanAttributesWriteServiceImpl.lockLoanLevelCopy",
+   "DelayedSettlementAttributeServiceImpl.isEnabled",
+   "ExternalAssetOwnersWriteServiceImpl.fetchAndValidateLoanDataForExternalTransfer",
+   "ExternalAssetOwnersWriteServiceImpl.validateSaleRequestBody",
+   "ExternalAssetOwnersWriteServiceImpl.getTransferExternalIdFromJson",
+   "ExternalAssetOwnersWriteServiceImpl.validateExternalId",
+   "ExternalAssetOwnersWriteServiceImpl.validateLoanStatus",
+   "ExternalAssetOwnersWriteServiceImpl.createSaleTransfer",
+   "ExternalAssetOwnersWriteServiceImpl.validateSale",
+   "ExternalAssetOwnersWriteServiceImpl.buildResponseData",
+   "ExternalAssetOwnersWriteServiceImpl.getValidLoanStatusList",
+   "ExternalAssetOwnersWriteServiceImpl.getOwner",
+   "ExternalAssetOwnersWriteServiceImpl.getPurchasePriceRatioFromJson",
+   "ExternalAssetOwnersWriteServiceImpl.getSettlementDateFromJson",
+   "ExternalAssetOwnersWriteServiceImpl.getTransferExternalGroupIdFromJson",
+   "ExternalAssetOwnersWriteServiceImpl.findPreviousAssetOwner",
+   "ExternalAssetOwnersWriteServiceImpl.validateSettlementDate",
+   "ExternalAssetOwnersWriteServiceImpl.validateEffectiveTransferForDelayedSettlementSale",
+   "ExternalAssetOwnersWriteServiceImpl.validateEffectiveTransferForSale",
+   "ExternalAssetOwnersWriteServiceImpl.getAllowedLoanStatusesForDelayedSettlement",
+   "ExternalAssetOwnersWriteServiceImpl.getAllowedLoanStatuses",
+   "ExternalAssetOwnersWriteServiceImpl.findOrCreateOwnerId",
+   "ExternalAssetOwnersReadServiceImpl.retrieveActiveTransferData"
+  ],
+  "events": [],
+  "linked": {
+   "APP-021-VAL-0004": "dato",
+   "APP-021-VAL-0005": "dato",
+   "APP-021-VAL-0006": "dato",
+   "APP-021-VAL-0007": "dato",
+   "APP-021-VAL-0008": "dato",
+   "APP-021-BR-0007": "regla",
+   "APP-021-ERR-0020": "regla",
+   "APP-021-ERR-0019": "regla",
+   "APP-021-ERR-0045": "regla",
+   "APP-021-ERR-0044": "regla",
+   "APP-021-ERR-0024": "regla",
+   "APP-021-ERR-0025": "regla",
+   "APP-021-ERR-0026": "regla",
+   "APP-021-ERR-0021": "regla",
+   "APP-021-ERR-0022": "regla",
+   "APP-021-ERR-0023": "regla",
+   "APP-021-ERR-0017": "regla",
+   "APP-021-AUTH-0075": "permiso"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001812",
+   "EVD-001813",
+   "EVD-001814",
+   "EVD-001815"
+  ]
+ },
+ {
+  "requirement_id": "APP-021-FR-0018",
+  "application_id": "APP-021",
+  "capability": "Propietarios externos de activos",
+  "kind": "command",
+  "actor": "Gestor de inversores",
+  "operation": "modificar el atributo de préstamo de propietario externo de activos",
+  "statement": "El gestor de inversores puede modificar el atributo de préstamo de propietario externo de activos.",
+  "inputs": [
+   [
+    "attributeKey",
+    "obligatorio y no vacío, longitud máxima ATTRIBUTE_KEY_MAX_LENGTH"
+   ],
+   [
+    "attributeValue",
+    "obligatorio y no vacío, longitud máxima ATTRIBUTE_VALUE_MAX_LENGTH"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-021-BR-0002",
+    "El sistema rechaza la operación cuando se da la situación «The given attribute value is not valid for the attribute key:»."
+   ],
+   [
+    "APP-021-BR-0003",
+    "El sistema rechaza la operación cuando se da la situación «The given attribute key or attribute value is not valid»."
+   ],
+   [
+    "APP-021-ERR-0005",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-021-AUTH-0085",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_EXTERNAL_ASSET_OWNER_LOAN_ATTRIBUTE» (o ALL_FUNCTIONS) pueden modificar el atributo de préstamo de propietario externo de activos. La operación admite aprobación por un segundo usuario (maker-checker) si se activa para este permiso."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un gestor de inversores autenticado con el permiso UPDATE_EXTERNAL_ASSET_OWNER_LOAN_ATTRIBUTE y datos de entrada válidos",
+    "solicita modificar el atributo de préstamo de propietario externo de activos",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-021-FR-0018"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un gestor de inversores autenticado con el permiso UPDATE_EXTERNAL_ASSET_OWNER_LOAN_ATTRIBUTE que no informa «attributeKey», «attributeValue»",
+    "solicita modificar el atributo de préstamo de propietario externo de activos",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-021-FLD-0001"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso UPDATE_EXTERNAL_ASSET_OWNER_LOAN_ATTRIBUTE y la situación descrita en la regla APP-021-BR-0002",
+    "solicita modificar el atributo de préstamo de propietario externo de activos",
+    "el sistema rechaza la operación cuando se da la situación «The given attribute value is not valid for the attribute key:»; no se guarda ningún cambio",
+    "APP-021-BR-0002"
+   ],
+   [
+    "Regla de negocio",
+    "un gestor de inversores autenticado con el permiso UPDATE_EXTERNAL_ASSET_OWNER_LOAN_ATTRIBUTE y la situación descrita en la regla APP-021-BR-0003",
+    "solicita modificar el atributo de préstamo de propietario externo de activos",
+    "el sistema rechaza la operación cuando se da la situación «The given attribute key or attribute value is not valid»; no se guarda ningún cambio",
+    "APP-021-BR-0003"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_EXTERNAL_ASSET_OWNER_LOAN_ATTRIBUTE",
+    "un usuario solicita modificar el atributo de préstamo de propietario externo de activos",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-021-FR-0018"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el atributo de préstamo de propietario externo de activos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-021-AUTH-0085"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/external-asset-owners/loans/{loanId}/attributes"
+  ],
+  "component": "UpdateExternalAssetOwnerLoanAttributeHandler",
+  "service": "ExternalAssetOwnerLoanAttributesWriteServiceImpl.updateLoanAttribute",
+  "validators": [
+   "ExternalAssetOwnerAttributeValidator.validateAndNormalize",
+   "ExternalAssetOwnerAttributeValidator.validateRequest"
+  ],
+  "call_chain": [
+   "ExternalAssetOwnerLoanAttributesWriteServiceImpl.updateLoanAttribute",
+   "ExternalAssetOwnerAttributeValidator.validateAndNormalize",
+   "ExternalAssetOwnerAttributeValidator.validateRequest",
+   "ExternalAssetOwnerLoanAttributesWriteServiceImpl.noLoanLevelCopyOrLoanNotFound",
+   "ExternalAssetOwnerLoanAttributesWriteServiceImpl.isSettlementModelBoundTransferInProgress",
+   "ExternalAssetOwnerLoanProductAttributeProvider.retrieveAll"
+  ],
+  "events": [],
+  "linked": {
+   "APP-021-FLD-0001": "dato",
+   "APP-021-FLD-0002": "dato",
+   "APP-021-VAL-0001": "dato",
+   "APP-021-VAL-0002": "dato",
+   "APP-021-BR-0002": "regla",
+   "APP-021-BR-0003": "regla",
+   "APP-021-ERR-0005": "regla",
+   "APP-021-AUTH-0085": "permiso",
+   "APP-021-INT-0010": "contrato"
+  },
+  "contract_ids": [
+   "APP-021-INT-0010"
+  ],
+  "evidence_ids": [
+   "EVD-001816",
+   "EVD-001817",
+   "EVD-001818",
+   "EVD-001819",
+   "EVD-001820"
+  ]
+ },
+ {
+  "requirement_id": "APP-021-FR-0019",
+  "application_id": "APP-021",
+  "capability": "Propietarios externos de activos",
+  "kind": "command",
+  "actor": "Administrador de producto",
+  "operation": "modificar el atributo de producto de préstamo de propietario externo de activos",
+  "statement": "El administrador de producto puede modificar el atributo de producto de préstamo de propietario externo de activos.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-021-AUTH-0087",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_EXTERNAL_ASSET_OWNER_LOAN_PRODUCT_ATTRIBUTE» (o ALL_FUNCTIONS) pueden modificar el atributo de producto de préstamo de propietario externo de activos."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de producto autenticado con el permiso UPDATE_EXTERNAL_ASSET_OWNER_LOAN_PRODUCT_ATTRIBUTE y datos de entrada válidos",
+    "solicita modificar el atributo de producto de préstamo de propietario externo de activos",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-021-FR-0019"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_EXTERNAL_ASSET_OWNER_LOAN_PRODUCT_ATTRIBUTE",
+    "un usuario solicita modificar el atributo de producto de préstamo de propietario externo de activos",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-021-FR-0019"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el atributo de producto de préstamo de propietario externo de activos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-021-AUTH-0087"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/external-asset-owners/loan-product/{loanProductId}/attributes/{id}"
+  ],
+  "component": "UpdateExternalAssetOwnerLoanProductAttributeHandler",
+  "service": "FromJsonHelper.parse",
+  "validators": [],
+  "call_chain": [
+   "FromJsonHelper.parse"
+  ],
+  "events": [],
+  "linked": {
+   "APP-021-AUTH-0087": "permiso",
+   "APP-021-INT-0007": "contrato"
+  },
+  "contract_ids": [
+   "APP-021-INT-0007"
+  ],
+  "evidence_ids": [
+   "EVD-001821",
+   "EVD-001822",
+   "EVD-001823",
+   "EVD-001824",
+   "EVD-001825"
+  ]
+ }
+]

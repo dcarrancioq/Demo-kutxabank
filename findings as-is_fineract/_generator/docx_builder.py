@@ -94,6 +94,9 @@ class Doc:
         self.n[1] += 1
         self.d.add_heading(f"{self.n[0]}.{self.n[1]} {clean(text)}", level=2)
 
+    def h3(self, text):
+        self.d.add_heading(clean(text), level=3)
+
     def p(self, text, bold=False, italic=False):
         para = self.d.add_paragraph()
         r = para.add_run(clean(text))

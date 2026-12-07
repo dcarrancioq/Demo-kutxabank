@@ -1,0 +1,3725 @@
+[
+ {
+  "requirement_id": "APP-001-FR-0001",
+  "application_id": "APP-001",
+  "capability": "Formato de número de cuenta",
+  "kind": "query",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "consultar el listado de los formatos de número de cuenta",
+  "statement": "El administrador funcional de la plataforma puede consultar el listado de los formatos de número de cuenta.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional de la plataforma autenticado y datos existentes",
+    "solicita consultar el listado de los formatos de número de cuenta",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-001-FR-0001"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los formatos de número de cuenta",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0001"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/accountnumberformats"
+  ],
+  "component": "AccountNumberFormatsApiResource.retrieveAll",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "AccountNumberFormatsApiResource.retrieveAll",
+   "AccountNumberFormatReadPlatformServiceImpl.getAllAccountNumberFormats",
+   "AccountNumberFormatReadPlatformServiceImpl.toData"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-INT-0001": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0001"
+  ],
+  "evidence_ids": [
+   "EVD-001887"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0002",
+  "application_id": "APP-001",
+  "capability": "Formato de número de cuenta",
+  "kind": "query",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "obtener la plantilla (valores por defecto y opciones) para el formato de número de cuenta",
+  "statement": "El administrador funcional de la plataforma puede obtener la plantilla (valores por defecto y opciones) para el formato de número de cuenta.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional de la plataforma autenticado y datos existentes",
+    "solicita obtener la plantilla (valores por defecto y opciones) para el formato de número de cuenta",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-001-FR-0002"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita obtener la plantilla (valores por defecto y opciones) para el formato de número de cuenta",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0002"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/accountnumberformats/template"
+  ],
+  "component": "AccountNumberFormatsApiResource.retrieveTemplate",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "AccountNumberFormatsApiResource.retrieveTemplate",
+   "AccountNumberFormatReadPlatformServiceImpl.retrieveTemplate",
+   "AccountNumberFormatReadPlatformServiceImpl.determinePrefixTypesForAccounts"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-INT-0003": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0003"
+  ],
+  "evidence_ids": [
+   "EVD-001889"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0003",
+  "application_id": "APP-001",
+  "capability": "Formato de número de cuenta",
+  "kind": "query",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "consultar el detalle del formato de número de cuenta",
+  "statement": "El administrador funcional de la plataforma puede consultar el detalle del formato de número de cuenta.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional de la plataforma autenticado y datos existentes",
+    "solicita consultar el detalle del formato de número de cuenta",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-001-FR-0003"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador funcional de la plataforma autenticado y un identificador que no existe",
+    "solicita consultar el detalle del formato de número de cuenta",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-001-FR-0003"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle del formato de número de cuenta",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0003"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/accountnumberformats/{accountNumberFormatId}"
+  ],
+  "component": "AccountNumberFormatsApiResource.retrieveOne",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "AccountNumberFormatsApiResource.retrieveOne"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-INT-0005": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0005"
+  ],
+  "evidence_ids": [
+   "EVD-001891"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0004",
+  "application_id": "APP-001",
+  "capability": "Fecha de negocio",
+  "kind": "query",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "consultar el listado de las fechas de negocio",
+  "statement": "El administrador funcional de la plataforma puede consultar el listado de las fechas de negocio.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional de la plataforma autenticado y datos existentes",
+    "solicita consultar el listado de las fechas de negocio",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-001-FR-0004"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las fechas de negocio",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0004"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/businessdate"
+  ],
+  "component": "BusinessDateApiResource.getBusinessDates",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "BusinessDateApiResource.getBusinessDates",
+   "BusinessDateReadPlatformServiceImpl.findAll"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-INT-0007": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0007"
+  ],
+  "evidence_ids": [
+   "EVD-001893"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0005",
+  "application_id": "APP-001",
+  "capability": "Fecha de negocio",
+  "kind": "query",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "consultar el detalle de la fecha de negocio",
+  "statement": "El administrador funcional de la plataforma puede consultar el detalle de la fecha de negocio.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional de la plataforma autenticado y datos existentes",
+    "solicita consultar el detalle de la fecha de negocio",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-001-FR-0005"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador funcional de la plataforma autenticado y un identificador que no existe",
+    "solicita consultar el detalle de la fecha de negocio",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-001-FR-0005"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la fecha de negocio",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0005"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/businessdate/{type}"
+  ],
+  "component": "BusinessDateApiResource.getBusinessDate",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "BusinessDateApiResource.getBusinessDate",
+   "BusinessDateReadPlatformServiceImpl.findByType"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-INT-0009": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0009"
+  ],
+  "evidence_ids": [
+   "EVD-001894"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0006",
+  "application_id": "APP-001",
+  "capability": "Códigos y valores",
+  "kind": "query",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "consultar el listado de los códigos",
+  "statement": "El administrador funcional de la plataforma puede consultar el listado de los códigos.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «CODE» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional de la plataforma autenticado con el permiso CODE y datos existentes",
+    "solicita consultar el listado de los códigos",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-001-FR-0006"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los códigos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0006"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/codes"
+  ],
+  "component": "CodesApiResource.retrieveCodes",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "CodesApiResource.retrieveCodes",
+   "CodeReadPlatformServiceImpl.retrieveAllCodes"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-INT-0010": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0010"
+  ],
+  "evidence_ids": [
+   "EVD-001895"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0007",
+  "application_id": "APP-001",
+  "capability": "Códigos y valores",
+  "kind": "query",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "consultar el detalle del código por el nombre",
+  "statement": "El administrador funcional de la plataforma puede consultar el detalle del código por el nombre.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-001-ERR-0093",
+    "Si no se encuentra el código indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional de la plataforma autenticado y datos existentes",
+    "solicita consultar el detalle del código por el nombre",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-001-FR-0007"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador funcional de la plataforma autenticado y un identificador que no existe",
+    "solicita consultar el detalle del código por el nombre",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-001-FR-0007"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle del código por el nombre",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0007"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/codes/name/{codeName}"
+  ],
+  "component": "CodesApiResource.retrieveCodeByName",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "CodesApiResource.retrieveCodeByName",
+   "CodeReadPlatformServiceImpl.retrieveCode"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-ERR-0093": "regla",
+   "APP-001-ERR-0094": "regla",
+   "APP-001-INT-0012": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0012"
+  ],
+  "evidence_ids": [
+   "EVD-001896"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0008",
+  "application_id": "APP-001",
+  "capability": "Códigos y valores",
+  "kind": "query",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "consultar el listado de los valores de código",
+  "statement": "El administrador funcional de la plataforma puede consultar el listado de los valores de código.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «CODEVALUE» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional de la plataforma autenticado con el permiso CODEVALUE y datos existentes",
+    "solicita consultar el listado de los valores de código",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-001-FR-0008"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los valores de código",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0008"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/codes/name/{codeName}/codevalues"
+  ],
+  "component": "CodeValuesApiResource.retrieveAllCodeValues",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "CodeValuesApiResource.retrieveAllCodeValues"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-INT-0013": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0013"
+  ],
+  "evidence_ids": [
+   "EVD-001897"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0009",
+  "application_id": "APP-001",
+  "capability": "Códigos y valores",
+  "kind": "query",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "consultar el detalle del valor de código",
+  "statement": "El administrador funcional de la plataforma puede consultar el detalle del valor de código.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «CODEVALUE» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional de la plataforma autenticado con el permiso CODEVALUE y datos existentes",
+    "solicita consultar el detalle del valor de código",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-001-FR-0009"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador funcional de la plataforma autenticado con el permiso CODEVALUE y un identificador que no existe",
+    "solicita consultar el detalle del valor de código",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-001-FR-0009"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle del valor de código",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0009"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/codes/name/{codeName}/codevalues/{codeValueId}"
+  ],
+  "component": "CodeValuesApiResource.retrieveCodeValue",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "CodeValuesApiResource.retrieveCodeValue"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-INT-0016": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0016"
+  ],
+  "evidence_ids": [
+   "EVD-001898"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0010",
+  "application_id": "APP-001",
+  "capability": "Códigos y valores",
+  "kind": "query",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "consultar el detalle del código",
+  "statement": "El administrador funcional de la plataforma puede consultar el detalle del código.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-001-ERR-0093",
+    "Si no se encuentra el código indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional de la plataforma autenticado y datos existentes",
+    "solicita consultar el detalle del código",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-001-FR-0010"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador funcional de la plataforma autenticado y un identificador que no existe",
+    "solicita consultar el detalle del código",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-001-FR-0010"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle del código",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0010"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/codes/{codeId}"
+  ],
+  "component": "CodesApiResource.retrieveCode",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "CodesApiResource.retrieveCode",
+   "CodeReadPlatformServiceImpl.retrieveCode"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-ERR-0093": "regla",
+   "APP-001-ERR-0094": "regla",
+   "APP-001-INT-0019": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0019"
+  ],
+  "evidence_ids": [
+   "EVD-001899"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0011",
+  "application_id": "APP-001",
+  "capability": "Códigos y valores",
+  "kind": "query",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "consultar el listado de los valores de código",
+  "statement": "El administrador funcional de la plataforma puede consultar el listado de los valores de código.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «CODEVALUE» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional de la plataforma autenticado con el permiso CODEVALUE y datos existentes",
+    "solicita consultar el listado de los valores de código",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-001-FR-0011"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los valores de código",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0011"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/codes/{codeId}/codevalues"
+  ],
+  "component": "CodeValuesApiResource.retrieveAllCodeValues",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "CodeValuesApiResource.retrieveAllCodeValues"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-INT-0021": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0021"
+  ],
+  "evidence_ids": [
+   "EVD-001900"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0012",
+  "application_id": "APP-001",
+  "capability": "Códigos y valores",
+  "kind": "query",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "consultar el detalle del valor de código",
+  "statement": "El administrador funcional de la plataforma puede consultar el detalle del valor de código.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «CODEVALUE» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional de la plataforma autenticado con el permiso CODEVALUE y datos existentes",
+    "solicita consultar el detalle del valor de código",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-001-FR-0012"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador funcional de la plataforma autenticado con el permiso CODEVALUE y un identificador que no existe",
+    "solicita consultar el detalle del valor de código",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-001-FR-0012"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle del valor de código",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0012"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/codes/{codeId}/codevalues/{codeValueId}"
+  ],
+  "component": "CodeValuesApiResource.retrieveCodeValue",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "CodeValuesApiResource.retrieveCodeValue"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-INT-0024": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0024"
+  ],
+  "evidence_ids": [
+   "EVD-001901"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0013",
+  "application_id": "APP-001",
+  "capability": "Configuración global y servicios externos",
+  "kind": "query",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "consultar el listado de las configuraciones",
+  "statement": "El administrador funcional de la plataforma puede consultar el listado de las configuraciones.",
+  "inputs": [
+   [
+    "survey",
+    "criterio opcional de consulta"
+   ]
+  ],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «CONFIGURATION» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional de la plataforma autenticado con el permiso CONFIGURATION y datos existentes",
+    "solicita consultar el listado de las configuraciones",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-001-FR-0013"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las configuraciones",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0013"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/configurations"
+  ],
+  "component": "GlobalConfigurationApiResource.retrieveConfiguration",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "GlobalConfigurationApiResource.retrieveConfiguration",
+   "ConfigurationReadPlatformServiceImpl.retrieveGlobalConfiguration"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-INT-0026": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0026"
+  ],
+  "evidence_ids": [
+   "EVD-001902"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0014",
+  "application_id": "APP-001",
+  "capability": "Configuración global y servicios externos",
+  "kind": "query",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "consultar el detalle de por el nombre",
+  "statement": "El administrador funcional de la plataforma puede consultar el detalle de por el nombre.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «CONFIGURATION» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional de la plataforma autenticado con el permiso CONFIGURATION y datos existentes",
+    "solicita consultar el detalle de por el nombre",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-001-FR-0014"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador funcional de la plataforma autenticado con el permiso CONFIGURATION y un identificador que no existe",
+    "solicita consultar el detalle de por el nombre",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-001-FR-0014"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de por el nombre",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0014"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/configurations/name/{name}"
+  ],
+  "component": "GlobalConfigurationApiResource.retrieveOneByName",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "GlobalConfigurationApiResource.retrieveOneByName",
+   "ConfigurationReadPlatformServiceImpl.retrieveGlobalConfiguration"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-INT-0028": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0028"
+  ],
+  "evidence_ids": [
+   "EVD-001903"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0015",
+  "application_id": "APP-001",
+  "capability": "Configuración global y servicios externos",
+  "kind": "query",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "consultar el detalle de la configuración global",
+  "statement": "El administrador funcional de la plataforma puede consultar el detalle de la configuración global.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «CONFIGURATION» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional de la plataforma autenticado con el permiso CONFIGURATION y datos existentes",
+    "solicita consultar el detalle de la configuración global",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-001-FR-0015"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador funcional de la plataforma autenticado con el permiso CONFIGURATION y un identificador que no existe",
+    "solicita consultar el detalle de la configuración global",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-001-FR-0015"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la configuración global",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0015"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/configurations/{configId}"
+  ],
+  "component": "GlobalConfigurationApiResource.retrieveOne",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "GlobalConfigurationApiResource.retrieveOne",
+   "ConfigurationReadPlatformServiceImpl.retrieveGlobalConfiguration"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-INT-0029": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0029"
+  ],
+  "evidence_ids": [
+   "EVD-001904"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0016",
+  "application_id": "APP-001",
+  "capability": "Acceso a entidades por oficina",
+  "kind": "query",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "consultar el listado de las entidades de Fineract",
+  "statement": "El administrador funcional de la plataforma puede consultar el listado de las entidades de Fineract.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «ENTITYMAPPING» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional de la plataforma autenticado con el permiso ENTITYMAPPING y datos existentes",
+    "solicita consultar el listado de las entidades de Fineract",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-001-FR-0016"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las entidades de Fineract",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0016"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/entitytoentitymapping"
+  ],
+  "component": "FineractEntityApiResource.retrieveAll",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "FineractEntityApiResource.retrieveAll",
+   "FineractEntityAccessReadServiceImpl.retrieveAllSupportedMappingTypes"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-INT-0031": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0031"
+  ],
+  "evidence_ids": [
+   "EVD-001905"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0017",
+  "application_id": "APP-001",
+  "capability": "Acceso a entidades por oficina",
+  "kind": "query",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "consultar el detalle de la entidad de Fineract",
+  "statement": "El administrador funcional de la plataforma puede consultar el detalle de la entidad de Fineract.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «ENTITYMAPPING» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional de la plataforma autenticado con el permiso ENTITYMAPPING y datos existentes",
+    "solicita consultar el detalle de la entidad de Fineract",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-001-FR-0017"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador funcional de la plataforma autenticado con el permiso ENTITYMAPPING y un identificador que no existe",
+    "solicita consultar el detalle de la entidad de Fineract",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-001-FR-0017"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la entidad de Fineract",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0017"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/entitytoentitymapping/{mapId}"
+  ],
+  "component": "FineractEntityApiResource.retrieveOne",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "FineractEntityApiResource.retrieveOne",
+   "FineractEntityAccessReadServiceImpl.retrieveOneMapping"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-INT-0033": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0033"
+  ],
+  "evidence_ids": [
+   "EVD-001906"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0018",
+  "application_id": "APP-001",
+  "capability": "Acceso a entidades por oficina",
+  "kind": "query",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "consultar el detalle de la entidad a las correspondencias entre entidades",
+  "statement": "El administrador funcional de la plataforma puede consultar el detalle de la entidad a las correspondencias entre entidades.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «ENTITYMAPPING» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional de la plataforma autenticado con el permiso ENTITYMAPPING y datos existentes",
+    "solicita consultar el detalle de la entidad a las correspondencias entre entidades",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-001-FR-0018"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador funcional de la plataforma autenticado con el permiso ENTITYMAPPING y un identificador que no existe",
+    "solicita consultar el detalle de la entidad a las correspondencias entre entidades",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-001-FR-0018"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la entidad a las correspondencias entre entidades",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0018"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/entitytoentitymapping/{mapId}/{fromId}/{toId}"
+  ],
+  "component": "FineractEntityApiResource.getEntityToEntityMappings",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "FineractEntityApiResource.getEntityToEntityMappings",
+   "FineractEntityAccessReadServiceImpl.retrieveEntityToEntityMappings",
+   "FineractEntityAccessReadServiceImpl.isOfficeRelation"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-INT-0035": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0035"
+  ],
+  "evidence_ids": [
+   "EVD-001907"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0019",
+  "application_id": "APP-001",
+  "capability": "Configuración global y servicios externos",
+  "kind": "query",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "consultar el detalle de la configuración de servicio externo",
+  "statement": "El administrador funcional de la plataforma puede consultar el detalle de la configuración de servicio externo.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional de la plataforma autenticado y datos existentes",
+    "solicita consultar el detalle de la configuración de servicio externo",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-001-FR-0019"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador funcional de la plataforma autenticado y un identificador que no existe",
+    "solicita consultar el detalle de la configuración de servicio externo",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-001-FR-0019"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la configuración de servicio externo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0019"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/externalservice/{servicename}"
+  ],
+  "component": "ExternalServicesConfigurationApiResource.retrieveOne",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ExternalServicesConfigurationApiResource.retrieveOne"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-INT-0037": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0037"
+  ],
+  "evidence_ids": [
+   "EVD-001908"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0020",
+  "application_id": "APP-001",
+  "capability": "Plantillas de documentos",
+  "kind": "query",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "consultar el listado de las plantillas",
+  "statement": "El administrador funcional de la plataforma puede consultar el listado de las plantillas.",
+  "inputs": [
+   [
+    "entityId",
+    "criterio opcional de consulta (entidad)"
+   ],
+   [
+    "typeId",
+    "criterio opcional de consulta"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-001-ERR-0152",
+    "El sistema rechaza la operación cuando se da la situación «Invalid template entity id»."
+   ],
+   [
+    "APP-001-ERR-0153",
+    "El sistema rechaza la operación cuando se da la situación «Invalid template type id»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional de la plataforma autenticado y datos existentes",
+    "solicita consultar el listado de las plantillas",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-001-FR-0020"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las plantillas",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0020"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/templates"
+  ],
+  "component": "TemplatesApiResource.retrieveAllTemplates",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "TemplatesApiResource.retrieveAllTemplates",
+   "TemplateDomainServiceImpl.getAllByEntityAndType",
+   "TemplateDomainServiceImpl.getAll",
+   "TemplatesApiResource.findTemplateEntity",
+   "TemplatesApiResource.findTemplateType"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-ERR-0152": "regla",
+   "APP-001-ERR-0153": "regla",
+   "APP-001-INT-0041": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0041"
+  ],
+  "evidence_ids": [
+   "EVD-001911"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0021",
+  "application_id": "APP-001",
+  "capability": "Plantillas de documentos",
+  "kind": "query",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "obtener la plantilla (valores por defecto y opciones) para la plantilla",
+  "statement": "El administrador funcional de la plataforma puede obtener la plantilla (valores por defecto y opciones) para la plantilla.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional de la plataforma autenticado y datos existentes",
+    "solicita obtener la plantilla (valores por defecto y opciones) para la plantilla",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-001-FR-0021"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita obtener la plantilla (valores por defecto y opciones) para la plantilla",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0021"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/templates/template"
+  ],
+  "component": "TemplatesApiResource.retrieveTemplateDetails",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "TemplatesApiResource.retrieveTemplateDetails",
+   "TemplatesApiResource.templateDetails",
+   "TemplatesApiResource.retrieveEntities",
+   "TemplatesApiResource.retrieveTypes"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-INT-0043": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0043"
+  ],
+  "evidence_ids": [
+   "EVD-001913"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0022",
+  "application_id": "APP-001",
+  "capability": "Plantillas de documentos",
+  "kind": "query",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "consultar el detalle de la plantilla",
+  "statement": "El administrador funcional de la plataforma puede consultar el detalle de la plantilla.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-001-ERR-0157",
+    "Si no se encuentra la plantilla indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional de la plataforma autenticado y datos existentes",
+    "solicita consultar el detalle de la plantilla",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-001-FR-0022"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador funcional de la plataforma autenticado y un identificador que no existe",
+    "solicita consultar el detalle de la plantilla",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-001-FR-0022"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la plantilla",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0022"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/templates/{templateId}"
+  ],
+  "component": "TemplatesApiResource.retrieveOneTemplate",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "TemplatesApiResource.retrieveOneTemplate",
+   "TemplateDomainServiceImpl.findOneById"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-ERR-0157": "regla",
+   "APP-001-INT-0045": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0045"
+  ],
+  "evidence_ids": [
+   "EVD-001915"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0023",
+  "application_id": "APP-001",
+  "capability": "Plantillas de documentos",
+  "kind": "query",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "obtener la plantilla (valores por defecto y opciones) para la plantilla",
+  "statement": "El administrador funcional de la plataforma puede obtener la plantilla (valores por defecto y opciones) para la plantilla.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-001-ERR-0157",
+    "Si no se encuentra la plantilla indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional de la plataforma autenticado y datos existentes",
+    "solicita obtener la plantilla (valores por defecto y opciones) para la plantilla",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-001-FR-0023"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita obtener la plantilla (valores por defecto y opciones) para la plantilla",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0023"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/templates/{templateId}/template"
+  ],
+  "component": "TemplatesApiResource.retrieveTemplateById",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "TemplatesApiResource.retrieveTemplateById",
+   "TemplateDomainServiceImpl.findOneById",
+   "TemplatesApiResource.templateDetails",
+   "TemplatesApiResource.retrieveEntities",
+   "TemplatesApiResource.retrieveTypes"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-ERR-0157": "regla",
+   "APP-001-INT-0048": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0048"
+  ],
+  "evidence_ids": [
+   "EVD-001918"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0024",
+  "application_id": "APP-001",
+  "capability": "Fecha de negocio",
+  "kind": "typed",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "modificar la fecha de negocio",
+  "statement": "El administrador funcional de la plataforma puede modificar la fecha de negocio.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-001-BR-0001",
+    "El sistema rechaza la operación cuando se da la situación «Business date functionality is not enabled»."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-001-TRX-0001",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador funcional de la plataforma autenticado y datos de entrada válidos",
+    "solicita modificar la fecha de negocio",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-001-FR-0024"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado y la situación descrita en la regla APP-001-BR-0001",
+    "solicita modificar la fecha de negocio",
+    "el sistema rechaza la operación cuando se da la situación «Business date functionality is not enabled»; no se guarda ningún cambio",
+    "APP-001-BR-0001"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar la fecha de negocio",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0024"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/businessdate"
+  ],
+  "component": "BusinessDateUpdateHandler",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "BusinessDateUpdateHandler",
+   "BusinessDateWritePlatformServiceImpl.updateBusinessDate",
+   "BusinessDateUpdateHandler.handle",
+   "BusinessDateUpdateHandler.fallback",
+   "BusinessDateWritePlatformServiceImpl.adjustDate",
+   "BusinessDateWritePlatformServiceImpl.updateOrCreateBusinessDate"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-BR-0001": "regla",
+   "APP-001-TRX-0001": "atomicidad",
+   "APP-001-INT-0008": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0008"
+  ],
+  "evidence_ids": [
+   "EVD-000001",
+   "EVD-000002"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0025",
+  "application_id": "APP-001",
+  "capability": "Caché",
+  "kind": "typed",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "cambiar la caché",
+  "statement": "El administrador funcional de la plataforma puede cambiar la caché.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-001-ERR-0004",
+    "El sistema rechaza la operación cuando se da la situación «Multi node cache is not supported»."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-001-TRX-0002",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador funcional de la plataforma autenticado y datos de entrada válidos",
+    "solicita cambiar la caché",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-001-FR-0025"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado y la situación descrita en la regla APP-001-ERR-0004",
+    "solicita cambiar la caché",
+    "el sistema rechaza la operación cuando se da la situación «Multi node cache is not supported»; no se guarda ningún cambio",
+    "APP-001-ERR-0004"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita cambiar la caché",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0025"
+   ]
+  ],
+  "endpoints": [],
+  "component": "CacheSwitchCommandHandler",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "CacheSwitchCommandHandler",
+   "CacheWritePlatformServiceJpaRepositoryImpl.switchToCache",
+   "CacheSwitchCommandHandler.handle",
+   "CacheSwitchCommandHandler.fallback",
+   "RuntimeDelegatingCacheManager.switchToCache",
+   "RuntimeDelegatingCacheManager.getCacheNames",
+   "RuntimeDelegatingCacheManager.clearEhCache"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-ERR-0004": "regla",
+   "APP-001-TRX-0002": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-000003"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0026",
+  "application_id": "APP-001",
+  "capability": "Formato de número de cuenta",
+  "kind": "command",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "dar de alta el formato de número de cuenta",
+  "statement": "El administrador funcional de la plataforma puede dar de alta el formato de número de cuenta.",
+  "inputs": [
+   [
+    "accountType",
+    "obligatorio (no nulo), entero > 0, rango [mínimo, máximo]"
+   ],
+   [
+    "prefixType",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "prefixCharacter",
+    "obligatorio y no vacío"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-001-ERR-0086",
+    "El sistema rechaza la operación cuando se da la situación «Account Format preferences for Account type `»."
+   ],
+   [
+    "APP-001-ERR-0083",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-001-AUTH-0005",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_ACCOUNTNUMBERFORMAT» (o ALL_FUNCTIONS) pueden dar de alta el formato de número de cuenta."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-001-TRX-0004",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador funcional de la plataforma autenticado con el permiso CREATE_ACCOUNTNUMBERFORMAT y datos de entrada válidos",
+    "solicita dar de alta el formato de número de cuenta",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-001-FR-0026"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador funcional de la plataforma autenticado con el permiso CREATE_ACCOUNTNUMBERFORMAT que no informa «accountType», «prefixType», «prefixCharacter»",
+    "solicita dar de alta el formato de número de cuenta",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-001-VAL-0042"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado con el permiso CREATE_ACCOUNTNUMBERFORMAT y la situación descrita en la regla APP-001-ERR-0086",
+    "solicita dar de alta el formato de número de cuenta",
+    "el sistema rechaza la operación cuando se da la situación «Account Format preferences for Account type `»; no se guarda ningún cambio",
+    "APP-001-ERR-0086"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_ACCOUNTNUMBERFORMAT",
+    "un usuario solicita dar de alta el formato de número de cuenta",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-001-FR-0026"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta el formato de número de cuenta",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-AUTH-0005"
+   ]
+  ],
+  "endpoints": [],
+  "component": "CreateAccountNumberFormatCommandHandler",
+  "service": "AccountNumberFormatWritePlatformServiceJpaRepositoryImpl.createAccountNumberFormat",
+  "validators": [
+   "AccountNumberFormatDataValidator.validateForCreate"
+  ],
+  "call_chain": [
+   "AccountNumberFormatWritePlatformServiceJpaRepositoryImpl.createAccountNumberFormat",
+   "AccountNumberFormatDataValidator.validateForCreate",
+   "AccountNumberFormatWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues",
+   "AccountNumberFormatDataValidator.determineValidAccountNumberPrefixes",
+   "AccountNumberFormatDataValidator.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-VAL-0042": "dato",
+   "APP-001-VAL-0043": "dato",
+   "APP-001-VAL-0044": "dato",
+   "APP-001-ERR-0084": "error técnico",
+   "APP-001-ERR-0086": "regla",
+   "APP-001-ERR-0083": "regla",
+   "APP-001-AUTH-0005": "permiso",
+   "APP-001-TRX-0004": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-000004",
+   "EVD-000005",
+   "EVD-000006"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0027",
+  "application_id": "APP-001",
+  "capability": "Formato de número de cuenta",
+  "kind": "command",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "eliminar el formato de número de cuenta",
+  "statement": "El administrador funcional de la plataforma puede eliminar el formato de número de cuenta.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "APP-001-AUTH-0016",
+    "Solo los usuarios cuyo rol incluye el permiso «DELETE_ACCOUNTNUMBERFORMAT» (o ALL_FUNCTIONS) pueden ejecutar la operación asociada."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-001-TRX-0005",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador funcional de la plataforma autenticado con el permiso DELETE_ACCOUNTNUMBERFORMAT y datos de entrada válidos",
+    "solicita eliminar el formato de número de cuenta",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-001-FR-0027"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso DELETE_ACCOUNTNUMBERFORMAT",
+    "un usuario solicita eliminar el formato de número de cuenta",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-001-FR-0027"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar el formato de número de cuenta",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-AUTH-0016"
+   ]
+  ],
+  "endpoints": [],
+  "component": "DeleteAccountNumberFormatCommandHandler",
+  "service": "AccountNumberFormatWritePlatformServiceJpaRepositoryImpl.deleteAccountNumberFormat",
+  "validators": [],
+  "call_chain": [
+   "AccountNumberFormatWritePlatformServiceJpaRepositoryImpl.deleteAccountNumberFormat"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-AUTH-0016": "permiso",
+   "APP-001-TRX-0005": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-000007",
+   "EVD-000008",
+   "EVD-000009"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0028",
+  "application_id": "APP-001",
+  "capability": "Formato de número de cuenta",
+  "kind": "command",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "modificar el formato de número de cuenta",
+  "statement": "El administrador funcional de la plataforma puede modificar el formato de número de cuenta.",
+  "inputs": [
+   [
+    "prefixType",
+    "obligatorio (no nulo), entero > 0, valor en {validAccountNumberPrefixes.toArray()}"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-001-ERR-0086",
+    "El sistema rechaza la operación cuando se da la situación «Account Format preferences for Account type `»."
+   ],
+   [
+    "APP-001-ERR-0083",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-001-AUTH-0044",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_ACCOUNTNUMBERFORMAT» (o ALL_FUNCTIONS) pueden modificar el formato de número de cuenta."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-001-TRX-0006",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador funcional de la plataforma autenticado con el permiso UPDATE_ACCOUNTNUMBERFORMAT y datos de entrada válidos",
+    "solicita modificar el formato de número de cuenta",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-001-FR-0028"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador funcional de la plataforma autenticado con el permiso UPDATE_ACCOUNTNUMBERFORMAT que no informa «prefixType»",
+    "solicita modificar el formato de número de cuenta",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-001-VAL-0041"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado con el permiso UPDATE_ACCOUNTNUMBERFORMAT y la situación descrita en la regla APP-001-ERR-0086",
+    "solicita modificar el formato de número de cuenta",
+    "el sistema rechaza la operación cuando se da la situación «Account Format preferences for Account type `»; no se guarda ningún cambio",
+    "APP-001-ERR-0086"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_ACCOUNTNUMBERFORMAT",
+    "un usuario solicita modificar el formato de número de cuenta",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-001-FR-0028"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el formato de número de cuenta",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-AUTH-0044"
+   ]
+  ],
+  "endpoints": [],
+  "component": "UpdateAccountNumberFormatCommandHandler",
+  "service": "AccountNumberFormatWritePlatformServiceJpaRepositoryImpl.updateAccountNumberFormat",
+  "validators": [
+   "AccountNumberFormatDataValidator.validateForUpdate"
+  ],
+  "call_chain": [
+   "AccountNumberFormatWritePlatformServiceJpaRepositoryImpl.updateAccountNumberFormat",
+   "AccountNumberFormatDataValidator.validateForUpdate",
+   "AccountNumberFormatWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues",
+   "AccountNumberFormatDataValidator.determineValidAccountNumberPrefixes",
+   "AccountNumberFormatDataValidator.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-VAL-0041": "dato",
+   "APP-001-ERR-0082": "error técnico",
+   "APP-001-ERR-0086": "regla",
+   "APP-001-ERR-0083": "regla",
+   "APP-001-AUTH-0044": "permiso",
+   "APP-001-TRX-0006": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-000010",
+   "EVD-000011",
+   "EVD-000012"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0029",
+  "application_id": "APP-001",
+  "capability": "Códigos y valores",
+  "kind": "command",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "dar de alta el código",
+  "statement": "El administrador funcional de la plataforma puede dar de alta el código.",
+  "inputs": [
+   [
+    "name",
+    "obligatorio y no vacío, longitud máxima 100"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-001-ERR-0102",
+    "El sistema rechaza la operación cuando se da la situación «code duplicate name»."
+   ],
+   [
+    "APP-001-ERR-0089",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-001-AUTH-0008",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_CODE» (o ALL_FUNCTIONS) pueden dar de alta el código."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-001-TRX-0008",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador funcional de la plataforma autenticado con el permiso CREATE_CODE y datos de entrada válidos",
+    "solicita dar de alta el código",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-001-FR-0029"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador funcional de la plataforma autenticado con el permiso CREATE_CODE que no informa «name»",
+    "solicita dar de alta el código",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-001-VAL-0045"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado con el permiso CREATE_CODE y la situación descrita en la regla APP-001-ERR-0102",
+    "solicita dar de alta el código",
+    "el sistema rechaza la operación cuando se da la situación «code duplicate name»; no se guarda ningún cambio",
+    "APP-001-ERR-0102"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_CODE",
+    "un usuario solicita dar de alta el código",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-001-FR-0029"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta el código",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-AUTH-0008"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/codes"
+  ],
+  "component": "CreateCodeCommandHandler",
+  "service": "CodeWritePlatformServiceJpaRepositoryImpl.createCode",
+  "validators": [
+   "CodeCommandFromApiJsonDeserializer.validateForCreate"
+  ],
+  "call_chain": [
+   "CodeWritePlatformServiceJpaRepositoryImpl.createCode",
+   "CodeCommandFromApiJsonDeserializer.validateForCreate",
+   "CodeWritePlatformServiceJpaRepositoryImpl.handleCodeDataIntegrityIssues",
+   "CodeCommandFromApiJsonDeserializer.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-VAL-0045": "dato",
+   "APP-001-ERR-0087": "error técnico",
+   "APP-001-ERR-0102": "regla",
+   "APP-001-ERR-0089": "regla",
+   "APP-001-AUTH-0008": "permiso",
+   "APP-001-TRX-0008": "atomicidad",
+   "APP-001-INT-0011": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0011"
+  ],
+  "evidence_ids": [
+   "EVD-000013",
+   "EVD-000014",
+   "EVD-000015",
+   "EVD-000016",
+   "EVD-000017"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0030",
+  "application_id": "APP-001",
+  "capability": "Códigos y valores",
+  "kind": "command",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "dar de alta el valor de código",
+  "statement": "El administrador funcional de la plataforma puede dar de alta el valor de código.",
+  "inputs": [
+   [
+    "name",
+    "obligatorio y no vacío, longitud máxima 100"
+   ],
+   [
+    "description",
+    "longitud máxima 500"
+   ],
+   [
+    "isActive",
+    "booleano válido"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-001-ERR-0100",
+    "Si no se encuentra el código indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-001-ERR-0097",
+    "El sistema rechaza la operación cuando se da la situación «A code value with lable '»."
+   ],
+   [
+    "APP-001-ERR-0090",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-001-AUTH-0009",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_CODEVALUE» (o ALL_FUNCTIONS) pueden dar de alta el valor de código."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-001-TRX-0009",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador funcional de la plataforma autenticado con el permiso CREATE_CODEVALUE y datos de entrada válidos",
+    "solicita dar de alta el valor de código",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-001-FR-0030"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador funcional de la plataforma autenticado con el permiso CREATE_CODEVALUE que no informa «name»",
+    "solicita dar de alta el valor de código",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-001-VAL-0050"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado con el permiso CREATE_CODEVALUE y la situación descrita en la regla APP-001-ERR-0100",
+    "solicita dar de alta el valor de código",
+    "si no se encuentra el código indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-001-ERR-0100"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado con el permiso CREATE_CODEVALUE y la situación descrita en la regla APP-001-ERR-0097",
+    "solicita dar de alta el valor de código",
+    "el sistema rechaza la operación cuando se da la situación «A code value with lable '»; no se guarda ningún cambio",
+    "APP-001-ERR-0097"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_CODEVALUE",
+    "un usuario solicita dar de alta el valor de código",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-001-FR-0030"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta el valor de código",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-AUTH-0009"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/codes/{codeId}/codevalues;",
+   "POST /api/v1/codes/name/{codeName}/codevalues"
+  ],
+  "component": "CreateCodeValueCommandHandler",
+  "service": "CodeValueWritePlatformServiceJpaRepositoryImpl.createCodeValue",
+  "validators": [
+   "CodeValueCommandFromApiJsonDeserializer.validateForCreate"
+  ],
+  "call_chain": [
+   "CodeValueWritePlatformServiceJpaRepositoryImpl.createCodeValue",
+   "CodeValueCommandFromApiJsonDeserializer.validateForCreate",
+   "CodeValueWritePlatformServiceJpaRepositoryImpl.newCodeValue",
+   "CodeValueWritePlatformServiceJpaRepositoryImpl.handleCodeValueDataIntegrityIssues",
+   "CodeValueCommandFromApiJsonDeserializer.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-VAL-0050": "dato",
+   "APP-001-VAL-0051": "dato",
+   "APP-001-VAL-0052": "dato",
+   "APP-001-ERR-0100": "regla",
+   "APP-001-ERR-0091": "error técnico",
+   "APP-001-ERR-0097": "regla",
+   "APP-001-ERR-0090": "regla",
+   "APP-001-AUTH-0009": "permiso",
+   "APP-001-TRX-0009": "atomicidad",
+   "APP-001-INT-0014": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0014"
+  ],
+  "evidence_ids": [
+   "EVD-000018",
+   "EVD-000019",
+   "EVD-000020",
+   "EVD-000021",
+   "EVD-000022",
+   "EVD-000023"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0031",
+  "application_id": "APP-001",
+  "capability": "Códigos y valores",
+  "kind": "command",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "eliminar el código",
+  "statement": "El administrador funcional de la plataforma puede eliminar el código.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-001-BR-0026",
+    "El sistema rechaza la operación cuando se da la situación «code systemdefined»."
+   ],
+   [
+    "APP-001-ERR-0101",
+    "Si no se encuentra el código indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "APP-001-AUTH-0019",
+    "Solo los usuarios cuyo rol incluye el permiso «DELETE_CODE» (o ALL_FUNCTIONS) pueden eliminar el código."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-001-TRX-0010",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador funcional de la plataforma autenticado con el permiso DELETE_CODE y datos de entrada válidos",
+    "solicita eliminar el código",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-001-FR-0031"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado con el permiso DELETE_CODE y la situación descrita en la regla APP-001-BR-0026",
+    "solicita eliminar el código",
+    "el sistema rechaza la operación cuando se da la situación «code systemdefined»; no se guarda ningún cambio",
+    "APP-001-BR-0026"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado con el permiso DELETE_CODE y la situación descrita en la regla APP-001-ERR-0101",
+    "solicita eliminar el código",
+    "si no se encuentra el código indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-001-ERR-0101"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso DELETE_CODE",
+    "un usuario solicita eliminar el código",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-001-FR-0031"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar el código",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-AUTH-0019"
+   ]
+  ],
+  "endpoints": [
+   "DELETE /api/v1/codes/{codeId}"
+  ],
+  "component": "DeleteCodeCommandHandler",
+  "service": "CodeWritePlatformServiceJpaRepositoryImpl.deleteCode",
+  "validators": [],
+  "call_chain": [
+   "CodeWritePlatformServiceJpaRepositoryImpl.deleteCode",
+   "CodeWritePlatformServiceJpaRepositoryImpl.retrieveCodeBy"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-BR-0026": "regla",
+   "APP-001-ERR-0101": "regla",
+   "APP-001-AUTH-0019": "permiso",
+   "APP-001-TRX-0010": "atomicidad",
+   "APP-001-INT-0018": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0018"
+  ],
+  "evidence_ids": [
+   "EVD-000024",
+   "EVD-000025",
+   "EVD-000026",
+   "EVD-000027",
+   "EVD-000028"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0032",
+  "application_id": "APP-001",
+  "capability": "Códigos y valores",
+  "kind": "command",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "eliminar el valor de código",
+  "statement": "El administrador funcional de la plataforma puede eliminar el valor de código.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-001-ERR-0098",
+    "Si no se encuentra el código indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-001-ERR-0099",
+    "El sistema rechaza la operación cuando se da la situación «This code value is in use»."
+   ]
+  ],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "APP-001-AUTH-0020",
+    "Solo los usuarios cuyo rol incluye el permiso «DELETE_CODEVALUE» (o ALL_FUNCTIONS) pueden eliminar el valor de código."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-001-TRX-0011",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador funcional de la plataforma autenticado con el permiso DELETE_CODEVALUE y datos de entrada válidos",
+    "solicita eliminar el valor de código",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-001-FR-0032"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado con el permiso DELETE_CODEVALUE y la situación descrita en la regla APP-001-ERR-0098",
+    "solicita eliminar el valor de código",
+    "si no se encuentra el código indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-001-ERR-0098"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado con el permiso DELETE_CODEVALUE y la situación descrita en la regla APP-001-ERR-0099",
+    "solicita eliminar el valor de código",
+    "el sistema rechaza la operación cuando se da la situación «This code value is in use»; no se guarda ningún cambio",
+    "APP-001-ERR-0099"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso DELETE_CODEVALUE",
+    "un usuario solicita eliminar el valor de código",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-001-FR-0032"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar el valor de código",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-AUTH-0020"
+   ]
+  ],
+  "endpoints": [
+   "DELETE /api/v1/codes/{codeId}/codevalues/{codeValueId};",
+   "DELETE /api/v1/codes/name/{codeName}/codevalues/{codeValueId}"
+  ],
+  "component": "DeleteCodeValueCommandHandler",
+  "service": "CodeValueWritePlatformServiceJpaRepositoryImpl.deleteCodeValue",
+  "validators": [],
+  "call_chain": [
+   "CodeValueWritePlatformServiceJpaRepositoryImpl.deleteCodeValue"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-ERR-0098": "regla",
+   "APP-001-ERR-0099": "regla",
+   "APP-001-AUTH-0020": "permiso",
+   "APP-001-TRX-0011": "atomicidad",
+   "APP-001-INT-0015": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0015"
+  ],
+  "evidence_ids": [
+   "EVD-000029",
+   "EVD-000030",
+   "EVD-000031",
+   "EVD-000032",
+   "EVD-000033",
+   "EVD-000034"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0033",
+  "application_id": "APP-001",
+  "capability": "Códigos y valores",
+  "kind": "command",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "modificar el código",
+  "statement": "El administrador funcional de la plataforma puede modificar el código.",
+  "inputs": [
+   [
+    "name",
+    "obligatorio y no vacío, longitud máxima 100"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-001-BR-0025",
+    "El sistema rechaza la operación cuando se da la situación «code systemdefined»."
+   ],
+   [
+    "APP-001-ERR-0101",
+    "Si no se encuentra el código indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-001-ERR-0102",
+    "El sistema rechaza la operación cuando se da la situación «code duplicate name»."
+   ],
+   [
+    "APP-001-ERR-0089",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-001-AUTH-0048",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_CODE» (o ALL_FUNCTIONS) pueden modificar el código."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-001-TRX-0012",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador funcional de la plataforma autenticado con el permiso UPDATE_CODE y datos de entrada válidos",
+    "solicita modificar el código",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-001-FR-0033"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador funcional de la plataforma autenticado con el permiso UPDATE_CODE que no informa «name»",
+    "solicita modificar el código",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-001-VAL-0046"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado con el permiso UPDATE_CODE y la situación descrita en la regla APP-001-BR-0025",
+    "solicita modificar el código",
+    "el sistema rechaza la operación cuando se da la situación «code systemdefined»; no se guarda ningún cambio",
+    "APP-001-BR-0025"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado con el permiso UPDATE_CODE y la situación descrita en la regla APP-001-ERR-0101",
+    "solicita modificar el código",
+    "si no se encuentra el código indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-001-ERR-0101"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado con el permiso UPDATE_CODE y la situación descrita en la regla APP-001-ERR-0102",
+    "solicita modificar el código",
+    "el sistema rechaza la operación cuando se da la situación «code duplicate name»; no se guarda ningún cambio",
+    "APP-001-ERR-0102"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_CODE",
+    "un usuario solicita modificar el código",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-001-FR-0033"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el código",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-AUTH-0048"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/codes/{codeId}"
+  ],
+  "component": "UpdateCodeCommandHandler",
+  "service": "CodeWritePlatformServiceJpaRepositoryImpl.updateCode",
+  "validators": [
+   "CodeCommandFromApiJsonDeserializer.validateForUpdate"
+  ],
+  "call_chain": [
+   "CodeWritePlatformServiceJpaRepositoryImpl.updateCode",
+   "CodeCommandFromApiJsonDeserializer.validateForUpdate",
+   "CodeWritePlatformServiceJpaRepositoryImpl.retrieveCodeBy",
+   "CodeWritePlatformServiceJpaRepositoryImpl.handleCodeDataIntegrityIssues",
+   "CodeCommandFromApiJsonDeserializer.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-VAL-0046": "dato",
+   "APP-001-BR-0025": "regla",
+   "APP-001-ERR-0088": "error técnico",
+   "APP-001-ERR-0101": "regla",
+   "APP-001-ERR-0102": "regla",
+   "APP-001-ERR-0089": "regla",
+   "APP-001-AUTH-0048": "permiso",
+   "APP-001-TRX-0012": "atomicidad",
+   "APP-001-INT-0020": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0020"
+  ],
+  "evidence_ids": [
+   "EVD-000035",
+   "EVD-000036",
+   "EVD-000037",
+   "EVD-000038",
+   "EVD-000039"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0034",
+  "application_id": "APP-001",
+  "capability": "Códigos y valores",
+  "kind": "command",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "modificar el valor de código",
+  "statement": "El administrador funcional de la plataforma puede modificar el valor de código.",
+  "inputs": [
+   [
+    "name",
+    "obligatorio y no vacío, longitud máxima 100"
+   ],
+   [
+    "description",
+    "longitud máxima 500"
+   ],
+   [
+    "isActive",
+    "booleano válido"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-001-ERR-0097",
+    "El sistema rechaza la operación cuando se da la situación «A code value with lable '»."
+   ],
+   [
+    "APP-001-ERR-0090",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-001-AUTH-0049",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_CODEVALUE» (o ALL_FUNCTIONS) pueden modificar el valor de código."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-001-TRX-0013",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador funcional de la plataforma autenticado con el permiso UPDATE_CODEVALUE y datos de entrada válidos",
+    "solicita modificar el valor de código",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-001-FR-0034"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador funcional de la plataforma autenticado con el permiso UPDATE_CODEVALUE que no informa «name»",
+    "solicita modificar el valor de código",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-001-VAL-0047"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado con el permiso UPDATE_CODEVALUE y la situación descrita en la regla APP-001-ERR-0097",
+    "solicita modificar el valor de código",
+    "el sistema rechaza la operación cuando se da la situación «A code value with lable '»; no se guarda ningún cambio",
+    "APP-001-ERR-0097"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_CODEVALUE",
+    "un usuario solicita modificar el valor de código",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-001-FR-0034"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el valor de código",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-AUTH-0049"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/codes/{codeId}/codevalues/{codeValueId};",
+   "PUT /api/v1/codes/name/{codeName}/codevalues/{codeValueId}"
+  ],
+  "component": "UpdateCodeValueCommandHandler",
+  "service": "CodeValueWritePlatformServiceJpaRepositoryImpl.updateCodeValue",
+  "validators": [
+   "CodeValueCommandFromApiJsonDeserializer.validateForUpdate"
+  ],
+  "call_chain": [
+   "CodeValueWritePlatformServiceJpaRepositoryImpl.updateCodeValue",
+   "CodeValueCommandFromApiJsonDeserializer.validateForUpdate",
+   "CodeValueWritePlatformServiceJpaRepositoryImpl.applyChanges",
+   "CodeValueWritePlatformServiceJpaRepositoryImpl.handleCodeValueDataIntegrityIssues",
+   "CodeValueCommandFromApiJsonDeserializer.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-VAL-0047": "dato",
+   "APP-001-VAL-0048": "dato",
+   "APP-001-VAL-0049": "dato",
+   "APP-001-ERR-0092": "error técnico",
+   "APP-001-ERR-0097": "regla",
+   "APP-001-ERR-0090": "regla",
+   "APP-001-AUTH-0049": "permiso",
+   "APP-001-TRX-0013": "atomicidad",
+   "APP-001-INT-0017": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0017"
+  ],
+  "evidence_ids": [
+   "EVD-000040",
+   "EVD-000041",
+   "EVD-000042",
+   "EVD-000043",
+   "EVD-000044",
+   "EVD-000045"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0035",
+  "application_id": "APP-001",
+  "capability": "Configuración global y servicios externos",
+  "kind": "command",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "modificar el servicio externo",
+  "statement": "El administrador funcional de la plataforma puede modificar el servicio externo.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-001-ERR-0107",
+    "Si no se encuentra la configuración de servicio externo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-001-AUTH-0059",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_EXTERNALSERVICES» (o ALL_FUNCTIONS) pueden modificar el servicio externo."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-001-TRX-0017",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador funcional de la plataforma autenticado con el permiso UPDATE_EXTERNALSERVICES y datos de entrada válidos",
+    "solicita modificar el servicio externo",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-001-FR-0035"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado con el permiso UPDATE_EXTERNALSERVICES y la situación descrita en la regla APP-001-ERR-0107",
+    "solicita modificar el servicio externo",
+    "si no se encuentra la configuración de servicio externo indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-001-ERR-0107"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_EXTERNALSERVICES",
+    "un usuario solicita modificar el servicio externo",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-001-FR-0035"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el servicio externo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-AUTH-0059"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/externalservice/{servicename}"
+  ],
+  "component": "UpdateExternalServiceConfigurationCommandHandler",
+  "service": "ExternalServiceWritePlatformServiceJpaRepositoryImpl.updateExternalServicesProperties",
+  "validators": [
+   "ExternalServicesPropertiesCommandFromApiJsonDeserializer.getNameKeys",
+   "ExternalServicesPropertiesCommandFromApiJsonDeserializer.validateForUpdate"
+  ],
+  "call_chain": [
+   "ExternalServiceWritePlatformServiceJpaRepositoryImpl.updateExternalServicesProperties",
+   "ExternalServicesPropertiesCommandFromApiJsonDeserializer.getNameKeys",
+   "ExternalServicesPropertiesCommandFromApiJsonDeserializer.validateForUpdate",
+   "ExternalServicesReadPlatformServiceImpl.getExternalServiceDetailsByServiceName",
+   "ExternalServiceWritePlatformServiceJpaRepositoryImpl.updateProperty",
+   "ExternalServiceWritePlatformServiceJpaRepositoryImpl.isUnchangedPasswordPlaceholder",
+   "ExternalServiceWritePlatformServiceJpaRepositoryImpl.isMaskedSecretValue"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-ERR-0106": "error técnico",
+   "APP-001-ERR-0107": "regla",
+   "APP-001-ERR-0110": "regla",
+   "APP-001-AUTH-0059": "permiso",
+   "APP-001-TRX-0017": "atomicidad",
+   "APP-001-INT-0038": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0038"
+  ],
+  "evidence_ids": [
+   "EVD-000046",
+   "EVD-000047",
+   "EVD-000048",
+   "EVD-000049",
+   "EVD-000050"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0036",
+  "application_id": "APP-001",
+  "capability": "Configuración global y servicios externos",
+  "kind": "command",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "modificar la configuración global",
+  "statement": "El administrador funcional de la plataforma puede modificar la configuración global.",
+  "inputs": [
+   [
+    "enabled",
+    "booleano válido"
+   ],
+   [
+    "value",
+    "importe ≥ 0"
+   ],
+   [
+    "dateValue",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "stringValue",
+    "obligatorio (no nulo); valor en {allowedValues.values()}"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-001-ERR-0010",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-001-BR-0027",
+    "El sistema rechaza la operación cuando se da la situación «password reset days value must be greater than zero»."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-001-AUTH-0052",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_CONFIGURATION» (o ALL_FUNCTIONS) pueden modificar la configuración global."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-001-TRX-0018",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador funcional de la plataforma autenticado con el permiso UPDATE_CONFIGURATION y datos de entrada válidos",
+    "solicita modificar la configuración global",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-001-FR-0036"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador funcional de la plataforma autenticado con el permiso UPDATE_CONFIGURATION que no informa «dateValue», «stringValue»",
+    "solicita modificar la configuración global",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-001-VAL-0002"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado con el permiso UPDATE_CONFIGURATION y la situación descrita en la regla APP-001-BR-0027",
+    "solicita modificar la configuración global",
+    "el sistema rechaza la operación cuando se da la situación «password reset days value must be greater than zero»; no se guarda ningún cambio",
+    "APP-001-BR-0027"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_CONFIGURATION",
+    "un usuario solicita modificar la configuración global",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-001-FR-0036"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar la configuración global",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-AUTH-0052"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/configurations/{configId};",
+   "PUT /api/v1/configurations/name/{configName}"
+  ],
+  "component": "UpdateGlobalConfigurationCommandHandler",
+  "service": "GlobalConfigurationWritePlatformServiceJpaRepositoryImpl.update",
+  "validators": [
+   "GlobalConfigurationDataValidator.validateForUpdate",
+   "GlobalConfigurationDataValidator.validateAllowedValues"
+  ],
+  "call_chain": [
+   "GlobalConfigurationWritePlatformServiceJpaRepositoryImpl.update",
+   "GlobalConfigurationDataValidator.validateForUpdate",
+   "GlobalConfigurationPropertyUpdateService.update",
+   "GlobalConfigurationWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues",
+   "GlobalConfigurationDataValidator.validateAllowedValues",
+   "GlobalConfigurationPropertyUpdateService.isAnyProductAlreadyCreated"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-VAL-0002": "dato",
+   "APP-001-VAL-0003": "dato",
+   "APP-001-VAL-0004": "dato",
+   "APP-001-VAL-0005": "dato",
+   "APP-001-VAL-0001": "dato",
+   "APP-001-ERR-0009": "error técnico",
+   "APP-001-ERR-0010": "regla",
+   "APP-001-ERR-0008": "regla",
+   "APP-001-BR-0027": "regla",
+   "APP-001-ERR-0111": "error técnico",
+   "APP-001-AUTH-0052": "permiso",
+   "APP-001-TRX-0018": "atomicidad",
+   "APP-001-INT-0027": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0027"
+  ],
+  "evidence_ids": [
+   "EVD-000051",
+   "EVD-000052",
+   "EVD-000053",
+   "EVD-000054",
+   "EVD-000055",
+   "EVD-000056"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0037",
+  "application_id": "APP-001",
+  "capability": "Acceso a entidades por oficina",
+  "kind": "command",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "dar de alta la correspondencia entre entidades",
+  "statement": "El administrador funcional de la plataforma puede dar de alta la correspondencia entre entidades.",
+  "inputs": [
+   [
+    "fromId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "toId",
+    "obligatorio (no nulo), entero > 0"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-001-ERR-0144",
+    "Si no se encuentra la entidad de Fineract a la fecha de correspondencia entre entidades indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-001-ERR-0143",
+    "El sistema rechaza la operación cuando se da la situación «duplicate entity mapping»."
+   ],
+   [
+    "APP-001-ERR-0134",
+    "Si no se encuentra el producto de préstamo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-001-ERR-0135",
+    "Si no se encuentra el producto de ahorro indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-001-ERR-0136",
+    "Si no se encuentra el rol indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-001-ERR-0133",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-001-AUTH-0014",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_ENTITYMAPPING» (o ALL_FUNCTIONS) pueden dar de alta la correspondencia entre entidades."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-001-TRX-0021",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador funcional de la plataforma autenticado con el permiso CREATE_ENTITYMAPPING y datos de entrada válidos",
+    "solicita dar de alta la correspondencia entre entidades",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-001-FR-0037"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador funcional de la plataforma autenticado con el permiso CREATE_ENTITYMAPPING que no informa «fromId», «toId»",
+    "solicita dar de alta la correspondencia entre entidades",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-001-FLD-0026"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado con el permiso CREATE_ENTITYMAPPING y la situación descrita en la regla APP-001-ERR-0144",
+    "solicita dar de alta la correspondencia entre entidades",
+    "si no se encuentra la entidad de Fineract a la fecha de correspondencia entre entidades indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-001-ERR-0144"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado con el permiso CREATE_ENTITYMAPPING y la situación descrita en la regla APP-001-ERR-0143",
+    "solicita dar de alta la correspondencia entre entidades",
+    "el sistema rechaza la operación cuando se da la situación «duplicate entity mapping»; no se guarda ningún cambio",
+    "APP-001-ERR-0143"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado con el permiso CREATE_ENTITYMAPPING y la situación descrita en la regla APP-001-ERR-0134",
+    "solicita dar de alta la correspondencia entre entidades",
+    "si no se encuentra el producto de préstamo indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-001-ERR-0134"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado con el permiso CREATE_ENTITYMAPPING y la situación descrita en la regla APP-001-ERR-0135",
+    "solicita dar de alta la correspondencia entre entidades",
+    "si no se encuentra el producto de ahorro indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-001-ERR-0135"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado con el permiso CREATE_ENTITYMAPPING y la situación descrita en la regla APP-001-ERR-0136",
+    "solicita dar de alta la correspondencia entre entidades",
+    "si no se encuentra el rol indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-001-ERR-0136"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_ENTITYMAPPING",
+    "un usuario solicita dar de alta la correspondencia entre entidades",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-001-FR-0037"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta la correspondencia entre entidades",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-AUTH-0014"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/entitytoentitymapping/{relId}"
+  ],
+  "component": "CreateEntityToEntityMappingCommandHandler",
+  "service": "FineractEntityAccessWriteServiceImpl.createEntityToEntityMapping",
+  "validators": [
+   "FineractEntityDataValidator.checkForEntity",
+   "FineractEntityDataValidator.validateForCreate"
+  ],
+  "call_chain": [
+   "FineractEntityAccessWriteServiceImpl.createEntityToEntityMapping",
+   "FineractEntityDataValidator.checkForEntity",
+   "FineractEntityDataValidator.validateForCreate",
+   "FineractEntityAccessWriteServiceImpl.handleDataIntegrityIssues",
+   "FineractEntityDataValidator.checkForOffice",
+   "FineractEntityDataValidator.checkForLoanProducts",
+   "FineractEntityDataValidator.checkForSavingsProducts",
+   "FineractEntityDataValidator.checkForCharges",
+   "FineractEntityDataValidator.checkForRoles",
+   "FineractEntityDataValidator.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-FLD-0026": "dato",
+   "APP-001-FLD-0027": "dato",
+   "APP-001-VAL-0053": "dato",
+   "APP-001-VAL-0054": "dato",
+   "APP-001-ERR-0144": "regla",
+   "APP-001-ERR-0138": "error técnico",
+   "APP-001-ERR-0143": "regla",
+   "APP-001-ERR-0134": "regla",
+   "APP-001-ERR-0135": "regla",
+   "APP-001-ERR-0136": "regla",
+   "APP-001-ERR-0133": "regla",
+   "APP-001-AUTH-0014": "permiso",
+   "APP-001-TRX-0021": "atomicidad",
+   "APP-001-INT-0036": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0036"
+  ],
+  "evidence_ids": [
+   "EVD-000057",
+   "EVD-000058",
+   "EVD-000059",
+   "EVD-000060",
+   "EVD-000061"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0038",
+  "application_id": "APP-001",
+  "capability": "Acceso a entidades por oficina",
+  "kind": "command",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "eliminar la correspondencia entre entidades",
+  "statement": "El administrador funcional de la plataforma puede eliminar la correspondencia entre entidades.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "APP-001-AUTH-0025",
+    "Solo los usuarios cuyo rol incluye el permiso «DELETE_ENTITYMAPPING» (o ALL_FUNCTIONS) pueden eliminar la correspondencia entre entidades."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-001-TRX-0022",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador funcional de la plataforma autenticado con el permiso DELETE_ENTITYMAPPING y datos de entrada válidos",
+    "solicita eliminar la correspondencia entre entidades",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-001-FR-0038"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso DELETE_ENTITYMAPPING",
+    "un usuario solicita eliminar la correspondencia entre entidades",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-001-FR-0038"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar la correspondencia entre entidades",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-AUTH-0025"
+   ]
+  ],
+  "endpoints": [
+   "DELETE /api/v1/entitytoentitymapping/{mapId}"
+  ],
+  "component": "DeleteEntityToEntityMappingCommandHandler",
+  "service": "FineractEntityAccessWriteServiceImpl.deleteEntityToEntityMapping",
+  "validators": [],
+  "call_chain": [
+   "FineractEntityAccessWriteServiceImpl.deleteEntityToEntityMapping"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-AUTH-0025": "permiso",
+   "APP-001-TRX-0022": "atomicidad",
+   "APP-001-INT-0032": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0032"
+  ],
+  "evidence_ids": [
+   "EVD-000062",
+   "EVD-000063",
+   "EVD-000064",
+   "EVD-000065",
+   "EVD-000066"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0039",
+  "application_id": "APP-001",
+  "capability": "Acceso a entidades por oficina",
+  "kind": "command",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "modificar la correspondencia entre entidades",
+  "statement": "El administrador funcional de la plataforma puede modificar la correspondencia entre entidades.",
+  "inputs": [
+   [
+    "fromId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "toId",
+    "obligatorio (no nulo), entero > 0"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-001-ERR-0143",
+    "El sistema rechaza la operación cuando se da la situación «duplicate entity mapping»."
+   ],
+   [
+    "APP-001-ERR-0134",
+    "Si no se encuentra el producto de préstamo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-001-ERR-0135",
+    "Si no se encuentra el producto de ahorro indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-001-ERR-0136",
+    "Si no se encuentra el rol indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-001-ERR-0133",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-001-AUTH-0058",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_ENTITYMAPPING» (o ALL_FUNCTIONS) pueden modificar la correspondencia entre entidades."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-001-TRX-0023",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador funcional de la plataforma autenticado con el permiso UPDATE_ENTITYMAPPING y datos de entrada válidos",
+    "solicita modificar la correspondencia entre entidades",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-001-FR-0039"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un administrador funcional de la plataforma autenticado con el permiso UPDATE_ENTITYMAPPING que no informa «fromId», «toId»",
+    "solicita modificar la correspondencia entre entidades",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-001-FLD-0026"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado con el permiso UPDATE_ENTITYMAPPING y la situación descrita en la regla APP-001-ERR-0143",
+    "solicita modificar la correspondencia entre entidades",
+    "el sistema rechaza la operación cuando se da la situación «duplicate entity mapping»; no se guarda ningún cambio",
+    "APP-001-ERR-0143"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado con el permiso UPDATE_ENTITYMAPPING y la situación descrita en la regla APP-001-ERR-0134",
+    "solicita modificar la correspondencia entre entidades",
+    "si no se encuentra el producto de préstamo indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-001-ERR-0134"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado con el permiso UPDATE_ENTITYMAPPING y la situación descrita en la regla APP-001-ERR-0135",
+    "solicita modificar la correspondencia entre entidades",
+    "si no se encuentra el producto de ahorro indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-001-ERR-0135"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado con el permiso UPDATE_ENTITYMAPPING y la situación descrita en la regla APP-001-ERR-0136",
+    "solicita modificar la correspondencia entre entidades",
+    "si no se encuentra el rol indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-001-ERR-0136"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_ENTITYMAPPING",
+    "un usuario solicita modificar la correspondencia entre entidades",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-001-FR-0039"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar la correspondencia entre entidades",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-AUTH-0058"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/entitytoentitymapping/{mapId}"
+  ],
+  "component": "UpdateEntityToEntityMappingCommandHandler",
+  "service": "FineractEntityAccessWriteServiceImpl.updateEntityToEntityMapping",
+  "validators": [
+   "FineractEntityDataValidator.checkForEntity",
+   "FineractEntityDataValidator.validateForUpdate"
+  ],
+  "call_chain": [
+   "FineractEntityAccessWriteServiceImpl.updateEntityToEntityMapping",
+   "FineractEntityDataValidator.checkForEntity",
+   "FineractEntityDataValidator.validateForUpdate",
+   "FineractEntityAccessWriteServiceImpl.applyChanges",
+   "FineractEntityAccessWriteServiceImpl.handleDataIntegrityIssues",
+   "FineractEntityDataValidator.checkForOffice",
+   "FineractEntityDataValidator.checkForLoanProducts",
+   "FineractEntityDataValidator.checkForSavingsProducts",
+   "FineractEntityDataValidator.checkForCharges",
+   "FineractEntityDataValidator.checkForRoles",
+   "FineractEntityDataValidator.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-FLD-0026": "dato",
+   "APP-001-FLD-0027": "dato",
+   "APP-001-ERR-0137": "error técnico",
+   "APP-001-ERR-0143": "regla",
+   "APP-001-ERR-0134": "regla",
+   "APP-001-ERR-0135": "regla",
+   "APP-001-ERR-0136": "regla",
+   "APP-001-ERR-0133": "regla",
+   "APP-001-AUTH-0058": "permiso",
+   "APP-001-TRX-0023": "atomicidad",
+   "APP-001-INT-0034": "contrato"
+  },
+  "contract_ids": [
+   "APP-001-INT-0034"
+  ],
+  "evidence_ids": [
+   "EVD-000067",
+   "EVD-000068",
+   "EVD-000069",
+   "EVD-000070",
+   "EVD-000071"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0040",
+  "application_id": "APP-001",
+  "capability": "Plantillas de documentos",
+  "kind": "typed",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "dar de alta la plantilla",
+  "statement": "El administrador funcional de la plataforma puede dar de alta la plantilla.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-001-ERR-0156",
+    "Si no se encuentra el invalid de tipo de plantilla indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-001-TRX-0026",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador funcional de la plataforma autenticado y datos de entrada válidos",
+    "solicita dar de alta la plantilla",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-001-FR-0040"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado y la situación descrita en la regla APP-001-ERR-0156",
+    "solicita dar de alta la plantilla",
+    "si no se encuentra el invalid de tipo de plantilla indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-001-ERR-0156"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta la plantilla",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0040"
+   ]
+  ],
+  "endpoints": [],
+  "component": "TemplateCreateCommandHandler",
+  "service": "TemplateDomainServiceImpl.createTemplate",
+  "validators": [],
+  "call_chain": [
+   "TemplateDomainServiceImpl.createTemplate",
+   "TemplateCreateCommandHandler",
+   "TemplateDomainServiceImpl.findTemplateType",
+   "TemplateCreateCommandHandler.handle",
+   "TemplateCreateCommandHandler.fallback"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-ERR-0156": "regla",
+   "APP-001-TRX-0026": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-000072",
+   "EVD-000073"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0041",
+  "application_id": "APP-001",
+  "capability": "Plantillas de documentos",
+  "kind": "typed",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "eliminar la plantilla",
+  "statement": "El administrador funcional de la plataforma puede eliminar la plantilla.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-001-ERR-0155",
+    "Si no se encuentra la plantilla indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-001-TRX-0027",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador funcional de la plataforma autenticado y datos de entrada válidos",
+    "solicita eliminar la plantilla",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-001-FR-0041"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado y la situación descrita en la regla APP-001-ERR-0155",
+    "solicita eliminar la plantilla",
+    "si no se encuentra la plantilla indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-001-ERR-0155"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar la plantilla",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0041"
+   ]
+  ],
+  "endpoints": [],
+  "component": "TemplateDeleteCommandHandler",
+  "service": "TemplateDomainServiceImpl.removeTemplate",
+  "validators": [],
+  "call_chain": [
+   "TemplateDomainServiceImpl.removeTemplate",
+   "TemplateDeleteCommandHandler",
+   "TemplateDeleteCommandHandler.handle",
+   "TemplateDeleteCommandHandler.fallback"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-ERR-0155": "regla",
+   "APP-001-TRX-0027": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-000074",
+   "EVD-000075"
+  ]
+ },
+ {
+  "requirement_id": "APP-001-FR-0042",
+  "application_id": "APP-001",
+  "capability": "Plantillas de documentos",
+  "kind": "typed",
+  "actor": "Administrador funcional de la plataforma",
+  "operation": "modificar la plantilla",
+  "statement": "El administrador funcional de la plataforma puede modificar la plantilla.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-001-ERR-0158",
+    "Si no se encuentra la plantilla indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-001-ERR-0156",
+    "Si no se encuentra el invalid de tipo de plantilla indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-001-TRX-0028",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador funcional de la plataforma autenticado y datos de entrada válidos",
+    "solicita modificar la plantilla",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-001-FR-0042"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado y la situación descrita en la regla APP-001-ERR-0158",
+    "solicita modificar la plantilla",
+    "si no se encuentra la plantilla indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-001-ERR-0158"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador funcional de la plataforma autenticado y la situación descrita en la regla APP-001-ERR-0156",
+    "solicita modificar la plantilla",
+    "si no se encuentra el invalid de tipo de plantilla indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-001-ERR-0156"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar la plantilla",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-001-FR-0042"
+   ]
+  ],
+  "endpoints": [],
+  "component": "TemplateUpdateCommandHandler",
+  "service": "TemplateDomainServiceImpl.updateTemplate",
+  "validators": [],
+  "call_chain": [
+   "TemplateDomainServiceImpl.updateTemplate",
+   "TemplateUpdateCommandHandler",
+   "TemplateDomainServiceImpl.findTemplateType",
+   "TemplateUpdateCommandHandler.handle",
+   "TemplateUpdateCommandHandler.fallback"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-ERR-0158": "regla",
+   "APP-001-ERR-0156": "regla",
+   "APP-001-TRX-0028": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-000076",
+   "EVD-000077"
+  ]
+ }
+]

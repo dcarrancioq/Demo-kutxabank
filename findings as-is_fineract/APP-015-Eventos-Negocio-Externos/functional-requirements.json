@@ -1,0 +1,235 @@
+[
+ {
+  "requirement_id": "APP-015-FR-0001",
+  "application_id": "APP-015",
+  "capability": "Eventos de negocio",
+  "kind": "query",
+  "actor": "Administrador de integración",
+  "operation": "consultar el listado de las configuraciones de eventos externos",
+  "statement": "El administrador de integración puede consultar el listado de las configuraciones de eventos externos.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de integración autenticado y datos existentes",
+    "solicita consultar el listado de las configuraciones de eventos externos",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-015-FR-0001"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las configuraciones de eventos externos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-015-FR-0001"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/externalevents/configuration"
+  ],
+  "component": "ExternalEventConfigurationApiResource.getExternalEventConfigurations",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ExternalEventConfigurationApiResource.getExternalEventConfigurations",
+   "ExternalEventConfigurationReadPlatformServiceImpl.findAllExternalEventConfigurations"
+  ],
+  "events": [],
+  "linked": {
+   "APP-015-INT-0001": "contrato"
+  },
+  "contract_ids": [
+   "APP-015-INT-0001"
+  ],
+  "evidence_ids": [
+   "EVD-002391"
+  ]
+ },
+ {
+  "requirement_id": "APP-015-FR-0002",
+  "application_id": "APP-015",
+  "capability": "Eventos de negocio",
+  "kind": "query",
+  "actor": "Administrador de integración",
+  "operation": "consultar el listado de los eventos externos",
+  "statement": "El administrador de integración puede consultar el listado de los eventos externos.",
+  "inputs": [
+   [
+    "aggregateRootId",
+    "criterio opcional de consulta"
+   ],
+   [
+    "category",
+    "criterio opcional de consulta"
+   ],
+   [
+    "idempotencyKey",
+    "criterio opcional de consulta"
+   ],
+   [
+    "type",
+    "criterio opcional de consulta (tipo)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-015-ERR-0011",
+    "El sistema rechaza la operación cuando se da la situación «Error while converting external events to readable format»."
+   ],
+   [
+    "APP-015-ERR-0009",
+    "El sistema rechaza la operación cuando se da la situación «Expected List from getDatas method»."
+   ],
+   [
+    "APP-015-ERR-0010",
+    "El sistema rechaza la operación cuando se da la situación «Expected BulkMessageItemV1 from getDatas method»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de integración autenticado y datos existentes",
+    "solicita consultar el listado de los eventos externos",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-015-FR-0002"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los eventos externos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-015-FR-0002"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/internal/externalevents"
+  ],
+  "component": "InternalExternalEventsApiResource.getAllExternalEvents",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "InternalExternalEventsApiResource.getAllExternalEvents",
+   "InternalExternalEventService.getAllExternalEvents",
+   "InternalExternalEventService.hasIdempotencyKey",
+   "InternalExternalEventService.hasType",
+   "InternalExternalEventService.hasCategory",
+   "InternalExternalEventService.hasAggregateRootId",
+   "InternalExternalEventService.convertToReadableFormat"
+  ],
+  "events": [],
+  "linked": {
+   "APP-015-ERR-0011": "regla",
+   "APP-015-ERR-0009": "regla",
+   "APP-015-ERR-0010": "regla",
+   "APP-015-INT-0004": "contrato"
+  },
+  "contract_ids": [
+   "APP-015-INT-0004"
+  ],
+  "evidence_ids": [
+   "EVD-002393"
+  ]
+ },
+ {
+  "requirement_id": "APP-015-FR-0003",
+  "application_id": "APP-015",
+  "capability": "Eventos de negocio",
+  "kind": "typed",
+  "actor": "Administrador de integración",
+  "operation": "modificar la configuración de eventos externos",
+  "statement": "El administrador de integración puede modificar la configuración de eventos externos.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-015-TRX-0001",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de integración autenticado y datos de entrada válidos",
+    "solicita modificar la configuración de eventos externos",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-015-FR-0003"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar la configuración de eventos externos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-015-FR-0003"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/externalevents/configuration"
+  ],
+  "component": "ExternalEventConfigurationUpdateHandler",
+  "service": "ExternalEventConfigurationWritePlatformServiceImpl.updateConfigurations",
+  "validators": [],
+  "call_chain": [
+   "ExternalEventConfigurationWritePlatformServiceImpl.updateConfigurations",
+   "ExternalEventConfigurationUpdateHandler",
+   "ExternalEventConfigurationUpdateHandler.handle",
+   "ExternalEventConfigurationUpdateHandler.fallback"
+  ],
+  "events": [],
+  "linked": {
+   "APP-015-TRX-0001": "atomicidad",
+   "APP-015-INT-0002": "contrato"
+  },
+  "contract_ids": [
+   "APP-015-INT-0002"
+  ],
+  "evidence_ids": [
+   "EVD-001630",
+   "EVD-001631",
+   "EVD-001632"
+  ]
+ }
+]

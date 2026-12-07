@@ -1,0 +1,738 @@
+[
+ {
+  "requirement_id": "APP-019-FR-0001",
+  "application_id": "APP-019",
+  "capability": "Gestión documental",
+  "kind": "query",
+  "actor": "Usuario back-office",
+  "operation": "consultar el listado de las imagenes",
+  "statement": "El usuario back-office puede consultar el listado de las imagenes.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-019-ERR-0034",
+    "Si no se encuentra el documento indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-019-ERR-0010",
+    "El sistema rechaza la operación cuando se da la situación «Wrong image format parameter: …»."
+   ],
+   [
+    "APP-019-ERR-0027",
+    "El sistema rechaza la operación cuando se da la situación «content processor»."
+   ],
+   [
+    "APP-019-ERR-0011",
+    "El sistema rechaza la operación cuando se da la situación «No image reader found for format»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un usuario back-office autenticado y datos existentes",
+    "solicita consultar el listado de las imagenes",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-019-FR-0001"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las imagenes",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-019-FR-0001"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/{entityType}/{entityId}/images"
+  ],
+  "component": "ImagesApiResource.retrieveImage",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ImagesApiResource.retrieveImage",
+   "ImageReadPlatformServiceImpl.retrieveImage",
+   "ImageResizeContentProcessor.process",
+   "FileContentStoreService.download",
+   "ContentPipe.pipe",
+   "ImageResizeContentProcessor.resize"
+  ],
+  "events": [],
+  "linked": {
+   "APP-019-ERR-0034": "regla",
+   "APP-019-ERR-0010": "regla",
+   "APP-019-ERR-0015": "error técnico",
+   "APP-019-ERR-0027": "regla",
+   "APP-019-ERR-0028": "regla",
+   "APP-019-ERR-0011": "regla",
+   "APP-019-INT-0002": "contrato"
+  },
+  "contract_ids": [
+   "APP-019-INT-0002"
+  ],
+  "evidence_ids": [
+   "EVD-002439"
+  ]
+ },
+ {
+  "requirement_id": "APP-019-FR-0002",
+  "application_id": "APP-019",
+  "capability": "Gestión documental",
+  "kind": "typed",
+  "actor": "Usuario back-office",
+  "operation": "dar de alta el documento",
+  "statement": "El usuario back-office puede dar de alta el documento.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-019-BR-0001",
+    "El sistema rechaza la operación cuando se da la situación «content policy»."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó).",
+   "Publica el evento de negocio DocumentCreatedBusinessEvent (documento dado de alta) para los sistemas suscritos."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-019-TRX-0001",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un usuario back-office autenticado y datos de entrada válidos",
+    "solicita dar de alta el documento",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó); publica el evento de negocio DocumentCreatedBusinessEvent (documento dado de alta) para los sistemas suscritos",
+    "APP-019-FR-0002"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-019-BR-0001",
+    "solicita dar de alta el documento",
+    "el sistema rechaza la operación cuando se da la situación «content policy»; no se guarda ningún cambio",
+    "APP-019-BR-0001"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta el documento",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-019-FR-0002"
+   ]
+  ],
+  "endpoints": [],
+  "component": "DocumentCreateCommandHandler",
+  "service": "DocumentWritePlatformServiceImpl.createDocument",
+  "validators": [],
+  "call_chain": [
+   "DocumentWritePlatformServiceImpl.createDocument",
+   "DocumentCreateCommandHandler",
+   "FileContentStoreService.getType",
+   "DocumentWritePlatformServiceImpl.getPath",
+   "DocumentWritePlatformServiceImpl.upload",
+   "DocumentCreateCommandHandler.handle",
+   "DocumentCreateCommandHandler.fallback",
+   "FileContentStoreService.upload",
+   "DefaultContentDetectorManager.detect",
+   "DefaultPreUploadContentPolicy.check",
+   "DefaultContentPathSanitizer.sanitize",
+   "FileContentStoreService.getPath",
+   "FileContentStoreService.getRelativePath",
+   "FileContentStoreService.getInputStream",
+   "FileContentStoreService.delete"
+  ],
+  "events": [
+   "DocumentCreatedBusinessEvent"
+  ],
+  "linked": {
+   "APP-019-BR-0001": "regla",
+   "APP-019-ERR-0016": "error técnico",
+   "APP-019-ERR-0013": "error técnico",
+   "APP-019-ERR-0014": "error técnico",
+   "APP-019-ERR-0012": "error técnico",
+   "APP-019-TRX-0001": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001775",
+   "EVD-001776"
+  ]
+ },
+ {
+  "requirement_id": "APP-019-FR-0003",
+  "application_id": "APP-019",
+  "capability": "Gestión documental",
+  "kind": "typed",
+  "actor": "Usuario back-office",
+  "operation": "eliminar el documento",
+  "statement": "El usuario back-office puede eliminar el documento.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-019-ERR-0033",
+    "Si no se encuentra el documento indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-019-ERR-0006",
+    "El sistema rechaza la operación cuando se da la situación «Trying to overwrite a sibling file: …»."
+   ]
+  ],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones.",
+   "Publica el evento de negocio DocumentDeletedBusinessEvent (documento eliminado) para los sistemas suscritos."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-019-TRX-0002",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un usuario back-office autenticado y datos de entrada válidos",
+    "solicita eliminar el documento",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones; publica el evento de negocio DocumentDeletedBusinessEvent (documento eliminado) para los sistemas suscritos",
+    "APP-019-FR-0003"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-019-ERR-0033",
+    "solicita eliminar el documento",
+    "si no se encuentra el documento indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-019-ERR-0033"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-019-ERR-0006",
+    "solicita eliminar el documento",
+    "el sistema rechaza la operación cuando se da la situación «Trying to overwrite a sibling file: …»; no se guarda ningún cambio",
+    "APP-019-ERR-0006"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar el documento",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-019-FR-0003"
+   ]
+  ],
+  "endpoints": [],
+  "component": "DocumentDeleteCommandHandler",
+  "service": "DocumentWritePlatformServiceImpl.deleteDocument",
+  "validators": [],
+  "call_chain": [
+   "DocumentWritePlatformServiceImpl.deleteDocument",
+   "DocumentDeleteCommandHandler",
+   "FileContentStoreService.delete",
+   "DocumentDeleteCommandHandler.handle",
+   "DocumentDeleteCommandHandler.fallback",
+   "DefaultDeleteContentPolicy.check",
+   "DefaultContentPathSanitizer.sanitize",
+   "FileContentStoreService.getPath",
+   "TraversalContentPolicy.check",
+   "DefaultContentPathRandomizer.randomize",
+   "FileContentStoreService.getRootPath"
+  ],
+  "events": [
+   "DocumentDeletedBusinessEvent"
+  ],
+  "linked": {
+   "APP-019-ERR-0033": "regla",
+   "APP-019-ERR-0012": "error técnico",
+   "APP-019-ERR-0013": "error técnico",
+   "APP-019-ERR-0006": "regla",
+   "APP-019-TRX-0002": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001777",
+   "EVD-001778"
+  ]
+ },
+ {
+  "requirement_id": "APP-019-FR-0004",
+  "application_id": "APP-019",
+  "capability": "Gestión documental",
+  "kind": "typed",
+  "actor": "Usuario back-office",
+  "operation": "modificar el documento",
+  "statement": "El usuario back-office puede modificar el documento.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-019-ERR-0032",
+    "Si no se encuentra el documento indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-019-BR-0001",
+    "El sistema rechaza la operación cuando se da la situación «content policy»."
+   ],
+   [
+    "APP-019-ERR-0006",
+    "El sistema rechaza la operación cuando se da la situación «Trying to overwrite a sibling file: …»."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado.",
+   "Publica el evento de negocio DocumentUpdateBusinessEvent para los sistemas suscritos."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-019-TRX-0003",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un usuario back-office autenticado y datos de entrada válidos",
+    "solicita modificar el documento",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado; publica el evento de negocio DocumentUpdateBusinessEvent para los sistemas suscritos",
+    "APP-019-FR-0004"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-019-ERR-0032",
+    "solicita modificar el documento",
+    "si no se encuentra el documento indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-019-ERR-0032"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-019-BR-0001",
+    "solicita modificar el documento",
+    "el sistema rechaza la operación cuando se da la situación «content policy»; no se guarda ningún cambio",
+    "APP-019-BR-0001"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-019-ERR-0006",
+    "solicita modificar el documento",
+    "el sistema rechaza la operación cuando se da la situación «Trying to overwrite a sibling file: …»; no se guarda ningún cambio",
+    "APP-019-ERR-0006"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el documento",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-019-FR-0004"
+   ]
+  ],
+  "endpoints": [],
+  "component": "DocumentUpdateCommandHandler",
+  "service": "DocumentWritePlatformServiceImpl.updateDocument",
+  "validators": [],
+  "call_chain": [
+   "DocumentWritePlatformServiceImpl.updateDocument",
+   "DocumentUpdateCommandHandler",
+   "FileContentStoreService.getType",
+   "FileContentStoreService.delete",
+   "DocumentWritePlatformServiceImpl.getPath",
+   "DocumentWritePlatformServiceImpl.isKeyScopedStore",
+   "DocumentWritePlatformServiceImpl.upload",
+   "DocumentWritePlatformServiceImpl.isSameLocation",
+   "DocumentUpdateCommandHandler.handle",
+   "DocumentUpdateCommandHandler.fallback",
+   "DefaultDeleteContentPolicy.check",
+   "DefaultContentPathSanitizer.sanitize",
+   "FileContentStoreService.getPath",
+   "FileContentStoreService.upload",
+   "TraversalContentPolicy.check",
+   "DefaultContentPathRandomizer.randomize",
+   "FileContentStoreService.getRootPath",
+   "DefaultContentDetectorManager.detect",
+   "DefaultPreUploadContentPolicy.check",
+   "FileContentStoreService.getRelativePath",
+   "FileContentStoreService.getInputStream"
+  ],
+  "events": [
+   "DocumentUpdateBusinessEvent"
+  ],
+  "linked": {
+   "APP-019-ERR-0032": "regla",
+   "APP-019-ERR-0012": "error técnico",
+   "APP-019-BR-0001": "regla",
+   "APP-019-ERR-0013": "error técnico",
+   "APP-019-ERR-0016": "error técnico",
+   "APP-019-ERR-0006": "regla",
+   "APP-019-ERR-0014": "error técnico",
+   "APP-019-TRX-0003": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001779",
+   "EVD-001780"
+  ]
+ },
+ {
+  "requirement_id": "APP-019-FR-0005",
+  "application_id": "APP-019",
+  "capability": "Gestión documental",
+  "kind": "typed",
+  "actor": "Usuario back-office",
+  "operation": "dar de alta la imagen",
+  "statement": "El usuario back-office puede dar de alta la imagen.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-019-BR-0002",
+    "El sistema rechaza la operación cuando se da la situación «document request invalid»."
+   ],
+   [
+    "APP-019-ERR-0035",
+    "Si no se encuentra el documento indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-019-ERR-0037",
+    "El sistema rechaza la operación cuando se da la situación «Detected file type (…) is not an image!»."
+   ],
+   [
+    "APP-019-ERR-0038",
+    "El sistema rechaza la operación cuando se da la situación «Detected file type (…), but mime type (…) was provided Mismatch!»."
+   ],
+   [
+    "APP-019-ERR-0001",
+    "El sistema rechaza la operación cuando se da la situación «content detector»."
+   ],
+   [
+    "APP-019-ERR-0002",
+    "El sistema rechaza la operación cuando se da la situación «Could not run detection, because required arguments were missing»."
+   ],
+   [
+    "APP-019-ERR-0006",
+    "El sistema rechaza la operación cuando se da la situación «Trying to overwrite a sibling file: …»."
+   ],
+   [
+    "APP-019-ERR-0007",
+    "El sistema rechaza la operación cuando se da la situación «File name not allowed: …»."
+   ],
+   [
+    "APP-019-ERR-0008",
+    "El sistema rechaza la operación cuando se da la situación «Could not detect mime type for filename …!»."
+   ],
+   [
+    "APP-019-ERR-0009",
+    "El sistema rechaza la operación cuando se da la situación «Detected mime type … for filename … not allowed!»."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-019-TRX-0004",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un usuario back-office autenticado y datos de entrada válidos",
+    "solicita dar de alta la imagen",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-019-FR-0005"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-019-BR-0002",
+    "solicita dar de alta la imagen",
+    "el sistema rechaza la operación cuando se da la situación «document request invalid»; no se guarda ningún cambio",
+    "APP-019-BR-0002"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-019-ERR-0035",
+    "solicita dar de alta la imagen",
+    "si no se encuentra el documento indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-019-ERR-0035"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-019-ERR-0037",
+    "solicita dar de alta la imagen",
+    "el sistema rechaza la operación cuando se da la situación «Detected file type (…) is not an image!»; no se guarda ningún cambio",
+    "APP-019-ERR-0037"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-019-ERR-0038",
+    "solicita dar de alta la imagen",
+    "el sistema rechaza la operación cuando se da la situación «Detected file type (…), but mime type (…) was provided Mismatch!»; no se guarda ningún cambio",
+    "APP-019-ERR-0038"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-019-ERR-0001",
+    "solicita dar de alta la imagen",
+    "el sistema rechaza la operación cuando se da la situación «content detector»; no se guarda ningún cambio",
+    "APP-019-ERR-0001"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-019-ERR-0002",
+    "solicita dar de alta la imagen",
+    "el sistema rechaza la operación cuando se da la situación «Could not run detection, because required arguments were missing»; no se guarda ningún cambio",
+    "APP-019-ERR-0002"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-019-ERR-0006",
+    "solicita dar de alta la imagen",
+    "el sistema rechaza la operación cuando se da la situación «Trying to overwrite a sibling file: …»; no se guarda ningún cambio",
+    "APP-019-ERR-0006"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-019-ERR-0007",
+    "solicita dar de alta la imagen",
+    "el sistema rechaza la operación cuando se da la situación «File name not allowed: …»; no se guarda ningún cambio",
+    "APP-019-ERR-0007"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-019-ERR-0008",
+    "solicita dar de alta la imagen",
+    "el sistema rechaza la operación cuando se da la situación «Could not detect mime type for filename …!»; no se guarda ningún cambio",
+    "APP-019-ERR-0008"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-019-ERR-0009",
+    "solicita dar de alta la imagen",
+    "el sistema rechaza la operación cuando se da la situación «Detected mime type … for filename … not allowed!»; no se guarda ningún cambio",
+    "APP-019-ERR-0009"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta la imagen",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-019-FR-0005"
+   ]
+  ],
+  "endpoints": [],
+  "component": "ImageCreateCommandHandler",
+  "service": "ImageWritePlatformServiceImpl.createImage",
+  "validators": [],
+  "call_chain": [
+   "ImageWritePlatformServiceImpl.createImage",
+   "ImageCreateCommandHandler",
+   "FileContentStoreService.upload",
+   "FileContentStoreService.delete",
+   "FileContentStoreService.getType",
+   "ImageWritePlatformServiceImpl.normalizeImageEntityType",
+   "ImageWritePlatformServiceImpl.getPath",
+   "ImageCreateCommandHandler.handle",
+   "ImageCreateCommandHandler.fallback",
+   "DefaultContentDetectorManager.detect",
+   "DefaultPreUploadContentPolicy.check",
+   "DefaultContentPathSanitizer.sanitize",
+   "FileContentStoreService.getPath",
+   "FileContentStoreService.getRelativePath",
+   "FileContentStoreService.getInputStream",
+   "DefaultDeleteContentPolicy.check",
+   "TikaContentDetector.detect",
+   "TraversalContentPolicy.check",
+   "WhitelistContentPolicy.check",
+   "DefaultContentPathRandomizer.randomize",
+   "FileContentStoreService.getRootPath"
+  ],
+  "events": [],
+  "linked": {
+   "APP-019-BR-0002": "regla",
+   "APP-019-ERR-0035": "regla",
+   "APP-019-ERR-0037": "regla",
+   "APP-019-ERR-0038": "regla",
+   "APP-019-ERR-0016": "error técnico",
+   "APP-019-ERR-0012": "error técnico",
+   "APP-019-ERR-0013": "error técnico",
+   "APP-019-ERR-0014": "error técnico",
+   "APP-019-ERR-0001": "regla",
+   "APP-019-ERR-0002": "regla",
+   "APP-019-ERR-0006": "regla",
+   "APP-019-ERR-0007": "regla",
+   "APP-019-ERR-0008": "regla",
+   "APP-019-ERR-0009": "regla",
+   "APP-019-TRX-0004": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001781",
+   "EVD-001782"
+  ]
+ },
+ {
+  "requirement_id": "APP-019-FR-0006",
+  "application_id": "APP-019",
+  "capability": "Gestión documental",
+  "kind": "typed",
+  "actor": "Usuario back-office",
+  "operation": "eliminar la imagen",
+  "statement": "El usuario back-office puede eliminar la imagen.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-019-BR-0003",
+    "El sistema rechaza la operación cuando se da la situación «document request invalid»."
+   ],
+   [
+    "APP-019-ERR-0036",
+    "Si no se encuentra el documento indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-019-TRX-0005",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un usuario back-office autenticado y datos de entrada válidos",
+    "solicita eliminar la imagen",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-019-FR-0006"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-019-BR-0003",
+    "solicita eliminar la imagen",
+    "el sistema rechaza la operación cuando se da la situación «document request invalid»; no se guarda ningún cambio",
+    "APP-019-BR-0003"
+   ],
+   [
+    "Regla de negocio",
+    "un usuario back-office autenticado y la situación descrita en la regla APP-019-ERR-0036",
+    "solicita eliminar la imagen",
+    "si no se encuentra el documento indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-019-ERR-0036"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar la imagen",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-019-FR-0006"
+   ]
+  ],
+  "endpoints": [],
+  "component": "ImageDeleteCommandHandler",
+  "service": "ImageWritePlatformServiceImpl.deleteImage",
+  "validators": [],
+  "call_chain": [
+   "ImageWritePlatformServiceImpl.deleteImage",
+   "ImageDeleteCommandHandler",
+   "ImageWritePlatformServiceImpl.delete",
+   "ImageDeleteCommandHandler.handle",
+   "ImageDeleteCommandHandler.fallback",
+   "FileContentStoreService.delete",
+   "DefaultDeleteContentPolicy.check",
+   "DefaultContentPathSanitizer.sanitize",
+   "FileContentStoreService.getPath"
+  ],
+  "events": [],
+  "linked": {
+   "APP-019-BR-0003": "regla",
+   "APP-019-ERR-0036": "regla",
+   "APP-019-ERR-0012": "error técnico",
+   "APP-019-ERR-0013": "error técnico",
+   "APP-019-TRX-0005": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001783",
+   "EVD-001784"
+  ]
+ }
+]

@@ -1,0 +1,514 @@
+[
+ {
+  "requirement_id": "APP-016-FR-0001",
+  "application_id": "APP-016",
+  "capability": "Webhooks",
+  "kind": "query",
+  "actor": "Administrador de integración",
+  "operation": "consultar el listado de los webhookes",
+  "statement": "El administrador de integración puede consultar el listado de los webhookes.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de integración autenticado y datos existentes",
+    "solicita consultar el listado de los webhookes",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-016-FR-0001"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los webhookes",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-016-FR-0001"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/hooks"
+  ],
+  "component": "HookApiResource.retrieveHooks",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "HookApiResource.retrieveHooks",
+   "HookReadPlatformServiceImpl.retrieveAllHooks"
+  ],
+  "events": [],
+  "linked": {
+   "APP-016-INT-0001": "contrato"
+  },
+  "contract_ids": [
+   "APP-016-INT-0001"
+  ],
+  "evidence_ids": [
+   "EVD-002394"
+  ]
+ },
+ {
+  "requirement_id": "APP-016-FR-0002",
+  "application_id": "APP-016",
+  "capability": "Webhooks",
+  "kind": "query",
+  "actor": "Administrador de integración",
+  "operation": "obtener la plantilla (valores por defecto y opciones) para el webhook",
+  "statement": "El administrador de integración puede obtener la plantilla (valores por defecto y opciones) para el webhook.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de integración autenticado y datos existentes",
+    "solicita obtener la plantilla (valores por defecto y opciones) para el webhook",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-016-FR-0002"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita obtener la plantilla (valores por defecto y opciones) para el webhook",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-016-FR-0002"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/hooks/template"
+  ],
+  "component": "HookApiResource.template",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "HookApiResource.template",
+   "HookReadPlatformServiceImpl.retrieveNewHookDetails",
+   "HookReadPlatformServiceImpl.getTemplateForEvents"
+  ],
+  "events": [],
+  "linked": {
+   "APP-016-INT-0003": "contrato"
+  },
+  "contract_ids": [
+   "APP-016-INT-0003"
+  ],
+  "evidence_ids": [
+   "EVD-002396"
+  ]
+ },
+ {
+  "requirement_id": "APP-016-FR-0003",
+  "application_id": "APP-016",
+  "capability": "Webhooks",
+  "kind": "query",
+  "actor": "Administrador de integración",
+  "operation": "consultar el detalle del webhook",
+  "statement": "El administrador de integración puede consultar el detalle del webhook.",
+  "inputs": [
+   [
+    "template",
+    "criterio opcional de consulta (incluir datos de plantilla)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-016-ERR-0008",
+    "Si no se encuentra el webhook indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador de integración autenticado y datos existentes",
+    "solicita consultar el detalle del webhook",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-016-FR-0003"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador de integración autenticado y un identificador que no existe",
+    "solicita consultar el detalle del webhook",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-016-FR-0003"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle del webhook",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-016-FR-0003"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/hooks/{hookId}"
+  ],
+  "component": "HookApiResource.retrieveHook",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "HookApiResource.retrieveHook",
+   "HookReadPlatformServiceImpl.retrieveHook",
+   "HookReadPlatformServiceImpl.retrieveNewHookDetails",
+   "HookReadPlatformServiceImpl.getTemplateForEvents"
+  ],
+  "events": [],
+  "linked": {
+   "APP-016-ERR-0008": "regla",
+   "APP-016-INT-0005": "contrato"
+  },
+  "contract_ids": [
+   "APP-016-INT-0005"
+  ],
+  "evidence_ids": [
+   "EVD-002398"
+  ]
+ },
+ {
+  "requirement_id": "APP-016-FR-0004",
+  "application_id": "APP-016",
+  "capability": "Webhooks",
+  "kind": "typed",
+  "actor": "Administrador de integración",
+  "operation": "dar de alta el webhook",
+  "statement": "El administrador de integración puede dar de alta el webhook.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-016-ERR-0014",
+    "Si no se encuentra la plantilla indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-016-BR-0003",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-016-ERR-0013",
+    "Si no se encuentra la plantilla de webhook indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-016-TRX-0001",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de integración autenticado y datos de entrada válidos",
+    "solicita dar de alta el webhook",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-016-FR-0004"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de integración autenticado y la situación descrita en la regla APP-016-ERR-0014",
+    "solicita dar de alta el webhook",
+    "si no se encuentra la plantilla indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-016-ERR-0014"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de integración autenticado y la situación descrita en la regla APP-016-ERR-0013",
+    "solicita dar de alta el webhook",
+    "si no se encuentra la plantilla de webhook indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-016-ERR-0013"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta el webhook",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-016-FR-0004"
+   ]
+  ],
+  "endpoints": [],
+  "component": "HookCreateCommandHandler",
+  "service": "HookWritePlatformServiceImpl.createHook",
+  "validators": [
+   "HookWritePlatformServiceImpl.validateHookRules"
+  ],
+  "call_chain": [
+   "HookWritePlatformServiceImpl.createHook",
+   "HookCreateCommandHandler",
+   "HookWritePlatformServiceImpl.retrieveHookTemplateBy",
+   "HookWritePlatformServiceImpl.assembleConfig",
+   "HookWritePlatformServiceImpl.validateHookRules",
+   "HookWritePlatformServiceImpl.handleHookDataIntegrityIssues",
+   "HookCreateCommandHandler.handle",
+   "HookCreateCommandHandler.fallback",
+   "HookWritePlatformServiceImpl.isPayloadUrlReachable",
+   "ProcessorHelper.assertUrlAllowed",
+   "ProcessorHelper.createWebHookService"
+  ],
+  "events": [],
+  "linked": {
+   "APP-016-ERR-0014": "regla",
+   "APP-016-BR-0003": "regla",
+   "APP-016-ERR-0013": "regla",
+   "APP-016-TRX-0001": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001633",
+   "EVD-001634"
+  ]
+ },
+ {
+  "requirement_id": "APP-016-FR-0005",
+  "application_id": "APP-016",
+  "capability": "Webhooks",
+  "kind": "typed",
+  "actor": "Administrador de integración",
+  "operation": "eliminar el webhook",
+  "statement": "El administrador de integración puede eliminar el webhook.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-016-ERR-0011",
+    "Si no se encuentra el webhook indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-016-ERR-0012",
+    "El sistema rechaza la operación cuando se da la situación «Unknown data integrity issue with resource»."
+   ]
+  ],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-016-TRX-0002",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de integración autenticado y datos de entrada válidos",
+    "solicita eliminar el webhook",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-016-FR-0005"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de integración autenticado y la situación descrita en la regla APP-016-ERR-0011",
+    "solicita eliminar el webhook",
+    "si no se encuentra el webhook indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-016-ERR-0011"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de integración autenticado y la situación descrita en la regla APP-016-ERR-0012",
+    "solicita eliminar el webhook",
+    "el sistema rechaza la operación cuando se da la situación «Unknown data integrity issue with resource»; no se guarda ningún cambio",
+    "APP-016-ERR-0012"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar el webhook",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-016-FR-0005"
+   ]
+  ],
+  "endpoints": [],
+  "component": "HookDeleteCommandHandler",
+  "service": "HookWritePlatformServiceImpl.deleteHook",
+  "validators": [],
+  "call_chain": [
+   "HookWritePlatformServiceImpl.deleteHook",
+   "HookDeleteCommandHandler",
+   "HookDeleteCommandHandler.handle",
+   "HookDeleteCommandHandler.fallback"
+  ],
+  "events": [],
+  "linked": {
+   "APP-016-ERR-0011": "regla",
+   "APP-016-ERR-0012": "regla",
+   "APP-016-TRX-0002": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001635",
+   "EVD-001636"
+  ]
+ },
+ {
+  "requirement_id": "APP-016-FR-0006",
+  "application_id": "APP-016",
+  "capability": "Webhooks",
+  "kind": "typed",
+  "actor": "Administrador de integración",
+  "operation": "modificar el webhook",
+  "statement": "El administrador de integración puede modificar el webhook.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-016-ERR-0009",
+    "Si no se encuentra el webhook indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-016-ERR-0010",
+    "Si no se encuentra la plantilla indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-016-BR-0002",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-016-TRX-0003",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador de integración autenticado y datos de entrada válidos",
+    "solicita modificar el webhook",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-016-FR-0006"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de integración autenticado y la situación descrita en la regla APP-016-ERR-0009",
+    "solicita modificar el webhook",
+    "si no se encuentra el webhook indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-016-ERR-0009"
+   ],
+   [
+    "Regla de negocio",
+    "un administrador de integración autenticado y la situación descrita en la regla APP-016-ERR-0010",
+    "solicita modificar el webhook",
+    "si no se encuentra la plantilla indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-016-ERR-0010"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el webhook",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-016-FR-0006"
+   ]
+  ],
+  "endpoints": [],
+  "component": "HookUpdateCommandHandler",
+  "service": "HookWritePlatformServiceImpl.updateHook",
+  "validators": [
+   "HookWritePlatformServiceImpl.validatePayloadUrl"
+  ],
+  "call_chain": [
+   "HookWritePlatformServiceImpl.updateHook",
+   "HookUpdateCommandHandler",
+   "HookWritePlatformServiceImpl.assembleConfig",
+   "HookWritePlatformServiceImpl.validatePayloadUrl",
+   "HookWritePlatformServiceImpl.handleHookDataIntegrityIssues",
+   "HookUpdateCommandHandler.handle",
+   "HookUpdateCommandHandler.fallback",
+   "HookWritePlatformServiceImpl.isPayloadUrlReachable",
+   "ProcessorHelper.assertUrlAllowed",
+   "ProcessorHelper.createWebHookService"
+  ],
+  "events": [],
+  "linked": {
+   "APP-016-ERR-0009": "regla",
+   "APP-016-ERR-0010": "regla",
+   "APP-016-BR-0002": "regla",
+   "APP-016-TRX-0003": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001637",
+   "EVD-001638"
+  ]
+ }
+]

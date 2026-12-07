@@ -1,0 +1,1583 @@
+[
+ {
+  "requirement_id": "APP-014-FR-0001",
+  "application_id": "APP-014",
+  "capability": "Close-of-Business",
+  "kind": "query",
+  "actor": "Operador de sistemas",
+  "operation": "consultar el detalle de la partición de cierre diario (COB)",
+  "statement": "El operador de sistemas puede consultar el detalle de la partición de cierre diario (COB).",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un operador de sistemas autenticado y datos existentes",
+    "solicita consultar el detalle de la partición de cierre diario (COB)",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-014-FR-0001"
+   ],
+   [
+    "Elemento inexistente",
+    "un operador de sistemas autenticado y un identificador que no existe",
+    "solicita consultar el detalle de la partición de cierre diario (COB)",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-014-FR-0001"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la partición de cierre diario (COB)",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-014-FR-0001"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/internal/cob/partitions/{partitionSize}"
+  ],
+  "component": "InternalCOBApiResource.getCobPartitions",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "InternalCOBApiResource.getCobPartitions",
+   "RetrieveAllNonClosedIdServiceImpl.retrieveLoanCOBPartitions"
+  ],
+  "events": [],
+  "linked": {
+   "APP-014-INT-0003": "contrato"
+  },
+  "contract_ids": [
+   "APP-014-INT-0003"
+  ],
+  "evidence_ids": [
+   "EVD-002365"
+  ]
+ },
+ {
+  "requirement_id": "APP-014-FR-0002",
+  "application_id": "APP-014",
+  "capability": "Planificación de jobs",
+  "kind": "query",
+  "actor": "Administrador funcional",
+  "operation": "consultar el listado de las tareas programadas de planificador",
+  "statement": "El administrador funcional puede consultar el listado de las tareas programadas de planificador.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «SCHEDULER» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional autenticado con el permiso SCHEDULER y datos existentes",
+    "solicita consultar el listado de las tareas programadas de planificador",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-014-FR-0002"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las tareas programadas de planificador",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-014-FR-0002"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/jobs"
+  ],
+  "component": "SchedulerJobApiResource.retrieveAll",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "SchedulerJobApiResource.retrieveAll",
+   "SchedulerJobRunnerReadServiceImpl.findAllJobDetails"
+  ],
+  "events": [],
+  "linked": {
+   "APP-014-INT-0008": "contrato"
+  },
+  "contract_ids": [
+   "APP-014-INT-0008"
+  ],
+  "evidence_ids": [
+   "EVD-002370"
+  ]
+ },
+ {
+  "requirement_id": "APP-014-FR-0003",
+  "application_id": "APP-014",
+  "capability": "Close-of-Business",
+  "kind": "query",
+  "actor": "Operador de sistemas",
+  "operation": "consultar el listado de las tareas programadas configuradas de negocio",
+  "statement": "El operador de sistemas puede consultar el listado de las tareas programadas configuradas de negocio.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un operador de sistemas autenticado y datos existentes",
+    "solicita consultar el listado de las tareas programadas configuradas de negocio",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-014-FR-0003"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las tareas programadas configuradas de negocio",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-014-FR-0003"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/jobs/names"
+  ],
+  "component": "ConfigureBusinessStepApiResource.retrieveAllConfiguredBusinessJobs",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ConfigureBusinessStepApiResource.retrieveAllConfiguredBusinessJobs",
+   "ConfigJobParameterServiceImpl.getAllConfiguredJobNames"
+  ],
+  "events": [],
+  "linked": {
+   "APP-014-INT-0009": "contrato"
+  },
+  "contract_ids": [
+   "APP-014-INT-0009"
+  ],
+  "evidence_ids": [
+   "EVD-002371"
+  ]
+ },
+ {
+  "requirement_id": "APP-014-FR-0004",
+  "application_id": "APP-014",
+  "capability": "Planificación de jobs",
+  "kind": "query",
+  "actor": "Administrador funcional",
+  "operation": "consultar el detalle de la tarea programada de planificador",
+  "statement": "El administrador funcional puede consultar el detalle de la tarea programada de planificador.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-014-ERR-0054",
+    "Si no se encuentra la tarea programada indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional autenticado y datos existentes",
+    "solicita consultar el detalle de la tarea programada de planificador",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-014-FR-0004"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador funcional autenticado y un identificador que no existe",
+    "solicita consultar el detalle de la tarea programada de planificador",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-014-FR-0004"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la tarea programada de planificador",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-014-FR-0004"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/jobs/short-name/{shortName}"
+  ],
+  "component": "SchedulerJobApiResource.retrieveByShortName",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "SchedulerJobApiResource.retrieveByShortName",
+   "SchedulerJobApiResource.retrieveOne",
+   "SchedulerJobRunnerReadServiceImpl.retrieveOne"
+  ],
+  "events": [],
+  "linked": {
+   "APP-014-ERR-0054": "regla",
+   "APP-014-INT-0010": "contrato"
+  },
+  "contract_ids": [
+   "APP-014-INT-0010"
+  ],
+  "evidence_ids": [
+   "EVD-002372"
+  ]
+ },
+ {
+  "requirement_id": "APP-014-FR-0005",
+  "application_id": "APP-014",
+  "capability": "Planificación de jobs",
+  "kind": "query",
+  "actor": "Administrador funcional",
+  "operation": "consultar el listado de los históricos por el nombre corto",
+  "statement": "El administrador funcional puede consultar el listado de los históricos por el nombre corto.",
+  "inputs": [
+   [
+    "limit",
+    "criterio opcional de consulta (número máximo de resultados)"
+   ],
+   [
+    "offset",
+    "criterio opcional de consulta (desplazamiento de paginación)"
+   ],
+   [
+    "orderBy",
+    "criterio opcional de consulta (campo de ordenación)"
+   ],
+   [
+    "sortOrder",
+    "criterio opcional de consulta (sentido de ordenación)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-014-ERR-0049",
+    "Si no se encuentra la tarea programada indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional autenticado y datos existentes",
+    "solicita consultar el listado de los históricos por el nombre corto",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-014-FR-0005"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los históricos por el nombre corto",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-014-FR-0005"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/jobs/short-name/{shortName}/runhistory"
+  ],
+  "component": "SchedulerJobApiResource.retrieveHistoryByShortName",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "SchedulerJobApiResource.retrieveHistoryByShortName",
+   "SchedulerJobApiResource.retrieveHistory",
+   "SchedulerJobRunnerReadServiceImpl.retrieveJobHistory"
+  ],
+  "events": [],
+  "linked": {
+   "APP-014-ERR-0049": "regla",
+   "APP-014-ERR-0050": "regla",
+   "APP-014-INT-0013": "contrato"
+  },
+  "contract_ids": [
+   "APP-014-INT-0013"
+  ],
+  "evidence_ids": [
+   "EVD-002375"
+  ]
+ },
+ {
+  "requirement_id": "APP-014-FR-0006",
+  "application_id": "APP-014",
+  "capability": "Planificación de jobs",
+  "kind": "query",
+  "actor": "Administrador funcional",
+  "operation": "consultar el detalle de la tarea programada de planificador",
+  "statement": "El administrador funcional puede consultar el detalle de la tarea programada de planificador.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-014-ERR-0054",
+    "Si no se encuentra la tarea programada indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional autenticado y datos existentes",
+    "solicita consultar el detalle de la tarea programada de planificador",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-014-FR-0006"
+   ],
+   [
+    "Elemento inexistente",
+    "un administrador funcional autenticado y un identificador que no existe",
+    "solicita consultar el detalle de la tarea programada de planificador",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-014-FR-0006"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la tarea programada de planificador",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-014-FR-0006"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/jobs/{jobId}"
+  ],
+  "component": "SchedulerJobApiResource.retrieveOne",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "SchedulerJobApiResource.retrieveOne",
+   "SchedulerJobRunnerReadServiceImpl.retrieveOne"
+  ],
+  "events": [],
+  "linked": {
+   "APP-014-ERR-0054": "regla",
+   "APP-014-INT-0014": "contrato"
+  },
+  "contract_ids": [
+   "APP-014-INT-0014"
+  ],
+  "evidence_ids": [
+   "EVD-002376"
+  ]
+ },
+ {
+  "requirement_id": "APP-014-FR-0007",
+  "application_id": "APP-014",
+  "capability": "Planificación de jobs",
+  "kind": "query",
+  "actor": "Administrador funcional",
+  "operation": "consultar el listado de los históricos",
+  "statement": "El administrador funcional puede consultar el listado de los históricos.",
+  "inputs": [
+   [
+    "limit",
+    "criterio opcional de consulta (número máximo de resultados)"
+   ],
+   [
+    "offset",
+    "criterio opcional de consulta (desplazamiento de paginación)"
+   ],
+   [
+    "orderBy",
+    "criterio opcional de consulta (campo de ordenación)"
+   ],
+   [
+    "sortOrder",
+    "criterio opcional de consulta (sentido de ordenación)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-014-ERR-0049",
+    "Si no se encuentra la tarea programada indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-002-BR-0003",
+    "El sistema rechaza la operación cuando se da la situación «invalid SQL statement (detected '…' pattern)»."
+   ],
+   [
+    "APP-001-ERR-0061",
+    "El sistema rechaza la operación cuando se da la situación «Database type is not supported for limit»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional autenticado y datos existentes",
+    "solicita consultar el listado de los históricos",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-014-FR-0007"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los históricos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-014-FR-0007"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/jobs/{jobId}/runhistory"
+  ],
+  "component": "SchedulerJobApiResource.retrieveHistory",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "SchedulerJobApiResource.retrieveHistory",
+   "SchedulerJobRunnerReadServiceImpl.retrieveJobHistory",
+   "DefaultSqlValidator.validate",
+   "DatabaseSpecificSQLGenerator.calcFoundRows",
+   "ColumnValidator.validateSqlInjection",
+   "DatabaseSpecificSQLGenerator.limit",
+   "PaginationHelper.fetchPage",
+   "SchedulerJobRunnerReadServiceImpl.isJobExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-014-ERR-0049": "regla",
+   "APP-014-ERR-0050": "regla",
+   "APP-002-BR-0003": "regla",
+   "APP-001-ERR-0061": "regla",
+   "APP-014-INT-0017": "contrato"
+  },
+  "contract_ids": [
+   "APP-014-INT-0017"
+  ],
+  "evidence_ids": [
+   "EVD-002379"
+  ]
+ },
+ {
+  "requirement_id": "APP-014-FR-0008",
+  "application_id": "APP-014",
+  "capability": "Close-of-Business",
+  "kind": "query",
+  "actor": "Operador de sistemas",
+  "operation": "consultar el listado de los pasos de negocio disponibles",
+  "statement": "El operador de sistemas puede consultar el listado de los pasos de negocio disponibles.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un operador de sistemas autenticado y datos existentes",
+    "solicita consultar el listado de los pasos de negocio disponibles",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-014-FR-0008"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los pasos de negocio disponibles",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-014-FR-0008"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/jobs/{jobName}/available-steps"
+  ],
+  "component": "ConfigureBusinessStepApiResource.retrieveAllAvailableBusinessStep",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ConfigureBusinessStepApiResource.retrieveAllAvailableBusinessStep",
+   "ConfigJobParameterServiceImpl.getAvailableBusinessStepsByJobName",
+   "ConfigJobParameterServiceImpl.findByCategoryOrCobJobName",
+   "ConfigJobParameterServiceImpl.availableBusinessSteps"
+  ],
+  "events": [],
+  "linked": {
+   "APP-014-INT-0018": "contrato"
+  },
+  "contract_ids": [
+   "APP-014-INT-0018"
+  ],
+  "evidence_ids": [
+   "EVD-002380"
+  ]
+ },
+ {
+  "requirement_id": "APP-014-FR-0009",
+  "application_id": "APP-014",
+  "capability": "Close-of-Business",
+  "kind": "query",
+  "actor": "Operador de sistemas",
+  "operation": "consultar el listado de los pasos de negocio configurados",
+  "statement": "El operador de sistemas puede consultar el listado de los pasos de negocio configurados.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un operador de sistemas autenticado y datos existentes",
+    "solicita consultar el listado de los pasos de negocio configurados",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-014-FR-0009"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los pasos de negocio configurados",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-014-FR-0009"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/jobs/{jobName}/steps"
+  ],
+  "component": "ConfigureBusinessStepApiResource.retrieveAllConfiguredBusinessStep",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ConfigureBusinessStepApiResource.retrieveAllConfiguredBusinessStep",
+   "ConfigJobParameterServiceImpl.getBusinessStepConfigByJobName"
+  ],
+  "events": [],
+  "linked": {
+   "APP-014-INT-0020": "contrato"
+  },
+  "contract_ids": [
+   "APP-014-INT-0020"
+  ],
+  "evidence_ids": [
+   "EVD-002381"
+  ]
+ },
+ {
+  "requirement_id": "APP-014-FR-0010",
+  "application_id": "APP-014",
+  "capability": "Close-of-Business",
+  "kind": "query",
+  "actor": "Operador de sistemas",
+  "operation": "comprobar los en ejecución de puesta al día (catch-up)",
+  "statement": "El operador de sistemas puede comprobar los en ejecución de puesta al día (catch-up).",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un operador de sistemas autenticado y datos existentes",
+    "solicita comprobar los en ejecución de puesta al día (catch-up)",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-014-FR-0010"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita comprobar los en ejecución de puesta al día (catch-up)",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-014-FR-0010"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/loans/is-catch-up-running"
+  ],
+  "component": "LoanCOBCatchUpApiResource.isCatchUpRunning",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "LoanCOBCatchUpApiResource.isCatchUpRunning"
+  ],
+  "events": [],
+  "linked": {
+   "APP-014-INT-0023": "contrato"
+  },
+  "contract_ids": [
+   "APP-014-INT-0023"
+  ],
+  "evidence_ids": [
+   "EVD-002383"
+  ]
+ },
+ {
+  "requirement_id": "APP-014-FR-0011",
+  "application_id": "APP-014",
+  "capability": "Close-of-Business",
+  "kind": "query",
+  "actor": "Operador de sistemas",
+  "operation": "consultar el listado de las cuentas bloqueadas",
+  "statement": "El operador de sistemas puede consultar el listado de las cuentas bloqueadas.",
+  "inputs": [
+   [
+    "limit",
+    "criterio opcional de consulta (número máximo de resultados)"
+   ],
+   [
+    "page",
+    "criterio opcional de consulta"
+   ]
+  ],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un operador de sistemas autenticado y datos existentes",
+    "solicita consultar el listado de las cuentas bloqueadas",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-014-FR-0011"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las cuentas bloqueadas",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-014-FR-0011"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/loans/locked"
+  ],
+  "component": "LoanAccountLockApiResource.retrieveLockedAccounts",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "LoanAccountLockApiResource.retrieveLockedAccounts"
+  ],
+  "events": [],
+  "linked": {
+   "APP-014-INT-0024": "contrato"
+  },
+  "contract_ids": [
+   "APP-014-INT-0024"
+  ],
+  "evidence_ids": [
+   "EVD-002384"
+  ]
+ },
+ {
+  "requirement_id": "APP-014-FR-0012",
+  "application_id": "APP-014",
+  "capability": "Close-of-Business",
+  "kind": "query",
+  "actor": "Operador de sistemas",
+  "operation": "consultar el listado de los préstamos de procesado de cierre diario (COB) de más antiguo",
+  "statement": "El operador de sistemas puede consultar el listado de los préstamos de procesado de cierre diario (COB) de más antiguo.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un operador de sistemas autenticado y datos existentes",
+    "solicita consultar el listado de los préstamos de procesado de cierre diario (COB) de más antiguo",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-014-FR-0012"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los préstamos de procesado de cierre diario (COB) de más antiguo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-014-FR-0012"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/loans/oldest-cob-closed"
+  ],
+  "component": "LoanCOBCatchUpApiResource.getOldestCOBProcessedLoan",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "LoanCOBCatchUpApiResource.getOldestCOBProcessedLoan"
+  ],
+  "events": [],
+  "linked": {
+   "APP-014-ERR-0028": "error técnico",
+   "APP-014-INT-0025": "contrato"
+  },
+  "contract_ids": [
+   "APP-014-INT-0025"
+  ],
+  "evidence_ids": [
+   "EVD-002385"
+  ]
+ },
+ {
+  "requirement_id": "APP-014-FR-0013",
+  "application_id": "APP-014",
+  "capability": "Planificación de jobs",
+  "kind": "query",
+  "actor": "Administrador funcional",
+  "operation": "consultar el listado de los estados",
+  "statement": "El administrador funcional puede consultar el listado de los estados.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «SCHEDULER» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un administrador funcional autenticado con el permiso SCHEDULER y datos existentes",
+    "solicita consultar el listado de los estados",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-014-FR-0013"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los estados",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-014-FR-0013"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/scheduler"
+  ],
+  "component": "SchedulerApiResource.retrieveStatus",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "SchedulerApiResource.retrieveStatus",
+   "JobRegisterServiceImpl.isSchedulerRunning",
+   "SchedulerJobRunnerReadServiceImpl.retrieveSchedulerDetail"
+  ],
+  "events": [],
+  "linked": {
+   "APP-014-INT-0026": "contrato"
+  },
+  "contract_ids": [
+   "APP-014-INT-0026"
+  ],
+  "evidence_ids": [
+   "EVD-002386"
+  ]
+ },
+ {
+  "requirement_id": "APP-014-FR-0014",
+  "application_id": "APP-014",
+  "capability": "Close-of-Business",
+  "kind": "query",
+  "actor": "Operador de sistemas",
+  "operation": "comprobar los en ejecución de puesta al día (catch-up)",
+  "statement": "El operador de sistemas puede comprobar los en ejecución de puesta al día (catch-up).",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un operador de sistemas autenticado y datos existentes",
+    "solicita comprobar los en ejecución de puesta al día (catch-up)",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-014-FR-0014"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita comprobar los en ejecución de puesta al día (catch-up)",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-014-FR-0014"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/working-capital-loans/is-catch-up-running"
+  ],
+  "component": "WorkingCapitalLoanCOBCatchUpApiResource.isCatchUpRunning",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "WorkingCapitalLoanCOBCatchUpApiResource.isCatchUpRunning"
+  ],
+  "events": [],
+  "linked": {
+   "APP-014-INT-0029": "contrato"
+  },
+  "contract_ids": [
+   "APP-014-INT-0029"
+  ],
+  "evidence_ids": [
+   "EVD-002389"
+  ]
+ },
+ {
+  "requirement_id": "APP-014-FR-0015",
+  "application_id": "APP-014",
+  "capability": "Close-of-Business",
+  "kind": "query",
+  "actor": "Operador de sistemas",
+  "operation": "consultar el listado de los préstamos de procesado de cierre diario (COB) de más antiguo",
+  "statement": "El operador de sistemas puede consultar el listado de los préstamos de procesado de cierre diario (COB) de más antiguo.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un operador de sistemas autenticado y datos existentes",
+    "solicita consultar el listado de los préstamos de procesado de cierre diario (COB) de más antiguo",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-014-FR-0015"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los préstamos de procesado de cierre diario (COB) de más antiguo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-014-FR-0015"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/working-capital-loans/oldest-cob-closed"
+  ],
+  "component": "WorkingCapitalLoanCOBCatchUpApiResource.getOldestCOBProcessedLoan",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "WorkingCapitalLoanCOBCatchUpApiResource.getOldestCOBProcessedLoan"
+  ],
+  "events": [],
+  "linked": {
+   "APP-014-ERR-0071": "error técnico",
+   "APP-014-INT-0030": "contrato"
+  },
+  "contract_ids": [
+   "APP-014-INT-0030"
+  ],
+  "evidence_ids": [
+   "EVD-002390"
+  ]
+ },
+ {
+  "requirement_id": "APP-014-FR-0016",
+  "application_id": "APP-014",
+  "capability": "Close-of-Business",
+  "kind": "command",
+  "actor": "Operador de sistemas",
+  "operation": "modificar el paso de negocio del COB",
+  "statement": "El operador de sistemas puede modificar el paso de negocio del COB.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-014-ERR-0015",
+    "Si el pasos de negocio está vacío, el sistema rechaza la operación con el aviso «A job needs to have 1 business step at least»."
+   ],
+   [
+    "APP-014-ERR-0016",
+    "El sistema rechaza la operación cuando se da la situación «is not a configurable business step job»."
+   ],
+   [
+    "APP-014-ERR-0017",
+    "El sistema rechaza la operación cuando se da la situación «Business steps are not configurable for this job»."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-014-AUTH-0007",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_BATCH_BUSINESS_STEP» (o ALL_FUNCTIONS) pueden modificar el paso de negocio del COB."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-014-TRX-0003",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un operador de sistemas autenticado con el permiso UPDATE_BATCH_BUSINESS_STEP y datos de entrada válidos",
+    "solicita modificar el paso de negocio del COB",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-014-FR-0016"
+   ],
+   [
+    "Regla de negocio",
+    "un operador de sistemas autenticado con el permiso UPDATE_BATCH_BUSINESS_STEP y la situación descrita en la regla APP-014-ERR-0015",
+    "solicita modificar el paso de negocio del COB",
+    "si el pasos de negocio está vacío, el sistema rechaza la operación con el aviso «A job needs to have 1 business step at least»; no se guarda ningún cambio",
+    "APP-014-ERR-0015"
+   ],
+   [
+    "Regla de negocio",
+    "un operador de sistemas autenticado con el permiso UPDATE_BATCH_BUSINESS_STEP y la situación descrita en la regla APP-014-ERR-0016",
+    "solicita modificar el paso de negocio del COB",
+    "el sistema rechaza la operación cuando se da la situación «is not a configurable business step job»; no se guarda ningún cambio",
+    "APP-014-ERR-0016"
+   ],
+   [
+    "Regla de negocio",
+    "un operador de sistemas autenticado con el permiso UPDATE_BATCH_BUSINESS_STEP y la situación descrita en la regla APP-014-ERR-0017",
+    "solicita modificar el paso de negocio del COB",
+    "el sistema rechaza la operación cuando se da la situación «Business steps are not configurable for this job»; no se guarda ningún cambio",
+    "APP-014-ERR-0017"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_BATCH_BUSINESS_STEP",
+    "un usuario solicita modificar el paso de negocio del COB",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-014-FR-0016"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el paso de negocio del COB",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-014-AUTH-0007"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/jobs/{jobName}/steps"
+  ],
+  "component": "BusinessStepConfigUpdateHandler",
+  "service": "ConfigJobParameterServiceImpl.updateStepConfigByJobName",
+  "validators": [],
+  "call_chain": [
+   "ConfigJobParameterServiceImpl.updateStepConfigByJobName",
+   "BusinessStepConfigDataParser.parseUpdate",
+   "ConfigJobParameterServiceImpl.findByCobJobName",
+   "ConfigJobParameterServiceImpl.availableBusinessSteps",
+   "BusinessStepConfigDataParser.extractJsonObject"
+  ],
+  "events": [],
+  "linked": {
+   "APP-014-ERR-0015": "regla",
+   "APP-014-ERR-0016": "regla",
+   "APP-014-ERR-0017": "regla",
+   "APP-014-ERR-0014": "error técnico",
+   "APP-014-AUTH-0007": "permiso",
+   "APP-014-TRX-0003": "atomicidad",
+   "APP-014-INT-0021": "contrato"
+  },
+  "contract_ids": [
+   "APP-014-INT-0021"
+  ],
+  "evidence_ids": [
+   "EVD-001615",
+   "EVD-001616",
+   "EVD-001617",
+   "EVD-001618",
+   "EVD-001619"
+  ]
+ },
+ {
+  "requirement_id": "APP-014-FR-0017",
+  "application_id": "APP-014",
+  "capability": "Planificación de jobs",
+  "kind": "typed",
+  "actor": "Operador de sistemas",
+  "operation": "ejecutar la tarea programada",
+  "statement": "El operador de sistemas puede ejecutar la tarea programada.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-014-BR-0002",
+    "El sistema rechaza la operación cuando se da la situación «job cannot execute on node»."
+   ],
+   [
+    "APP-014-ERR-0046",
+    "Si no se encuentra la tarea programada indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-014-ERR-0045",
+    "El sistema rechaza la operación cuando se da la situación «scheduler job execution failed»."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un operador de sistemas autenticado y datos de entrada válidos",
+    "solicita ejecutar la tarea programada",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-014-FR-0017"
+   ],
+   [
+    "Regla de negocio",
+    "un operador de sistemas autenticado y la situación descrita en la regla APP-014-BR-0002",
+    "solicita ejecutar la tarea programada",
+    "el sistema rechaza la operación cuando se da la situación «job cannot execute on node»; no se guarda ningún cambio",
+    "APP-014-BR-0002"
+   ],
+   [
+    "Regla de negocio",
+    "un operador de sistemas autenticado y la situación descrita en la regla APP-014-ERR-0046",
+    "solicita ejecutar la tarea programada",
+    "si no se encuentra la tarea programada indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-014-ERR-0046"
+   ],
+   [
+    "Regla de negocio",
+    "un operador de sistemas autenticado y la situación descrita en la regla APP-014-ERR-0045",
+    "solicita ejecutar la tarea programada",
+    "el sistema rechaza la operación cuando se da la situación «scheduler job execution failed»; no se guarda ningún cambio",
+    "APP-014-ERR-0045"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita ejecutar la tarea programada",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-014-FR-0017"
+   ]
+  ],
+  "endpoints": [],
+  "component": "JobExecuteCommandHandler",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "JobExecuteCommandHandler",
+   "JobRegisterServiceImpl.executeJobWithParameters",
+   "JobExecuteCommandHandler.handle",
+   "JobExecuteCommandHandler.fallback",
+   "SchedulerJobRunnerReadServiceImpl.findByJobId",
+   "SchedulerWritePlatformServiceJpaRepositoryImpl.saveOrUpdate",
+   "JobRegisterServiceImpl.executeJob",
+   "JobRegisterServiceImpl.getSchedulerName",
+   "JobRegisterServiceImpl.createJobDetail",
+   "JobRegisterServiceImpl.createScheduler"
+  ],
+  "events": [],
+  "linked": {
+   "APP-014-BR-0002": "regla",
+   "APP-014-ERR-0046": "regla",
+   "APP-014-ERR-0045": "regla",
+   "APP-014-ERR-0047": "error técnico"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001620"
+  ]
+ },
+ {
+  "requirement_id": "APP-014-FR-0018",
+  "application_id": "APP-014",
+  "capability": "Planificación de jobs",
+  "kind": "typed",
+  "actor": "Operador de sistemas",
+  "operation": "modificar la tarea programada",
+  "statement": "El operador de sistemas puede modificar la tarea programada.",
+  "inputs": [
+   [
+    "displayName",
+    "obligatorio y no vacío"
+   ],
+   [
+    "cronExpression",
+    "obligatorio y no vacío, expresión cron válida"
+   ],
+   [
+    "active",
+    "obligatorio y no vacío, booleano válido"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-014-ERR-0055",
+    "Si no se encuentra la tarea programada indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-014-BR-0001",
+    "El sistema rechaza la operación cuando se da la situación «job cannot execute on node»."
+   ],
+   [
+    "APP-014-ERR-0041",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un operador de sistemas autenticado y datos de entrada válidos",
+    "solicita modificar la tarea programada",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-014-FR-0018"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un operador de sistemas autenticado que no informa «displayName», «cronExpression», «active»",
+    "solicita modificar la tarea programada",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-014-VAL-0001"
+   ],
+   [
+    "Regla de negocio",
+    "un operador de sistemas autenticado y la situación descrita en la regla APP-014-ERR-0055",
+    "solicita modificar la tarea programada",
+    "si no se encuentra la tarea programada indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-014-ERR-0055"
+   ],
+   [
+    "Regla de negocio",
+    "un operador de sistemas autenticado y la situación descrita en la regla APP-014-BR-0001",
+    "solicita modificar la tarea programada",
+    "el sistema rechaza la operación cuando se da la situación «job cannot execute on node»; no se guarda ningún cambio",
+    "APP-014-BR-0001"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar la tarea programada",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-014-FR-0018"
+   ]
+  ],
+  "endpoints": [],
+  "component": "JobUpdateCommandHandler",
+  "service": "SchedulerWritePlatformServiceJpaRepositoryImpl.updateJobDetail",
+  "validators": [
+   "JobDetailDataValidator.validateForUpdate"
+  ],
+  "call_chain": [
+   "SchedulerWritePlatformServiceJpaRepositoryImpl.updateJobDetail",
+   "JobUpdateCommandHandler",
+   "JobDetailDataValidator.validateForUpdate",
+   "SchedulerJobRunnerReadServiceImpl.findByJobId",
+   "SchedulerWritePlatformServiceJpaRepositoryImpl.applyChanges",
+   "SchedulerWritePlatformServiceJpaRepositoryImpl.toJobUpdateRequest",
+   "JobRegisterServiceImpl.rescheduleJob",
+   "JobUpdateCommandHandler.handle",
+   "JobUpdateCommandHandler.fallback",
+   "JobDetailDataValidator.throwExceptionIfValidationWarningsExist",
+   "SchedulerWritePlatformServiceJpaRepositoryImpl.saveOrUpdate",
+   "JobRegisterServiceImpl.constructJobKey",
+   "JobRegisterServiceImpl.getSchedulerName",
+   "JobRegisterServiceImpl.scheduleJob",
+   "JobRegisterServiceImpl.getStackTraceAsString",
+   "JobRegisterServiceImpl.createJobDetail",
+   "JobRegisterServiceImpl.getJobKeyAsString",
+   "JobRegisterServiceImpl.createTrigger",
+   "JobRegisterServiceImpl.getScheduler"
+  ],
+  "events": [],
+  "linked": {
+   "APP-014-VAL-0001": "dato",
+   "APP-014-VAL-0002": "dato",
+   "APP-014-VAL-0003": "dato",
+   "APP-014-ERR-0055": "regla",
+   "APP-014-ERR-0056": "regla",
+   "APP-014-ERR-0040": "error técnico",
+   "APP-014-BR-0001": "regla",
+   "APP-014-ERR-0041": "regla",
+   "APP-014-ERR-0047": "error técnico"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001621",
+   "EVD-001622"
+  ]
+ },
+ {
+  "requirement_id": "APP-014-FR-0019",
+  "application_id": "APP-014",
+  "capability": "Planificación de jobs",
+  "kind": "command",
+  "actor": "Operador de sistemas",
+  "operation": "modificar el planificador",
+  "statement": "El operador de sistemas puede modificar el planificador.",
+  "inputs": [
+   [
+    "displayName",
+    "obligatorio y no vacío"
+   ],
+   [
+    "cronExpression",
+    "obligatorio y no vacío, expresión cron válida"
+   ],
+   [
+    "active",
+    "obligatorio y no vacío, booleano válido"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-014-ERR-0055",
+    "Si no se encuentra la tarea programada indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-014-ERR-0041",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-014-AUTH-0009",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_SCHEDULER» (o ALL_FUNCTIONS) pueden modificar el planificador."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un operador de sistemas autenticado con el permiso UPDATE_SCHEDULER y datos de entrada válidos",
+    "solicita modificar el planificador",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-014-FR-0019"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un operador de sistemas autenticado con el permiso UPDATE_SCHEDULER que no informa «displayName», «cronExpression», «active»",
+    "solicita modificar el planificador",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-014-VAL-0001"
+   ],
+   [
+    "Regla de negocio",
+    "un operador de sistemas autenticado con el permiso UPDATE_SCHEDULER y la situación descrita en la regla APP-014-ERR-0055",
+    "solicita modificar el planificador",
+    "si no se encuentra la tarea programada indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-014-ERR-0055"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_SCHEDULER",
+    "un usuario solicita modificar el planificador",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-014-FR-0019"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el planificador",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-014-AUTH-0009"
+   ]
+  ],
+  "endpoints": [
+   "Comando /api/v1/updateJobDetail/{jobId}/updateJobDetail (comando UPDATE, CommandWrapperBuilder.updateJobDetail)"
+  ],
+  "component": "UpdateJobDetailCommandhandler",
+  "service": "SchedulerWritePlatformServiceJpaRepositoryImpl.updateJobDetail",
+  "validators": [
+   "JobDetailDataValidator.validateForUpdate"
+  ],
+  "call_chain": [
+   "SchedulerWritePlatformServiceJpaRepositoryImpl.updateJobDetail",
+   "JobDetailDataValidator.validateForUpdate",
+   "SchedulerJobRunnerReadServiceImpl.findByJobId",
+   "SchedulerWritePlatformServiceJpaRepositoryImpl.applyChanges",
+   "SchedulerWritePlatformServiceJpaRepositoryImpl.toJobUpdateRequest",
+   "JobDetailDataValidator.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-014-VAL-0001": "dato",
+   "APP-014-VAL-0002": "dato",
+   "APP-014-VAL-0003": "dato",
+   "APP-014-ERR-0055": "regla",
+   "APP-014-ERR-0056": "regla",
+   "APP-014-ERR-0040": "error técnico",
+   "APP-014-ERR-0041": "regla",
+   "APP-014-AUTH-0009": "permiso"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001623",
+   "EVD-001624",
+   "EVD-001625",
+   "EVD-001622"
+  ]
+ },
+ {
+  "requirement_id": "APP-014-FR-0020",
+  "application_id": "APP-014",
+  "capability": "Planificación de jobs",
+  "kind": "command",
+  "actor": "Administrador funcional",
+  "operation": "ejecutar la tarea en línea",
+  "statement": "El administrador funcional puede ejecutar la tarea en línea.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-014-AUTH-0004",
+    "Solo los usuarios cuyo rol incluye el permiso «EXECUTE_INLINE_JOB» (o ALL_FUNCTIONS) pueden ejecutar la tarea en línea."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un administrador funcional autenticado con el permiso EXECUTE_INLINE_JOB y datos de entrada válidos",
+    "solicita ejecutar la tarea en línea",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-014-FR-0020"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso EXECUTE_INLINE_JOB",
+    "un usuario solicita ejecutar la tarea en línea",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-014-FR-0020"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita ejecutar la tarea en línea",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-014-AUTH-0004"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/jobs/{jobName}/inline"
+  ],
+  "component": "InlineJobExecuteHandler",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "InlineJobExecuteHandler",
+   "InlineJobExecuteHandler.processCommand"
+  ],
+  "events": [],
+  "linked": {
+   "APP-014-ERR-0043": "error técnico",
+   "APP-014-AUTH-0004": "permiso",
+   "APP-014-INT-0019": "contrato"
+  },
+  "contract_ids": [
+   "APP-014-INT-0019"
+  ],
+  "evidence_ids": [
+   "EVD-001626",
+   "EVD-001627",
+   "EVD-001628",
+   "EVD-001629"
+  ]
+ }
+]

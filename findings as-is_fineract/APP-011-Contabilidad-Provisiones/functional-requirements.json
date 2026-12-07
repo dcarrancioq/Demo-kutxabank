@@ -1,0 +1,4166 @@
+[
+ {
+  "requirement_id": "APP-011-FR-0001",
+  "application_id": "APP-011",
+  "capability": "Plan de cuentas contable",
+  "kind": "query",
+  "actor": "Contable",
+  "operation": "consultar el listado de las cuentas",
+  "statement": "El contable puede consultar el listado de las cuentas.",
+  "inputs": [
+   [
+    "disabled",
+    "criterio opcional de consulta (deshabilitados)"
+   ],
+   [
+    "fetchRunningBalance",
+    "criterio opcional de consulta"
+   ],
+   [
+    "manualEntriesAllowed",
+    "criterio opcional de consulta"
+   ],
+   [
+    "searchParam",
+    "criterio opcional de consulta"
+   ],
+   [
+    "type",
+    "criterio opcional de consulta (tipo)"
+   ],
+   [
+    "usage",
+    "criterio opcional de consulta (uso)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-011-BR-0009",
+    "El sistema rechaza la operación cuando se da la situación «glaccount usage invalid»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «GLACCOUNT» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un contable autenticado con el permiso GLACCOUNT y datos existentes",
+    "solicita consultar el listado de las cuentas",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-011-FR-0001"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las cuentas",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-FR-0001"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/glaccounts"
+  ],
+  "component": "GLAccountsApiResource.retrieveAllAccounts",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "GLAccountsApiResource.retrieveAllAccounts",
+   "GLAccountReadPlatformServiceImpl.retrieveAllGLAccounts",
+   "GLAccountReadPlatformServiceImpl.checkValidGLAccountType",
+   "GLAccountReadPlatformServiceImpl.checkValidGLAccountUsage",
+   "GLAccountReadPlatformServiceImpl.baseQuery"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-BR-0009": "regla",
+   "APP-011-BR-0010": "regla",
+   "APP-011-INT-0001": "contrato"
+  },
+  "contract_ids": [
+   "APP-011-INT-0001"
+  ],
+  "evidence_ids": [
+   "EVD-002326"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0002",
+  "application_id": "APP-011",
+  "capability": "Plan de cuentas contable",
+  "kind": "query",
+  "actor": "Contable",
+  "operation": "descargar la plantilla Excel de carga masiva para las cuentas contables",
+  "statement": "El contable puede descargar la plantilla Excel de carga masiva para las cuentas contables.",
+  "inputs": [
+   [
+    "dateFormat",
+    "criterio opcional de consulta (formato de fecha)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-020-BR-0004",
+    "El sistema rechaza la operación cuando se da la situación «The parameter dateFormat is mandatory»."
+   ],
+   [
+    "APP-020-BR-0005",
+    "El sistema rechaza la operación cuando se da la situación «Unable to find requested resource»."
+   ],
+   [
+    "APP-020-BR-0006",
+    "El sistema rechaza la operación cuando se da la situación «Given Entity type is null»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un contable autenticado y datos existentes",
+    "solicita descargar la plantilla Excel de carga masiva para las cuentas contables",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-011-FR-0002"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita descargar la plantilla Excel de carga masiva para las cuentas contables",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-FR-0002"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/glaccounts/downloadtemplate"
+  ],
+  "component": "GLAccountsApiResource.getGlAccountsTemplate",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "GLAccountsApiResource.getGlAccountsTemplate",
+   "BulkImportWorkbookPopulatorServiceImpl.getTemplate",
+   "BulkImportWorkbookPopulatorServiceImpl.requiresDateFormat",
+   "BulkImportWorkbookPopulatorServiceImpl.populateClientWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateCenterWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateGroupsWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateLoanWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateLoanRepaymentWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateJournalEntriesWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateGuarantorWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateOfficeWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateChartOfAccountsWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateStaffWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateSharedAccountsWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateSavingsAccountWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateSavingsTransactionWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateRecurringDepositWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateRecurringDepositTransactionWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateFixedDepositWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateFixedDepositTransactionsWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.populateUserWorkbook",
+   "BulkImportWorkbookPopulatorServiceImpl.buildResponse"
+  ],
+  "events": [],
+  "linked": {
+   "APP-020-BR-0004": "regla",
+   "APP-020-BR-0005": "regla",
+   "APP-020-BR-0006": "regla",
+   "APP-011-INT-0003": "contrato"
+  },
+  "contract_ids": [
+   "APP-011-INT-0003"
+  ],
+  "evidence_ids": [
+   "EVD-002327"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0003",
+  "application_id": "APP-011",
+  "capability": "Plan de cuentas contable",
+  "kind": "query",
+  "actor": "Contable",
+  "operation": "obtener la plantilla (valores por defecto y opciones) para el detalle nuevo de cuenta",
+  "statement": "El contable puede obtener la plantilla (valores por defecto y opciones) para el detalle nuevo de cuenta.",
+  "inputs": [
+   [
+    "type",
+    "criterio opcional de consulta (tipo)"
+   ]
+  ],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «GLACCOUNT» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un contable autenticado con el permiso GLACCOUNT y datos existentes",
+    "solicita obtener la plantilla (valores por defecto y opciones) para el detalle nuevo de cuenta",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-011-FR-0003"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita obtener la plantilla (valores por defecto y opciones) para el detalle nuevo de cuenta",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-FR-0003"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/glaccounts/template"
+  ],
+  "component": "GLAccountsApiResource.retrieveNewAccountDetails",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "GLAccountsApiResource.retrieveNewAccountDetails",
+   "GLAccountReadPlatformServiceImpl.retrieveNewGLAccountDetails",
+   "GLAccountsApiResource.handleTemplate",
+   "AccountingDropdownReadPlatformServiceImpl.retrieveGLAccountTypeOptions",
+   "AccountingDropdownReadPlatformServiceImpl.retrieveGLAccountUsageOptions",
+   "GLAccountReadPlatformServiceImpl.retrieveAllEnabledHeaderGLAccounts",
+   "GLAccountsApiResource.defaultIfEmpty"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-INT-0004": "contrato"
+  },
+  "contract_ids": [
+   "APP-011-INT-0004"
+  ],
+  "evidence_ids": [
+   "EVD-002328"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0004",
+  "application_id": "APP-011",
+  "capability": "Plan de cuentas contable",
+  "kind": "query",
+  "actor": "Contable",
+  "operation": "consultar el detalle de la cuenta",
+  "statement": "El contable puede consultar el detalle de la cuenta.",
+  "inputs": [
+   [
+    "fetchRunningBalance",
+    "criterio opcional de consulta"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-011-ERR-0014",
+    "Si no se encuentra la cuenta contable indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «GLACCOUNT» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un contable autenticado con el permiso GLACCOUNT y datos existentes",
+    "solicita consultar el detalle de la cuenta",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-011-FR-0004"
+   ],
+   [
+    "Elemento inexistente",
+    "un contable autenticado con el permiso GLACCOUNT y un identificador que no existe",
+    "solicita consultar el detalle de la cuenta",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-011-FR-0004"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la cuenta",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-FR-0004"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/glaccounts/{glAccountId}"
+  ],
+  "component": "GLAccountsApiResource.retreiveAccount",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "GLAccountsApiResource.retreiveAccount",
+   "GLAccountReadPlatformServiceImpl.retrieveGLAccountById",
+   "GLAccountsApiResource.handleTemplate",
+   "GLAccountReadPlatformServiceImpl.glAccountQuery",
+   "AccountingDropdownReadPlatformServiceImpl.retrieveGLAccountTypeOptions",
+   "AccountingDropdownReadPlatformServiceImpl.retrieveGLAccountUsageOptions",
+   "GLAccountReadPlatformServiceImpl.retrieveAllEnabledHeaderGLAccounts",
+   "GLAccountsApiResource.defaultIfEmpty"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-ERR-0014": "regla",
+   "APP-011-INT-0007": "contrato"
+  },
+  "contract_ids": [
+   "APP-011-INT-0007"
+  ],
+  "evidence_ids": [
+   "EVD-002330"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0005",
+  "application_id": "APP-011",
+  "capability": "Provisiones por pérdidas",
+  "kind": "query",
+  "actor": "Contable",
+  "operation": "consultar el listado de las categorías de provisión",
+  "statement": "El contable puede consultar el listado de las categorías de provisión.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un contable autenticado y datos existentes",
+    "solicita consultar el listado de las categorías de provisión",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-011-FR-0005"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las categorías de provisión",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-FR-0005"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/provisioningcategory"
+  ],
+  "component": "ProvisioningCategoryApiResource.retrieveAll",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ProvisioningCategoryApiResource.retrieveAll",
+   "ProvisioningCategoryReadPlatformServiceImpl.retrieveAllProvisionCategories"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-INT-0009": "contrato"
+  },
+  "contract_ids": [
+   "APP-011-INT-0009"
+  ],
+  "evidence_ids": [
+   "EVD-002331"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0006",
+  "application_id": "APP-011",
+  "capability": "Provisiones por pérdidas",
+  "kind": "query",
+  "actor": "Contable",
+  "operation": "consultar el listado de los criterios de provisión",
+  "statement": "El contable puede consultar el listado de los criterios de provisión.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un contable autenticado y datos existentes",
+    "solicita consultar el listado de los criterios de provisión",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-011-FR-0006"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los criterios de provisión",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-FR-0006"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/provisioningcriteria"
+  ],
+  "component": "ProvisioningCriteriaApiResource.retrieveAllProvisioningCriterias",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ProvisioningCriteriaApiResource.retrieveAllProvisioningCriterias",
+   "ProvisioningCriteriaReadPlatformServiceImpl.retrieveAllProvisioningCriterias"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-INT-0013": "contrato"
+  },
+  "contract_ids": [
+   "APP-011-INT-0013"
+  ],
+  "evidence_ids": [
+   "EVD-002332"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0007",
+  "application_id": "APP-011",
+  "capability": "Provisiones por pérdidas",
+  "kind": "query",
+  "actor": "Contable",
+  "operation": "obtener la plantilla (valores por defecto y opciones) para el criterio de provisión",
+  "statement": "El contable puede obtener la plantilla (valores por defecto y opciones) para el criterio de provisión.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un contable autenticado y datos existentes",
+    "solicita obtener la plantilla (valores por defecto y opciones) para el criterio de provisión",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-011-FR-0007"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita obtener la plantilla (valores por defecto y opciones) para el criterio de provisión",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-FR-0007"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/provisioningcriteria/template"
+  ],
+  "component": "ProvisioningCriteriaApiResource.retrieveTemplate",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ProvisioningCriteriaApiResource.retrieveTemplate",
+   "ProvisioningCriteriaReadPlatformServiceImpl.retrievePrivisiongCriteriaTemplate",
+   "GLAccountReadPlatformServiceImpl.retrieveAllEnabledDetailGLAccounts",
+   "ProvisioningCriteriaReadPlatformServiceImpl.constructCriteriaTemplate"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-INT-0015": "contrato"
+  },
+  "contract_ids": [
+   "APP-011-INT-0015"
+  ],
+  "evidence_ids": [
+   "EVD-002333"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0008",
+  "application_id": "APP-011",
+  "capability": "Provisiones por pérdidas",
+  "kind": "query",
+  "actor": "Contable",
+  "operation": "consultar el detalle del criterio de provisión",
+  "statement": "El contable puede consultar el detalle del criterio de provisión.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-011-ERR-0082",
+    "Si no se encuentra el criterio de provisión indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un contable autenticado y datos existentes",
+    "solicita consultar el detalle del criterio de provisión",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-011-FR-0008"
+   ],
+   [
+    "Elemento inexistente",
+    "un contable autenticado y un identificador que no existe",
+    "solicita consultar el detalle del criterio de provisión",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-011-FR-0008"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle del criterio de provisión",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-FR-0008"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/provisioningcriteria/{criteriaId}"
+  ],
+  "component": "ProvisioningCriteriaApiResource.retrieveProvisioningCriteria",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "ProvisioningCriteriaApiResource.retrieveProvisioningCriteria",
+   "ProvisioningCriteriaReadPlatformServiceImpl.retrieveProvisioningCriteria",
+   "ProvisioningCriteriaReadPlatformServiceImpl.retrievePrivisiongCriteriaTemplate",
+   "LoanProductReadPlatformServiceImpl.retrieveAllLoanProductsForLookup",
+   "ProvisioningCriteriaReadPlatformServiceImpl.retrieveCriteriaName",
+   "ProvisioningCriteriaReadPlatformServiceImpl.retrieveProvisioningDefinitions",
+   "GLAccountReadPlatformServiceImpl.retrieveAllEnabledDetailGLAccounts",
+   "ProvisioningCriteriaReadPlatformServiceImpl.constructCriteriaTemplate"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-ERR-0082": "regla",
+   "APP-011-INT-0017": "contrato"
+  },
+  "contract_ids": [
+   "APP-011-INT-0017"
+  ],
+  "evidence_ids": [
+   "EVD-002334"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0009",
+  "application_id": "APP-011",
+  "capability": "Devengos",
+  "kind": "command",
+  "actor": "Contable",
+  "operation": "ejecutar el devengo periódico",
+  "statement": "El contable puede ejecutar el devengo periódico.",
+  "inputs": [
+   [
+    "tillDate",
+    "obligatorio (no nulo), fecha anterior a la fecha de negocio"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-011-BR-0038",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-006-ERR-0254",
+    "El sistema rechaza la operación cuando se da la situación «Failed to add accrual for loan»."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-011-AUTH-0016",
+    "Solo los usuarios cuyo rol incluye el permiso «EXECUTE_PERIODICACCRUALACCOUNTING» (o ALL_FUNCTIONS) pueden ejecutar el devengo periódico."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-011-TRX-0001",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un contable autenticado con el permiso EXECUTE_PERIODICACCRUALACCOUNTING y datos de entrada válidos",
+    "solicita ejecutar el devengo periódico",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-011-FR-0009"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un contable autenticado con el permiso EXECUTE_PERIODICACCRUALACCOUNTING que no informa «tillDate»",
+    "solicita ejecutar el devengo periódico",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-011-VAL-0001"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso EXECUTE_PERIODICACCRUALACCOUNTING y la situación descrita en la regla APP-006-ERR-0254",
+    "solicita ejecutar el devengo periódico",
+    "el sistema rechaza la operación cuando se da la situación «Failed to add accrual for loan»; no se guarda ningún cambio",
+    "APP-006-ERR-0254"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso EXECUTE_PERIODICACCRUALACCOUNTING",
+    "un usuario solicita ejecutar el devengo periódico",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-011-FR-0009"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita ejecutar el devengo periódico",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-AUTH-0016"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/runaccruals"
+  ],
+  "component": "ExecutePeriodicAccrualCommandHandler",
+  "service": "AccrualAccountingWritePlatformServiceImpl.executeLoansPeriodicAccrual",
+  "validators": [
+   "AccrualAccountingDataValidator.validateLoanPeriodicAccrualData"
+  ],
+  "call_chain": [
+   "AccrualAccountingWritePlatformServiceImpl.executeLoansPeriodicAccrual",
+   "AccrualAccountingDataValidator.validateLoanPeriodicAccrualData",
+   "LoanAccrualsProcessingServiceImpl.addPeriodicAccruals",
+   "AccrualAccountingDataValidator.throwExceptionIfValidationWarningsExist",
+   "LoanPeriodicAccrualServiceImpl.addPeriodicAccruals",
+   "LoanAccrualTransactionServiceImpl.isChargeOnDueDate",
+   "LoanAccrualTransactionServiceImpl.isRealTimeChargeAccrual",
+   "LoanAccrualTransactionServiceImpl.resolveChargeOnDueDate",
+   "Loan.isClosed",
+   "Loan.getStatus",
+   "LoanPeriodicAccrualServiceImpl.addAccruals"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-VAL-0001": "dato",
+   "APP-011-BR-0038": "regla",
+   "APP-011-ERR-0001": "error técnico",
+   "APP-011-ERR-0002": "regla",
+   "APP-006-ERR-0253": "error técnico",
+   "APP-006-ERR-0254": "regla",
+   "APP-006-ERR-0255": "error técnico",
+   "APP-011-AUTH-0016": "permiso",
+   "APP-011-TRX-0001": "atomicidad",
+   "APP-011-INT-0019": "contrato"
+  },
+  "contract_ids": [
+   "APP-011-INT-0019"
+  ],
+  "evidence_ids": [
+   "EVD-001408",
+   "EVD-001409",
+   "EVD-001410",
+   "EVD-001411",
+   "EVD-001412"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0010",
+  "application_id": "APP-011",
+  "capability": "Cierres contables",
+  "kind": "typed",
+  "actor": "Contable",
+  "operation": "dar de alta el cierre contable",
+  "statement": "El contable puede dar de alta el cierre contable.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-011-BR-0003",
+    "Si fecha de cierre («closureDate») es una fecha futura, el sistema rechaza la operación."
+   ],
+   [
+    "APP-011-BR-0004",
+    "El sistema rechaza la operación por la regla «gl closure invalid» (GLClosureInvalidException)."
+   ],
+   [
+    "APP-011-BR-0002",
+    "El sistema rechaza la operación cuando se da la situación «glclosure glcode duplicate»."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-011-TRX-0002",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un contable autenticado y datos de entrada válidos",
+    "solicita dar de alta el cierre contable",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-011-FR-0010"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado y la situación descrita en la regla APP-011-BR-0003",
+    "solicita dar de alta el cierre contable",
+    "si fecha de cierre («closureDate») es una fecha futura, el sistema rechaza la operación; no se guarda ningún cambio",
+    "APP-011-BR-0003"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado y la situación descrita en la regla APP-011-BR-0004",
+    "solicita dar de alta el cierre contable",
+    "el sistema rechaza la operación por la regla «gl closure invalid» (GLClosureInvalidException); no se guarda ningún cambio",
+    "APP-011-BR-0004"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado y la situación descrita en la regla APP-011-BR-0002",
+    "solicita dar de alta el cierre contable",
+    "el sistema rechaza la operación cuando se da la situación «glclosure glcode duplicate»; no se guarda ningún cambio",
+    "APP-011-BR-0002"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta el cierre contable",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-FR-0010"
+   ]
+  ],
+  "endpoints": [],
+  "component": "GLClosureCreateCommandHandler",
+  "service": "GLClosureWritePlatformServiceJpaRepositoryImpl.createGLClosure",
+  "validators": [],
+  "call_chain": [
+   "GLClosureWritePlatformServiceJpaRepositoryImpl.createGLClosure",
+   "GLClosureCreateCommandHandler",
+   "GLClosureWritePlatformServiceJpaRepositoryImpl.handleGLClosureIntegrityIssues",
+   "GLClosureCreateCommandHandler.handle",
+   "GLClosureCreateCommandHandler.fallback"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-BR-0003": "regla",
+   "APP-011-BR-0004": "regla",
+   "APP-011-BR-0002": "regla",
+   "APP-011-TRX-0002": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001413",
+   "EVD-001414"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0011",
+  "application_id": "APP-011",
+  "capability": "Cierres contables",
+  "kind": "typed",
+  "actor": "Contable",
+  "operation": "eliminar el cierre contable",
+  "statement": "El contable puede eliminar el cierre contable.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-011-BR-0001",
+    "El sistema rechaza la operación cuando se da la situación «glclosure invalid delete»."
+   ],
+   [
+    "APP-011-ERR-0004",
+    "Si no se encuentra el cierre contable indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-011-TRX-0003",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un contable autenticado y datos de entrada válidos",
+    "solicita eliminar el cierre contable",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-011-FR-0011"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado y la situación descrita en la regla APP-011-BR-0001",
+    "solicita eliminar el cierre contable",
+    "el sistema rechaza la operación cuando se da la situación «glclosure invalid delete»; no se guarda ningún cambio",
+    "APP-011-BR-0001"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado y la situación descrita en la regla APP-011-ERR-0004",
+    "solicita eliminar el cierre contable",
+    "si no se encuentra el cierre contable indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0004"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar el cierre contable",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-FR-0011"
+   ]
+  ],
+  "endpoints": [],
+  "component": "GLClosureDeleteCommandHandler",
+  "service": "GLClosureWritePlatformServiceJpaRepositoryImpl.deleteGLClosure",
+  "validators": [],
+  "call_chain": [
+   "GLClosureWritePlatformServiceJpaRepositoryImpl.deleteGLClosure",
+   "GLClosureDeleteCommandHandler",
+   "GLClosureDeleteCommandHandler.handle",
+   "GLClosureDeleteCommandHandler.fallback"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-BR-0001": "regla",
+   "APP-011-ERR-0004": "regla",
+   "APP-011-TRX-0003": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001415",
+   "EVD-001416"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0012",
+  "application_id": "APP-011",
+  "capability": "Cierres contables",
+  "kind": "typed",
+  "actor": "Contable",
+  "operation": "modificar el cierre contable",
+  "statement": "El contable puede modificar el cierre contable.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-011-ERR-0005",
+    "Si no se encuentra el cierre contable indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-011-TRX-0004",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un contable autenticado y datos de entrada válidos",
+    "solicita modificar el cierre contable",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-011-FR-0012"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado y la situación descrita en la regla APP-011-ERR-0005",
+    "solicita modificar el cierre contable",
+    "si no se encuentra el cierre contable indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0005"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el cierre contable",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-FR-0012"
+   ]
+  ],
+  "endpoints": [],
+  "component": "GLClosureUpdateCommandHandler",
+  "service": "GLClosureWritePlatformServiceJpaRepositoryImpl.updateGLClosure",
+  "validators": [],
+  "call_chain": [
+   "GLClosureWritePlatformServiceJpaRepositoryImpl.updateGLClosure",
+   "GLClosureUpdateCommandHandler",
+   "GLClosureUpdateCommandHandler.handle",
+   "GLClosureUpdateCommandHandler.fallback"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-ERR-0005": "regla",
+   "APP-011-TRX-0004": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001417",
+   "EVD-001418"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0013",
+  "application_id": "APP-011",
+  "capability": "Cuentas de actividad financiera",
+  "kind": "command",
+  "actor": "Contable",
+  "operation": "dar de alta la cuenta de actividad financiera",
+  "statement": "El contable puede dar de alta la cuenta de actividad financiera.",
+  "inputs": [
+   [
+    "financialActivity",
+    "obligatorio (no nulo), valor en {ASSET_TRANSFER, FinancialActivity.LIABILITY_TRANSFER.getVa"
+   ],
+   [
+    "gLAccount",
+    "obligatorio (no nulo), entero > 0"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-011-BR-0006",
+    "El sistema rechaza la operación cuando se da la situación «Financial Activity '»."
+   ],
+   [
+    "APP-011-BR-0005",
+    "El sistema rechaza la operación cuando se da la situación «Mapping for activity already exists»."
+   ],
+   [
+    "APP-011-ERR-0009",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-011-AUTH-0002",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_FINANCIALACTIVITYACCOUNT» (o ALL_FUNCTIONS) pueden dar de alta la cuenta de actividad financiera."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-011-TRX-0006",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un contable autenticado con el permiso CREATE_FINANCIALACTIVITYACCOUNT y datos de entrada válidos",
+    "solicita dar de alta la cuenta de actividad financiera",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-011-FR-0013"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un contable autenticado con el permiso CREATE_FINANCIALACTIVITYACCOUNT que no informa «financialActivity», «gLAccount»",
+    "solicita dar de alta la cuenta de actividad financiera",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-011-VAL-0002"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_FINANCIALACTIVITYACCOUNT y la situación descrita en la regla APP-011-BR-0006",
+    "solicita dar de alta la cuenta de actividad financiera",
+    "el sistema rechaza la operación cuando se da la situación «Financial Activity '»; no se guarda ningún cambio",
+    "APP-011-BR-0006"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_FINANCIALACTIVITYACCOUNT y la situación descrita en la regla APP-011-BR-0005",
+    "solicita dar de alta la cuenta de actividad financiera",
+    "el sistema rechaza la operación cuando se da la situación «Mapping for activity already exists»; no se guarda ningún cambio",
+    "APP-011-BR-0005"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_FINANCIALACTIVITYACCOUNT",
+    "un usuario solicita dar de alta la cuenta de actividad financiera",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-011-FR-0013"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta la cuenta de actividad financiera",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-AUTH-0002"
+   ]
+  ],
+  "endpoints": [
+   "Comando /api/v1/organizationglaccounts/template (comando CREATE, CommandWrapperBuilder.createOfficeToGLAccountMapping)"
+  ],
+  "component": "CreateFinancialActivityAccountHandler",
+  "service": "FinancialActivityAccountWritePlatformServiceImpl.createFinancialActivityAccountMapping",
+  "validators": [
+   "FinancialActivityAccountDataValidator.validateForCreate"
+  ],
+  "call_chain": [
+   "FinancialActivityAccountWritePlatformServiceImpl.createFinancialActivityAccountMapping",
+   "FinancialActivityAccountDataValidator.validateForCreate",
+   "FinancialActivityAccountWritePlatformServiceImpl.validateFinancialActivityAndAccountMapping",
+   "FinancialActivityAccountWritePlatformServiceImpl.handleFinancialActivityAccountDataIntegrityIssues",
+   "FinancialActivityAccountDataValidator.validateJSONAndCheckForUnsupportedParams",
+   "FinancialActivityAccountDataValidator.getDataValidator",
+   "FinancialActivityAccountDataValidator.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-VAL-0002": "dato",
+   "APP-011-VAL-0003": "dato",
+   "APP-011-BR-0006": "regla",
+   "APP-011-BR-0005": "regla",
+   "APP-011-ERR-0008": "error técnico",
+   "APP-011-ERR-0009": "regla",
+   "APP-011-AUTH-0002": "permiso",
+   "APP-011-TRX-0006": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001419",
+   "EVD-001420",
+   "EVD-001421",
+   "EVD-001422"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0014",
+  "application_id": "APP-011",
+  "capability": "Cuentas de actividad financiera",
+  "kind": "command",
+  "actor": "Contable",
+  "operation": "eliminar la cuenta de actividad financiera",
+  "statement": "El contable puede eliminar la cuenta de actividad financiera.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "APP-011-AUTH-0011",
+    "Solo los usuarios cuyo rol incluye el permiso «DELETE_FINANCIALACTIVITYACCOUNT» (o ALL_FUNCTIONS) pueden eliminar la cuenta de actividad financiera."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-011-TRX-0007",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un contable autenticado con el permiso DELETE_FINANCIALACTIVITYACCOUNT y datos de entrada válidos",
+    "solicita eliminar la cuenta de actividad financiera",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-011-FR-0014"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso DELETE_FINANCIALACTIVITYACCOUNT",
+    "un usuario solicita eliminar la cuenta de actividad financiera",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-011-FR-0014"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar la cuenta de actividad financiera",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-AUTH-0011"
+   ]
+  ],
+  "endpoints": [
+   "Comando /api/v1/organizationglaccounts/{mappingId} (comando DELETE, CommandWrapperBuilder.deleteOfficeToGLAccountMapping)"
+  ],
+  "component": "DeleteFinancialActivityAccountCommandHandler",
+  "service": "FinancialActivityAccountWritePlatformServiceImpl.deleteGLAccountActivityMapping",
+  "validators": [],
+  "call_chain": [
+   "FinancialActivityAccountWritePlatformServiceImpl.deleteGLAccountActivityMapping"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-AUTH-0011": "permiso",
+   "APP-011-TRX-0007": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001423",
+   "EVD-001424",
+   "EVD-001425",
+   "EVD-001426"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0015",
+  "application_id": "APP-011",
+  "capability": "Cuentas de actividad financiera",
+  "kind": "command",
+  "actor": "Contable",
+  "operation": "modificar la cuenta de actividad financiera",
+  "statement": "El contable puede modificar la cuenta de actividad financiera.",
+  "inputs": [
+   [
+    "financialActivity",
+    "opcional (se valida sólo si se informa), valor en {ASSET_TRANSFER, FinancialActivity.LIABIL"
+   ],
+   [
+    "gLAccount",
+    "opcional (se valida sólo si se informa), entero > 0"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-011-BR-0006",
+    "El sistema rechaza la operación cuando se da la situación «Financial Activity '»."
+   ],
+   [
+    "APP-011-BR-0005",
+    "El sistema rechaza la operación cuando se da la situación «Mapping for activity already exists»."
+   ],
+   [
+    "APP-011-ERR-0009",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-011-AUTH-0028",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_FINANCIALACTIVITYACCOUNT» (o ALL_FUNCTIONS) pueden modificar la cuenta de actividad financiera."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-011-TRX-0008",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un contable autenticado con el permiso UPDATE_FINANCIALACTIVITYACCOUNT y datos de entrada válidos",
+    "solicita modificar la cuenta de actividad financiera",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-011-FR-0015"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso UPDATE_FINANCIALACTIVITYACCOUNT y la situación descrita en la regla APP-011-BR-0006",
+    "solicita modificar la cuenta de actividad financiera",
+    "el sistema rechaza la operación cuando se da la situación «Financial Activity '»; no se guarda ningún cambio",
+    "APP-011-BR-0006"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso UPDATE_FINANCIALACTIVITYACCOUNT y la situación descrita en la regla APP-011-BR-0005",
+    "solicita modificar la cuenta de actividad financiera",
+    "el sistema rechaza la operación cuando se da la situación «Mapping for activity already exists»; no se guarda ningún cambio",
+    "APP-011-BR-0005"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_FINANCIALACTIVITYACCOUNT",
+    "un usuario solicita modificar la cuenta de actividad financiera",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-011-FR-0015"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar la cuenta de actividad financiera",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-AUTH-0028"
+   ]
+  ],
+  "endpoints": [
+   "Comando /api/v1/organizationglaccounts/{mappingId} (comando UPDATE, CommandWrapperBuilder.updateOfficeToGLAccountMapping)"
+  ],
+  "component": "UpdateFinancialActivityAccountCommandHandler",
+  "service": "FinancialActivityAccountWritePlatformServiceImpl.updateGLAccountActivityMapping",
+  "validators": [
+   "FinancialActivityAccountDataValidator.validateForUpdate"
+  ],
+  "call_chain": [
+   "FinancialActivityAccountWritePlatformServiceImpl.updateGLAccountActivityMapping",
+   "FinancialActivityAccountDataValidator.validateForUpdate",
+   "FinancialActivityAccountWritePlatformServiceImpl.findChanges",
+   "FinancialActivityAccountWritePlatformServiceImpl.validateFinancialActivityAndAccountMapping",
+   "FinancialActivityAccountWritePlatformServiceImpl.handleFinancialActivityAccountDataIntegrityIssues",
+   "FinancialActivityAccountDataValidator.validateJSONAndCheckForUnsupportedParams",
+   "FinancialActivityAccountDataValidator.getDataValidator",
+   "FinancialActivityAccountDataValidator.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-VAL-0004": "dato",
+   "APP-011-VAL-0005": "dato",
+   "APP-011-BR-0006": "regla",
+   "APP-011-BR-0005": "regla",
+   "APP-011-ERR-0008": "error técnico",
+   "APP-011-ERR-0009": "regla",
+   "APP-011-AUTH-0028": "permiso",
+   "APP-011-TRX-0008": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001427",
+   "EVD-001428",
+   "EVD-001429",
+   "EVD-001430"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0016",
+  "application_id": "APP-011",
+  "capability": "Plan de cuentas contable",
+  "kind": "command",
+  "actor": "Contable",
+  "operation": "dar de alta la cuenta contable",
+  "statement": "El contable puede dar de alta la cuenta contable.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-011-BR-0017",
+    "El sistema rechaza la operación cuando se da la situación «glaccount parent invalid»."
+   ],
+   [
+    "APP-011-ERR-0017",
+    "Si no se encuentra la cuenta contable indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-011-BR-0018",
+    "El sistema rechaza la operación cuando se da la situación «glaccount glcode duplicate»."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-011-AUTH-0003",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_GLACCOUNT» (o ALL_FUNCTIONS) pueden dar de alta la cuenta contable."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-011-TRX-0009",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un contable autenticado con el permiso CREATE_GLACCOUNT y datos de entrada válidos",
+    "solicita dar de alta la cuenta contable",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-011-FR-0016"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_GLACCOUNT y la situación descrita en la regla APP-011-BR-0017",
+    "solicita dar de alta la cuenta contable",
+    "el sistema rechaza la operación cuando se da la situación «glaccount parent invalid»; no se guarda ningún cambio",
+    "APP-011-BR-0017"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_GLACCOUNT y la situación descrita en la regla APP-011-ERR-0017",
+    "solicita dar de alta la cuenta contable",
+    "si no se encuentra la cuenta contable indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0017"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_GLACCOUNT y la situación descrita en la regla APP-011-BR-0018",
+    "solicita dar de alta la cuenta contable",
+    "el sistema rechaza la operación cuando se da la situación «glaccount glcode duplicate»; no se guarda ningún cambio",
+    "APP-011-BR-0018"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_GLACCOUNT",
+    "un usuario solicita dar de alta la cuenta contable",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-011-FR-0016"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta la cuenta contable",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-AUTH-0003"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/glaccounts"
+  ],
+  "component": "CreateGLAccountCommandHandler",
+  "service": "GLAccountWritePlatformServiceJpaRepositoryImpl.createGLAccount",
+  "validators": [
+   "GLAccountCommandFromApiJsonDeserializer.commandFromApiJson"
+  ],
+  "call_chain": [
+   "GLAccountWritePlatformServiceJpaRepositoryImpl.createGLAccount",
+   "GLAccountCommandFromApiJsonDeserializer.commandFromApiJson",
+   "GLAccountWritePlatformServiceJpaRepositoryImpl.validateParentGLAccount",
+   "GLAccountWritePlatformServiceJpaRepositoryImpl.retrieveTagId",
+   "GLAccountWritePlatformServiceJpaRepositoryImpl.handleGLAccountDataIntegrityIssues"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-ERR-0013": "error técnico",
+   "APP-011-BR-0017": "regla",
+   "APP-011-ERR-0017": "regla",
+   "APP-011-BR-0018": "regla",
+   "APP-011-AUTH-0003": "permiso",
+   "APP-011-TRX-0009": "atomicidad",
+   "APP-011-INT-0002": "contrato"
+  },
+  "contract_ids": [
+   "APP-011-INT-0002"
+  ],
+  "evidence_ids": [
+   "EVD-001431",
+   "EVD-001432",
+   "EVD-001433",
+   "EVD-001434",
+   "EVD-001435"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0017",
+  "application_id": "APP-011",
+  "capability": "Plan de cuentas contable",
+  "kind": "command",
+  "actor": "Contable",
+  "operation": "eliminar la cuenta contable",
+  "statement": "El contable puede eliminar la cuenta contable.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-011-BR-0014",
+    "El sistema rechaza la operación por la regla «gl account invalid delete» (GLAccountInvalidDeleteException)."
+   ],
+   [
+    "APP-011-ERR-0016",
+    "Si no se encuentra la cuenta contable indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "APP-011-AUTH-0012",
+    "Solo los usuarios cuyo rol incluye el permiso «DELETE_GLACCOUNT» (o ALL_FUNCTIONS) pueden eliminar la cuenta contable."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-011-TRX-0010",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un contable autenticado con el permiso DELETE_GLACCOUNT y datos de entrada válidos",
+    "solicita eliminar la cuenta contable",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-011-FR-0017"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso DELETE_GLACCOUNT y la situación descrita en la regla APP-011-BR-0014",
+    "solicita eliminar la cuenta contable",
+    "el sistema rechaza la operación por la regla «gl account invalid delete» (GLAccountInvalidDeleteException); no se guarda ningún cambio",
+    "APP-011-BR-0014"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso DELETE_GLACCOUNT y la situación descrita en la regla APP-011-ERR-0016",
+    "solicita eliminar la cuenta contable",
+    "si no se encuentra la cuenta contable indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0016"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso DELETE_GLACCOUNT",
+    "un usuario solicita eliminar la cuenta contable",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-011-FR-0017"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar la cuenta contable",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-AUTH-0012"
+   ]
+  ],
+  "endpoints": [
+   "DELETE /api/v1/glaccounts/{glAccountId}"
+  ],
+  "component": "DeleteGLAccountCommandHandler",
+  "service": "GLAccountWritePlatformServiceJpaRepositoryImpl.deleteGLAccount",
+  "validators": [],
+  "call_chain": [
+   "GLAccountWritePlatformServiceJpaRepositoryImpl.deleteGLAccount"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-BR-0014": "regla",
+   "APP-011-BR-0015": "regla",
+   "APP-011-BR-0016": "regla",
+   "APP-011-ERR-0016": "regla",
+   "APP-011-AUTH-0012": "permiso",
+   "APP-011-TRX-0010": "atomicidad",
+   "APP-011-INT-0006": "contrato"
+  },
+  "contract_ids": [
+   "APP-011-INT-0006"
+  ],
+  "evidence_ids": [
+   "EVD-001436",
+   "EVD-001437",
+   "EVD-001438",
+   "EVD-001439",
+   "EVD-001440"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0018",
+  "application_id": "APP-011",
+  "capability": "Plan de cuentas contable",
+  "kind": "command",
+  "actor": "Contable",
+  "operation": "modificar la cuenta contable",
+  "statement": "El contable puede modificar la cuenta contable.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-011-BR-0011",
+    "El sistema rechaza la operación cuando se da la situación «glaccount id and parentid must not same»."
+   ],
+   [
+    "APP-011-BR-0012",
+    "El sistema rechaza la operación por la regla «gl account invalid update» (GLAccountInvalidUpdateException)."
+   ],
+   [
+    "APP-011-ERR-0015",
+    "Si no se encuentra la cuenta contable indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-011-BR-0013",
+    "El sistema rechaza la operación cuando se da la situación «glaccount attached to product»."
+   ],
+   [
+    "APP-011-BR-0017",
+    "El sistema rechaza la operación cuando se da la situación «glaccount parent invalid»."
+   ],
+   [
+    "APP-011-BR-0018",
+    "El sistema rechaza la operación cuando se da la situación «glaccount glcode duplicate»."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-011-AUTH-0029",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_GLACCOUNT» (o ALL_FUNCTIONS) pueden modificar la cuenta contable."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-011-TRX-0011",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un contable autenticado con el permiso UPDATE_GLACCOUNT y datos de entrada válidos",
+    "solicita modificar la cuenta contable",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-011-FR-0018"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso UPDATE_GLACCOUNT y la situación descrita en la regla APP-011-BR-0011",
+    "solicita modificar la cuenta contable",
+    "el sistema rechaza la operación cuando se da la situación «glaccount id and parentid must not same»; no se guarda ningún cambio",
+    "APP-011-BR-0011"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso UPDATE_GLACCOUNT y la situación descrita en la regla APP-011-BR-0012",
+    "solicita modificar la cuenta contable",
+    "el sistema rechaza la operación por la regla «gl account invalid update» (GLAccountInvalidUpdateException); no se guarda ningún cambio",
+    "APP-011-BR-0012"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso UPDATE_GLACCOUNT y la situación descrita en la regla APP-011-ERR-0015",
+    "solicita modificar la cuenta contable",
+    "si no se encuentra la cuenta contable indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0015"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso UPDATE_GLACCOUNT y la situación descrita en la regla APP-011-BR-0013",
+    "solicita modificar la cuenta contable",
+    "el sistema rechaza la operación cuando se da la situación «glaccount attached to product»; no se guarda ningún cambio",
+    "APP-011-BR-0013"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso UPDATE_GLACCOUNT y la situación descrita en la regla APP-011-BR-0017",
+    "solicita modificar la cuenta contable",
+    "el sistema rechaza la operación cuando se da la situación «glaccount parent invalid»; no se guarda ningún cambio",
+    "APP-011-BR-0017"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso UPDATE_GLACCOUNT y la situación descrita en la regla APP-011-BR-0018",
+    "solicita modificar la cuenta contable",
+    "el sistema rechaza la operación cuando se da la situación «glaccount glcode duplicate»; no se guarda ningún cambio",
+    "APP-011-BR-0018"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_GLACCOUNT",
+    "un usuario solicita modificar la cuenta contable",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-011-FR-0018"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar la cuenta contable",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-AUTH-0029"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/glaccounts/{glAccountId}"
+  ],
+  "component": "UpdateGLAccountCommandHandler",
+  "service": "GLAccountWritePlatformServiceJpaRepositoryImpl.updateGLAccount",
+  "validators": [
+   "GLAccountCommandFromApiJsonDeserializer.commandFromApiJson"
+  ],
+  "call_chain": [
+   "GLAccountWritePlatformServiceJpaRepositoryImpl.updateGLAccount",
+   "GLAccountCommandFromApiJsonDeserializer.commandFromApiJson",
+   "GLAccountWritePlatformServiceJpaRepositoryImpl.validateForAttachedProduct",
+   "GLAccountWritePlatformServiceJpaRepositoryImpl.validateParentGLAccount",
+   "GLAccountWritePlatformServiceJpaRepositoryImpl.retrieveTagId",
+   "GLAccountWritePlatformServiceJpaRepositoryImpl.handleGLAccountDataIntegrityIssues"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-BR-0011": "regla",
+   "APP-011-BR-0012": "regla",
+   "APP-011-ERR-0015": "regla",
+   "APP-011-ERR-0013": "error técnico",
+   "APP-011-BR-0013": "regla",
+   "APP-011-BR-0017": "regla",
+   "APP-011-ERR-0017": "regla",
+   "APP-011-BR-0018": "regla",
+   "APP-011-AUTH-0029": "permiso",
+   "APP-011-TRX-0011": "atomicidad",
+   "APP-011-INT-0008": "contrato"
+  },
+  "contract_ids": [
+   "APP-011-INT-0008"
+  ],
+  "evidence_ids": [
+   "EVD-001441",
+   "EVD-001442",
+   "EVD-001443",
+   "EVD-001444",
+   "EVD-001445"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0019",
+  "application_id": "APP-011",
+  "capability": "Reglas contables",
+  "kind": "command",
+  "actor": "Contable",
+  "operation": "dar de alta la regla contable",
+  "statement": "El contable puede dar de alta la regla contable.",
+  "inputs": [
+   [
+    "allowMultipleCreditEntries",
+    "opcional (se valida sólo si se informa), obligatorio y no vacío; opcional (se valida sólo si se informa)"
+   ],
+   [
+    "allowMultipleDebitEntries",
+    "opcional (se valida sólo si se informa), obligatorio y no vacío; opcional (se valida sólo si se informa)"
+   ],
+   [
+    "accountToDebit",
+    "opcional (se valida sólo si se informa), entero > 0"
+   ],
+   [
+    "accountToCredit",
+    "opcional (se valida sólo si se informa), entero > 0"
+   ],
+   [
+    "officeId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "name",
+    "obligatorio y no vacío, longitud máxima 100"
+   ],
+   [
+    "description",
+    "opcional (se valida sólo si se informa), longitud máxima 500"
+   ],
+   [
+    "creditAccountTags",
+    "opcional (se valida sólo si se informa), lista no vacía"
+   ],
+   [
+    "debitAccountTags",
+    "opcional (se valida sólo si se informa), lista no vacía"
+   ],
+   [
+    "parameter",
+    "opcional (se valida sólo si se informa), obligatorio y no vacío, entero largo > 0"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-011-BR-0031",
+    "El sistema rechaza la operación cuando se da la situación «accounting rule»."
+   ],
+   [
+    "APP-011-BR-0035",
+    "El sistema rechaza la operación cuando se da la situación «accounting rule duplicate»."
+   ],
+   [
+    "APP-011-ERR-0032",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-011-ERR-0037",
+    "Si no se encuentra el valor de código indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-011-AUTH-0001",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_ACCOUNTINGRULE» (o ALL_FUNCTIONS) pueden dar de alta la regla contable."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-011-TRX-0013",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un contable autenticado con el permiso CREATE_ACCOUNTINGRULE y datos de entrada válidos",
+    "solicita dar de alta la regla contable",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-011-FR-0019"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un contable autenticado con el permiso CREATE_ACCOUNTINGRULE que no informa «allowMultipleCreditEntries», «allowMultipleDebitEntries», «officeId», «name», «parameter»",
+    "solicita dar de alta la regla contable",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-011-VAL-0071"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_ACCOUNTINGRULE y la situación descrita en la regla APP-011-BR-0031",
+    "solicita dar de alta la regla contable",
+    "el sistema rechaza la operación cuando se da la situación «accounting rule»; no se guarda ningún cambio",
+    "APP-011-BR-0031"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_ACCOUNTINGRULE y la situación descrita en la regla APP-011-BR-0035",
+    "solicita dar de alta la regla contable",
+    "el sistema rechaza la operación cuando se da la situación «accounting rule duplicate»; no se guarda ningún cambio",
+    "APP-011-BR-0035"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_ACCOUNTINGRULE y la situación descrita en la regla APP-011-ERR-0037",
+    "solicita dar de alta la regla contable",
+    "si no se encuentra el valor de código indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0037"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_ACCOUNTINGRULE",
+    "un usuario solicita dar de alta la regla contable",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-011-FR-0019"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta la regla contable",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-AUTH-0001"
+   ]
+  ],
+  "endpoints": [
+   "Comando /api/v1/accountingrules/template (comando CREATE, CommandWrapperBuilder.createAccountingRule)"
+  ],
+  "component": "CreateAccountingRuleCommandHandler",
+  "service": "AccountingRuleWritePlatformServiceJpaRepositoryImpl.createAccountingRule",
+  "validators": [
+   "AccountingRuleCommandFromApiJsonDeserializer.validateForCreate",
+   "AccountingRuleCommandFromApiJsonDeserializer.validateCreditOrDebitTagArray"
+  ],
+  "call_chain": [
+   "AccountingRuleWritePlatformServiceJpaRepositoryImpl.createAccountingRule",
+   "AccountingRuleCommandFromApiJsonDeserializer.validateForCreate",
+   "AccountingRuleWritePlatformServiceJpaRepositoryImpl.assembleAccountingRuleAndTags",
+   "AccountingRuleWritePlatformServiceJpaRepositoryImpl.handleAccountingRuleIntegrityIssues",
+   "AccountingRuleCommandFromApiJsonDeserializer.validateCreditOrDebitTagArray",
+   "AccountingRuleCommandFromApiJsonDeserializer.throwExceptionIfValidationWarningsExist",
+   "AccountingRuleWritePlatformServiceJpaRepositoryImpl.saveDebitOrCreditTags"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-VAL-0071": "dato",
+   "APP-011-VAL-0072": "dato",
+   "APP-011-VAL-0073": "dato",
+   "APP-011-VAL-0074": "dato",
+   "APP-011-VAL-0087": "dato",
+   "APP-011-VAL-0088": "dato",
+   "APP-011-VAL-0089": "dato",
+   "APP-011-VAL-0090": "dato",
+   "APP-011-VAL-0091": "dato",
+   "APP-011-VAL-0092": "dato",
+   "APP-011-VAL-0093": "dato",
+   "APP-011-VAL-0075": "dato",
+   "APP-011-ERR-0034": "error técnico",
+   "APP-011-BR-0031": "regla",
+   "APP-011-BR-0032": "regla",
+   "APP-011-BR-0035": "regla",
+   "APP-011-BR-0036": "regla",
+   "APP-011-ERR-0032": "regla",
+   "APP-011-ERR-0037": "regla",
+   "APP-011-AUTH-0001": "permiso",
+   "APP-011-TRX-0013": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001446",
+   "EVD-001447",
+   "EVD-001448",
+   "EVD-001449"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0020",
+  "application_id": "APP-011",
+  "capability": "Reglas contables",
+  "kind": "command",
+  "actor": "Contable",
+  "operation": "eliminar la regla contable",
+  "statement": "El contable puede eliminar la regla contable.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "APP-011-AUTH-0010",
+    "Solo los usuarios cuyo rol incluye el permiso «DELETE_ACCOUNTINGRULE» (o ALL_FUNCTIONS) pueden eliminar la regla contable."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-011-TRX-0014",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un contable autenticado con el permiso DELETE_ACCOUNTINGRULE y datos de entrada válidos",
+    "solicita eliminar la regla contable",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-011-FR-0020"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso DELETE_ACCOUNTINGRULE",
+    "un usuario solicita eliminar la regla contable",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-011-FR-0020"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar la regla contable",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-AUTH-0010"
+   ]
+  ],
+  "endpoints": [
+   "Comando /api/v1/accountingrules/{accountingRuleId} (comando DELETE, CommandWrapperBuilder.deleteAccountingRule)"
+  ],
+  "component": "DeleteAccountingRuleCommandHandler",
+  "service": "AccountingRuleWritePlatformServiceJpaRepositoryImpl.deleteAccountingRule",
+  "validators": [],
+  "call_chain": [
+   "AccountingRuleWritePlatformServiceJpaRepositoryImpl.deleteAccountingRule"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-AUTH-0010": "permiso",
+   "APP-011-TRX-0014": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001450",
+   "EVD-001451",
+   "EVD-001452",
+   "EVD-001453"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0021",
+  "application_id": "APP-011",
+  "capability": "Reglas contables",
+  "kind": "command",
+  "actor": "Contable",
+  "operation": "modificar la regla contable",
+  "statement": "El contable puede modificar la regla contable.",
+  "inputs": [
+   [
+    "accountToDebit",
+    "opcional (se valida sólo si se informa), obligatorio y no vacío, entero > 0"
+   ],
+   [
+    "accountToCredit",
+    "opcional (se valida sólo si se informa), obligatorio y no vacío, entero > 0"
+   ],
+   [
+    "officeId",
+    "opcional (se valida sólo si se informa), entero > 0"
+   ],
+   [
+    "name",
+    "opcional (se valida sólo si se informa), obligatorio y no vacío, longitud máxima 100"
+   ],
+   [
+    "description",
+    "opcional (se valida sólo si se informa), longitud máxima 500"
+   ],
+   [
+    "creditAccountTags",
+    "opcional (se valida sólo si se informa), lista no vacía"
+   ],
+   [
+    "debitAccountTags",
+    "opcional (se valida sólo si se informa), lista no vacía"
+   ],
+   [
+    "allowMultipleCreditEntries",
+    "opcional (se valida sólo si se informa), obligatorio y no vacío; opcional (se valida sólo si se informa)"
+   ],
+   [
+    "allowMultipleDebitEntries",
+    "opcional (se valida sólo si se informa), obligatorio y no vacío; opcional (se valida sólo si se informa)"
+   ],
+   [
+    "parameter",
+    "opcional (se valida sólo si se informa), obligatorio y no vacío, entero largo > 0"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-011-BR-0033",
+    "El sistema rechaza la operación cuando se da la situación «accounting rule»."
+   ],
+   [
+    "APP-011-ERR-0037",
+    "Si no se encuentra el valor de código indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-011-BR-0035",
+    "El sistema rechaza la operación cuando se da la situación «accounting rule duplicate»."
+   ],
+   [
+    "APP-011-ERR-0032",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-011-AUTH-0027",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_ACCOUNTINGRULE» (o ALL_FUNCTIONS) pueden modificar la regla contable."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-011-TRX-0015",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un contable autenticado con el permiso UPDATE_ACCOUNTINGRULE y datos de entrada válidos",
+    "solicita modificar la regla contable",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-011-FR-0021"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un contable autenticado con el permiso UPDATE_ACCOUNTINGRULE que no informa «accountToDebit», «accountToCredit», «name», «allowMultipleCreditEntries», «allowMultipleDebitEntries», «parameter»",
+    "solicita modificar la regla contable",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-011-VAL-0076"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso UPDATE_ACCOUNTINGRULE y la situación descrita en la regla APP-011-BR-0033",
+    "solicita modificar la regla contable",
+    "el sistema rechaza la operación cuando se da la situación «accounting rule»; no se guarda ningún cambio",
+    "APP-011-BR-0033"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso UPDATE_ACCOUNTINGRULE y la situación descrita en la regla APP-011-ERR-0037",
+    "solicita modificar la regla contable",
+    "si no se encuentra el valor de código indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0037"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso UPDATE_ACCOUNTINGRULE y la situación descrita en la regla APP-011-BR-0035",
+    "solicita modificar la regla contable",
+    "el sistema rechaza la operación cuando se da la situación «accounting rule duplicate»; no se guarda ningún cambio",
+    "APP-011-BR-0035"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_ACCOUNTINGRULE",
+    "un usuario solicita modificar la regla contable",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-011-FR-0021"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar la regla contable",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-AUTH-0027"
+   ]
+  ],
+  "endpoints": [
+   "Comando /api/v1/accountingrules/{accountingRuleId} (comando UPDATE, CommandWrapperBuilder.updateAccountingRule)"
+  ],
+  "component": "UpdateAccountingRuleCommandHandler",
+  "service": "AccountingRuleWritePlatformServiceJpaRepositoryImpl.updateAccountingRule",
+  "validators": [
+   "AccountingRuleCommandFromApiJsonDeserializer.validateForUpdate",
+   "AccountingRuleCommandFromApiJsonDeserializer.validateCreditOrDebitTagArray"
+  ],
+  "call_chain": [
+   "AccountingRuleWritePlatformServiceJpaRepositoryImpl.updateAccountingRule",
+   "AccountingRuleCommandFromApiJsonDeserializer.validateForUpdate",
+   "AccountingRuleWritePlatformServiceJpaRepositoryImpl.determineCreditTagToAddAndRemoveOldTags",
+   "AccountingRuleWritePlatformServiceJpaRepositoryImpl.saveDebitOrCreditTags",
+   "AccountingRuleWritePlatformServiceJpaRepositoryImpl.handleAccountingRuleIntegrityIssues",
+   "AccountingRuleCommandFromApiJsonDeserializer.validateCreditOrDebitTagArray",
+   "AccountingRuleCommandFromApiJsonDeserializer.throwExceptionIfValidationWarningsExist",
+   "AccountingRuleWritePlatformServiceJpaRepositoryImpl.retrieveExistingTagIds"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-VAL-0076": "dato",
+   "APP-011-VAL-0077": "dato",
+   "APP-011-VAL-0078": "dato",
+   "APP-011-VAL-0079": "dato",
+   "APP-011-VAL-0080": "dato",
+   "APP-011-VAL-0081": "dato",
+   "APP-011-VAL-0082": "dato",
+   "APP-011-VAL-0083": "dato",
+   "APP-011-VAL-0084": "dato",
+   "APP-011-VAL-0085": "dato",
+   "APP-011-VAL-0086": "dato",
+   "APP-011-VAL-0075": "dato",
+   "APP-011-BR-0033": "regla",
+   "APP-011-BR-0034": "regla",
+   "APP-011-ERR-0033": "error técnico",
+   "APP-011-ERR-0037": "regla",
+   "APP-011-BR-0035": "regla",
+   "APP-011-BR-0036": "regla",
+   "APP-011-ERR-0032": "regla",
+   "APP-011-AUTH-0027": "permiso",
+   "APP-011-TRX-0015": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001454",
+   "EVD-001455",
+   "EVD-001456",
+   "EVD-001457"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0022",
+  "application_id": "APP-011",
+  "capability": "Asientos contables",
+  "kind": "command",
+  "actor": "Contable",
+  "operation": "dar de alta el asiento contable",
+  "statement": "El contable puede dar de alta el asiento contable.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-011-BR-0042",
+    "El sistema rechaza la operación cuando se da la situación «GL Journal Entry with Asset Externalization not enabled»."
+   ],
+   [
+    "APP-011-BR-0043",
+    "El sistema rechaza la operación por la regla «journal entry invalid» (JournalEntryInvalidException)."
+   ],
+   [
+    "APP-011-ERR-0057",
+    "Si no se encuentra el propietario externo de activos indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-011-ERR-0058",
+    "Si no se encuentra la regla contable indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-011-BR-0057",
+    "Si fecha de transacción («transactionDate») es una fecha futura, el sistema rechaza la operación."
+   ],
+   [
+    "APP-011-BR-0047",
+    "El sistema rechaza la operación cuando se da la situación «gl journal entry invalid credits»."
+   ],
+   [
+    "APP-011-BR-0048",
+    "El sistema rechaza la operación cuando se da la situación «gl journal entry invalid debits»."
+   ],
+   [
+    "APP-011-ERR-0060",
+    "Si no se encuentra la cuenta contable indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-013-ERR-0016",
+    "Si no se encuentra el tipo de pago indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-011-AUTH-0005",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_JOURNALENTRY» (o ALL_FUNCTIONS) pueden dar de alta el asiento contable."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-011-TRX-0017",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un contable autenticado con el permiso CREATE_JOURNALENTRY y datos de entrada válidos",
+    "solicita dar de alta el asiento contable",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-011-FR-0022"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_JOURNALENTRY y la situación descrita en la regla APP-011-BR-0042",
+    "solicita dar de alta el asiento contable",
+    "el sistema rechaza la operación cuando se da la situación «GL Journal Entry with Asset Externalization not enabled»; no se guarda ningún cambio",
+    "APP-011-BR-0042"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_JOURNALENTRY y la situación descrita en la regla APP-011-BR-0043",
+    "solicita dar de alta el asiento contable",
+    "el sistema rechaza la operación por la regla «journal entry invalid» (JournalEntryInvalidException); no se guarda ningún cambio",
+    "APP-011-BR-0043"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_JOURNALENTRY y la situación descrita en la regla APP-011-ERR-0057",
+    "solicita dar de alta el asiento contable",
+    "si no se encuentra el propietario externo de activos indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0057"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_JOURNALENTRY y la situación descrita en la regla APP-011-ERR-0058",
+    "solicita dar de alta el asiento contable",
+    "si no se encuentra la regla contable indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0058"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_JOURNALENTRY y la situación descrita en la regla APP-011-BR-0057",
+    "solicita dar de alta el asiento contable",
+    "si fecha de transacción («transactionDate») es una fecha futura, el sistema rechaza la operación; no se guarda ningún cambio",
+    "APP-011-BR-0057"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_JOURNALENTRY y la situación descrita en la regla APP-011-BR-0047",
+    "solicita dar de alta el asiento contable",
+    "el sistema rechaza la operación cuando se da la situación «gl journal entry invalid credits»; no se guarda ningún cambio",
+    "APP-011-BR-0047"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_JOURNALENTRY y la situación descrita en la regla APP-011-BR-0048",
+    "solicita dar de alta el asiento contable",
+    "el sistema rechaza la operación cuando se da la situación «gl journal entry invalid debits»; no se guarda ningún cambio",
+    "APP-011-BR-0048"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_JOURNALENTRY y la situación descrita en la regla APP-011-ERR-0060",
+    "solicita dar de alta el asiento contable",
+    "si no se encuentra la cuenta contable indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0060"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_JOURNALENTRY y la situación descrita en la regla APP-013-ERR-0016",
+    "solicita dar de alta el asiento contable",
+    "si no se encuentra el tipo de pago indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-013-ERR-0016"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_JOURNALENTRY",
+    "un usuario solicita dar de alta el asiento contable",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-011-FR-0022"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta el asiento contable",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-AUTH-0005"
+   ]
+  ],
+  "endpoints": [
+   "Comando /api/v1/journalentries/template (comando CREATE, CommandWrapperBuilder.createJournalEntry)"
+  ],
+  "component": "CreateJournalEntryCommandHandler",
+  "service": "JournalEntryWritePlatformServiceImpl.createJournalEntry",
+  "validators": [
+   "JournalEntryCommandFromApiJsonDeserializer.commandFromApiJson"
+  ],
+  "call_chain": [
+   "JournalEntryWritePlatformServiceImpl.createJournalEntry",
+   "JournalEntryCommandFromApiJsonDeserializer.commandFromApiJson",
+   "PaymentDetailWritePlatformServiceJpaRepositoryImpl.createAndPersistPaymentDetail",
+   "JournalEntryWritePlatformServiceImpl.validateBusinessRulesForJournalEntries",
+   "JournalEntryWritePlatformServiceImpl.checkDebitAndCreditAccountsDiffer",
+   "JournalEntryWritePlatformServiceImpl.generateTransactionId",
+   "JournalEntryWritePlatformServiceImpl.checkDebitOrCreditAccountsAreValid",
+   "JournalEntryWritePlatformServiceImpl.checkDebitAndCreditAmounts",
+   "JournalEntryWritePlatformServiceImpl.saveAllDebitOrCreditEntries",
+   "JournalEntryWritePlatformServiceImpl.validateGLAccountForTransaction",
+   "JournalEntryWritePlatformServiceImpl.validateDebitOrCreditArrayForExistingGLAccount",
+   "JournalEntryWritePlatformServiceImpl.handleJournalEntryDataIntegrityIssues",
+   "JournalEntryCommandFromApiJsonDeserializer.populateCreditsOrDebitsArray",
+   "PaymentDetailWritePlatformServiceJpaRepositoryImpl.createPaymentDetail",
+   "PaymentDetailWritePlatformServiceJpaRepositoryImpl.persistPaymentDetail",
+   "GLAccountReadPlatformServiceImpl.retrieveAccountsByTagId",
+   "AccountingProcessorHelperImpl.persistJournalEntry",
+   "AccountingServiceImpl.createMappingToOwner",
+   "GLAccountReadPlatformServiceImpl.baseQuery"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-BR-0042": "regla",
+   "APP-011-BR-0043": "regla",
+   "APP-011-BR-0044": "regla",
+   "APP-011-ERR-0057": "regla",
+   "APP-011-ERR-0058": "regla",
+   "APP-011-ERR-0019": "error técnico",
+   "APP-011-BR-0057": "regla",
+   "APP-011-BR-0058": "regla",
+   "APP-011-BR-0059": "regla",
+   "APP-011-BR-0052": "regla",
+   "APP-011-BR-0047": "regla",
+   "APP-011-BR-0048": "regla",
+   "APP-011-BR-0049": "regla",
+   "APP-011-BR-0050": "regla",
+   "APP-011-BR-0051": "regla",
+   "APP-011-ERR-0060": "regla",
+   "APP-011-BR-0053": "regla",
+   "APP-011-BR-0054": "regla",
+   "APP-011-BR-0045": "regla",
+   "APP-011-BR-0046": "regla",
+   "APP-013-ERR-0016": "regla",
+   "APP-011-AUTH-0005": "permiso",
+   "APP-011-TRX-0017": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001458",
+   "EVD-001459",
+   "EVD-001460",
+   "EVD-001461"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0023",
+  "application_id": "APP-011",
+  "capability": "Asientos contables",
+  "kind": "command",
+  "actor": "Contable",
+  "operation": "definir el saldo de apertura del asiento contable",
+  "statement": "El contable puede definir el saldo de apertura del asiento contable.",
+  "inputs": [
+   [
+    "comments",
+    "longitud máxima 500"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-011-BR-0060",
+    "Si no se informa «contraId», el sistema rechaza la operación con el aviso «office-opening-balances-contra-account value can not be null»."
+   ],
+   [
+    "APP-011-BR-0056",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-011-BR-0062",
+    "El sistema rechaza la operación cuando se da la situación «Defining Opening balances not allowed after journal entries posted»."
+   ],
+   [
+    "APP-011-BR-0057",
+    "Si fecha de transacción («transactionDate») es una fecha futura, el sistema rechaza la operación."
+   ],
+   [
+    "APP-011-BR-0058",
+    "El sistema rechaza la operación por la regla «journal entry invalid» (JournalEntryInvalidException)."
+   ],
+   [
+    "APP-011-ERR-0059",
+    "Si no se encuentra los asientos contables indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-011-BR-0061",
+    "El sistema rechaza la operación cuando se da la situación «Global configuration 'office-opening-balances-contra-account' value is not an equity type account»."
+   ],
+   [
+    "APP-011-ERR-0061",
+    "Si no se encuentra la cuenta contable indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-011-AUTH-0008",
+    "Solo los usuarios cuyo rol incluye el permiso «DEFINEOPENINGBALANCE_JOURNALENTRY» (o ALL_FUNCTIONS) pueden definir el saldo de apertura del asiento contable. La operación admite aprobación por un segundo usuario (maker-checker) si se activa para este permiso."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un contable autenticado con el permiso DEFINEOPENINGBALANCE_JOURNALENTRY y datos de entrada válidos",
+    "solicita definir el saldo de apertura del asiento contable",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-011-FR-0023"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso DEFINEOPENINGBALANCE_JOURNALENTRY y la situación descrita en la regla APP-011-BR-0060",
+    "solicita definir el saldo de apertura del asiento contable",
+    "si no se informa «contraId», el sistema rechaza la operación con el aviso «office-opening-balances-contra-account value can not be null»; no se guarda ningún cambio",
+    "APP-011-BR-0060"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso DEFINEOPENINGBALANCE_JOURNALENTRY y la situación descrita en la regla APP-011-BR-0062",
+    "solicita definir el saldo de apertura del asiento contable",
+    "el sistema rechaza la operación cuando se da la situación «Defining Opening balances not allowed after journal entries posted»; no se guarda ningún cambio",
+    "APP-011-BR-0062"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso DEFINEOPENINGBALANCE_JOURNALENTRY y la situación descrita en la regla APP-011-BR-0057",
+    "solicita definir el saldo de apertura del asiento contable",
+    "si fecha de transacción («transactionDate») es una fecha futura, el sistema rechaza la operación; no se guarda ningún cambio",
+    "APP-011-BR-0057"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso DEFINEOPENINGBALANCE_JOURNALENTRY y la situación descrita en la regla APP-011-BR-0058",
+    "solicita definir el saldo de apertura del asiento contable",
+    "el sistema rechaza la operación por la regla «journal entry invalid» (JournalEntryInvalidException); no se guarda ningún cambio",
+    "APP-011-BR-0058"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso DEFINEOPENINGBALANCE_JOURNALENTRY y la situación descrita en la regla APP-011-ERR-0059",
+    "solicita definir el saldo de apertura del asiento contable",
+    "si no se encuentra los asientos contables indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0059"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso DEFINEOPENINGBALANCE_JOURNALENTRY y la situación descrita en la regla APP-011-BR-0061",
+    "solicita definir el saldo de apertura del asiento contable",
+    "el sistema rechaza la operación cuando se da la situación «Global configuration 'office-opening-balances-contra-account' value is not an equity type account»; no se guarda ningún cambio",
+    "APP-011-BR-0061"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso DEFINEOPENINGBALANCE_JOURNALENTRY y la situación descrita en la regla APP-011-ERR-0061",
+    "solicita definir el saldo de apertura del asiento contable",
+    "si no se encuentra la cuenta contable indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0061"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso DEFINEOPENINGBALANCE_JOURNALENTRY",
+    "un usuario solicita definir el saldo de apertura del asiento contable",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-011-FR-0023"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita definir el saldo de apertura del asiento contable",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-AUTH-0008"
+   ]
+  ],
+  "endpoints": [
+   "Comando /api/v1/journalentries/update (comando DEFINEOPENINGBALANCE, CommandWrapperBuilder.defineOpeningBalanceForJournalEntry)"
+  ],
+  "component": "DefineOpeningBalanceCommandHandler",
+  "service": "JournalEntryWritePlatformServiceImpl.defineOpeningBalance",
+  "validators": [
+   "JournalEntryCommandFromApiJsonDeserializer.commandFromApiJson",
+   "JournalEntryWritePlatformServiceImpl.validateCommentForReversal"
+  ],
+  "call_chain": [
+   "JournalEntryWritePlatformServiceImpl.defineOpeningBalance",
+   "JournalEntryCommandFromApiJsonDeserializer.commandFromApiJson",
+   "JournalEntryWritePlatformServiceImpl.validateJournalEntriesArePostedBefore",
+   "JournalEntryWritePlatformServiceImpl.validateBusinessRulesForJournalEntries",
+   "JournalEntryWritePlatformServiceImpl.revertJournalEntry",
+   "JournalEntryWritePlatformServiceImpl.generateTransactionId",
+   "JournalEntryWritePlatformServiceImpl.saveAllDebitOrCreditOpeningBalanceEntries",
+   "JournalEntryWritePlatformServiceImpl.handleJournalEntryDataIntegrityIssues",
+   "JournalEntryCommandFromApiJsonDeserializer.populateCreditsOrDebitsArray",
+   "JournalEntryWritePlatformServiceImpl.checkDebitAndCreditAmounts",
+   "AccountingProcessorHelperImpl.persistJournalEntry",
+   "JournalEntryWritePlatformServiceImpl.validateCommentForReversal",
+   "JournalEntryWritePlatformServiceImpl.validateGLAccountForTransaction",
+   "JournalEntryWritePlatformServiceImpl.getContraType"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-VAL-0094": "dato",
+   "APP-011-BR-0060": "regla",
+   "APP-011-ERR-0019": "error técnico",
+   "APP-011-BR-0056": "regla",
+   "APP-011-BR-0062": "regla",
+   "APP-011-BR-0057": "regla",
+   "APP-011-BR-0058": "regla",
+   "APP-011-BR-0059": "regla",
+   "APP-011-BR-0055": "regla",
+   "APP-011-ERR-0059": "regla",
+   "APP-011-BR-0061": "regla",
+   "APP-011-ERR-0061": "regla",
+   "APP-011-ERR-0062": "regla",
+   "APP-011-BR-0049": "regla",
+   "APP-011-BR-0050": "regla",
+   "APP-011-BR-0051": "regla",
+   "APP-011-BR-0053": "regla",
+   "APP-011-BR-0054": "regla",
+   "APP-011-AUTH-0008": "permiso"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001462",
+   "EVD-001463",
+   "EVD-001464",
+   "EVD-001465"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0024",
+  "application_id": "APP-011",
+  "capability": "Asientos contables",
+  "kind": "command",
+  "actor": "Contable",
+  "operation": "revertir el asiento contable",
+  "statement": "El contable puede revertir el asiento contable.",
+  "inputs": [
+   [
+    "comments",
+    "longitud máxima 500"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-011-BR-0055",
+    "El sistema rechaza la operación por la regla «journal entry invalid» (JournalEntryInvalidException)."
+   ],
+   [
+    "APP-011-ERR-0059",
+    "Si no se encuentra los asientos contables indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-011-BR-0056",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-011-AUTH-0023",
+    "Solo los usuarios cuyo rol incluye el permiso «REVERSE_JOURNALENTRY» (o ALL_FUNCTIONS) pueden revertir el asiento contable."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-011-TRX-0018",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un contable autenticado con el permiso REVERSE_JOURNALENTRY y datos de entrada válidos",
+    "solicita revertir el asiento contable",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-011-FR-0024"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso REVERSE_JOURNALENTRY y la situación descrita en la regla APP-011-BR-0055",
+    "solicita revertir el asiento contable",
+    "el sistema rechaza la operación por la regla «journal entry invalid» (JournalEntryInvalidException); no se guarda ningún cambio",
+    "APP-011-BR-0055"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso REVERSE_JOURNALENTRY y la situación descrita en la regla APP-011-ERR-0059",
+    "solicita revertir el asiento contable",
+    "si no se encuentra los asientos contables indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0059"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso REVERSE_JOURNALENTRY",
+    "un usuario solicita revertir el asiento contable",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-011-FR-0024"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita revertir el asiento contable",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-AUTH-0023"
+   ]
+  ],
+  "endpoints": [
+   "Comando /api/v1/journalentries/{transactionId} (comando REVERSE, CommandWrapperBuilder.reverseJournalEntry)"
+  ],
+  "component": "ReverseJournalEntryCommandHandler",
+  "service": "JournalEntryWritePlatformServiceImpl.revertJournalEntry",
+  "validators": [
+   "JournalEntryWritePlatformServiceImpl.validateCommentForReversal"
+  ],
+  "call_chain": [
+   "JournalEntryWritePlatformServiceImpl.revertJournalEntry",
+   "AccountingProcessorHelperImpl.persistJournalEntry",
+   "JournalEntryWritePlatformServiceImpl.generateTransactionId",
+   "JournalEntryWritePlatformServiceImpl.validateCommentForReversal"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-VAL-0094": "dato",
+   "APP-011-BR-0055": "regla",
+   "APP-011-ERR-0059": "regla",
+   "APP-011-BR-0056": "regla",
+   "APP-011-AUTH-0023": "permiso",
+   "APP-011-TRX-0018": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001466",
+   "EVD-001467",
+   "EVD-001468",
+   "EVD-001469"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0025",
+  "application_id": "APP-011",
+  "capability": "Asientos contables",
+  "kind": "command",
+  "actor": "Contable",
+  "operation": "recalcular el saldo acumulado del asiento contable",
+  "statement": "El contable puede recalcular el saldo acumulado del asiento contable.",
+  "inputs": [
+   [
+    "officeId",
+    "opcional (se valida sólo si se informa), entero largo > 0"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-011-ERR-0018",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-001-ERR-0061",
+    "El sistema rechaza la operación cuando se da la situación «Database type is not supported for limit»."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-011-AUTH-0026",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATERUNNINGBALANCE_JOURNALENTRY» (o ALL_FUNCTIONS) pueden recalcular el saldo acumulado del asiento contable."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un contable autenticado con el permiso UPDATERUNNINGBALANCE_JOURNALENTRY y datos de entrada válidos",
+    "solicita recalcular el saldo acumulado del asiento contable",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-011-FR-0025"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso UPDATERUNNINGBALANCE_JOURNALENTRY y la situación descrita en la regla APP-001-ERR-0061",
+    "solicita recalcular el saldo acumulado del asiento contable",
+    "el sistema rechaza la operación cuando se da la situación «Database type is not supported for limit»; no se guarda ningún cambio",
+    "APP-001-ERR-0061"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATERUNNINGBALANCE_JOURNALENTRY",
+    "un usuario solicita recalcular el saldo acumulado del asiento contable",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-011-FR-0025"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita recalcular el saldo acumulado del asiento contable",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-AUTH-0026"
+   ]
+  ],
+  "endpoints": [
+   "Comando /api/v1/journalentries/update (comando UPDATERUNNINGBALANCE, CommandWrapperBuilder.updateRunningBalanceForJournalEntry)"
+  ],
+  "component": "UpdateRunningBalanceCommandHandler",
+  "service": "JournalEntryRunningBalanceUpdateServiceImpl.updateOfficeRunningBalance",
+  "validators": [
+   "JournalEntryDataValidator.validateForUpdateRunningBalance"
+  ],
+  "call_chain": [
+   "JournalEntryRunningBalanceUpdateServiceImpl.updateOfficeRunningBalance",
+   "JournalEntryDataValidator.validateForUpdateRunningBalance",
+   "JournalEntryRunningBalanceUpdateServiceImpl.updateRunningBalance",
+   "JournalEntryRunningBalanceUpdateServiceImpl.updateOrganizationRunningBalance",
+   "DatabaseSpecificSQLGenerator.limit",
+   "JournalEntryRunningBalanceUpdateServiceImpl.calculateRunningBalance",
+   "DatabaseTypeResolver.isMySQL",
+   "DatabaseTypeResolver.isPostgreSQL",
+   "DatabaseTypeResolver.databaseType"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-VAL-0033": "dato",
+   "APP-011-ERR-0018": "regla",
+   "APP-001-ERR-0061": "regla",
+   "APP-011-AUTH-0026": "permiso"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001470",
+   "EVD-001471",
+   "EVD-001472",
+   "EVD-001473"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0026",
+  "application_id": "APP-011",
+  "capability": "Provisiones por pérdidas",
+  "kind": "command",
+  "actor": "Contable",
+  "operation": "dar de alta la dotación de provisiones",
+  "statement": "El contable puede dar de alta la dotación de provisiones.",
+  "inputs": [
+   [
+    "locale",
+    "obligatorio (no nulo)"
+   ],
+   [
+    "dateFormat",
+    "obligatorio y no vacío"
+   ],
+   [
+    "date",
+    "obligatorio y no vacío; fecha ≤ la fecha de negocio"
+   ],
+   [
+    "createjournalentries",
+    "booleano válido"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-011-BR-0030",
+    "El sistema rechaza la operación cuando se da la situación «locale, dateformat, date, createjournalentries params are missing in the request»."
+   ],
+   [
+    "APP-011-ERR-0030",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-011-ERR-0065",
+    "Si no se encuentra el created de already de dotación de provisiones indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-011-ERR-0067",
+    "Si no se encuentra el producto de préstamo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-011-ERR-0068",
+    "Si no se encuentra la oficina indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-011-ERR-0069",
+    "Si no se encuentra la cuenta contable indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-011-ERR-0063",
+    "Si no se encuentra el created de cannotbe de asientos contables de provisión indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-002-AUTH-0023",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_PROVISIONENTRIES» (o ALL_FUNCTIONS) pueden ejecutar la operación asociada."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-011-TRX-0021",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un contable autenticado con el permiso CREATE_PROVISIONENTRIES y datos de entrada válidos",
+    "solicita dar de alta la dotación de provisiones",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-011-FR-0026"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un contable autenticado con el permiso CREATE_PROVISIONENTRIES que no informa «locale», «dateFormat», «date»",
+    "solicita dar de alta la dotación de provisiones",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-011-VAL-0066"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_PROVISIONENTRIES y la situación descrita en la regla APP-011-BR-0030",
+    "solicita dar de alta la dotación de provisiones",
+    "el sistema rechaza la operación cuando se da la situación «locale, dateformat, date, createjournalentries params are missing in the request»; no se guarda ningún cambio",
+    "APP-011-BR-0030"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_PROVISIONENTRIES y la situación descrita en la regla APP-011-ERR-0065",
+    "solicita dar de alta la dotación de provisiones",
+    "si no se encuentra el created de already de dotación de provisiones indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0065"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_PROVISIONENTRIES y la situación descrita en la regla APP-011-ERR-0067",
+    "solicita dar de alta la dotación de provisiones",
+    "si no se encuentra el producto de préstamo indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0067"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_PROVISIONENTRIES y la situación descrita en la regla APP-011-ERR-0068",
+    "solicita dar de alta la dotación de provisiones",
+    "si no se encuentra la oficina indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0068"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_PROVISIONENTRIES y la situación descrita en la regla APP-011-ERR-0069",
+    "solicita dar de alta la dotación de provisiones",
+    "si no se encuentra la cuenta contable indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0069"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_PROVISIONENTRIES y la situación descrita en la regla APP-011-ERR-0063",
+    "solicita dar de alta la dotación de provisiones",
+    "si no se encuentra el created de cannotbe de asientos contables de provisión indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0063"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_PROVISIONENTRIES",
+    "un usuario solicita dar de alta la dotación de provisiones",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-011-FR-0026"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta la dotación de provisiones",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-AUTH-0023"
+   ]
+  ],
+  "endpoints": [
+   "Comando /api/v1/provisioningentries (comando CREATE, CommandWrapperBuilder.createProvisioningEntries)"
+  ],
+  "component": "CreateProvisioningEntriesRequestCommandHandler",
+  "service": "ProvisioningEntriesWritePlatformServiceJpaRepositoryImpl.createProvisioningEntries",
+  "validators": [
+   "ProvisioningEntriesDefinitionJsonDeserializer.validateForCreate"
+  ],
+  "call_chain": [
+   "ProvisioningEntriesWritePlatformServiceJpaRepositoryImpl.createProvisioningEntries",
+   "ProvisioningEntriesDefinitionJsonDeserializer.validateForCreate",
+   "ProvisioningEntriesWritePlatformServiceJpaRepositoryImpl.parseDate",
+   "ProvisioningEntriesWritePlatformServiceJpaRepositoryImpl.isJournalEntriesRequired",
+   "ProvisioningEntriesWritePlatformServiceJpaRepositoryImpl.createProvisioningEntry",
+   "ProvisioningEntriesWritePlatformServiceJpaRepositoryImpl.generateLoanProvisioningEntry",
+   "ProvisioningEntriesWritePlatformServiceJpaRepositoryImpl.revertAndAddJournalEntries",
+   "ProvisionJournalEntryWritePlatformServiceImpl.revertProvisioningJournalEntries",
+   "ProvisionJournalEntryWritePlatformServiceImpl.createProvisioningJournalEntries",
+   "ProvisioningEntriesWritePlatformServiceJpaRepositoryImpl.validateForCreateJournalEntry"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-VAL-0066": "dato",
+   "APP-011-VAL-0067": "dato",
+   "APP-011-VAL-0068": "dato",
+   "APP-011-VAL-0069": "dato",
+   "APP-011-VAL-0070": "dato",
+   "APP-011-ERR-0064": "error técnico",
+   "APP-011-BR-0030": "regla",
+   "APP-011-ERR-0030": "regla",
+   "APP-011-ERR-0065": "regla",
+   "APP-011-ERR-0067": "regla",
+   "APP-011-ERR-0068": "regla",
+   "APP-011-ERR-0069": "regla",
+   "APP-011-ERR-0070": "regla",
+   "APP-011-ERR-0063": "regla",
+   "APP-002-AUTH-0023": "permiso",
+   "APP-011-TRX-0021": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001474",
+   "EVD-001475",
+   "EVD-001476",
+   "EVD-001477"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0027",
+  "application_id": "APP-011",
+  "capability": "Provisiones por pérdidas",
+  "kind": "command",
+  "actor": "Contable",
+  "operation": "dar de alta los asientos contables de provisión",
+  "statement": "El contable puede dar de alta los asientos contables de provisión.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-011-ERR-0071",
+    "Si no se encuentra el notfound de dotación de provisiones indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-011-ERR-0063",
+    "Si no se encuentra el created de cannotbe de asientos contables de provisión indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-002-AUTH-0024",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_PROVISIONJOURNALENTRIES» (o ALL_FUNCTIONS) pueden ejecutar la operación asociada."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-011-TRX-0022",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un contable autenticado con el permiso CREATE_PROVISIONJOURNALENTRIES y datos de entrada válidos",
+    "solicita dar de alta los asientos contables de provisión",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-011-FR-0027"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_PROVISIONJOURNALENTRIES y la situación descrita en la regla APP-011-ERR-0071",
+    "solicita dar de alta los asientos contables de provisión",
+    "si no se encuentra el notfound de dotación de provisiones indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0071"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_PROVISIONJOURNALENTRIES y la situación descrita en la regla APP-011-ERR-0063",
+    "solicita dar de alta los asientos contables de provisión",
+    "si no se encuentra el created de cannotbe de asientos contables de provisión indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0063"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_PROVISIONJOURNALENTRIES",
+    "un usuario solicita dar de alta los asientos contables de provisión",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-011-FR-0027"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta los asientos contables de provisión",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-AUTH-0024"
+   ]
+  ],
+  "endpoints": [
+   "Comando /api/v1/provisioningentries/{entryId} (comando CREATE, CommandWrapperBuilder.createProvisioningJournalEntries)"
+  ],
+  "component": "CreateProvisioningJournalEntriesRequestCommandHandler",
+  "service": "ProvisioningEntriesWritePlatformServiceJpaRepositoryImpl.createProvisioningJournalEntries",
+  "validators": [],
+  "call_chain": [
+   "ProvisioningEntriesWritePlatformServiceJpaRepositoryImpl.createProvisioningJournalEntries",
+   "ProvisioningEntriesWritePlatformServiceJpaRepositoryImpl.revertAndAddJournalEntries",
+   "ProvisionJournalEntryWritePlatformServiceImpl.revertProvisioningJournalEntries",
+   "ProvisionJournalEntryWritePlatformServiceImpl.createProvisioningJournalEntries",
+   "ProvisioningEntriesWritePlatformServiceJpaRepositoryImpl.validateForCreateJournalEntry",
+   "AccountingProcessorHelperImpl.persistJournalEntry",
+   "ProvisionJournalEntryWritePlatformServiceImpl.createJournalEntry"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-ERR-0071": "regla",
+   "APP-011-ERR-0063": "regla",
+   "APP-002-AUTH-0024": "permiso",
+   "APP-011-TRX-0022": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001478",
+   "EVD-001479",
+   "EVD-001480",
+   "EVD-001481"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0028",
+  "application_id": "APP-011",
+  "capability": "Provisiones por pérdidas",
+  "kind": "command",
+  "actor": "Contable",
+  "operation": "regenerar la dotación de provisiones",
+  "statement": "El contable puede regenerar la dotación de provisiones.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-011-ERR-0066",
+    "Si no se encuentra el notfound de dotación de provisiones indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-011-ERR-0067",
+    "Si no se encuentra el producto de préstamo indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-011-ERR-0068",
+    "Si no se encuentra la oficina indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-011-ERR-0069",
+    "Si no se encuentra la cuenta contable indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-002-AUTH-0079",
+    "Solo los usuarios cuyo rol incluye el permiso «RECREATE_PROVISIONENTRIES» (o ALL_FUNCTIONS) pueden ejecutar la operación asociada."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-011-TRX-0023",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un contable autenticado con el permiso RECREATE_PROVISIONENTRIES y datos de entrada válidos",
+    "solicita regenerar la dotación de provisiones",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-011-FR-0028"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso RECREATE_PROVISIONENTRIES y la situación descrita en la regla APP-011-ERR-0066",
+    "solicita regenerar la dotación de provisiones",
+    "si no se encuentra el notfound de dotación de provisiones indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0066"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso RECREATE_PROVISIONENTRIES y la situación descrita en la regla APP-011-ERR-0067",
+    "solicita regenerar la dotación de provisiones",
+    "si no se encuentra el producto de préstamo indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0067"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso RECREATE_PROVISIONENTRIES y la situación descrita en la regla APP-011-ERR-0068",
+    "solicita regenerar la dotación de provisiones",
+    "si no se encuentra la oficina indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0068"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso RECREATE_PROVISIONENTRIES y la situación descrita en la regla APP-011-ERR-0069",
+    "solicita regenerar la dotación de provisiones",
+    "si no se encuentra la cuenta contable indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0069"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso RECREATE_PROVISIONENTRIES",
+    "un usuario solicita regenerar la dotación de provisiones",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-011-FR-0028"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita regenerar la dotación de provisiones",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-AUTH-0079"
+   ]
+  ],
+  "endpoints": [
+   "Comando /api/v1/provisioningentries/{entryId} (comando RECREATE, CommandWrapperBuilder.reCreateProvisioningEntries)"
+  ],
+  "component": "ReCreateProvisioningEntryRequestCommandHandler",
+  "service": "ProvisioningEntriesWritePlatformServiceJpaRepositoryImpl.reCreateProvisioningEntries",
+  "validators": [],
+  "call_chain": [
+   "ProvisioningEntriesWritePlatformServiceJpaRepositoryImpl.reCreateProvisioningEntries",
+   "ProvisioningEntriesWritePlatformServiceJpaRepositoryImpl.generateLoanProvisioningEntry"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-ERR-0066": "regla",
+   "APP-011-ERR-0067": "regla",
+   "APP-011-ERR-0068": "regla",
+   "APP-011-ERR-0069": "regla",
+   "APP-011-ERR-0070": "regla",
+   "APP-002-AUTH-0079": "permiso",
+   "APP-011-TRX-0023": "atomicidad"
+  },
+  "contract_ids": [],
+  "evidence_ids": [
+   "EVD-001482",
+   "EVD-001483",
+   "EVD-001484",
+   "EVD-001485"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0029",
+  "application_id": "APP-011",
+  "capability": "Provisiones por pérdidas",
+  "kind": "command",
+  "actor": "Contable",
+  "operation": "dar de alta la categoría de provisión",
+  "statement": "El contable puede dar de alta la categoría de provisión.",
+  "inputs": [
+   [
+    "categoryname",
+    "obligatorio y no vacío, longitud máxima 100"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-011-ERR-0073",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-011-ERR-0078",
+    "El sistema rechaza la operación cuando se da la situación «Provisioning Cateory with name `»."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-011-AUTH-0007",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_PROVISIONCATEGORY» (o ALL_FUNCTIONS) pueden dar de alta la categoría de provisión."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-011-TRX-0024",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un contable autenticado con el permiso CREATE_PROVISIONCATEGORY y datos de entrada válidos",
+    "solicita dar de alta la categoría de provisión",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-011-FR-0029"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un contable autenticado con el permiso CREATE_PROVISIONCATEGORY que no informa «categoryname»",
+    "solicita dar de alta la categoría de provisión",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-011-VAL-0095"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_PROVISIONCATEGORY y la situación descrita en la regla APP-011-ERR-0078",
+    "solicita dar de alta la categoría de provisión",
+    "el sistema rechaza la operación cuando se da la situación «Provisioning Cateory with name `»; no se guarda ningún cambio",
+    "APP-011-ERR-0078"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_PROVISIONCATEGORY",
+    "un usuario solicita dar de alta la categoría de provisión",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-011-FR-0029"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta la categoría de provisión",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-AUTH-0007"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/provisioningcategory"
+  ],
+  "component": "CreateProvisioningCategoryRequestCommandHandler",
+  "service": "ProvisioningCategoryWritePlatformServiceJpaRepositoryImpl.createProvisioningCateogry",
+  "validators": [
+   "ProvisioningCategoryDefinitionJsonDeserializer.validateForCreate"
+  ],
+  "call_chain": [
+   "ProvisioningCategoryWritePlatformServiceJpaRepositoryImpl.createProvisioningCateogry",
+   "ProvisioningCategoryDefinitionJsonDeserializer.validateForCreate",
+   "ProvisioningCategoryWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-VAL-0095": "dato",
+   "APP-011-ERR-0072": "error técnico",
+   "APP-011-ERR-0073": "regla",
+   "APP-011-ERR-0078": "regla",
+   "APP-011-AUTH-0007": "permiso",
+   "APP-011-TRX-0024": "atomicidad",
+   "APP-011-INT-0010": "contrato"
+  },
+  "contract_ids": [
+   "APP-011-INT-0010"
+  ],
+  "evidence_ids": [
+   "EVD-001486",
+   "EVD-001487",
+   "EVD-001488",
+   "EVD-001489",
+   "EVD-001490"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0030",
+  "application_id": "APP-011",
+  "capability": "Provisiones por pérdidas",
+  "kind": "command",
+  "actor": "Contable",
+  "operation": "dar de alta el criterio de provisión",
+  "statement": "El contable puede dar de alta el criterio de provisión.",
+  "inputs": [
+   [
+    "definitions",
+    "lista no vacía; obligatorio (no nulo), entero largo > 0"
+   ],
+   [
+    "minAge",
+    "obligatorio (no nulo), entero largo ≥ 0"
+   ],
+   [
+    "maxAge",
+    "obligatorio (no nulo), > minAge, minimumAge, (i + 1)"
+   ],
+   [
+    "provisioningPercentage",
+    "obligatorio (no nulo), importe ≥ 0"
+   ],
+   [
+    "liabilityAccount",
+    "obligatorio (no nulo), entero largo > 0"
+   ],
+   [
+    "expenseAccount",
+    "obligatorio (no nulo), entero largo > 0"
+   ],
+   [
+    "criteriaName",
+    "obligatorio y no vacío, longitud máxima 200"
+   ],
+   [
+    "loanProducts",
+    "lista no vacía; obligatorio (no nulo), entero largo > 0"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-011-BR-0064",
+    "El sistema rechaza la operación cuando se da la situación «criterianame, loanproducts[], provisioningcriteria[] params are missing in the request»."
+   ],
+   [
+    "APP-011-ERR-0076",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-011-ERR-0084",
+    "El sistema rechaza la operación cuando se da la situación «Provisioning Criteria with name `»."
+   ],
+   [
+    "APP-011-ERR-0085",
+    "El sistema rechaza la operación cuando se da la situación «The selected products already associated with another Provisioning Criteria»."
+   ],
+   [
+    "APP-011-ERR-0081",
+    "Si no se encuentra el definition de overlapping de criterio de provisión indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-002-AUTH-0022",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_PROVISIONCRITERIA» (o ALL_FUNCTIONS) pueden ejecutar la operación asociada."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-011-TRX-0025",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un contable autenticado con el permiso CREATE_PROVISIONCRITERIA y datos de entrada válidos",
+    "solicita dar de alta el criterio de provisión",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-011-FR-0030"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un contable autenticado con el permiso CREATE_PROVISIONCRITERIA que no informa «definitions», «minAge», «maxAge», «provisioningPercentage», «liabilityAccount», «expenseAccount»",
+    "solicita dar de alta el criterio de provisión",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-011-VAL-0097"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_PROVISIONCRITERIA y la situación descrita en la regla APP-011-BR-0064",
+    "solicita dar de alta el criterio de provisión",
+    "el sistema rechaza la operación cuando se da la situación «criterianame, loanproducts[], provisioningcriteria[] params are missing in the request»; no se guarda ningún cambio",
+    "APP-011-BR-0064"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_PROVISIONCRITERIA y la situación descrita en la regla APP-011-ERR-0084",
+    "solicita dar de alta el criterio de provisión",
+    "el sistema rechaza la operación cuando se da la situación «Provisioning Criteria with name `»; no se guarda ningún cambio",
+    "APP-011-ERR-0084"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_PROVISIONCRITERIA y la situación descrita en la regla APP-011-ERR-0085",
+    "solicita dar de alta el criterio de provisión",
+    "el sistema rechaza la operación cuando se da la situación «The selected products already associated with another Provisioning Criteria»; no se guarda ningún cambio",
+    "APP-011-ERR-0085"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso CREATE_PROVISIONCRITERIA y la situación descrita en la regla APP-011-ERR-0081",
+    "solicita dar de alta el criterio de provisión",
+    "si no se encuentra el definition de overlapping de criterio de provisión indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0081"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_PROVISIONCRITERIA",
+    "un usuario solicita dar de alta el criterio de provisión",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-011-FR-0030"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta el criterio de provisión",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-AUTH-0022"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/provisioningcriteria"
+  ],
+  "component": "CreateProvisioningCriteriaRequestCommandHandler",
+  "service": "ProvisioningCriteriaWritePlatformServiceJpaRepositoryImpl.createProvisioningCriteria",
+  "validators": [
+   "ProvisioningCriteriaDefinitionJsonDeserializer.validateForCreate"
+  ],
+  "call_chain": [
+   "ProvisioningCriteriaWritePlatformServiceJpaRepositoryImpl.createProvisioningCriteria",
+   "ProvisioningCriteriaDefinitionJsonDeserializer.validateForCreate",
+   "ProvisioningCriteriaAssembler.fromParsedJson",
+   "ProvisioningCriteriaWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues",
+   "ProvisioningCriteriaAssembler.createCriteria",
+   "ProvisioningCriteriaAssembler.parseLoanProducts",
+   "ProvisioningCriteriaAssembler.createProvisioningCriteriaDefinitions",
+   "ProvisioningCriteriaAssembler.validateRange"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-VAL-0097": "dato",
+   "APP-011-VAL-0098": "dato",
+   "APP-011-VAL-0099": "dato",
+   "APP-011-VAL-0100": "dato",
+   "APP-011-VAL-0101": "dato",
+   "APP-011-VAL-0102": "dato",
+   "APP-011-VAL-0103": "dato",
+   "APP-011-VAL-0114": "dato",
+   "APP-011-VAL-0115": "dato",
+   "APP-011-VAL-0116": "dato",
+   "APP-011-BR-0064": "regla",
+   "APP-011-ERR-0076": "regla",
+   "APP-011-ERR-0084": "regla",
+   "APP-011-ERR-0085": "regla",
+   "APP-011-ERR-0081": "regla",
+   "APP-002-AUTH-0022": "permiso",
+   "APP-011-TRX-0025": "atomicidad",
+   "APP-011-INT-0014": "contrato"
+  },
+  "contract_ids": [
+   "APP-011-INT-0014"
+  ],
+  "evidence_ids": [
+   "EVD-001491",
+   "EVD-001492",
+   "EVD-001493",
+   "EVD-001494",
+   "EVD-001495"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0031",
+  "application_id": "APP-011",
+  "capability": "Provisiones por pérdidas",
+  "kind": "command",
+  "actor": "Contable",
+  "operation": "eliminar la categoría de provisión",
+  "statement": "El contable puede eliminar la categoría de provisión.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-011-BR-0065",
+    "El sistema rechaza la operación cuando se da la situación «This provisioning category cannot be deleted, it is already used in loan product»."
+   ],
+   [
+    "APP-011-ERR-0079",
+    "Si no se encuentra la categoría de provisión indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "APP-011-AUTH-0014",
+    "Solo los usuarios cuyo rol incluye el permiso «DELETE_PROVISIONCATEGORY» (o ALL_FUNCTIONS) pueden eliminar la categoría de provisión."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-011-TRX-0026",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un contable autenticado con el permiso DELETE_PROVISIONCATEGORY y datos de entrada válidos",
+    "solicita eliminar la categoría de provisión",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-011-FR-0031"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso DELETE_PROVISIONCATEGORY y la situación descrita en la regla APP-011-BR-0065",
+    "solicita eliminar la categoría de provisión",
+    "el sistema rechaza la operación cuando se da la situación «This provisioning category cannot be deleted, it is already used in loan product»; no se guarda ningún cambio",
+    "APP-011-BR-0065"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso DELETE_PROVISIONCATEGORY y la situación descrita en la regla APP-011-ERR-0079",
+    "solicita eliminar la categoría de provisión",
+    "si no se encuentra la categoría de provisión indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0079"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso DELETE_PROVISIONCATEGORY",
+    "un usuario solicita eliminar la categoría de provisión",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-011-FR-0031"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar la categoría de provisión",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-AUTH-0014"
+   ]
+  ],
+  "endpoints": [
+   "DELETE /api/v1/provisioningcategory/{categoryId}"
+  ],
+  "component": "DeleteProvisioningCategoryRequestCommandHandler",
+  "service": "ProvisioningCategoryWritePlatformServiceJpaRepositoryImpl.deleteProvisioningCateogry",
+  "validators": [],
+  "call_chain": [
+   "ProvisioningCategoryWritePlatformServiceJpaRepositoryImpl.deleteProvisioningCateogry",
+   "ProvisioningCategoryWritePlatformServiceJpaRepositoryImpl.isAnyLoanProductsAssociateWithThisProvisioningCategory"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-BR-0065": "regla",
+   "APP-011-ERR-0079": "regla",
+   "APP-011-AUTH-0014": "permiso",
+   "APP-011-TRX-0026": "atomicidad",
+   "APP-011-INT-0011": "contrato"
+  },
+  "contract_ids": [
+   "APP-011-INT-0011"
+  ],
+  "evidence_ids": [
+   "EVD-001496",
+   "EVD-001497",
+   "EVD-001498",
+   "EVD-001499",
+   "EVD-001500"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0032",
+  "application_id": "APP-011",
+  "capability": "Provisiones por pérdidas",
+  "kind": "command",
+  "actor": "Contable",
+  "operation": "eliminar el criterio de provisión",
+  "statement": "El contable puede eliminar el criterio de provisión.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-011-BR-0067",
+    "El sistema rechaza la operación cuando se da la situación «provisioningcriteria id usedin provisioning entries»."
+   ],
+   [
+    "APP-011-ERR-0086",
+    "Si no se encuentra el criterio de provisión indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "APP-002-AUTH-0041",
+    "Solo los usuarios cuyo rol incluye el permiso «DELETE_PROVISIONCRITERIA» (o ALL_FUNCTIONS) pueden ejecutar la operación asociada."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-011-TRX-0027",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un contable autenticado con el permiso DELETE_PROVISIONCRITERIA y datos de entrada válidos",
+    "solicita eliminar el criterio de provisión",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-011-FR-0032"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso DELETE_PROVISIONCRITERIA y la situación descrita en la regla APP-011-BR-0067",
+    "solicita eliminar el criterio de provisión",
+    "el sistema rechaza la operación cuando se da la situación «provisioningcriteria id usedin provisioning entries»; no se guarda ningún cambio",
+    "APP-011-BR-0067"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso DELETE_PROVISIONCRITERIA y la situación descrita en la regla APP-011-ERR-0086",
+    "solicita eliminar el criterio de provisión",
+    "si no se encuentra el criterio de provisión indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0086"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso DELETE_PROVISIONCRITERIA",
+    "un usuario solicita eliminar el criterio de provisión",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-011-FR-0032"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar el criterio de provisión",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-AUTH-0041"
+   ]
+  ],
+  "endpoints": [
+   "DELETE /api/v1/provisioningcriteria/{criteriaId}"
+  ],
+  "component": "DeleteProvisioningCriteriaRequestCommandHandler",
+  "service": "ProvisioningCriteriaWritePlatformServiceJpaRepositoryImpl.deleteProvisioningCriteria",
+  "validators": [],
+  "call_chain": [
+   "ProvisioningCriteriaWritePlatformServiceJpaRepositoryImpl.deleteProvisioningCriteria",
+   "ProvisioningEntriesReadPlatformServiceImpl.retrieveProvisioningEntryDataByCriteriaId"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-BR-0067": "regla",
+   "APP-011-ERR-0086": "regla",
+   "APP-002-AUTH-0041": "permiso",
+   "APP-011-TRX-0027": "atomicidad",
+   "APP-011-INT-0016": "contrato"
+  },
+  "contract_ids": [
+   "APP-011-INT-0016"
+  ],
+  "evidence_ids": [
+   "EVD-001501",
+   "EVD-001502",
+   "EVD-001503",
+   "EVD-001504",
+   "EVD-001505"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0033",
+  "application_id": "APP-011",
+  "capability": "Provisiones por pérdidas",
+  "kind": "command",
+  "actor": "Contable",
+  "operation": "modificar la categoría de provisión",
+  "statement": "El contable puede modificar la categoría de provisión.",
+  "inputs": [
+   [
+    "categoryname",
+    "obligatorio y no vacío, longitud máxima 100"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-011-ERR-0080",
+    "Si no se encuentra la categoría de provisión indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-011-ERR-0075",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-011-ERR-0078",
+    "El sistema rechaza la operación cuando se da la situación «Provisioning Cateory with name `»."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-011-AUTH-0031",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_PROVISIONCATEGORY» (o ALL_FUNCTIONS) pueden modificar la categoría de provisión."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-011-TRX-0028",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un contable autenticado con el permiso UPDATE_PROVISIONCATEGORY y datos de entrada válidos",
+    "solicita modificar la categoría de provisión",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-011-FR-0033"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un contable autenticado con el permiso UPDATE_PROVISIONCATEGORY que no informa «categoryname»",
+    "solicita modificar la categoría de provisión",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-011-VAL-0096"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso UPDATE_PROVISIONCATEGORY y la situación descrita en la regla APP-011-ERR-0080",
+    "solicita modificar la categoría de provisión",
+    "si no se encuentra la categoría de provisión indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0080"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso UPDATE_PROVISIONCATEGORY y la situación descrita en la regla APP-011-ERR-0078",
+    "solicita modificar la categoría de provisión",
+    "el sistema rechaza la operación cuando se da la situación «Provisioning Cateory with name `»; no se guarda ningún cambio",
+    "APP-011-ERR-0078"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_PROVISIONCATEGORY",
+    "un usuario solicita modificar la categoría de provisión",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-011-FR-0033"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar la categoría de provisión",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-011-AUTH-0031"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/provisioningcategory/{categoryId}"
+  ],
+  "component": "UpdateProvisioningCategoryRequestCommandHandler",
+  "service": "ProvisioningCategoryWritePlatformServiceJpaRepositoryImpl.updateProvisioningCategory",
+  "validators": [
+   "ProvisioningCategoryDefinitionJsonDeserializer.validateForUpdate"
+  ],
+  "call_chain": [
+   "ProvisioningCategoryWritePlatformServiceJpaRepositoryImpl.updateProvisioningCategory",
+   "ProvisioningCategoryDefinitionJsonDeserializer.validateForUpdate",
+   "ProvisioningCategoryWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-VAL-0096": "dato",
+   "APP-011-ERR-0080": "regla",
+   "APP-011-ERR-0074": "error técnico",
+   "APP-011-ERR-0075": "regla",
+   "APP-011-ERR-0078": "regla",
+   "APP-011-AUTH-0031": "permiso",
+   "APP-011-TRX-0028": "atomicidad",
+   "APP-011-INT-0012": "contrato"
+  },
+  "contract_ids": [
+   "APP-011-INT-0012"
+  ],
+  "evidence_ids": [
+   "EVD-001506",
+   "EVD-001507",
+   "EVD-001508",
+   "EVD-001509",
+   "EVD-001510"
+  ]
+ },
+ {
+  "requirement_id": "APP-011-FR-0034",
+  "application_id": "APP-011",
+  "capability": "Provisiones por pérdidas",
+  "kind": "command",
+  "actor": "Contable",
+  "operation": "modificar el criterio de provisión",
+  "statement": "El contable puede modificar el criterio de provisión.",
+  "inputs": [
+   [
+    "criteriaName",
+    "obligatorio y no vacío, longitud máxima 200"
+   ],
+   [
+    "loanProducts",
+    "lista no vacía; obligatorio (no nulo), entero largo > 0"
+   ],
+   [
+    "definitions",
+    "lista no vacía; obligatorio (no nulo), entero largo > 0; obligatorio (no nulo), entero largo ≥ 0; obligatorio (no nulo), importe ≥ 0"
+   ],
+   [
+    "maxAge",
+    "obligatorio (no nulo), > minAge, minimumAge, (i + 1)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-011-ERR-0083",
+    "Si no se encuentra la categoría de provisión indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-011-BR-0063",
+    "El sistema rechaza la operación cuando se da la situación «update params are missing in the request»."
+   ],
+   [
+    "APP-011-ERR-0077",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ],
+   [
+    "APP-011-BR-0066",
+    "Si no se informa «definition», el sistema rechaza la operación con el aviso «Provisioning criteria has no definition for the given category»."
+   ],
+   [
+    "APP-011-ERR-0084",
+    "El sistema rechaza la operación cuando se da la situación «Provisioning Criteria with name `»."
+   ],
+   [
+    "APP-011-ERR-0085",
+    "El sistema rechaza la operación cuando se da la situación «The selected products already associated with another Provisioning Criteria»."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-002-AUTH-0100",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_PROVISIONCRITERIA» (o ALL_FUNCTIONS) pueden ejecutar la operación asociada."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-011-TRX-0029",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un contable autenticado con el permiso UPDATE_PROVISIONCRITERIA y datos de entrada válidos",
+    "solicita modificar el criterio de provisión",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-011-FR-0034"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un contable autenticado con el permiso UPDATE_PROVISIONCRITERIA que no informa «criteriaName», «loanProducts», «definitions», «maxAge»",
+    "solicita modificar el criterio de provisión",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-011-VAL-0104"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso UPDATE_PROVISIONCRITERIA y la situación descrita en la regla APP-011-ERR-0083",
+    "solicita modificar el criterio de provisión",
+    "si no se encuentra la categoría de provisión indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-011-ERR-0083"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso UPDATE_PROVISIONCRITERIA y la situación descrita en la regla APP-011-BR-0063",
+    "solicita modificar el criterio de provisión",
+    "el sistema rechaza la operación cuando se da la situación «update params are missing in the request»; no se guarda ningún cambio",
+    "APP-011-BR-0063"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso UPDATE_PROVISIONCRITERIA y la situación descrita en la regla APP-011-BR-0066",
+    "solicita modificar el criterio de provisión",
+    "si no se informa «definition», el sistema rechaza la operación con el aviso «Provisioning criteria has no definition for the given category»; no se guarda ningún cambio",
+    "APP-011-BR-0066"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso UPDATE_PROVISIONCRITERIA y la situación descrita en la regla APP-011-ERR-0084",
+    "solicita modificar el criterio de provisión",
+    "el sistema rechaza la operación cuando se da la situación «Provisioning Criteria with name `»; no se guarda ningún cambio",
+    "APP-011-ERR-0084"
+   ],
+   [
+    "Regla de negocio",
+    "un contable autenticado con el permiso UPDATE_PROVISIONCRITERIA y la situación descrita en la regla APP-011-ERR-0085",
+    "solicita modificar el criterio de provisión",
+    "el sistema rechaza la operación cuando se da la situación «The selected products already associated with another Provisioning Criteria»; no se guarda ningún cambio",
+    "APP-011-ERR-0085"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_PROVISIONCRITERIA",
+    "un usuario solicita modificar el criterio de provisión",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-011-FR-0034"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el criterio de provisión",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-002-AUTH-0100"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/provisioningcriteria/{criteriaId}"
+  ],
+  "component": "UpdateProvisioningCriteriaRequestCommandHandler",
+  "service": "ProvisioningCriteriaWritePlatformServiceJpaRepositoryImpl.updateProvisioningCriteria",
+  "validators": [
+   "ProvisioningCriteriaDefinitionJsonDeserializer.validateForUpdate"
+  ],
+  "call_chain": [
+   "ProvisioningCriteriaWritePlatformServiceJpaRepositoryImpl.updateProvisioningCriteria",
+   "ProvisioningCriteriaDefinitionJsonDeserializer.validateForUpdate",
+   "ProvisioningCriteriaAssembler.parseLoanProducts",
+   "ProvisioningCriteriaWritePlatformServiceJpaRepositoryImpl.updateProvisioningCriteriaDefinitions",
+   "ProvisioningCriteriaWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues"
+  ],
+  "events": [],
+  "linked": {
+   "APP-011-VAL-0104": "dato",
+   "APP-011-VAL-0105": "dato",
+   "APP-011-VAL-0106": "dato",
+   "APP-011-VAL-0107": "dato",
+   "APP-011-VAL-0108": "dato",
+   "APP-011-VAL-0109": "dato",
+   "APP-011-VAL-0110": "dato",
+   "APP-011-VAL-0111": "dato",
+   "APP-011-VAL-0112": "dato",
+   "APP-011-VAL-0113": "dato",
+   "APP-011-ERR-0083": "regla",
+   "APP-011-BR-0063": "regla",
+   "APP-011-ERR-0077": "regla",
+   "APP-011-BR-0066": "regla",
+   "APP-011-ERR-0084": "regla",
+   "APP-011-ERR-0085": "regla",
+   "APP-002-AUTH-0100": "permiso",
+   "APP-011-TRX-0029": "atomicidad",
+   "APP-011-INT-0018": "contrato"
+  },
+  "contract_ids": [
+   "APP-011-INT-0018"
+  ],
+  "evidence_ids": [
+   "EVD-001511",
+   "EVD-001512",
+   "EVD-001513",
+   "EVD-001514",
+   "EVD-001515"
+  ]
+ }
+]

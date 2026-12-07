@@ -6,6 +6,14 @@ import tobe_publish as TP
 from tobe_model import DOM, DOMAINS, P, BIAN, BIAN_VERSION, BIAN_URL, domain_folder
 from common import APP_BY_ID, COMMIT, TOBE, TODAY
 from docx_builder import Doc
+import functional_doc as FD
+import functional_model as FM
+from functional_catalog import NARRATIVE
+
+
+class F:
+    G = FM.G
+    ucfirst = staticmethod(FM.ucfirst)
 
 
 def meta(d, kind):
@@ -31,64 +39,189 @@ def req_table(doc, ms, types=None, limit=None):
         doc.p(f"Se muestran {limit} de {len(rows)}; el listado completo está en inherited-requirements.csv.", italic=True)
 
 
+_FR_CACHE = {}
+
+
+def app_frs(a):
+    if a not in _FR_CACHE:
+        _FR_CACHE[a] = FM.build_app(a)[0]
+    return _FR_CACHE[a]
+
+
+ROLES = collections.defaultdict(list)
+for _m in TP.MAP:
+    if _m["role"] != "OWNER":
+        ROLES[_m["requirement_id"]].append(f"{_m['target_domain']} ({_m['role']})")
+ADAPT = {"PRESERVED": "Se conserva sin cambios de comportamiento en el dominio.",
+         "RELOCATED": "Se reubica en el dominio conservando el comportamiento; cambia sólo el propietario.",
+         "CONSOLIDATED": "Se consolida con requisitos equivalentes de otras aplicaciones bajo la misma capacidad del dominio, sin perder variantes.",
+         "SPLIT": "Se divide: este dominio es propietario y otros dominios participan o consumen (ver «Otros dominios»). Requiere aprobación.",
+         "CROSS_CUTTING": "Comportamiento transversal: este dominio lo provee y otros lo consumen.",
+         "TECHNICAL_REPLACEMENT_PROPOSED": "Se propone sustituir la implementación técnica manteniendo el comportamiento observable. Requiere aprobación.",
+         "RETIREMENT_CANDIDATE": "Candidato a retirada; se mantiene trazado y NO se retira sin aprobación."}
+
+
+def tobe_rows(m):
+    rows = [("Adaptación TO-BE", f"{m['mapping_type']}: {ADAPT.get(m['mapping_type'], '')}"),
+            ("Service Domain BIAN", f"{m['bian_service_domains']} (alineamiento {m['bian_alignment']})"),
+            ("Justificación", m["justification"]), ("Aprobación", f"{m['approval_status']} · estado {m['status']}")]
+    if ROLES.get(m["requirement_id"]):
+        rows.append(("Otros dominios", ", ".join(ROLES[m["requirement_id"]])))
+    return rows
+
+
 def functional(d):
-    rs, fr = owned(d), TP.fr_rows(d)
+    rs = owned(d)
+    own_ids = {m["requirement_id"] for m in rs}
+    mrow = {m["requirement_id"]: m for m in rs}
     tc = collections.Counter(m["requirement_type"] for m in rs)
     mt = collections.Counter(m["mapping_type"] for m in rs)
-    doc = Doc(f"SDD Funcional TO-BE — {d}", DOM[d][2], meta(d, "SDD funcional"))
-    control(doc, d)
-    doc.h1("Resumen ejecutivo")
-    doc.p(f"{DOM[d][2]}: {DOM[d][4]} El dominio hereda {len(rs)} requisitos AS-IS como propietario y {len(TP.DOM_REQS[d]) - len(rs)} como soporte "
-          f"(consumidor, participante u orquestador). Se consolidan en {len(fr)} requisitos funcionales por capacidad.")
-    doc.h1("Alcance y fuera de alcance")
-    doc.bullets([f"Incluye: {', '.join(sorted({m['capability'] for m in rs}))}.", "Fuera de alcance: UI y self-service (NOT_ACCESSIBLE, ADR-008).",
-                 "Fuera de alcance: capacidades BIAN sin evidencia AS-IS (ADR-010)."])
-    doc.h1("Alineamiento BIAN")
-    doc.p(f"Fuente: {BIAN_URL} ({BIAN_VERSION}), consultada el {TODAY}. Los nombres de Service Domain son oficiales; el nombre del dominio TO-BE es propio.")
-    doc.table(["Service Domain", "Business Domain", "Business Area", "Alineamiento", "Justificación"],
-              [[s, BIAN[s]["parents"][0], BIAN[s]["parents"][-1], al, n] for s, al, n in DOM[d][6]])
-    doc.h1("Aplicaciones AS-IS de origen")
     apps = collections.Counter(m["as_is_application"] for m in rs)
-    doc.table(["Aplicación", "Nombre", "Requisitos heredados"], [[a, APP_BY_ID[a][2], n] for a, n in apps.most_common()])
-    doc.h1("Actores y roles")
-    act = collections.Counter(a for m in rs for a in (TP.REQ_BY_ID[m["requirement_id"]].get("actors") or []))
-    doc.table(["Actor", "Requisitos"], [[a, n] for a, n in act.most_common(30)])
-    doc.h1("Capacidades y requisitos funcionales")
-    doc.table(["ID", "Capacidad", "Heredados", "Tipos de mapping", "Aplicaciones"],
-              [[f["requirement_id"], f["title"], len(f["source_requirements"]), ", ".join(f"{k} {v}" for k, v in f["mapping_types"].items()), ", ".join(f["source_applications"])] for f in fr])
-    doc.h1("Casos de uso y funcionalidades heredadas")
-    req_table(doc, rs, ("FR",))
+    reqs = [TP.REQ_BY_ID[i] for i in sorted(own_ids)]
+    frs = []
+    for a in apps:
+        for f in app_frs(a):
+            if f["requirement_id"] in own_ids:
+                f = dict(f)
+                f["group"] = f"{f['capability']} — {a}"
+                frs.append(f)
+    idx = FD.rule_index(frs)
+    covered = set(idx) | {f["requirement_id"] for f in frs}
+    dn = DOM[d][2]
+    doc = Doc(f"SDD Funcional TO-BE — {d}", f"{dn} — Especificación funcional", meta(d, "SDD funcional"))
+    doc.h1("Control documental y versiones")
+    doc.table(["Versión", "Fecha", "Cambio", "Estado"], [["0.1", TODAY, "Versión inicial generada desde el corpus AS-IS y el mapping atómico", "PROPOSED"],
+                                                         ["0.2", TODAY, "Reestructuración funcional (patrón SPEC-001): requisitos heredados detallados con datos, reglas, resultado y criterios Given/When/Then; IDs AS-IS conservados", "PROPOSED"]])
+    doc.p("Todas las propuestas están en estado PROPOSED. Divisiones, sustituciones técnicas y retiradas requieren aprobación (PENDING_APPROVAL).")
+    doc.h1("Identificación del dominio")
+    doc.kv([("ID", d), ("Nombre", dn), ("Tipo", DOM[d][3]), ("Descripción", DOM[d][4]), ("Aplicaciones AS-IS principales", ", ".join(DOM[d][5])),
+            ("Requisitos AS-IS como propietario", len(rs)), ("Requisitos de soporte (otros propietarios)", len(TP.DOM_REQS[d]) - len(rs)),
+            ("Referencia BIAN", f"{BIAN_VERSION} ({BIAN_URL})")])
+    doc.h1("Descripción funcional")
+    doc.p(DOM[d][4])
+    for a, n in apps.most_common():
+        nar = NARRATIVE.get(a, {})
+        if nar.get("narrative"):
+            doc.p(f"Desde {a} ({APP_BY_ID[a][2]}, {n} requisitos): {nar['narrative']}")
+    doc.h1("Propósito")
+    doc.p(f"{dn} es el propietario funcional de: {'; '.join(sorted({m['capability'] for m in rs}))}. Debe preservar el comportamiento AS-IS observado de esas capacidades.")
+    doc.h1("Alcance")
+    caps = collections.Counter(f["capability"] for f in frs)
+    doc.table(["Capacidad", "Requisitos funcionales", "Requisitos heredados"], [[k, caps.get(k, 0), v] for k, v in collections.Counter(m["capability"] for m in rs).most_common()])
+    doc.h1("Responsabilidades")
+    doc.bullets([f"{F.ucfirst(f['operation'])} ({f['requirement_id']})." for f in sorted(frs, key=lambda x: x["requirement_id"])][:400] or ["Sin requisitos funcionales propios: dominio de soporte."])
+    doc.h1("Responsabilidades excluidas")
+    ex = collections.Counter((m["capability"], m["target_domain"]) for m in TP.MAP if m["role"] == "OWNER" and m["as_is_application"] in apps and m["target_domain"] != d)
+    doc.table(["Capacidad de las aplicaciones de origen", "Dominio propietario", "Requisitos"], [[c, f"{t} {DOM[t][2]}", n] for (c, t), n in ex.most_common()])
+    doc.bullets(["UI y self-service: NOT_ACCESSIBLE (ADR-008).", "Capacidades BIAN sin evidencia AS-IS: no se añaden (ADR-010); cualquier ampliación sería PROPOSED."])
+    doc.h1("Alineación BIAN")
+    doc.p(f"Fuente: {BIAN_URL} ({BIAN_VERSION}). Los Service Domains son una referencia funcional, no microservicios ni despliegues.")
+    doc.table(["Service Domain", "Business Domain", "Business Area", "Alineamiento", "Justificación"], [[s, BIAN[s]["parents"][0], BIAN[s]["parents"][-1], al, n] for s, al, n in DOM[d][6]])
+    doc.h1("Justificación de límites")
+    js = collections.Counter(m["justification"] for m in rs)
+    doc.table(["Justificación", "Requisitos"], js.most_common(40))
+    doc.h1("Aplicaciones AS-IS de origen")
+    doc.table(["Aplicación", "Nombre", "Requisitos heredados", "Requisitos funcionales"], [[a, APP_BY_ID[a][2], n, sum(1 for f in frs if f["application_id"] == a)] for a, n in apps.most_common()])
+    doc.h1("Capacidades heredadas")
+    capt = collections.defaultdict(collections.Counter)
+    for m in rs:
+        capt[(m["capability"], m["as_is_application"])][m["requirement_type"]] += 1
+    doc.table(["Capacidad", "Origen", "FR", "BR", "VAL+FLD", "AUTH", "ERR", "Otros"],
+              [[c, a, v["FR"], v["BR"], v["VAL"] + v["FLD"], v["AUTH"], v["ERR"], sum(v.values()) - sum(v[t] for t in ("FR", "BR", "VAL", "FLD", "AUTH", "ERR"))]
+               for (c, a), v in sorted(capt.items(), key=lambda x: -sum(x[1].values()))])
+    doc.h1("Catálogo de funcionalidades")
+    doc.table(["ID", "Funcionalidad", "Tipo", "Actor", "Mapping"], [[f["requirement_id"], F.ucfirst(f["operation"]), "Consulta" if f["kind"] in ("query", "report") else "Operación",
+                                                                       f["actor"], mrow[f["requirement_id"]]["mapping_type"]] for f in sorted(frs, key=lambda x: x["requirement_id"])], widths=[3, 6.5, 1.8, 3, 2.7], font=7.5)
+    doc.h1("Actores")
+    acts = collections.OrderedDict()
+    for a, _ in apps.most_common():
+        for name, need in NARRATIVE.get(a, {}).get("actors", []):
+            acts.setdefault(name, (need, a))
+    doc.table(["Actor", "Necesidad", "Origen"], [[k, v[0], v[1]] for k, v in acts.items()], widths=[4.5, 10, 2.5])
+    doc.h1("Roles")
+    perms = sorted({TP.REQ_BY_ID[m["requirement_id"]].get("permission") for m in rs if TP.REQ_BY_ID[m["requirement_id"]].get("permission")})
+    doc.p(f"Los actores se materializan como roles con permisos ACCIÓN_ENTIDAD (DOM-T01). Permisos del dominio ({len(perms)}): " + ", ".join(perms))
+    doc.h1("Procesos")
+    n = 0
+    for a in apps:
+        for name, steps in FM.processes(a, app_frs(a)):
+            st = [(s, rid) for s, rid in steps if rid in own_ids]
+            if st:
+                n += 1
+                doc.h2(f"{name} ({a})")
+                doc.table(["Paso", "Actividad", "Requisito"], [[i, s, rid] for i, (s, rid) in enumerate(st, 1)], widths=[1.4, 10, 5.6])
+    if not n:
+        doc.p("Sin procesos de varios pasos: las operaciones del dominio son de mantenimiento independiente.")
+    doc.h1("Casos de uso")
+    uc = collections.defaultdict(list)
+    for f in frs:
+        uc[f["group"]].append(f)
+    doc.table(["ID", "Caso de uso", "Actores", "Acciones", "Requisitos"],
+              [[f"UC-{d[-3:]}-{i:02d}", g, ", ".join(sorted({f["actor"] for f in lst})), "; ".join(F.ucfirst(f["operation"]) for f in lst)[:900], ", ".join(f["requirement_id"] for f in lst)]
+               for i, (g, lst) in enumerate(sorted(uc.items()), 1)], widths=[1.6, 3, 3, 6.4, 3], font=7.5)
+    doc.h1("Requerimientos funcionales")
+    FD.fr_section(doc, frs, group_key="group", extra=lambda f: tobe_rows(mrow[f["requirement_id"]]),
+                  intro="Requisitos heredados del AS-IS con su ID persistente, especificados en lenguaje de negocio y con su adaptación al dominio TO-BE. "
+                        "El comportamiento descrito es el observado en el AS-IS y debe preservarse.")
     doc.h1("Reglas de negocio")
-    req_table(doc, rs, ("BR",))
-    doc.h1("Validaciones y campos")
-    req_table(doc, rs, ("VAL", "FLD"), limit=1500)
-    doc.h1("Máquinas de estado")
+    FD.rules_section(doc, [r for r in reqs if r["type"] in ("BR", "ERR") and FM.rule_text(r)], idx)
+    doc.h1("Validaciones")
+    FD.field_section(doc, frs, [r for r in reqs if r["type"] in ("VAL", "FLD")], idx)
+    doc.h1("Cálculos")
+    calc = [r for r in reqs if r["type"] in ("BR", "ERR") and any(k in (r.get("component") or "") for k in ("Calculator", "Strategy", "Processor", "Generator", "Interest", "Allocation"))]
+    doc.table(["ID", "Regla de cálculo", "Componente AS-IS"], [[r["requirement_id"], FM.rule_text(r) or r["title"], r.get("component")] for r in calc], widths=[3, 9.5, 4.5], font=7.5)
+    if not calc:
+        doc.p("No se observan reglas de cálculo propias del dominio.")
+    doc.h1("Estados y transiciones")
+    st = [s for a in apps for s in FM.state_models(a) if any(k in s[0] for k in ("Loan", "Client", "Group", "Savings", "Share", "Deposit", "Transfer", "Status"))]
+    doc.table(["Ciclo de vida", "Estados (código → significado)", "Fuente"], [[n_, "; ".join(f"{k} → {v}" for k, v in vals), src] for n_, vals, src in st], widths=[4, 10, 3], font=7.5)
     if d == "DOM-F03":
-        doc.table(["Desde", "Evento", "Hacia"], [[", ".join(t.get("from") or []) if isinstance(t.get("from"), list) else t.get("from"), t.get("event"), t.get("to")] for t in P.X["loan_state_machine"]])
-    else:
-        st = [m for m in rs if TP.REQ_BY_ID[m["requirement_id"]].get("state_transitions")]
-        doc.table(["Requisito", "Transiciones"], [[m["requirement_id"], TP.REQ_BY_ID[m["requirement_id"]]["state_transitions"]] for m in st[:300]], limit=300)
-    doc.h1("Errores funcionales")
-    req_table(doc, rs, ("ERR",), limit=1500)
-    doc.h1("Seguridad funcional (permisos)")
-    req_table(doc, rs, ("AUTH", "SEC"), limit=1000)
-    doc.h1("Datos funcionales")
+        doc.table(["Desde", "Evento", "Hacia", "Línea"], [[", ".join(F.G.status_es(x) for x in t["from"]) or "(calculado)", t["event"], F.G.status_es(t["to"]) if t.get("to") else "(calculado)", t["line"]]
+                                                       for t in P.X["loan_state_machine"]])
+    doc.h1("Datos gestionados")
+    doc.table(["Requisito", "Información", "Descripción funcional"], [[r["requirement_id"], *FM.data_text(r)] for r in reqs if r["type"] == "DATA"], widths=[3, 4, 10], font=7.5)
     tabs = sorted(t for t, o in TP.TAB_OWNER.items() if o == d)
-    doc.table(["Tabla", "Columnas", "Consumidores"], [[t, len(TP.TABLES[t]["columns"]) if t in TP.TABLES else "", ", ".join(sorted(TP.TAB_CONS.get(t, ())))] for t in tabs])
+    doc.table(["Tabla propia", "Columnas", "Dominios consumidores"], [[t, len(TP.TABLES[t]["columns"]) if t in TP.TABLES else "", ", ".join(sorted(TP.TAB_CONS.get(t, ())))] for t in tabs])
+    doc.h1("Eventos de negocio")
+    doc.table(["Evento", "Significado", "Origen"], [[e["class"], F.G.event_es(e["class"]), e["file"].split("/")[-1]] for e in TP.EVT[d]], font=7.5)
+    doc.h1("Operaciones")
+    doc.table(["Método", "Ruta", "Funcionalidad", "Permisos"], [[e["method"], e["path"], F.ucfirst(FM.G.method_phrase(e["java_method"], e["class"])[0]), ", ".join(e.get("permissions") or [])] for e in TP.EP[d]], font=7)
+    doc.h1("Integraciones funcionales")
+    out = [x for x in TP.DEPS if x["source_domain"] == d]
+    doc.table(["Destino", "Motivo (base AS-IS)", "Estilo propuesto"], [[x["target"], ", ".join(f"{k} {v}" for k, v in x["as_is_basis"].items()), ", ".join(x["proposed_styles"])] for x in out])
+    doc.table(["ID", "Interfaz heredada", "Descripción"], [[r["requirement_id"], r["title"], r["functional_description"]] for r in reqs if r["type"] == "INT"], font=7)
+    doc.h1("Excepciones")
+    doc.table(["ID", "Estado", "Comportamiento", "Respuesta", "Evidencia"], FD.RESPONSE_STATES, widths=[1.3, 3, 6.2, 2.8, 3.7], font=7.5)
+    tech = [r for r in reqs if r["type"] in ("BR", "ERR") and not FM.rule_text(r)]
+    doc.table(["ID", "Error técnico heredado", "Contexto"], [[r["requirement_id"], r["title"], r.get("component")] for r in tech], font=7)
     doc.h1("Criterios de aceptación")
-    doc.p("Criterio general de preservación: cada requisito heredado debe superar el escenario derivado del AS-IS (no son pruebas ejecutadas).")
-    ac = [[m["requirement_id"], "; ".join(TP.REQ_BY_ID[m["requirement_id"]].get("acceptance_criteria") or [])] for m in rs if m["requirement_type"] in ("FR", "BR")]
-    doc.table(["Requisito", "Criterio"], ac[:600], limit=300)
-    doc.h1("Preservación funcional")
-    doc.table(["Tipo de mapping", "Requisitos"], [[k, v] for k, v in mt.most_common()])
-    doc.table(["Tipo de requisito", "Requisitos"], [[k, v] for k, v in tc.most_common()])
-    doc.p("Ningún requisito se retira sin aprobación; los RETIREMENT_CANDIDATE permanecen trazados con approval_status PENDING_APPROVAL.")
+    doc.p("Criterios Given/When/Then heredados del AS-IS; el dominio TO-BE debe satisfacerlos todos (regresión funcional). No son pruebas ejecutadas.", italic=True)
+    FD.ac_section(doc, frs, group_key="group")
+    doc.h1("Escenarios de prueba")
+    doc.table(["Requisito", "Funcionalidad", "Escenarios", "Prueba existente AS-IS"], FD.scenario_rows(frs), widths=[3, 4, 6.5, 3.5], font=7)
+    doc.h1("Requerimientos no funcionales heredados")
+    doc.table(["ID", "Tipo", "Requisito", "Descripción"], [[r["requirement_id"], r["type"], r["title"], r["functional_description"]] for r in reqs if r["type"] in ("NFR", "OPS", "TRX", "BAT", "CFG", "SEC")], font=7)
+    doc.p("Volumetría, SLA y rendimiento objetivo: UNKNOWN/NOT_ACCESSIBLE en el AS-IS; deben acordarse antes de implementar.")
+    doc.h1("Matriz de trazabilidad")
+    doc.table(["Tipo", "Heredados", "Vinculados a un requisito funcional", "Con evidencia"],
+              [[t, n_, sum(1 for r in reqs if r["type"] == t and r["requirement_id"] in covered), sum(1 for r in reqs if r["type"] == t and r["evidence_ids"])] for t, n_ in tc.most_common()])
+    doc.table(["Tipo de mapping", "Requisitos"], mt.most_common())
+    doc.p("Trazabilidad completa en inherited-requirements.csv, traceability.csv y ../as-is-to-to-be-traceability.csv.")
+    doc.h1("Decisiones y propuestas")
+    doc.table(["ADR", "Decisión", "Estado"], [[x[0], x[1], x[4]] for x in TP.ADRS if d in x[3] or "*" in x[3]])
+    pend = [m for m in rs if m["approval_status"] == "PENDING_APPROVAL"]
+    doc.table(["Requisito", "Mapping", "Título", "Estado"], [[m["requirement_id"], m["mapping_type"], m["title"], m["approval_status"]] for m in pend], font=7)
+    doc.h1("Knowledge gaps")
+    doc.bullets(TP.open_questions(d))
+    kg = collections.Counter(g for r in reqs for g in (r.get("knowledge_gaps") or []))
+    doc.table(["Gap heredado", "Requisitos"], kg.most_common(30))
+    doc.h1("Evaluación de cobertura")
+    doc.table(["Indicador", "Valor"], [("Requisitos AS-IS como propietario", len(rs)), ("Requisitos funcionales detallados", f"{len(frs)} / {tc['FR']}"),
+                                       ("Requisitos vinculados a una ficha funcional", f"{len(covered & own_ids)} / {len(rs)}"),
+                                       ("Requisitos sin propietario", 0), ("Pendientes de aprobación", len(pend)),
+                                       ("Retirados", 0)])
     doc.h1("Requisitos de soporte (otros propietarios)")
     req_table(doc, [m for m in TP.DOM_REQS[d] if m["role"] != "OWNER"], limit=800)
-    doc.h1("Open questions")
-    doc.bullets(TP.open_questions(d))
-    doc.h1("Trazabilidad")
-    doc.p("Trazabilidad completa en inherited-requirements.csv, traceability.csv y ../as-is-to-to-be-traceability.csv.")
     doc.landscape()
     doc.h1("Anexo — Requisitos heredados como propietario")
     req_table(doc, rs)

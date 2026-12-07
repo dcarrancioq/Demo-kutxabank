@@ -1,0 +1,3842 @@
+[
+ {
+  "requirement_id": "APP-017-FR-0001",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "query",
+  "actor": "Responsable de comunicaciones",
+  "operation": "consultar el listado de los correos electrónicos",
+  "statement": "El responsable de comunicaciones puede consultar el listado de los correos electrónicos.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de comunicaciones autenticado y datos existentes",
+    "solicita consultar el listado de los correos electrónicos",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-017-FR-0001"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los correos electrónicos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-FR-0001"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/email"
+  ],
+  "component": "EmailApiResource.retrieveAllEmails",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "EmailApiResource.retrieveAllEmails",
+   "EmailReadPlatformServiceImpl.retrieveAll",
+   "EmailReadPlatformServiceImpl.mapRow"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-INT-0001": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0001"
+  ],
+  "evidence_ids": [
+   "EVD-002400"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0002",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "query",
+  "actor": "Responsable de comunicaciones",
+  "operation": "consultar el listado de las campañas",
+  "statement": "El responsable de comunicaciones puede consultar el listado de las campañas.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «EMAIL_CAMPAIGN» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de comunicaciones autenticado con el permiso EMAIL_CAMPAIGN y datos existentes",
+    "solicita consultar el listado de las campañas",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-017-FR-0002"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las campañas",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-FR-0002"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/email/campaign"
+  ],
+  "component": "EmailCampaignApiResource.retrieveAllCampaign",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "EmailCampaignApiResource.retrieveAllCampaign",
+   "EmailCampaignReadPlatformServiceImpl.retrieveAllCampaign",
+   "EmailCampaignReadPlatformServiceImpl.retrieveCampaigns"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-INT-0003": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0003"
+  ],
+  "evidence_ids": [
+   "EVD-002401"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0003",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "query",
+  "actor": "Responsable de comunicaciones",
+  "operation": "obtener la plantilla (valores por defecto y opciones) para la campaña de correo electrónico",
+  "statement": "El responsable de comunicaciones puede obtener la plantilla (valores por defecto y opciones) para la campaña de correo electrónico.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «EMAIL_CAMPAIGN» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de comunicaciones autenticado con el permiso EMAIL_CAMPAIGN y datos existentes",
+    "solicita obtener la plantilla (valores por defecto y opciones) para la campaña de correo electrónico",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-017-FR-0003"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita obtener la plantilla (valores por defecto y opciones) para la campaña de correo electrónico",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-FR-0003"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/email/campaign/template"
+  ],
+  "component": "EmailCampaignApiResource.template",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "EmailCampaignApiResource.template",
+   "EmailCampaignReadPlatformServiceImpl.retrieveAll",
+   "EmailCampaignReadPlatformServiceImpl.retrieveBusinessRules"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-INT-0006": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0006"
+  ],
+  "evidence_ids": [
+   "EVD-002403"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0004",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "query",
+  "actor": "Responsable de comunicaciones",
+  "operation": "consultar el detalle de la plantilla de campaña de correo electrónico",
+  "statement": "El responsable de comunicaciones puede consultar el detalle de la plantilla de campaña de correo electrónico.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «EMAIL_CAMPAIGN» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de comunicaciones autenticado con el permiso EMAIL_CAMPAIGN y datos existentes",
+    "solicita consultar el detalle de la plantilla de campaña de correo electrónico",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-017-FR-0004"
+   ],
+   [
+    "Elemento inexistente",
+    "un responsable de comunicaciones autenticado con el permiso EMAIL_CAMPAIGN y un identificador que no existe",
+    "solicita consultar el detalle de la plantilla de campaña de correo electrónico",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-017-FR-0004"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la plantilla de campaña de correo electrónico",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-FR-0004"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/email/campaign/template/{resourceId}"
+  ],
+  "component": "EmailCampaignApiResource.retrieveOneTemplate",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "EmailCampaignApiResource.retrieveOneTemplate",
+   "EmailCampaignReadPlatformServiceImpl.retrieveOneTemplate",
+   "EmailCampaignReadPlatformServiceImpl.retrieveBusinessRules"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-ERR-0014": "error técnico",
+   "APP-017-ERR-0015": "error técnico",
+   "APP-017-INT-0007": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0007"
+  ],
+  "evidence_ids": [
+   "EVD-002404"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0005",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "query",
+  "actor": "Responsable de comunicaciones",
+  "operation": "consultar el detalle de la campaña",
+  "statement": "El responsable de comunicaciones puede consultar el detalle de la campaña.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «EMAIL_CAMPAIGN» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de comunicaciones autenticado con el permiso EMAIL_CAMPAIGN y datos existentes",
+    "solicita consultar el detalle de la campaña",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-017-FR-0005"
+   ],
+   [
+    "Elemento inexistente",
+    "un responsable de comunicaciones autenticado con el permiso EMAIL_CAMPAIGN y un identificador que no existe",
+    "solicita consultar el detalle de la campaña",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-017-FR-0005"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la campaña",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-FR-0005"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/email/campaign/{resourceId}"
+  ],
+  "component": "EmailCampaignApiResource.retrieveOneCampaign",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "EmailCampaignApiResource.retrieveOneCampaign",
+   "EmailCampaignReadPlatformServiceImpl.retrieveOne"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-ERR-0016": "error técnico",
+   "APP-017-INT-0009": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0009"
+  ],
+  "evidence_ids": [
+   "EVD-002405"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0006",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "query",
+  "actor": "Responsable de comunicaciones",
+  "operation": "consultar el listado de las configuraciones de correo",
+  "statement": "El responsable de comunicaciones puede consultar el listado de las configuraciones de correo.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «EMAIL_CONFIGURATION» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de comunicaciones autenticado con el permiso EMAIL_CONFIGURATION y datos existentes",
+    "solicita consultar el listado de las configuraciones de correo",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-017-FR-0006"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las configuraciones de correo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-FR-0006"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/email/configuration"
+  ],
+  "component": "EmailConfigurationApiResource.retrieveAll",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "EmailConfigurationApiResource.retrieveAll",
+   "EmailConfigurationReadPlatformServiceImpl.retrieveAll"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-INT-0012": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0012"
+  ],
+  "evidence_ids": [
+   "EVD-002406"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0007",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "query",
+  "actor": "Responsable de comunicaciones",
+  "operation": "consultar el listado de los correos electrónicos fallidos",
+  "statement": "El responsable de comunicaciones puede consultar el listado de los correos electrónicos fallidos.",
+  "inputs": [
+   [
+    "limit",
+    "criterio opcional de consulta (número máximo de resultados)"
+   ],
+   [
+    "offset",
+    "criterio opcional de consulta (desplazamiento de paginación)"
+   ],
+   [
+    "orderBy",
+    "criterio opcional de consulta (campo de ordenación)"
+   ],
+   [
+    "sortOrder",
+    "criterio opcional de consulta (sentido de ordenación)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-002-BR-0003",
+    "El sistema rechaza la operación cuando se da la situación «invalid SQL statement (detected '…' pattern)»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de comunicaciones autenticado y datos existentes",
+    "solicita consultar el listado de los correos electrónicos fallidos",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-017-FR-0007"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los correos electrónicos fallidos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-FR-0007"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/email/failedEmail"
+  ],
+  "component": "EmailApiResource.retrieveFailedEmail",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "EmailApiResource.retrieveFailedEmail",
+   "DefaultSqlValidator.validate",
+   "EmailReadPlatformServiceImpl.retrieveAllFailed",
+   "EmailReadPlatformServiceImpl.retrieveEmailByStatus"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-BR-0003": "regla",
+   "APP-017-INT-0014": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0014"
+  ],
+  "evidence_ids": [
+   "EVD-002407"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0008",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "query",
+  "actor": "Responsable de comunicaciones",
+  "operation": "consultar el listado de los correos electrónicos por el estado",
+  "statement": "El responsable de comunicaciones puede consultar el listado de los correos electrónicos por el estado.",
+  "inputs": [
+   [
+    "dateFormat",
+    "criterio opcional de consulta (formato de fecha)"
+   ],
+   [
+    "fromDate",
+    "criterio opcional de consulta (fecha desde)"
+   ],
+   [
+    "limit",
+    "criterio opcional de consulta (número máximo de resultados)"
+   ],
+   [
+    "locale",
+    "criterio opcional de consulta (idioma/región)"
+   ],
+   [
+    "offset",
+    "criterio opcional de consulta (desplazamiento de paginación)"
+   ],
+   [
+    "orderBy",
+    "criterio opcional de consulta (campo de ordenación)"
+   ],
+   [
+    "sortOrder",
+    "criterio opcional de consulta (sentido de ordenación)"
+   ],
+   [
+    "status",
+    "criterio opcional de consulta (estado)"
+   ],
+   [
+    "toDate",
+    "criterio opcional de consulta (fecha hasta)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-001-ERR-0061",
+    "El sistema rechaza la operación cuando se da la situación «Database type is not supported for limit»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de comunicaciones autenticado y datos existentes",
+    "solicita consultar el listado de los correos electrónicos por el estado",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-017-FR-0008"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los correos electrónicos por el estado",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-FR-0008"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/email/messageByStatus"
+  ],
+  "component": "EmailApiResource.retrieveAllEmailByStatus",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "EmailApiResource.retrieveAllEmailByStatus",
+   "EmailReadPlatformServiceImpl.retrieveEmailByStatus",
+   "DatabaseSpecificSQLGenerator.calcFoundRows",
+   "DatabaseSpecificSQLGenerator.limit",
+   "PaginationHelper.fetchPage"
+  ],
+  "events": [],
+  "linked": {
+   "APP-001-ERR-0061": "regla",
+   "APP-017-INT-0015": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0015"
+  ],
+  "evidence_ids": [
+   "EVD-002408"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0009",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "query",
+  "actor": "Responsable de comunicaciones",
+  "operation": "consultar el listado de los correos electrónicos pendientes",
+  "statement": "El responsable de comunicaciones puede consultar el listado de los correos electrónicos pendientes.",
+  "inputs": [
+   [
+    "limit",
+    "criterio opcional de consulta (número máximo de resultados)"
+   ],
+   [
+    "offset",
+    "criterio opcional de consulta (desplazamiento de paginación)"
+   ],
+   [
+    "orderBy",
+    "criterio opcional de consulta (campo de ordenación)"
+   ],
+   [
+    "sortOrder",
+    "criterio opcional de consulta (sentido de ordenación)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-002-BR-0003",
+    "El sistema rechaza la operación cuando se da la situación «invalid SQL statement (detected '…' pattern)»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de comunicaciones autenticado y datos existentes",
+    "solicita consultar el listado de los correos electrónicos pendientes",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-017-FR-0009"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los correos electrónicos pendientes",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-FR-0009"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/email/pendingEmail"
+  ],
+  "component": "EmailApiResource.retrievePendingEmail",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "EmailApiResource.retrievePendingEmail",
+   "DefaultSqlValidator.validate",
+   "EmailReadPlatformServiceImpl.retrieveAllPending",
+   "EmailReadPlatformServiceImpl.retrieveEmailByStatus"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-BR-0003": "regla",
+   "APP-017-INT-0016": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0016"
+  ],
+  "evidence_ids": [
+   "EVD-002409"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0010",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "query",
+  "actor": "Responsable de comunicaciones",
+  "operation": "consultar el listado de los correos electrónicos de enviado",
+  "statement": "El responsable de comunicaciones puede consultar el listado de los correos electrónicos de enviado.",
+  "inputs": [
+   [
+    "limit",
+    "criterio opcional de consulta (número máximo de resultados)"
+   ],
+   [
+    "offset",
+    "criterio opcional de consulta (desplazamiento de paginación)"
+   ],
+   [
+    "orderBy",
+    "criterio opcional de consulta (campo de ordenación)"
+   ],
+   [
+    "sortOrder",
+    "criterio opcional de consulta (sentido de ordenación)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-002-BR-0003",
+    "El sistema rechaza la operación cuando se da la situación «invalid SQL statement (detected '…' pattern)»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de comunicaciones autenticado y datos existentes",
+    "solicita consultar el listado de los correos electrónicos de enviado",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-017-FR-0010"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los correos electrónicos de enviado",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-FR-0010"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/email/sentEmail"
+  ],
+  "component": "EmailApiResource.retrieveSentEmail",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "EmailApiResource.retrieveSentEmail",
+   "DefaultSqlValidator.validate",
+   "EmailReadPlatformServiceImpl.retrieveAllSent",
+   "EmailReadPlatformServiceImpl.retrieveEmailByStatus"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-BR-0003": "regla",
+   "APP-017-INT-0017": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0017"
+  ],
+  "evidence_ids": [
+   "EVD-002410"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0011",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "query",
+  "actor": "Responsable de comunicaciones",
+  "operation": "consultar el detalle del correo electrónico",
+  "statement": "El responsable de comunicaciones puede consultar el detalle del correo electrónico.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-017-ERR-0027",
+    "Si no se encuentra el correo electrónico indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de comunicaciones autenticado y datos existentes",
+    "solicita consultar el detalle del correo electrónico",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-017-FR-0011"
+   ],
+   [
+    "Elemento inexistente",
+    "un responsable de comunicaciones autenticado y un identificador que no existe",
+    "solicita consultar el detalle del correo electrónico",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-017-FR-0011"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle del correo electrónico",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-FR-0011"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/email/{resourceId}"
+  ],
+  "component": "EmailApiResource.retrieveOne",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "EmailApiResource.retrieveOne",
+   "EmailReadPlatformServiceImpl.retrieveOne",
+   "EmailReadPlatformServiceImpl.mapRow"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-ERR-0027": "regla",
+   "APP-017-INT-0019": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0019"
+  ],
+  "evidence_ids": [
+   "EVD-002411"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0012",
+  "application_id": "APP-017",
+  "capability": "Notificaciones",
+  "kind": "query",
+  "actor": "Responsable de comunicaciones",
+  "operation": "consultar el listado de las notificaciones",
+  "statement": "El responsable de comunicaciones puede consultar el listado de las notificaciones.",
+  "inputs": [
+   [
+    "isRead",
+    "criterio opcional de consulta"
+   ],
+   [
+    "limit",
+    "criterio opcional de consulta (número máximo de resultados)"
+   ],
+   [
+    "offset",
+    "criterio opcional de consulta (desplazamiento de paginación)"
+   ],
+   [
+    "orderBy",
+    "criterio opcional de consulta (campo de ordenación)"
+   ],
+   [
+    "sortOrder",
+    "criterio opcional de consulta (sentido de ordenación)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-002-BR-0003",
+    "El sistema rechaza la operación cuando se da la situación «invalid SQL statement (detected '…' pattern)»."
+   ],
+   [
+    "APP-017-ERR-0079",
+    "El sistema rechaza la operación cuando se da la situación «Limit must be greater than zero»."
+   ],
+   [
+    "APP-017-ERR-0080",
+    "El sistema rechaza la operación cuando se da la situación «Offset must not be negative»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de comunicaciones autenticado y datos existentes",
+    "solicita consultar el listado de las notificaciones",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-017-FR-0012"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las notificaciones",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-FR-0012"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/notifications"
+  ],
+  "component": "NotificationApiResource.getAllNotifications",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "NotificationApiResource.getAllNotifications",
+   "DefaultSqlValidator.validate",
+   "NotificationReadPlatformServiceImpl.getAllUnreadNotifications",
+   "NotificationReadPlatformServiceImpl.getAllNotifications",
+   "NotificationReadPlatformServiceImpl.toPageable",
+   "NotificationReadPlatformServiceImpl.toFineractPage"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-BR-0003": "regla",
+   "APP-017-ERR-0079": "regla",
+   "APP-017-ERR-0080": "regla",
+   "APP-017-INT-0021": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0021"
+  ],
+  "evidence_ids": [
+   "EVD-002412"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0013",
+  "application_id": "APP-017",
+  "capability": "Mensajería SMS",
+  "kind": "query",
+  "actor": "Responsable de comunicaciones",
+  "operation": "consultar el listado de los SMS",
+  "statement": "El responsable de comunicaciones puede consultar el listado de los SMS.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «SMS» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de comunicaciones autenticado con el permiso SMS y datos existentes",
+    "solicita consultar el listado de los SMS",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-017-FR-0013"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los SMS",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-FR-0013"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/sms"
+  ],
+  "component": "SmsApiResource.retrieveAll",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "SmsApiResource.retrieveAll",
+   "SmsReadPlatformServiceImpl.retrieveAll"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-INT-0023": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0023"
+  ],
+  "evidence_ids": [
+   "EVD-002414"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0014",
+  "application_id": "APP-017",
+  "capability": "Mensajería SMS",
+  "kind": "query",
+  "actor": "Responsable de comunicaciones",
+  "operation": "consultar el listado de los SMS por el estado",
+  "statement": "El responsable de comunicaciones puede consultar el listado de los SMS por el estado.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-002-BR-0003",
+    "El sistema rechaza la operación cuando se da la situación «invalid SQL statement (detected '…' pattern)»."
+   ],
+   [
+    "APP-001-ERR-0061",
+    "El sistema rechaza la operación cuando se da la situación «Database type is not supported for limit»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «SMS» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de comunicaciones autenticado con el permiso SMS y datos existentes",
+    "solicita consultar el listado de los SMS por el estado",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-017-FR-0014"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los SMS por el estado",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-FR-0014"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/sms/{campaignId}/messageByStatus"
+  ],
+  "component": "SmsApiResource.retrieveAllSmsByStatus",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "SmsApiResource.retrieveAllSmsByStatus",
+   "SmsReadPlatformServiceImpl.retrieveSmsByStatus",
+   "DefaultSqlValidator.validate",
+   "DatabaseSpecificSQLGenerator.calcFoundRows",
+   "ColumnValidator.validateSqlInjection",
+   "DatabaseSpecificSQLGenerator.limit",
+   "PaginationHelper.fetchPage"
+  ],
+  "events": [],
+  "linked": {
+   "APP-002-BR-0003": "regla",
+   "APP-001-ERR-0061": "regla",
+   "APP-017-INT-0025": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0025"
+  ],
+  "evidence_ids": [
+   "EVD-002415"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0015",
+  "application_id": "APP-017",
+  "capability": "Mensajería SMS",
+  "kind": "query",
+  "actor": "Responsable de comunicaciones",
+  "operation": "consultar el detalle del SMS",
+  "statement": "El responsable de comunicaciones puede consultar el detalle del SMS.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-017-ERR-0077",
+    "Si no se encuentra el SMS indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de comunicaciones autenticado y datos existentes",
+    "solicita consultar el detalle del SMS",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-017-FR-0015"
+   ],
+   [
+    "Elemento inexistente",
+    "un responsable de comunicaciones autenticado y un identificador que no existe",
+    "solicita consultar el detalle del SMS",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-017-FR-0015"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle del SMS",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-FR-0015"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/sms/{resourceId}"
+  ],
+  "component": "SmsApiResource.retrieveOne",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "SmsApiResource.retrieveOne",
+   "SmsReadPlatformServiceImpl.retrieveOne"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-ERR-0077": "regla",
+   "APP-017-INT-0027": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0027"
+  ],
+  "evidence_ids": [
+   "EVD-002416"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0016",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "query",
+  "actor": "Responsable de comunicaciones",
+  "operation": "consultar el listado de los correos electrónicos",
+  "statement": "El responsable de comunicaciones puede consultar el listado de los correos electrónicos.",
+  "inputs": [
+   [
+    "limit",
+    "criterio opcional de consulta (número máximo de resultados)"
+   ],
+   [
+    "offset",
+    "criterio opcional de consulta (desplazamiento de paginación)"
+   ],
+   [
+    "orderBy",
+    "criterio opcional de consulta (campo de ordenación)"
+   ],
+   [
+    "sortOrder",
+    "criterio opcional de consulta (sentido de ordenación)"
+   ]
+  ],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «SMSCAMPAIGN» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de comunicaciones autenticado con el permiso SMSCAMPAIGN y datos existentes",
+    "solicita consultar el listado de los correos electrónicos",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-017-FR-0016"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los correos electrónicos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-FR-0016"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/smscampaigns"
+  ],
+  "component": "SmsCampaignApiResource.retrieveAllEmails",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "SmsCampaignApiResource.retrieveAllEmails",
+   "SmsCampaignReadPlatformServiceImpl.retrieveAll",
+   "SmsCampaignReadPlatformServiceImpl.selectCampaigns",
+   "SmsCampaignReadPlatformServiceImpl.mapCampaign"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-INT-0029": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0029"
+  ],
+  "evidence_ids": [
+   "EVD-002417"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0017",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "query",
+  "actor": "Responsable de comunicaciones",
+  "operation": "obtener la plantilla (valores por defecto y opciones) para la campaña SMS",
+  "statement": "El responsable de comunicaciones puede obtener la plantilla (valores por defecto y opciones) para la campaña SMS.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-017-ERR-0048",
+    "El sistema rechaza la operación cuando se da la situación «Mobile service provider not available»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «SMSCAMPAIGN» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de comunicaciones autenticado con el permiso SMSCAMPAIGN y datos existentes",
+    "solicita obtener la plantilla (valores por defecto y opciones) para la campaña SMS",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-017-FR-0017"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita obtener la plantilla (valores por defecto y opciones) para la campaña SMS",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-FR-0017"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/smscampaigns/template"
+  ],
+  "component": "SmsCampaignApiResource.template",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "SmsCampaignApiResource.template",
+   "SmsCampaignReadPlatformServiceImpl.retrieveTemplate",
+   "SmsCampaignDropdownReadPlatformServiceImpl.retrieveSmsProviders",
+   "SmsCampaignDropdownReadPlatformServiceImpl.retrieveCampaignTypes",
+   "SmsCampaignDropdownReadPlatformServiceImpl.retrieveMonths",
+   "SmsCampaignDropdownReadPlatformServiceImpl.retrieveWeeks",
+   "SmsCampaignDropdownReadPlatformServiceImpl.retrivePeriodFrequencyTypes"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-ERR-0048": "regla",
+   "APP-017-INT-0032": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0032"
+  ],
+  "evidence_ids": [
+   "EVD-002419"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0018",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "query",
+  "actor": "Responsable de comunicaciones",
+  "operation": "consultar el detalle de la campaña",
+  "statement": "El responsable de comunicaciones puede consultar el detalle de la campaña.",
+  "inputs": [],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «SMSCAMPAIGN» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un responsable de comunicaciones autenticado con el permiso SMSCAMPAIGN y datos existentes",
+    "solicita consultar el detalle de la campaña",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-017-FR-0018"
+   ],
+   [
+    "Elemento inexistente",
+    "un responsable de comunicaciones autenticado con el permiso SMSCAMPAIGN y un identificador que no existe",
+    "solicita consultar el detalle de la campaña",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-017-FR-0018"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle de la campaña",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-FR-0018"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/smscampaigns/{resourceId}"
+  ],
+  "component": "SmsCampaignApiResource.retrieveCampaign",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "SmsCampaignApiResource.retrieveCampaign",
+   "SmsCampaignReadPlatformServiceImpl.retrieveOne",
+   "SmsCampaignReadPlatformServiceImpl.selectCampaigns",
+   "SmsCampaignReadPlatformServiceImpl.mapCampaign"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-ERR-0049": "error técnico",
+   "APP-017-ERR-0050": "error técnico",
+   "APP-017-INT-0036": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0036"
+  ],
+  "evidence_ids": [
+   "EVD-002420"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0019",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "command",
+  "actor": "Responsable de comunicaciones",
+  "operation": "activar la campaña de correo electrónico",
+  "statement": "El responsable de comunicaciones puede activar la campaña de correo electrónico.",
+  "inputs": [
+   [
+    "activationDate",
+    "obligatorio (no nulo)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-017-ERR-0006",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-017-AUTH-0001",
+    "Solo los usuarios cuyo rol incluye el permiso «ACTIVATE_EMAIL_CAMPAIGN» (o ALL_FUNCTIONS) pueden activar la campaña de correo electrónico."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-017-TRX-0001",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de comunicaciones autenticado con el permiso ACTIVATE_EMAIL_CAMPAIGN y datos de entrada válidos",
+    "solicita activar la campaña de correo electrónico",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-017-FR-0019"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un responsable de comunicaciones autenticado con el permiso ACTIVATE_EMAIL_CAMPAIGN que no informa «activationDate»",
+    "solicita activar la campaña de correo electrónico",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-017-VAL-0020"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso ACTIVATE_EMAIL_CAMPAIGN",
+    "un usuario solicita activar la campaña de correo electrónico",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-017-FR-0019"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita activar la campaña de correo electrónico",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-AUTH-0001"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/email/campaign/{resourceId}"
+  ],
+  "component": "ActivateEmailCampaignCommandHandler",
+  "service": "EmailCampaignWritePlatformCommandHandlerImpl.activateEmailCampaign",
+  "validators": [
+   "EmailCampaignValidator.validateActivation"
+  ],
+  "call_chain": [
+   "EmailCampaignWritePlatformCommandHandlerImpl.activateEmailCampaign",
+   "EmailCampaignValidator.validateActivation",
+   "EmailCampaignWritePlatformCommandHandlerImpl.insertDirectCampaignIntoEmailOutboundTable",
+   "EmailCampaignValidator.throwExceptionIfValidationWarningsExist",
+   "EmailCampaignWritePlatformCommandHandlerImpl.isValidEmail"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-VAL-0020": "dato",
+   "APP-017-ERR-0022": "error técnico",
+   "APP-017-ERR-0004": "error técnico",
+   "APP-017-ERR-0006": "regla",
+   "APP-017-AUTH-0001": "permiso",
+   "APP-017-TRX-0001": "atomicidad",
+   "APP-017-INT-0010": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0010"
+  ],
+  "evidence_ids": [
+   "EVD-001639",
+   "EVD-001640",
+   "EVD-001641",
+   "EVD-001642",
+   "EVD-001643"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0020",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "command",
+  "actor": "Responsable de comunicaciones",
+  "operation": "cerrar la campaña de correo electrónico",
+  "statement": "El responsable de comunicaciones puede cerrar la campaña de correo electrónico.",
+  "inputs": [
+   [
+    "closureDate",
+    "obligatorio (no nulo)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-017-ERR-0006",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-017-AUTH-0003",
+    "Solo los usuarios cuyo rol incluye el permiso «CLOSE_EMAIL_CAMPAIGN» (o ALL_FUNCTIONS) pueden cerrar la campaña de correo electrónico."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de comunicaciones autenticado con el permiso CLOSE_EMAIL_CAMPAIGN y datos de entrada válidos",
+    "solicita cerrar la campaña de correo electrónico",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-017-FR-0020"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un responsable de comunicaciones autenticado con el permiso CLOSE_EMAIL_CAMPAIGN que no informa «closureDate»",
+    "solicita cerrar la campaña de correo electrónico",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-017-VAL-0019"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CLOSE_EMAIL_CAMPAIGN",
+    "un usuario solicita cerrar la campaña de correo electrónico",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-017-FR-0020"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita cerrar la campaña de correo electrónico",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-AUTH-0003"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/email/campaign/{resourceId}"
+  ],
+  "component": "CloseEmailCampaignCommandHandler",
+  "service": "EmailCampaignWritePlatformCommandHandlerImpl.closeEmailCampaign",
+  "validators": [
+   "EmailCampaignValidator.validateClosedDate"
+  ],
+  "call_chain": [
+   "EmailCampaignWritePlatformCommandHandlerImpl.closeEmailCampaign",
+   "EmailCampaignValidator.validateClosedDate",
+   "EmailCampaignValidator.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-VAL-0019": "dato",
+   "APP-017-ERR-0023": "error técnico",
+   "APP-017-ERR-0003": "error técnico",
+   "APP-017-ERR-0006": "regla",
+   "APP-017-AUTH-0003": "permiso",
+   "APP-017-INT-0010": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0010"
+  ],
+  "evidence_ids": [
+   "EVD-001644",
+   "EVD-001645",
+   "EVD-001641",
+   "EVD-001646",
+   "EVD-001647"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0021",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "command",
+  "actor": "Responsable de comunicaciones",
+  "operation": "dar de alta la campaña de correo electrónico",
+  "statement": "El responsable de comunicaciones puede dar de alta la campaña de correo electrónico.",
+  "inputs": [
+   [
+    "campaignName",
+    "obligatorio y no vacío, longitud máxima 100"
+   ],
+   [
+    "campaignType",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "recurrence",
+    "obligatorio y no vacío"
+   ],
+   [
+    "recurrenceStartDate",
+    "obligatorio y no vacío"
+   ],
+   [
+    "businessRuleId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "emailSubject",
+    "obligatorio y no vacío, longitud máxima 50"
+   ],
+   [
+    "emailMessage",
+    "obligatorio y no vacío, longitud máxima 480"
+   ],
+   [
+    "paramValue",
+    "obligatorio y no vacío"
+   ],
+   [
+    "submittedOnDate",
+    "obligatorio (no nulo)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-017-ERR-0017",
+    "Si no se encuentra el informe indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-017-ERR-0006",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-017-AUTH-0006",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_EMAIL_CAMPAIGN» (o ALL_FUNCTIONS) pueden dar de alta la campaña de correo electrónico."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-017-TRX-0002",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de comunicaciones autenticado con el permiso CREATE_EMAIL_CAMPAIGN y datos de entrada válidos",
+    "solicita dar de alta la campaña de correo electrónico",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-017-FR-0021"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un responsable de comunicaciones autenticado con el permiso CREATE_EMAIL_CAMPAIGN que no informa «campaignName», «campaignType», «recurrence», «recurrenceStartDate», «businessRuleId», «emailSubject»",
+    "solicita dar de alta la campaña de correo electrónico",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-017-VAL-0001"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de comunicaciones autenticado con el permiso CREATE_EMAIL_CAMPAIGN y la situación descrita en la regla APP-017-ERR-0017",
+    "solicita dar de alta la campaña de correo electrónico",
+    "si no se encuentra el informe indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-017-ERR-0017"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_EMAIL_CAMPAIGN",
+    "un usuario solicita dar de alta la campaña de correo electrónico",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-017-FR-0021"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta la campaña de correo electrónico",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-AUTH-0006"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/email/campaign"
+  ],
+  "component": "CreateEmailCampaignCommandHandler",
+  "service": "EmailCampaignWritePlatformCommandHandlerImpl.create",
+  "validators": [
+   "EmailCampaignValidator.validateCreate"
+  ],
+  "call_chain": [
+   "EmailCampaignWritePlatformCommandHandlerImpl.create",
+   "EmailCampaignValidator.validateCreate",
+   "EmailCampaignWritePlatformCommandHandlerImpl.newCampaign",
+   "EmailCampaignValidator.throwExceptionIfValidationWarningsExist",
+   "ScheduledEmailAttachmentFileFormat.getValue"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-VAL-0001": "dato",
+   "APP-017-VAL-0002": "dato",
+   "APP-017-VAL-0003": "dato",
+   "APP-017-VAL-0004": "dato",
+   "APP-017-VAL-0005": "dato",
+   "APP-017-VAL-0006": "dato",
+   "APP-017-VAL-0007": "dato",
+   "APP-017-VAL-0008": "dato",
+   "APP-017-VAL-0009": "dato",
+   "APP-017-ERR-0017": "regla",
+   "APP-017-ERR-0018": "regla",
+   "APP-017-ERR-0007": "error técnico",
+   "APP-017-ERR-0006": "regla",
+   "APP-017-AUTH-0006": "permiso",
+   "APP-017-TRX-0002": "atomicidad",
+   "APP-017-INT-0004": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0004"
+  ],
+  "evidence_ids": [
+   "EVD-001648",
+   "EVD-001649",
+   "EVD-001650",
+   "EVD-001651",
+   "EVD-001652"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0022",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "command",
+  "actor": "Responsable de comunicaciones",
+  "operation": "dar de alta el correo electrónico",
+  "statement": "El responsable de comunicaciones puede dar de alta el correo electrónico.",
+  "inputs": [
+   [
+    "emailSubject",
+    "obligatorio y no vacío, longitud máxima 50"
+   ],
+   [
+    "emailMessage",
+    "obligatorio y no vacío"
+   ],
+   [
+    "clientId",
+    "regla «Either `»; se rechaza con «either.clientId.or.staffId.must.be.provided»"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-017-ERR-0028",
+    "El sistema rechaza la operación cuando se da la situación «The group, client or staff provided has no email address»."
+   ],
+   [
+    "APP-017-ERR-0011",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-017-AUTH-0005",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_EMAIL» (o ALL_FUNCTIONS) pueden dar de alta el correo electrónico."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-017-TRX-0003",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de comunicaciones autenticado con el permiso CREATE_EMAIL y datos de entrada válidos",
+    "solicita dar de alta el correo electrónico",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-017-FR-0022"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un responsable de comunicaciones autenticado con el permiso CREATE_EMAIL que no informa «emailSubject», «emailMessage»",
+    "solicita dar de alta el correo electrónico",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-017-VAL-0026"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de comunicaciones autenticado con el permiso CREATE_EMAIL y la situación descrita en la regla APP-017-ERR-0028",
+    "solicita dar de alta el correo electrónico",
+    "el sistema rechaza la operación cuando se da la situación «The group, client or staff provided has no email address»; no se guarda ningún cambio",
+    "APP-017-ERR-0028"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_EMAIL",
+    "un usuario solicita dar de alta el correo electrónico",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-017-FR-0022"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta el correo electrónico",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-AUTH-0005"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/email"
+  ],
+  "component": "CreateEmailCommandHandler",
+  "service": "EmailWritePlatformServiceJpaRepositoryImpl.create",
+  "validators": [
+   "EmailDataValidator.validateCreateRequest"
+  ],
+  "call_chain": [
+   "EmailWritePlatformServiceJpaRepositoryImpl.create",
+   "EmailDataValidator.validateCreateRequest",
+   "EmailMessageAssembler.assembleFromJson",
+   "EmailWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues",
+   "EmailDataValidator.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-VAL-0026": "dato",
+   "APP-017-VAL-0027": "dato",
+   "APP-017-VAL-0028": "dato",
+   "APP-017-VAL-0029": "dato",
+   "APP-017-ERR-0012": "error técnico",
+   "APP-017-ERR-0028": "regla",
+   "APP-017-ERR-0011": "regla",
+   "APP-017-AUTH-0005": "permiso",
+   "APP-017-TRX-0003": "atomicidad",
+   "APP-017-INT-0002": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0002"
+  ],
+  "evidence_ids": [
+   "EVD-001653",
+   "EVD-001654",
+   "EVD-001655",
+   "EVD-001656",
+   "EVD-001657"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0023",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "command",
+  "actor": "Responsable de comunicaciones",
+  "operation": "eliminar la campaña de correo electrónico",
+  "statement": "El responsable de comunicaciones puede eliminar la campaña de correo electrónico.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-017-BR-0009",
+    "Si la campaña de correo electrónico está activa, el sistema rechaza la operación con el aviso «email campaign cannot be deleted»."
+   ]
+  ],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "APP-017-AUTH-0014",
+    "Solo los usuarios cuyo rol incluye el permiso «DELETE_EMAIL_CAMPAIGN» (o ALL_FUNCTIONS) pueden eliminar la campaña de correo electrónico."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-017-TRX-0004",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de comunicaciones autenticado con el permiso DELETE_EMAIL_CAMPAIGN y datos de entrada válidos",
+    "solicita eliminar la campaña de correo electrónico",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-017-FR-0023"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de comunicaciones autenticado con el permiso DELETE_EMAIL_CAMPAIGN y la situación descrita en la regla APP-017-BR-0009",
+    "solicita eliminar la campaña de correo electrónico",
+    "si la campaña de correo electrónico está activa, el sistema rechaza la operación con el aviso «email campaign cannot be deleted»; no se guarda ningún cambio",
+    "APP-017-BR-0009"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso DELETE_EMAIL_CAMPAIGN",
+    "un usuario solicita eliminar la campaña de correo electrónico",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-017-FR-0023"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar la campaña de correo electrónico",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-AUTH-0014"
+   ]
+  ],
+  "endpoints": [
+   "DELETE /api/v1/email/campaign/{resourceId}"
+  ],
+  "component": "DeleteEmailCampaignCommandHandler",
+  "service": "EmailCampaignWritePlatformCommandHandlerImpl.delete",
+  "validators": [],
+  "call_chain": [
+   "EmailCampaignWritePlatformCommandHandlerImpl.delete"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-BR-0009": "regla",
+   "APP-017-ERR-0021": "error técnico",
+   "APP-017-AUTH-0014": "permiso",
+   "APP-017-TRX-0004": "atomicidad",
+   "APP-017-INT-0008": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0008"
+  ],
+  "evidence_ids": [
+   "EVD-001658",
+   "EVD-001659",
+   "EVD-001660",
+   "EVD-001661",
+   "EVD-001662"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0024",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "command",
+  "actor": "Responsable de comunicaciones",
+  "operation": "eliminar el correo electrónico",
+  "statement": "El responsable de comunicaciones puede eliminar el correo electrónico.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-017-ERR-0013",
+    "Si no se encuentra el correo electrónico indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-017-ERR-0028",
+    "El sistema rechaza la operación cuando se da la situación «The group, client or staff provided has no email address»."
+   ]
+  ],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "APP-017-AUTH-0013",
+    "Solo los usuarios cuyo rol incluye el permiso «DELETE_EMAIL» (o ALL_FUNCTIONS) pueden eliminar el correo electrónico."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-017-TRX-0005",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de comunicaciones autenticado con el permiso DELETE_EMAIL y datos de entrada válidos",
+    "solicita eliminar el correo electrónico",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-017-FR-0024"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de comunicaciones autenticado con el permiso DELETE_EMAIL y la situación descrita en la regla APP-017-ERR-0013",
+    "solicita eliminar el correo electrónico",
+    "si no se encuentra el correo electrónico indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-017-ERR-0013"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de comunicaciones autenticado con el permiso DELETE_EMAIL y la situación descrita en la regla APP-017-ERR-0028",
+    "solicita eliminar el correo electrónico",
+    "el sistema rechaza la operación cuando se da la situación «The group, client or staff provided has no email address»; no se guarda ningún cambio",
+    "APP-017-ERR-0028"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso DELETE_EMAIL",
+    "un usuario solicita eliminar el correo electrónico",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-017-FR-0024"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar el correo electrónico",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-AUTH-0013"
+   ]
+  ],
+  "endpoints": [
+   "DELETE /api/v1/email/{resourceId}"
+  ],
+  "component": "DeleteEmailCommandHandler",
+  "service": "EmailWritePlatformServiceJpaRepositoryImpl.delete",
+  "validators": [],
+  "call_chain": [
+   "EmailWritePlatformServiceJpaRepositoryImpl.delete",
+   "EmailMessageAssembler.assembleFromResourceId",
+   "EmailWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-ERR-0013": "regla",
+   "APP-017-ERR-0028": "regla",
+   "APP-017-AUTH-0013": "permiso",
+   "APP-017-TRX-0005": "atomicidad",
+   "APP-017-INT-0018": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0018"
+  ],
+  "evidence_ids": [
+   "EVD-001663",
+   "EVD-001664",
+   "EVD-001665",
+   "EVD-001666",
+   "EVD-001667"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0025",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "command",
+  "actor": "Responsable de comunicaciones",
+  "operation": "reactivar la campaña de correo electrónico",
+  "statement": "El responsable de comunicaciones puede reactivar la campaña de correo electrónico.",
+  "inputs": [
+   [
+    "activationDate",
+    "obligatorio (no nulo)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-017-ERR-0006",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-017-AUTH-0021",
+    "Solo los usuarios cuyo rol incluye el permiso «REACTIVATE_EMAIL_CAMPAIGN» (o ALL_FUNCTIONS) pueden reactivar la campaña de correo electrónico."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-017-TRX-0006",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de comunicaciones autenticado con el permiso REACTIVATE_EMAIL_CAMPAIGN y datos de entrada válidos",
+    "solicita reactivar la campaña de correo electrónico",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-017-FR-0025"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un responsable de comunicaciones autenticado con el permiso REACTIVATE_EMAIL_CAMPAIGN que no informa «activationDate»",
+    "solicita reactivar la campaña de correo electrónico",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-017-VAL-0020"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso REACTIVATE_EMAIL_CAMPAIGN",
+    "un usuario solicita reactivar la campaña de correo electrónico",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-017-FR-0025"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita reactivar la campaña de correo electrónico",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-AUTH-0021"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/email/campaign/{resourceId}"
+  ],
+  "component": "ReactivateEmailCampaignCommandHandler",
+  "service": "EmailCampaignWritePlatformCommandHandlerImpl.reactivateEmailCampaign",
+  "validators": [
+   "EmailCampaignValidator.validateActivation"
+  ],
+  "call_chain": [
+   "EmailCampaignWritePlatformCommandHandlerImpl.reactivateEmailCampaign",
+   "EmailCampaignValidator.validateActivation",
+   "EmailCampaignValidator.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-VAL-0020": "dato",
+   "APP-017-ERR-0024": "error técnico",
+   "APP-017-ERR-0004": "error técnico",
+   "APP-017-ERR-0006": "regla",
+   "APP-017-AUTH-0021": "permiso",
+   "APP-017-TRX-0006": "atomicidad",
+   "APP-017-INT-0010": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0010"
+  ],
+  "evidence_ids": [
+   "EVD-001668",
+   "EVD-001669",
+   "EVD-001641",
+   "EVD-001670",
+   "EVD-001671"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0026",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "command",
+  "actor": "Responsable de comunicaciones",
+  "operation": "modificar la campaña de correo electrónico",
+  "statement": "El responsable de comunicaciones puede modificar la campaña de correo electrónico.",
+  "inputs": [
+   [
+    "campaignName",
+    "obligatorio y no vacío, longitud máxima 100"
+   ],
+   [
+    "campaignType",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "recurrence",
+    "obligatorio y no vacío"
+   ],
+   [
+    "recurrenceStartDate",
+    "obligatorio y no vacío"
+   ],
+   [
+    "businessRuleId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "emailMessage",
+    "obligatorio y no vacío, longitud máxima 480"
+   ],
+   [
+    "paramValue",
+    "obligatorio y no vacío"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-017-BR-0008",
+    "Si la campaña de correo electrónico está activa, el sistema rechaza la operación con el aviso «email campaign cannot be updated»."
+   ],
+   [
+    "APP-017-ERR-0020",
+    "Si no se encuentra el informe indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-017-ERR-0006",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-017-AUTH-0029",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_EMAIL_CAMPAIGN» (o ALL_FUNCTIONS) pueden modificar la campaña de correo electrónico."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-017-TRX-0007",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de comunicaciones autenticado con el permiso UPDATE_EMAIL_CAMPAIGN y datos de entrada válidos",
+    "solicita modificar la campaña de correo electrónico",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-017-FR-0026"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un responsable de comunicaciones autenticado con el permiso UPDATE_EMAIL_CAMPAIGN que no informa «campaignName», «campaignType», «recurrence», «recurrenceStartDate», «businessRuleId», «emailMessage»",
+    "solicita modificar la campaña de correo electrónico",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-017-VAL-0010"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de comunicaciones autenticado con el permiso UPDATE_EMAIL_CAMPAIGN y la situación descrita en la regla APP-017-BR-0008",
+    "solicita modificar la campaña de correo electrónico",
+    "si la campaña de correo electrónico está activa, el sistema rechaza la operación con el aviso «email campaign cannot be updated»; no se guarda ningún cambio",
+    "APP-017-BR-0008"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de comunicaciones autenticado con el permiso UPDATE_EMAIL_CAMPAIGN y la situación descrita en la regla APP-017-ERR-0020",
+    "solicita modificar la campaña de correo electrónico",
+    "si no se encuentra el informe indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-017-ERR-0020"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_EMAIL_CAMPAIGN",
+    "un usuario solicita modificar la campaña de correo electrónico",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-017-FR-0026"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar la campaña de correo electrónico",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-AUTH-0029"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/email/campaign/{resourceId}"
+  ],
+  "component": "UpdateEmailCampaignCommandHandler",
+  "service": "EmailCampaignWritePlatformCommandHandlerImpl.update",
+  "validators": [
+   "EmailCampaignValidator.validateForUpdate"
+  ],
+  "call_chain": [
+   "EmailCampaignWritePlatformCommandHandlerImpl.update",
+   "EmailCampaignValidator.validateForUpdate",
+   "EmailCampaignWritePlatformCommandHandlerImpl.updateCampaign",
+   "EmailCampaignWritePlatformCommandHandlerImpl.handleDataIntegrityIssues",
+   "EmailCampaignValidator.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-VAL-0010": "dato",
+   "APP-017-VAL-0011": "dato",
+   "APP-017-VAL-0012": "dato",
+   "APP-017-VAL-0013": "dato",
+   "APP-017-VAL-0014": "dato",
+   "APP-017-VAL-0015": "dato",
+   "APP-017-VAL-0016": "dato",
+   "APP-017-BR-0008": "regla",
+   "APP-017-ERR-0019": "error técnico",
+   "APP-017-ERR-0020": "regla",
+   "APP-017-ERR-0001": "error técnico",
+   "APP-017-ERR-0006": "regla",
+   "APP-017-AUTH-0029": "permiso",
+   "APP-017-TRX-0007": "atomicidad",
+   "APP-017-INT-0011": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0011"
+  ],
+  "evidence_ids": [
+   "EVD-001672",
+   "EVD-001673",
+   "EVD-001674",
+   "EVD-001675",
+   "EVD-001676"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0027",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "command",
+  "actor": "Responsable de comunicaciones",
+  "operation": "modificar el correo electrónico",
+  "statement": "El responsable de comunicaciones puede modificar el correo electrónico.",
+  "inputs": [
+   [
+    "clientId",
+    "regla «Either `»"
+   ],
+   [
+    "emailMessage",
+    "obligatorio y no vacío"
+   ],
+   [
+    "emailSubject",
+    "obligatorio y no vacío, longitud máxima 50"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-017-ERR-0013",
+    "Si no se encuentra el correo electrónico indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-017-ERR-0028",
+    "El sistema rechaza la operación cuando se da la situación «The group, client or staff provided has no email address»."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-017-AUTH-0028",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_EMAIL» (o ALL_FUNCTIONS) pueden modificar el correo electrónico."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-017-TRX-0008",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de comunicaciones autenticado con el permiso UPDATE_EMAIL y datos de entrada válidos",
+    "solicita modificar el correo electrónico",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-017-FR-0027"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un responsable de comunicaciones autenticado con el permiso UPDATE_EMAIL que no informa «emailMessage», «emailSubject»",
+    "solicita modificar el correo electrónico",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-017-FLD-0016"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de comunicaciones autenticado con el permiso UPDATE_EMAIL y la situación descrita en la regla APP-017-ERR-0013",
+    "solicita modificar el correo electrónico",
+    "si no se encuentra el correo electrónico indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-017-ERR-0013"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de comunicaciones autenticado con el permiso UPDATE_EMAIL y la situación descrita en la regla APP-017-ERR-0028",
+    "solicita modificar el correo electrónico",
+    "el sistema rechaza la operación cuando se da la situación «The group, client or staff provided has no email address»; no se guarda ningún cambio",
+    "APP-017-ERR-0028"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_EMAIL",
+    "un usuario solicita modificar el correo electrónico",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-017-FR-0027"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el correo electrónico",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-AUTH-0028"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/email/{resourceId}"
+  ],
+  "component": "UpdateEmailCommandHandler",
+  "service": "EmailWritePlatformServiceJpaRepositoryImpl.update",
+  "validators": [
+   "EmailDataValidator.validateUpdateRequest"
+  ],
+  "call_chain": [
+   "EmailWritePlatformServiceJpaRepositoryImpl.update",
+   "EmailDataValidator.validateUpdateRequest",
+   "EmailMessageAssembler.assembleFromResourceId",
+   "EmailWritePlatformServiceJpaRepositoryImpl.updateMessage",
+   "EmailWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-FLD-0016": "dato",
+   "APP-017-FLD-0017": "dato",
+   "APP-017-FLD-0018": "dato",
+   "APP-017-ERR-0010": "error técnico",
+   "APP-017-ERR-0013": "regla",
+   "APP-017-ERR-0028": "regla",
+   "APP-017-AUTH-0028": "permiso",
+   "APP-017-TRX-0008": "atomicidad",
+   "APP-017-INT-0020": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0020"
+  ],
+  "evidence_ids": [
+   "EVD-001677",
+   "EVD-001678",
+   "EVD-001679",
+   "EVD-001680",
+   "EVD-001681"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0028",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "command",
+  "actor": "Responsable de comunicaciones",
+  "operation": "modificar la configuración de correo",
+  "statement": "El responsable de comunicaciones puede modificar la configuración de correo.",
+  "inputs": [
+   [
+    "SMTP_PASSWORD",
+    "obligatorio y no vacío, longitud máxima 50"
+   ],
+   [
+    "SMTP_PORT",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "SMTP_SERVER",
+    "obligatorio y no vacío, longitud máxima 100"
+   ],
+   [
+    "SMTP_USERNAME",
+    "obligatorio y no vacío, longitud máxima 150"
+   ]
+  ],
+  "rules": [],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-017-AUTH-0032",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_EMAIL_CONFIGURATION» (o ALL_FUNCTIONS) pueden modificar la configuración de correo."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-017-TRX-0009",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de comunicaciones autenticado con el permiso UPDATE_EMAIL_CONFIGURATION y datos de entrada válidos",
+    "solicita modificar la configuración de correo",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-017-FR-0028"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un responsable de comunicaciones autenticado con el permiso UPDATE_EMAIL_CONFIGURATION que no informa «SMTP_PASSWORD», «SMTP_PORT», «SMTP_SERVER», «SMTP_USERNAME»",
+    "solicita modificar la configuración de correo",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-017-FLD-0012"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_EMAIL_CONFIGURATION",
+    "un usuario solicita modificar la configuración de correo",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-017-FR-0028"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar la configuración de correo",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-AUTH-0032"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/email/configuration"
+  ],
+  "component": "UpdateEmailConfigurationCommandHandler",
+  "service": "EmailConfigurationWritePlatformServiceImpl.update",
+  "validators": [
+   "EmailConfigurationValidator.isValidEmail",
+   "EmailConfigurationValidator.validateUpdateConfiguration"
+  ],
+  "call_chain": [
+   "EmailConfigurationWritePlatformServiceImpl.update",
+   "EmailConfigurationValidator.isValidEmail",
+   "EmailConfigurationValidator.validateUpdateConfiguration"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-FLD-0012": "dato",
+   "APP-017-FLD-0013": "dato",
+   "APP-017-FLD-0014": "dato",
+   "APP-017-FLD-0015": "dato",
+   "APP-017-VAL-0022": "dato",
+   "APP-017-VAL-0023": "dato",
+   "APP-017-VAL-0024": "dato",
+   "APP-017-VAL-0025": "dato",
+   "APP-017-ERR-0026": "error técnico",
+   "APP-017-ERR-0008": "error técnico",
+   "APP-017-AUTH-0032": "permiso",
+   "APP-017-TRX-0009": "atomicidad",
+   "APP-017-INT-0013": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0013"
+  ],
+  "evidence_ids": [
+   "EVD-001682",
+   "EVD-001683",
+   "EVD-001684",
+   "EVD-001685",
+   "EVD-001686"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0029",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "command",
+  "actor": "Responsable de comunicaciones",
+  "operation": "activar la campaña SMS",
+  "statement": "El responsable de comunicaciones puede activar la campaña SMS.",
+  "inputs": [
+   [
+    "activationDate",
+    "obligatorio (no nulo)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-017-BR-0027",
+    "El sistema rechaza la operación cuando se da la situación «Loan Type cannot be 0 for the Triggered Sms Campaign»."
+   ],
+   [
+    "APP-017-ERR-0042",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-017-AUTH-0002",
+    "Solo los usuarios cuyo rol incluye el permiso «ACTIVATE_SMSCAMPAIGN» (o ALL_FUNCTIONS) pueden activar la campaña SMS."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-017-TRX-0012",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de comunicaciones autenticado con el permiso ACTIVATE_SMSCAMPAIGN y datos de entrada válidos",
+    "solicita activar la campaña SMS",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-017-FR-0029"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un responsable de comunicaciones autenticado con el permiso ACTIVATE_SMSCAMPAIGN que no informa «activationDate»",
+    "solicita activar la campaña SMS",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-017-VAL-0055"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de comunicaciones autenticado con el permiso ACTIVATE_SMSCAMPAIGN y la situación descrita en la regla APP-017-BR-0027",
+    "solicita activar la campaña SMS",
+    "el sistema rechaza la operación cuando se da la situación «Loan Type cannot be 0 for the Triggered Sms Campaign»; no se guarda ningún cambio",
+    "APP-017-BR-0027"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso ACTIVATE_SMSCAMPAIGN",
+    "un usuario solicita activar la campaña SMS",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-017-FR-0029"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita activar la campaña SMS",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-AUTH-0002"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/smscampaigns/{campaignId}"
+  ],
+  "component": "ActivateSmsCampaignCommandHandler",
+  "service": "SmsCampaignWritePlatformServiceJpaImpl.activateSmsCampaign",
+  "validators": [
+   "SmsCampaignValidator.validateActivation"
+  ],
+  "call_chain": [
+   "SmsCampaignWritePlatformServiceJpaImpl.activateSmsCampaign",
+   "SmsCampaignValidator.validateActivation",
+   "SmsCampaignWritePlatformServiceJpaImpl.insertDirectCampaignIntoSmsOutboundTable",
+   "SmsCampaignValidator.throwExceptionIfValidationWarningsExist",
+   "SmsCampaignValidator.isValidNotificationOrSms",
+   "SmsCampaignWritePlatformServiceJpaImpl.getRunReportByServiceImpl",
+   "SmsCampaignWritePlatformServiceJpaImpl.compileSmsTemplate",
+   "SmsMessageScheduledJobServiceImpl.sendTriggeredMessages",
+   "ReadReportingServiceImpl.retrieveGenericResultSetForSmsEmailCampaign",
+   "GenericDataServiceImpl.generateJsonFromGenericResultsetData",
+   "NotificationSenderService.sendNotification"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-VAL-0055": "dato",
+   "APP-017-ERR-0055": "error técnico",
+   "APP-017-ERR-0040": "error técnico",
+   "APP-017-BR-0027": "regla",
+   "APP-017-ERR-0042": "regla",
+   "APP-017-AUTH-0002": "permiso",
+   "APP-017-TRX-0012": "atomicidad",
+   "APP-017-INT-0034": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0034"
+  ],
+  "evidence_ids": [
+   "EVD-001687",
+   "EVD-001688",
+   "EVD-001689",
+   "EVD-001690",
+   "EVD-001691"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0030",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "command",
+  "actor": "Responsable de comunicaciones",
+  "operation": "cerrar la campaña SMS",
+  "statement": "El responsable de comunicaciones puede cerrar la campaña SMS.",
+  "inputs": [
+   [
+    "closureDate",
+    "obligatorio (no nulo)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-017-ERR-0042",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-017-AUTH-0004",
+    "Solo los usuarios cuyo rol incluye el permiso «CLOSE_SMSCAMPAIGN» (o ALL_FUNCTIONS) pueden cerrar la campaña SMS."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de comunicaciones autenticado con el permiso CLOSE_SMSCAMPAIGN y datos de entrada válidos",
+    "solicita cerrar la campaña SMS",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-017-FR-0030"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un responsable de comunicaciones autenticado con el permiso CLOSE_SMSCAMPAIGN que no informa «closureDate»",
+    "solicita cerrar la campaña SMS",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-017-VAL-0054"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CLOSE_SMSCAMPAIGN",
+    "un usuario solicita cerrar la campaña SMS",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-017-FR-0030"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita cerrar la campaña SMS",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-AUTH-0004"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/smscampaigns/{campaignId}"
+  ],
+  "component": "CloseSmsCampaignCommandHandler",
+  "service": "SmsCampaignWritePlatformServiceJpaImpl.closeSmsCampaign",
+  "validators": [
+   "SmsCampaignValidator.validateClosedDate"
+  ],
+  "call_chain": [
+   "SmsCampaignWritePlatformServiceJpaImpl.closeSmsCampaign",
+   "SmsCampaignValidator.validateClosedDate",
+   "SmsCampaignValidator.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-VAL-0054": "dato",
+   "APP-017-ERR-0056": "error técnico",
+   "APP-017-ERR-0039": "error técnico",
+   "APP-017-ERR-0042": "regla",
+   "APP-017-AUTH-0004": "permiso",
+   "APP-017-INT-0034": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0034"
+  ],
+  "evidence_ids": [
+   "EVD-001692",
+   "EVD-001693",
+   "EVD-001689",
+   "EVD-001694",
+   "EVD-001695"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0031",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "command",
+  "actor": "Responsable de comunicaciones",
+  "operation": "dar de alta la campaña SMS",
+  "statement": "El responsable de comunicaciones puede dar de alta la campaña SMS.",
+  "inputs": [
+   [
+    "campaignName",
+    "obligatorio y no vacío, longitud máxima 100"
+   ],
+   [
+    "campaignType",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "triggerType",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "frequency",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "interval",
+    "obligatorio y no vacío"
+   ],
+   [
+    "repeatsOnDay",
+    "obligatorio y no vacío"
+   ],
+   [
+    "recurrenceStartDate",
+    "obligatorio y no vacío"
+   ],
+   [
+    "runReportId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "message",
+    "obligatorio y no vacío, longitud máxima 480"
+   ],
+   [
+    "paramValue",
+    "obligatorio y no vacío"
+   ],
+   [
+    "getKey()",
+    "obligatorio y no vacío"
+   ],
+   [
+    "submittedOnDate",
+    "obligatorio (no nulo)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-017-BR-0022",
+    "El sistema rechaza la operación cuando se da la situación «sms campaign duplicate name»."
+   ],
+   [
+    "APP-017-BR-0023",
+    "El sistema rechaza la operación cuando se da la situación «Recurrence start date cannot be the past date»."
+   ],
+   [
+    "APP-017-ERR-0051",
+    "Si no se encuentra el informe indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-017-ERR-0042",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-017-AUTH-0010",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_SMSCAMPAIGN» (o ALL_FUNCTIONS) pueden dar de alta la campaña SMS."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-017-TRX-0013",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de comunicaciones autenticado con el permiso CREATE_SMSCAMPAIGN y datos de entrada válidos",
+    "solicita dar de alta la campaña SMS",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-017-FR-0031"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un responsable de comunicaciones autenticado con el permiso CREATE_SMSCAMPAIGN que no informa «campaignName», «campaignType», «triggerType», «frequency», «interval», «repeatsOnDay»",
+    "solicita dar de alta la campaña SMS",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-017-VAL-0030"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de comunicaciones autenticado con el permiso CREATE_SMSCAMPAIGN y la situación descrita en la regla APP-017-BR-0022",
+    "solicita dar de alta la campaña SMS",
+    "el sistema rechaza la operación cuando se da la situación «sms campaign duplicate name»; no se guarda ningún cambio",
+    "APP-017-BR-0022"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de comunicaciones autenticado con el permiso CREATE_SMSCAMPAIGN y la situación descrita en la regla APP-017-BR-0023",
+    "solicita dar de alta la campaña SMS",
+    "el sistema rechaza la operación cuando se da la situación «Recurrence start date cannot be the past date»; no se guarda ningún cambio",
+    "APP-017-BR-0023"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de comunicaciones autenticado con el permiso CREATE_SMSCAMPAIGN y la situación descrita en la regla APP-017-ERR-0051",
+    "solicita dar de alta la campaña SMS",
+    "si no se encuentra el informe indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-017-ERR-0051"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_SMSCAMPAIGN",
+    "un usuario solicita dar de alta la campaña SMS",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-017-FR-0031"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta la campaña SMS",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-AUTH-0010"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/smscampaigns"
+  ],
+  "component": "CreateSmsCampaignCommandHandler",
+  "service": "SmsCampaignWritePlatformServiceJpaImpl.create",
+  "validators": [
+   "SmsCampaignValidator.validateCreate"
+  ],
+  "call_chain": [
+   "SmsCampaignWritePlatformServiceJpaImpl.create",
+   "SmsCampaignValidator.validateCreate",
+   "SmsCampaignWritePlatformServiceJpaImpl.newCampaign",
+   "SmsCampaignWritePlatformServiceJpaImpl.handleDataIntegrityIssues",
+   "SmsCampaignValidator.throwExceptionIfValidationWarningsExist",
+   "SmsCampaignWritePlatformServiceJpaImpl.constructRecurrence"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-VAL-0030": "dato",
+   "APP-017-VAL-0031": "dato",
+   "APP-017-VAL-0032": "dato",
+   "APP-017-VAL-0033": "dato",
+   "APP-017-VAL-0034": "dato",
+   "APP-017-VAL-0035": "dato",
+   "APP-017-VAL-0036": "dato",
+   "APP-017-VAL-0037": "dato",
+   "APP-017-VAL-0038": "dato",
+   "APP-017-VAL-0039": "dato",
+   "APP-017-VAL-0040": "dato",
+   "APP-017-VAL-0041": "dato",
+   "APP-017-BR-0022": "regla",
+   "APP-017-BR-0023": "regla",
+   "APP-017-ERR-0051": "regla",
+   "APP-017-ERR-0043": "error técnico",
+   "APP-017-BR-0028": "regla",
+   "APP-017-ERR-0042": "regla",
+   "APP-017-AUTH-0010": "permiso",
+   "APP-017-TRX-0013": "atomicidad",
+   "APP-017-INT-0030": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0030"
+  ],
+  "evidence_ids": [
+   "EVD-001696",
+   "EVD-001697",
+   "EVD-001698",
+   "EVD-001699",
+   "EVD-001700"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0032",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "command",
+  "actor": "Responsable de comunicaciones",
+  "operation": "eliminar la campaña SMS",
+  "statement": "El responsable de comunicaciones puede eliminar la campaña SMS.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-017-BR-0026",
+    "Si la campaña SMS está activa, el sistema rechaza la operación con el aviso «sms campaign cannot be deleted»."
+   ]
+  ],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "APP-017-AUTH-0018",
+    "Solo los usuarios cuyo rol incluye el permiso «DELETE_SMSCAMPAIGN» (o ALL_FUNCTIONS) pueden eliminar la campaña SMS."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-017-TRX-0014",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de comunicaciones autenticado con el permiso DELETE_SMSCAMPAIGN y datos de entrada válidos",
+    "solicita eliminar la campaña SMS",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-017-FR-0032"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de comunicaciones autenticado con el permiso DELETE_SMSCAMPAIGN y la situación descrita en la regla APP-017-BR-0026",
+    "solicita eliminar la campaña SMS",
+    "si la campaña SMS está activa, el sistema rechaza la operación con el aviso «sms campaign cannot be deleted»; no se guarda ningún cambio",
+    "APP-017-BR-0026"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso DELETE_SMSCAMPAIGN",
+    "un usuario solicita eliminar la campaña SMS",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-017-FR-0032"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar la campaña SMS",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-AUTH-0018"
+   ]
+  ],
+  "endpoints": [
+   "DELETE /api/v1/smscampaigns/{campaignId}"
+  ],
+  "component": "DeleteSmsCampaignCommandHandler",
+  "service": "SmsCampaignWritePlatformServiceJpaImpl.delete",
+  "validators": [],
+  "call_chain": [
+   "SmsCampaignWritePlatformServiceJpaImpl.delete"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-BR-0026": "regla",
+   "APP-017-ERR-0054": "error técnico",
+   "APP-017-AUTH-0018": "permiso",
+   "APP-017-TRX-0014": "atomicidad",
+   "APP-017-INT-0033": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0033"
+  ],
+  "evidence_ids": [
+   "EVD-001701",
+   "EVD-001702",
+   "EVD-001703",
+   "EVD-001704",
+   "EVD-001705"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0033",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "command",
+  "actor": "Responsable de comunicaciones",
+  "operation": "reactivar la campaña SMS",
+  "statement": "El responsable de comunicaciones puede reactivar la campaña SMS.",
+  "inputs": [
+   [
+    "activationDate",
+    "obligatorio (no nulo)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-017-BR-0027",
+    "El sistema rechaza la operación cuando se da la situación «Loan Type cannot be 0 for the Triggered Sms Campaign»."
+   ],
+   [
+    "APP-017-ERR-0042",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "La operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados."
+  ],
+  "access": [
+   [
+    "APP-017-AUTH-0022",
+    "Solo los usuarios cuyo rol incluye el permiso «REACTIVATE_SMSCAMPAIGN» (o ALL_FUNCTIONS) pueden reactivar la campaña SMS."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-017-TRX-0015",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de comunicaciones autenticado con el permiso REACTIVATE_SMSCAMPAIGN y datos de entrada válidos",
+    "solicita reactivar la campaña SMS",
+    "la operación queda registrada y el sistema devuelve el identificador del elemento afectado y los cambios aplicados",
+    "APP-017-FR-0033"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un responsable de comunicaciones autenticado con el permiso REACTIVATE_SMSCAMPAIGN que no informa «activationDate»",
+    "solicita reactivar la campaña SMS",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-017-VAL-0055"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de comunicaciones autenticado con el permiso REACTIVATE_SMSCAMPAIGN y la situación descrita en la regla APP-017-BR-0027",
+    "solicita reactivar la campaña SMS",
+    "el sistema rechaza la operación cuando se da la situación «Loan Type cannot be 0 for the Triggered Sms Campaign»; no se guarda ningún cambio",
+    "APP-017-BR-0027"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso REACTIVATE_SMSCAMPAIGN",
+    "un usuario solicita reactivar la campaña SMS",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-017-FR-0033"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita reactivar la campaña SMS",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-AUTH-0022"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/smscampaigns/{campaignId}"
+  ],
+  "component": "ReactivateSmsCampaignCommandHandler",
+  "service": "SmsCampaignWritePlatformServiceJpaImpl.reactivateSmsCampaign",
+  "validators": [
+   "SmsCampaignValidator.validateActivation"
+  ],
+  "call_chain": [
+   "SmsCampaignWritePlatformServiceJpaImpl.reactivateSmsCampaign",
+   "SmsCampaignValidator.validateActivation",
+   "SmsCampaignWritePlatformServiceJpaImpl.insertDirectCampaignIntoSmsOutboundTable",
+   "SmsCampaignValidator.throwExceptionIfValidationWarningsExist",
+   "SmsCampaignValidator.isValidNotificationOrSms",
+   "SmsCampaignWritePlatformServiceJpaImpl.getRunReportByServiceImpl",
+   "SmsCampaignWritePlatformServiceJpaImpl.compileSmsTemplate",
+   "SmsMessageScheduledJobServiceImpl.sendTriggeredMessages",
+   "ReadReportingServiceImpl.retrieveGenericResultSetForSmsEmailCampaign",
+   "GenericDataServiceImpl.generateJsonFromGenericResultsetData",
+   "NotificationSenderService.sendNotification"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-VAL-0055": "dato",
+   "APP-017-ERR-0058": "error técnico",
+   "APP-017-ERR-0040": "error técnico",
+   "APP-017-BR-0027": "regla",
+   "APP-017-ERR-0042": "regla",
+   "APP-017-AUTH-0022": "permiso",
+   "APP-017-TRX-0015": "atomicidad",
+   "APP-017-INT-0034": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0034"
+  ],
+  "evidence_ids": [
+   "EVD-001706",
+   "EVD-001707",
+   "EVD-001689",
+   "EVD-001708",
+   "EVD-001709"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0034",
+  "application_id": "APP-017",
+  "capability": "Campañas SMS/email",
+  "kind": "command",
+  "actor": "Responsable de comunicaciones",
+  "operation": "modificar la campaña SMS",
+  "statement": "El responsable de comunicaciones puede modificar la campaña SMS.",
+  "inputs": [
+   [
+    "campaignName",
+    "obligatorio y no vacío, longitud máxima 100"
+   ],
+   [
+    "campaignType",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "triggerType",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "recurrence",
+    "obligatorio y no vacío"
+   ],
+   [
+    "recurrenceStartDate",
+    "obligatorio y no vacío"
+   ],
+   [
+    "runReportId",
+    "obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "message",
+    "obligatorio y no vacío, longitud máxima 480"
+   ],
+   [
+    "paramValue",
+    "obligatorio y no vacío"
+   ],
+   [
+    "getKey()",
+    "obligatorio y no vacío"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-017-BR-0024",
+    "Si la campaña SMS está activa, el sistema rechaza la operación con el aviso «sms campaign cannot be updated»."
+   ],
+   [
+    "APP-017-BR-0025",
+    "El sistema rechaza la operación cuando se da la situación «sms campaign duplicate name»."
+   ],
+   [
+    "APP-017-ERR-0053",
+    "Si no se encuentra el informe indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-017-ERR-0042",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-017-AUTH-0034",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_SMSCAMPAIGN» (o ALL_FUNCTIONS) pueden modificar la campaña SMS."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-017-TRX-0016",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de comunicaciones autenticado con el permiso UPDATE_SMSCAMPAIGN y datos de entrada válidos",
+    "solicita modificar la campaña SMS",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-017-FR-0034"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un responsable de comunicaciones autenticado con el permiso UPDATE_SMSCAMPAIGN que no informa «campaignName», «campaignType», «triggerType», «recurrence», «recurrenceStartDate», «runReportId»",
+    "solicita modificar la campaña SMS",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-017-VAL-0042"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de comunicaciones autenticado con el permiso UPDATE_SMSCAMPAIGN y la situación descrita en la regla APP-017-BR-0024",
+    "solicita modificar la campaña SMS",
+    "si la campaña SMS está activa, el sistema rechaza la operación con el aviso «sms campaign cannot be updated»; no se guarda ningún cambio",
+    "APP-017-BR-0024"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de comunicaciones autenticado con el permiso UPDATE_SMSCAMPAIGN y la situación descrita en la regla APP-017-BR-0025",
+    "solicita modificar la campaña SMS",
+    "el sistema rechaza la operación cuando se da la situación «sms campaign duplicate name»; no se guarda ningún cambio",
+    "APP-017-BR-0025"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de comunicaciones autenticado con el permiso UPDATE_SMSCAMPAIGN y la situación descrita en la regla APP-017-ERR-0053",
+    "solicita modificar la campaña SMS",
+    "si no se encuentra el informe indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-017-ERR-0053"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_SMSCAMPAIGN",
+    "un usuario solicita modificar la campaña SMS",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-017-FR-0034"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar la campaña SMS",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-AUTH-0034"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/smscampaigns/{campaignId}"
+  ],
+  "component": "UpdateSmsCampaignCommandHandler",
+  "service": "SmsCampaignWritePlatformServiceJpaImpl.update",
+  "validators": [
+   "SmsCampaignValidator.validateForUpdate"
+  ],
+  "call_chain": [
+   "SmsCampaignWritePlatformServiceJpaImpl.update",
+   "SmsCampaignValidator.validateForUpdate",
+   "SmsCampaignWritePlatformServiceJpaImpl.updateCampaign",
+   "SmsCampaignWritePlatformServiceJpaImpl.handleDataIntegrityIssues",
+   "SmsCampaignValidator.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-VAL-0042": "dato",
+   "APP-017-VAL-0043": "dato",
+   "APP-017-VAL-0044": "dato",
+   "APP-017-VAL-0045": "dato",
+   "APP-017-VAL-0046": "dato",
+   "APP-017-VAL-0047": "dato",
+   "APP-017-VAL-0048": "dato",
+   "APP-017-VAL-0049": "dato",
+   "APP-017-VAL-0050": "dato",
+   "APP-017-BR-0024": "regla",
+   "APP-017-BR-0025": "regla",
+   "APP-017-ERR-0052": "error técnico",
+   "APP-017-ERR-0053": "regla",
+   "APP-017-ERR-0037": "error técnico",
+   "APP-017-BR-0028": "regla",
+   "APP-017-ERR-0042": "regla",
+   "APP-017-AUTH-0034": "permiso",
+   "APP-017-TRX-0016": "atomicidad",
+   "APP-017-INT-0035": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0035"
+  ],
+  "evidence_ids": [
+   "EVD-001710",
+   "EVD-001711",
+   "EVD-001712",
+   "EVD-001713",
+   "EVD-001714"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0035",
+  "application_id": "APP-017",
+  "capability": "Mensajería SMS",
+  "kind": "command",
+  "actor": "Responsable de comunicaciones",
+  "operation": "dar de alta el SMS",
+  "statement": "El responsable de comunicaciones puede dar de alta el SMS.",
+  "inputs": [
+   [
+    "groupId",
+    "regla «cannot.be.passed.with.staffId»; se rechaza con «cannot.be.passed.with.staffId»; obligatorio (no nulo), entero > 0; regla «cannot.be.passed.with.clientId»; se rechaza con «cannot.be.passed.with.clientId»"
+   ],
+   [
+    "clientId",
+    "regla «cannot.be.passed.with.staffId»; se rechaza con «cannot.be.passed.with.staffId»; regla «cannot.be.passed.with.groupId»; se rechaza con «cannot.be.passed.with.groupId»; obligatorio (no nulo), entero > 0"
+   ],
+   [
+    "staffId",
+    "regla «no.entity.provided»; se rechaza con «no.entity.provided»; regla «cannot.be.passed.with.groupId»; se rechaza con «cannot.be.passed.with.groupId»; regla «cannot.be.passed.with.clientId»; se rechaza con «cannot.be.passed.with.clientId»; obligatorio (no nulo), entero largo > 0"
+   ],
+   [
+    "message",
+    "obligatorio y no vacío, longitud máxima 1000"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-017-ERR-0078",
+    "El sistema rechaza la operación cuando se da la situación «The group, client or staff provided has no mobile no»."
+   ],
+   [
+    "APP-017-ERR-0072",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "El elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)."
+  ],
+  "access": [
+   [
+    "APP-017-AUTH-0009",
+    "Solo los usuarios cuyo rol incluye el permiso «CREATE_SMS» (o ALL_FUNCTIONS) pueden dar de alta el SMS."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-017-TRX-0018",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de comunicaciones autenticado con el permiso CREATE_SMS y datos de entrada válidos",
+    "solicita dar de alta el SMS",
+    "el elemento queda registrado y el sistema devuelve su identificador (y el identificador externo, si se informó)",
+    "APP-017-FR-0035"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un responsable de comunicaciones autenticado con el permiso CREATE_SMS que no informa «groupId», «clientId», «staffId», «message»",
+    "solicita dar de alta el SMS",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-017-VAL-0057"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de comunicaciones autenticado con el permiso CREATE_SMS y la situación descrita en la regla APP-017-ERR-0078",
+    "solicita dar de alta el SMS",
+    "el sistema rechaza la operación cuando se da la situación «The group, client or staff provided has no mobile no»; no se guarda ningún cambio",
+    "APP-017-ERR-0078"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso CREATE_SMS",
+    "un usuario solicita dar de alta el SMS",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-017-FR-0035"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita dar de alta el SMS",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-AUTH-0009"
+   ]
+  ],
+  "endpoints": [
+   "POST /api/v1/sms"
+  ],
+  "component": "CreateSmsCommandHandler",
+  "service": "SmsWritePlatformServiceJpaRepositoryImpl.create",
+  "validators": [
+   "SmsDataValidator.validateForCreate"
+  ],
+  "call_chain": [
+   "SmsWritePlatformServiceJpaRepositoryImpl.create",
+   "SmsDataValidator.validateForCreate",
+   "SmsMessageAssembler.assembleFromJson",
+   "SmsWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues",
+   "SmsDataValidator.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-VAL-0057": "dato",
+   "APP-017-VAL-0058": "dato",
+   "APP-017-VAL-0059": "dato",
+   "APP-017-VAL-0060": "dato",
+   "APP-017-VAL-0061": "dato",
+   "APP-017-VAL-0062": "dato",
+   "APP-017-VAL-0063": "dato",
+   "APP-017-VAL-0065": "dato",
+   "APP-017-VAL-0066": "dato",
+   "APP-017-VAL-0067": "dato",
+   "APP-017-VAL-0068": "dato",
+   "APP-017-VAL-0069": "dato",
+   "APP-017-VAL-0070": "dato",
+   "APP-017-VAL-0071": "dato",
+   "APP-017-VAL-0072": "dato",
+   "APP-017-VAL-0073": "dato",
+   "APP-017-VAL-0074": "dato",
+   "APP-017-VAL-0075": "dato",
+   "APP-017-ERR-0073": "error técnico",
+   "APP-017-ERR-0075": "error técnico",
+   "APP-017-ERR-0078": "regla",
+   "APP-017-ERR-0072": "regla",
+   "APP-017-AUTH-0009": "permiso",
+   "APP-017-TRX-0018": "atomicidad",
+   "APP-017-INT-0024": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0024"
+  ],
+  "evidence_ids": [
+   "EVD-001715",
+   "EVD-001716",
+   "EVD-001717",
+   "EVD-001718",
+   "EVD-001719"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0036",
+  "application_id": "APP-017",
+  "capability": "Mensajería SMS",
+  "kind": "command",
+  "actor": "Responsable de comunicaciones",
+  "operation": "eliminar el SMS",
+  "statement": "El responsable de comunicaciones puede eliminar el SMS.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-017-ERR-0074",
+    "Si no se encuentra el SMS indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-017-ERR-0078",
+    "El sistema rechaza la operación cuando se da la situación «The group, client or staff provided has no mobile no»."
+   ]
+  ],
+  "result": [
+   "El elemento se elimina y deja de estar disponible para nuevas operaciones."
+  ],
+  "access": [
+   [
+    "APP-017-AUTH-0017",
+    "Solo los usuarios cuyo rol incluye el permiso «DELETE_SMS» (o ALL_FUNCTIONS) pueden eliminar el SMS."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-017-TRX-0019",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de comunicaciones autenticado con el permiso DELETE_SMS y datos de entrada válidos",
+    "solicita eliminar el SMS",
+    "el elemento se elimina y deja de estar disponible para nuevas operaciones",
+    "APP-017-FR-0036"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de comunicaciones autenticado con el permiso DELETE_SMS y la situación descrita en la regla APP-017-ERR-0074",
+    "solicita eliminar el SMS",
+    "si no se encuentra el SMS indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-017-ERR-0074"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de comunicaciones autenticado con el permiso DELETE_SMS y la situación descrita en la regla APP-017-ERR-0078",
+    "solicita eliminar el SMS",
+    "el sistema rechaza la operación cuando se da la situación «The group, client or staff provided has no mobile no»; no se guarda ningún cambio",
+    "APP-017-ERR-0078"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso DELETE_SMS",
+    "un usuario solicita eliminar el SMS",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-017-FR-0036"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita eliminar el SMS",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-AUTH-0017"
+   ]
+  ],
+  "endpoints": [
+   "DELETE /api/v1/sms/{resourceId}"
+  ],
+  "component": "DeleteSmsCommandHandler",
+  "service": "SmsWritePlatformServiceJpaRepositoryImpl.delete",
+  "validators": [],
+  "call_chain": [
+   "SmsWritePlatformServiceJpaRepositoryImpl.delete",
+   "SmsMessageAssembler.assembleFromResourceId",
+   "SmsWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-ERR-0074": "regla",
+   "APP-017-ERR-0078": "regla",
+   "APP-017-AUTH-0017": "permiso",
+   "APP-017-TRX-0019": "atomicidad",
+   "APP-017-INT-0026": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0026"
+  ],
+  "evidence_ids": [
+   "EVD-001720",
+   "EVD-001721",
+   "EVD-001722",
+   "EVD-001723",
+   "EVD-001724"
+  ]
+ },
+ {
+  "requirement_id": "APP-017-FR-0037",
+  "application_id": "APP-017",
+  "capability": "Mensajería SMS",
+  "kind": "command",
+  "actor": "Responsable de comunicaciones",
+  "operation": "modificar el SMS",
+  "statement": "El responsable de comunicaciones puede modificar el SMS.",
+  "inputs": [
+   [
+    "message",
+    "obligatorio y no vacío, longitud máxima 1000"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-017-ERR-0074",
+    "Si no se encuentra el SMS indicado/a, el sistema rechaza la operación indicando que no existe."
+   ],
+   [
+    "APP-017-ERR-0078",
+    "El sistema rechaza la operación cuando se da la situación «The group, client or staff provided has no mobile no»."
+   ],
+   [
+    "APP-017-ERR-0072",
+    "Si algún dato de entrada incumple sus validaciones, el sistema rechaza la petición y devuelve la lista completa de errores detectados (no se guarda ningún cambio)."
+   ]
+  ],
+  "result": [
+   "Se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado."
+  ],
+  "access": [
+   [
+    "APP-017-AUTH-0033",
+    "Solo los usuarios cuyo rol incluye el permiso «UPDATE_SMS» (o ALL_FUNCTIONS) pueden modificar el SMS."
+   ],
+   [
+    "",
+    "Cada envío queda registrado en el registro de comandos (autor, fecha y datos) para auditoría. Si la institución activa maker-checker para este permiso, la operación queda pendiente y solo se aplica cuando otro usuario la aprueba."
+   ]
+  ],
+  "atomicity": [
+   [
+    "APP-017-TRX-0020",
+    "La operación es atómica: o se aplican todos sus cambios o, ante cualquier error, no se guarda ninguno."
+   ]
+  ],
+  "exceptions": [
+   "Datos obligatorios ausentes o con formato no válido → la petición se rechaza por validación indicando cada campo erróneo.",
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Operación correcta",
+    "un responsable de comunicaciones autenticado con el permiso UPDATE_SMS y datos de entrada válidos",
+    "solicita modificar el SMS",
+    "se guardan los cambios y el sistema devuelve únicamente los datos que han cambiado",
+    "APP-017-FR-0037"
+   ],
+   [
+    "Dato obligatorio ausente",
+    "un responsable de comunicaciones autenticado con el permiso UPDATE_SMS que no informa «message»",
+    "solicita modificar el SMS",
+    "el sistema rechaza la petición indicando los campos obligatorios y no guarda cambios",
+    "APP-017-VAL-0064"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de comunicaciones autenticado con el permiso UPDATE_SMS y la situación descrita en la regla APP-017-ERR-0074",
+    "solicita modificar el SMS",
+    "si no se encuentra el SMS indicado/a, el sistema rechaza la operación indicando que no existe; no se guarda ningún cambio",
+    "APP-017-ERR-0074"
+   ],
+   [
+    "Regla de negocio",
+    "un responsable de comunicaciones autenticado con el permiso UPDATE_SMS y la situación descrita en la regla APP-017-ERR-0078",
+    "solicita modificar el SMS",
+    "el sistema rechaza la operación cuando se da la situación «The group, client or staff provided has no mobile no»; no se guarda ningún cambio",
+    "APP-017-ERR-0078"
+   ],
+   [
+    "Maker-checker activo",
+    "maker-checker activado para el permiso UPDATE_SMS",
+    "un usuario solicita modificar el SMS",
+    "la operación queda pendiente de aprobación y no se aplica hasta que otro usuario la aprueba",
+    "APP-017-FR-0037"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita modificar el SMS",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-017-AUTH-0033"
+   ]
+  ],
+  "endpoints": [
+   "PUT /api/v1/sms/{resourceId}"
+  ],
+  "component": "UpdateSmsCommandHandler",
+  "service": "SmsWritePlatformServiceJpaRepositoryImpl.update",
+  "validators": [
+   "SmsDataValidator.validateForUpdate"
+  ],
+  "call_chain": [
+   "SmsWritePlatformServiceJpaRepositoryImpl.update",
+   "SmsDataValidator.validateForUpdate",
+   "SmsMessageAssembler.assembleFromResourceId",
+   "SmsWritePlatformServiceJpaRepositoryImpl.updateMessage",
+   "SmsWritePlatformServiceJpaRepositoryImpl.handleDataIntegrityIssues",
+   "SmsDataValidator.throwExceptionIfValidationWarningsExist"
+  ],
+  "events": [],
+  "linked": {
+   "APP-017-VAL-0064": "dato",
+   "APP-017-ERR-0071": "error técnico",
+   "APP-017-ERR-0074": "regla",
+   "APP-017-ERR-0078": "regla",
+   "APP-017-ERR-0072": "regla",
+   "APP-017-AUTH-0033": "permiso",
+   "APP-017-TRX-0020": "atomicidad",
+   "APP-017-INT-0028": "contrato"
+  },
+  "contract_ids": [
+   "APP-017-INT-0028"
+  ],
+  "evidence_ids": [
+   "EVD-001725",
+   "EVD-001726",
+   "EVD-001727",
+   "EVD-001728",
+   "EVD-001729"
+  ]
+ }
+]

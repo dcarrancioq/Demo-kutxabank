@@ -1,0 +1,474 @@
+[
+ {
+  "requirement_id": "APP-003-FR-0001",
+  "application_id": "APP-003",
+  "capability": "Procesamiento de comandos",
+  "kind": "query",
+  "actor": "Usuario creador (maker)",
+  "operation": "consultar el listado de los asientos de auditoría",
+  "statement": "El usuario creador (maker) puede consultar el listado de los asientos de auditoría.",
+  "inputs": [
+   [
+    "limit",
+    "criterio opcional de consulta (número máximo de resultados)"
+   ],
+   [
+    "offset",
+    "criterio opcional de consulta (desplazamiento de paginación)"
+   ],
+   [
+    "orderBy",
+    "criterio opcional de consulta (campo de ordenación)"
+   ],
+   [
+    "paged",
+    "criterio opcional de consulta (paginación)"
+   ],
+   [
+    "sortOrder",
+    "criterio opcional de consulta (sentido de ordenación)"
+   ]
+  ],
+  "rules": [
+   [
+    "APP-003-BR-0007",
+    "El sistema rechaza la operación cuando se da la situación «The parameter `status` must be an integer»."
+   ],
+   [
+    "APP-002-BR-0003",
+    "El sistema rechaza la operación cuando se da la situación «invalid SQL statement (detected '…' pattern)»."
+   ],
+   [
+    "APP-003-ERR-0042",
+    "El sistema rechaza la operación cuando se da la situación «Invalid Audit Search Template UseType»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «AUDIT» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un usuario creador (maker) autenticado con el permiso AUDIT y datos existentes",
+    "solicita consultar el listado de los asientos de auditoría",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-003-FR-0001"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los asientos de auditoría",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-003-FR-0001"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/audits"
+  ],
+  "component": "AuditsApiResource.retrieveAuditEntries",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "AuditsApiResource.retrieveAuditEntries",
+   "AuditReadPlatformServiceImpl.getExtraCriteria",
+   "AuditReadPlatformServiceImpl.retrievePaginatedAuditEntries",
+   "AuditReadPlatformServiceImpl.retrieveAuditEntries",
+   "AuditReadPlatformServiceImpl.parseStatus",
+   "DefaultSqlValidator.validate",
+   "PaginationParametersDataValidator.validateParameterValues",
+   "DatabaseSpecificSQLGenerator.calcFoundRows",
+   "ColumnValidator.validateSqlInjection",
+   "PaginationHelper.fetchPage",
+   "AuditReadPlatformServiceImpl.retrieveEntries"
+  ],
+  "events": [],
+  "linked": {
+   "APP-003-BR-0007": "regla",
+   "APP-002-BR-0003": "regla",
+   "APP-003-ERR-0042": "regla",
+   "APP-003-INT-0001": "contrato"
+  },
+  "contract_ids": [
+   "APP-003-INT-0001"
+  ],
+  "evidence_ids": [
+   "EVD-001941"
+  ]
+ },
+ {
+  "requirement_id": "APP-003-FR-0002",
+  "application_id": "APP-003",
+  "capability": "Procesamiento de comandos",
+  "kind": "query",
+  "actor": "Usuario creador (maker)",
+  "operation": "obtener la plantilla (valores por defecto y opciones) para la búsqueda de auditoría",
+  "statement": "El usuario creador (maker) puede obtener la plantilla (valores por defecto y opciones) para la búsqueda de auditoría.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-003-ERR-0044",
+    "El sistema rechaza la operación cuando se da la situación «Invalid Audit Search Template UseType»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «AUDIT» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un usuario creador (maker) autenticado con el permiso AUDIT y datos existentes",
+    "solicita obtener la plantilla (valores por defecto y opciones) para la búsqueda de auditoría",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-003-FR-0002"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita obtener la plantilla (valores por defecto y opciones) para la búsqueda de auditoría",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-003-FR-0002"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/audits/searchtemplate"
+  ],
+  "component": "AuditsApiResource.retrieveAuditSearchTemplate",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "AuditsApiResource.retrieveAuditSearchTemplate",
+   "AuditReadPlatformServiceImpl.retrieveSearchTemplate",
+   "AppUserReadPlatformServiceImpl.retrieveSearchTemplate",
+   "DatabaseSpecificSQLGenerator.escape",
+   "AuditReadPlatformServiceImpl.makercheckerCapabilityOnly"
+  ],
+  "events": [],
+  "linked": {
+   "APP-003-ERR-0044": "regla",
+   "APP-003-INT-0002": "contrato"
+  },
+  "contract_ids": [
+   "APP-003-INT-0002"
+  ],
+  "evidence_ids": [
+   "EVD-001942"
+  ]
+ },
+ {
+  "requirement_id": "APP-003-FR-0003",
+  "application_id": "APP-003",
+  "capability": "Procesamiento de comandos",
+  "kind": "query",
+  "actor": "Usuario creador (maker)",
+  "operation": "consultar el detalle del asiento de auditoría",
+  "statement": "El usuario creador (maker) puede consultar el detalle del asiento de auditoría.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-003-ERR-0043",
+    "Si no se encuentra el comando indicado/a, el sistema rechaza la operación indicando que no existe."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «AUDIT» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "El elemento consultado no existe → el sistema indica que no se encuentra.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un usuario creador (maker) autenticado con el permiso AUDIT y datos existentes",
+    "solicita consultar el detalle del asiento de auditoría",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-003-FR-0003"
+   ],
+   [
+    "Elemento inexistente",
+    "un usuario creador (maker) autenticado con el permiso AUDIT y un identificador que no existe",
+    "solicita consultar el detalle del asiento de auditoría",
+    "el sistema responde que el elemento no se encuentra",
+    "APP-003-FR-0003"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el detalle del asiento de auditoría",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-003-FR-0003"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/audits/{auditId}"
+  ],
+  "component": "AuditsApiResource.retrieveAuditEntry",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "AuditsApiResource.retrieveAuditEntry",
+   "AuditReadPlatformServiceImpl.retrieveAuditEntry",
+   "AuditReadPlatformServiceImpl.replaceIdsOnAuditData",
+   "AuditReadPlatformServiceImpl.toAuditData"
+  ],
+  "events": [],
+  "linked": {
+   "APP-003-ERR-0043": "regla",
+   "APP-003-INT-0003": "contrato"
+  },
+  "contract_ids": [
+   "APP-003-INT-0003"
+  ],
+  "evidence_ids": [
+   "EVD-001943"
+  ]
+ },
+ {
+  "requirement_id": "APP-003-FR-0004",
+  "application_id": "APP-003",
+  "capability": "Procesamiento de comandos",
+  "kind": "query",
+  "actor": "Usuario creador (maker)",
+  "operation": "consultar el listado de los comandos",
+  "statement": "El usuario creador (maker) puede consultar el listado de los comandos.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-003-ERR-0042",
+    "El sistema rechaza la operación cuando se da la situación «Invalid Audit Search Template UseType»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un usuario creador (maker) autenticado y datos existentes",
+    "solicita consultar el listado de los comandos",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-003-FR-0004"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de los comandos",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-003-FR-0004"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/makercheckers"
+  ],
+  "component": "MakercheckersApiResource.retrieveCommands",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "MakercheckersApiResource.retrieveCommands",
+   "AuditReadPlatformServiceImpl.retrieveAllEntriesToBeChecked",
+   "MakercheckersApiResource.getExtraCriteria",
+   "AuditReadPlatformServiceImpl.retrieveEntries"
+  ],
+  "events": [],
+  "linked": {
+   "APP-003-ERR-0042": "regla",
+   "APP-003-INT-0004": "contrato"
+  },
+  "contract_ids": [
+   "APP-003-INT-0004"
+  ],
+  "evidence_ids": [
+   "EVD-001944"
+  ]
+ },
+ {
+  "requirement_id": "APP-003-FR-0005",
+  "application_id": "APP-003",
+  "capability": "Procesamiento de comandos",
+  "kind": "query",
+  "actor": "Usuario creador (maker)",
+  "operation": "obtener la plantilla (valores por defecto y opciones) para la búsqueda de auditoría",
+  "statement": "El usuario creador (maker) puede obtener la plantilla (valores por defecto y opciones) para la búsqueda de auditoría.",
+  "inputs": [],
+  "rules": [
+   [
+    "APP-003-ERR-0044",
+    "El sistema rechaza la operación cuando se da la situación «Invalid Audit Search Template UseType»."
+   ]
+  ],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere un usuario autenticado de la institución; el permiso concreto no se resuelve estáticamente (UNKNOWN)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Incumplimiento de una regla de negocio → la operación se rechaza con el motivo y no se guarda ningún cambio.",
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un usuario creador (maker) autenticado y datos existentes",
+    "solicita obtener la plantilla (valores por defecto y opciones) para la búsqueda de auditoría",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-003-FR-0005"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita obtener la plantilla (valores por defecto y opciones) para la búsqueda de auditoría",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-003-FR-0005"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v1/makercheckers/searchtemplate"
+  ],
+  "component": "MakercheckersApiResource.retrieveAuditSearchTemplate",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "MakercheckersApiResource.retrieveAuditSearchTemplate",
+   "AuditReadPlatformServiceImpl.retrieveSearchTemplate",
+   "AppUserReadPlatformServiceImpl.retrieveSearchTemplate",
+   "DatabaseSpecificSQLGenerator.escape",
+   "AuditReadPlatformServiceImpl.makercheckerCapabilityOnly"
+  ],
+  "events": [],
+  "linked": {
+   "APP-003-ERR-0044": "regla",
+   "APP-003-INT-0005": "contrato"
+  },
+  "contract_ids": [
+   "APP-003-INT-0005"
+  ],
+  "evidence_ids": [
+   "EVD-001945"
+  ]
+ },
+ {
+  "requirement_id": "APP-003-FR-0006",
+  "application_id": "APP-003",
+  "capability": "Procesamiento de comandos",
+  "kind": "query",
+  "actor": "Usuario creador (maker)",
+  "operation": "consultar el listado de las auditorías",
+  "statement": "El usuario creador (maker) puede consultar el listado de las auditorías.",
+  "inputs": [
+   [
+    "limit",
+    "criterio opcional de consulta (número máximo de resultados)"
+   ],
+   [
+    "offset",
+    "criterio opcional de consulta (desplazamiento de paginación)"
+   ],
+   [
+    "orderBy",
+    "criterio opcional de consulta (campo de ordenación)"
+   ],
+   [
+    "sortOrder",
+    "criterio opcional de consulta (sentido de ordenación)"
+   ]
+  ],
+  "rules": [],
+  "result": [
+   "El sistema devuelve la información solicitada; la consulta no modifica ningún dato."
+  ],
+  "access": [
+   [
+    "",
+    "Requiere el permiso «AUDIT» (o ALL_FUNCTIONS)."
+   ]
+  ],
+  "atomicity": [],
+  "exceptions": [
+   "Usuario sin el permiso requerido → acceso denegado sin modificar datos."
+  ],
+  "acceptance": [
+   [
+    "Consulta correcta",
+    "un usuario creador (maker) autenticado con el permiso AUDIT y datos existentes",
+    "solicita consultar el listado de las auditorías",
+    "el sistema devuelve la información y no modifica ningún dato",
+    "APP-003-FR-0006"
+   ],
+   [
+    "Sin permiso",
+    "un usuario autenticado sin el permiso requerido",
+    "solicita consultar el listado de las auditorías",
+    "el sistema deniega el acceso y no modifica datos",
+    "APP-003-FR-0006"
+   ]
+  ],
+  "endpoints": [
+   "GET /api/v2/audits"
+  ],
+  "component": "AuditsV2ApiResource.retrieveAllAudits",
+  "service": null,
+  "validators": [],
+  "call_chain": [
+   "AuditsV2ApiResource.retrieveAllAudits",
+   "AuditsV2ApiDelegate.retrieveAllAudits",
+   "AuditReadPlatformServiceImpl.getExtraCriteria",
+   "AuditReadPlatformServiceImpl.retrievePaginatedAuditEntries"
+  ],
+  "events": [],
+  "linked": {
+   "APP-003-INT-0008": "contrato"
+  },
+  "contract_ids": [
+   "APP-003-INT-0008"
+  ],
+  "evidence_ids": [
+   "EVD-001948"
+  ]
+ }
+]
