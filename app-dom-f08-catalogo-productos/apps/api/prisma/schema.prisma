@@ -1,0 +1,321 @@
+// DOM-F08 Catálogo de Productos y Precios — modelo físico (SQLite) derivado de data-model.json.
+// Cada modelo se mapea (@@map) a la tabla AS-IS propietaria del dominio para conservar la trazabilidad.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Fund {
+  id           Int                     @id @default(autoincrement())
+  name         String                  @unique
+  externalId   String?                 @unique @map("external_id")
+  loanProducts LoanProduct[]
+  wcProducts   WorkingCapitalLoanProduct[]
+
+  @@map("m_fund")
+}
+
+model Rate {
+  id           Int      @id @default(autoincrement())
+  name         String
+  percentage   Float
+  productApply Int      @map("product_apply")
+  active       Boolean  @default(true)
+  createdDate  DateTime @default(now()) @map("created_date")
+  modifiedDate DateTime @updatedAt @map("lastmodified_date")
+
+  @@map("m_rate")
+}
+
+model FloatingRate {
+  id               Int                  @id @default(autoincrement())
+  name             String               @unique
+  isBaseLendingRate Boolean             @default(false) @map("is_base_lending_rate")
+  isActive         Boolean              @default(true) @map("is_active")
+  periods          FloatingRatePeriod[]
+  loanProducts     LoanProduct[]
+  createdDate      DateTime             @default(now()) @map("created_date")
+  modifiedDate     DateTime             @updatedAt @map("lastmodified_date")
+
+  @@map("m_floating_rates")
+}
+
+model FloatingRatePeriod {
+  id                              Int          @id @default(autoincrement())
+  floatingRateId                  Int          @map("floating_rates_id")
+  floatingRate                    FloatingRate @relation(fields: [floatingRateId], references: [id], onDelete: Cascade)
+  fromDate                        String       @map("from_date")
+  interestRate                    Float        @map("interest_rate")
+  isDifferentialToBaseLendingRate Boolean      @default(false) @map("is_differential_to_base_lending_rate")
+  isActive                        Boolean      @default(true) @map("is_active")
+
+  @@map("m_floating_rates_periods")
+}
+
+model TaxComponent {
+  id                Int                   @id @default(autoincrement())
+  name              String
+  percentage        Float
+  debitAccountType  Int?                  @map("debit_account_type_enum")
+  debitAccountId    Int?                  @map("debit_account_id")
+  creditAccountType Int?                  @map("credit_account_type_enum")
+  creditAccountId   Int?                  @map("credit_account_id")
+  startDate         String                @map("start_date")
+  history           TaxComponentHistory[]
+  mappings          TaxGroupMapping[]
+  createdDate       DateTime              @default(now()) @map("created_date")
+  modifiedDate      DateTime              @updatedAt @map("lastmodified_date")
+
+  @@map("m_tax_component")
+}
+
+model TaxComponentHistory {
+  id             Int          @id @default(autoincrement())
+  taxComponentId Int          @map("tax_component_id")
+  taxComponent   TaxComponent @relation(fields: [taxComponentId], references: [id], onDelete: Cascade)
+  percentage     Float
+  startDate      String       @map("start_date")
+  endDate        String       @map("end_date")
+
+  @@map("m_tax_component_history")
+}
+
+model TaxGroup {
+  id           Int               @id @default(autoincrement())
+  name         String
+  mappings     TaxGroupMapping[]
+  charges      Charge[]
+  createdDate  DateTime          @default(now()) @map("created_date")
+  modifiedDate DateTime          @updatedAt @map("lastmodified_date")
+
+  @@map("m_tax_group")
+}
+
+model TaxGroupMapping {
+  id             Int          @id @default(autoincrement())
+  taxGroupId     Int          @map("tax_group_id")
+  taxGroup       TaxGroup     @relation(fields: [taxGroupId], references: [id], onDelete: Cascade)
+  taxComponentId Int          @map("tax_component_id")
+  taxComponent   TaxComponent @relation(fields: [taxComponentId], references: [id])
+  startDate      String       @map("start_date")
+  endDate        String?      @map("end_date")
+
+  @@map("m_tax_group_mappings")
+}
+
+model Charge {
+  id                    Int                 @id @default(autoincrement())
+  name                  String
+  currencyCode          String              @map("currency_code")
+  chargeAppliesTo       Int                 @map("charge_applies_to_enum")
+  chargeTimeType        Int                 @map("charge_time_enum")
+  chargeCalculationType Int                 @map("charge_calculation_enum")
+  chargePaymentMode     Int?                @map("charge_payment_mode_enum")
+  amount                Float
+  penalty               Boolean             @default(false) @map("is_penalty")
+  active                Boolean             @default(true) @map("is_active")
+  deleted               Boolean             @default(false) @map("is_deleted")
+  minCap                Float?              @map("min_cap")
+  maxCap                Float?              @map("max_cap")
+  feeInterval           Int?                @map("fee_interval")
+  feeFrequency          Int?                @map("fee_frequency")
+  taxGroupId            Int?                @map("tax_group_id")
+  taxGroup              TaxGroup?           @relation(fields: [taxGroupId], references: [id])
+  loanProducts          LoanProductCharge[]
+
+  @@map("m_charge")
+}
+
+model AccountNumberFormat {
+  id              Int     @id @default(autoincrement())
+  accountType     Int     @unique @map("account_type_enum")
+  prefixType      Int     @map("prefix_type_enum")
+  prefixCharacter String? @map("prefix_character")
+
+  @@map("c_account_number_format")
+}
+
+model InterestRateChart {
+  id                        Int                @id @default(autoincrement())
+  name                      String
+  description               String?
+  fromDate                  String             @map("from_date")
+  endDate                   String?            @map("end_date")
+  isPrimaryGroupingByAmount Boolean            @default(false) @map("is_primary_grouping_by_amount")
+  slabs                     InterestRateSlab[]
+
+  @@map("m_interest_rate_chart")
+}
+
+model InterestRateSlab {
+  id                 Int               @id @default(autoincrement())
+  chartId            Int               @map("interest_rate_chart_id")
+  chart              InterestRateChart @relation(fields: [chartId], references: [id], onDelete: Cascade)
+  description        String?
+  periodType         Int?              @map("period_type_enum")
+  fromPeriod         Int?              @map("from_period")
+  toPeriod           Int?              @map("to_period")
+  amountRangeFrom    Float?            @map("amount_range_from")
+  amountRangeTo      Float?            @map("amount_range_to")
+  annualInterestRate Float             @map("annual_interest_rate")
+  currencyCode       String            @map("currency_code")
+
+  @@map("m_interest_rate_slab")
+}
+
+model LoanProduct {
+  id                                      Int                 @id @default(autoincrement())
+  name                                    String              @unique
+  shortName                               String              @unique @map("short_name")
+  externalId                              String?             @unique @map("external_id")
+  description                             String?
+  fundId                                  Int?                @map("fund_id")
+  fund                                    Fund?               @relation(fields: [fundId], references: [id])
+  startDate                               String?             @map("start_date")
+  closeDate                               String?             @map("close_date")
+  includeInBorrowerCycle                  Boolean             @default(false) @map("include_in_borrower_cycle")
+  currencyCode                            String              @map("currency_code")
+  digitsAfterDecimal                      Int                 @map("currency_digits")
+  inMultiplesOf                           Int?                @map("currency_multiplesof")
+  principal                               Float               @map("principal_amount")
+  minPrincipal                            Float?              @map("min_principal_amount")
+  maxPrincipal                            Float?              @map("max_principal_amount")
+  numberOfRepayments                      Int                 @map("number_of_repayments")
+  minNumberOfRepayments                   Int?                @map("min_number_of_repayments")
+  maxNumberOfRepayments                   Int?                @map("max_number_of_repayments")
+  repaymentEvery                          Int                 @map("repay_every")
+  repaymentFrequencyType                  Int                 @map("repayment_period_frequency_enum")
+  isLinkedToFloatingInterestRates         Boolean             @default(false) @map("is_linked_to_floating_interest_rates")
+  interestRatePerPeriod                   Float?              @map("nominal_interest_rate_per_period")
+  minInterestRatePerPeriod                Float?              @map("min_nominal_interest_rate_per_period")
+  maxInterestRatePerPeriod                Float?              @map("max_nominal_interest_rate_per_period")
+  interestRateFrequencyType               Int?                @map("interest_period_frequency_enum")
+  floatingRatesId                         Int?                @map("floating_rates_id")
+  floatingRate                            FloatingRate?       @relation(fields: [floatingRatesId], references: [id])
+  interestRateDifferential                Float?              @map("interest_rate_differential")
+  minDifferentialLendingRate              Float?              @map("min_differential_lending_rate")
+  defaultDifferentialLendingRate          Float?              @map("default_differential_lending_rate")
+  maxDifferentialLendingRate              Float?              @map("max_differential_lending_rate")
+  isFloatingInterestRateCalculationAllowed Boolean            @default(false) @map("is_floating_interest_rate_calculation_allowed")
+  amortizationType                        Int                 @map("amortization_method_enum")
+  interestType                            Int                 @map("interest_method_enum")
+  interestCalculationPeriodType           Int                 @map("interest_calculated_in_period_enum")
+  isInterestRecalculationEnabled          Boolean             @default(false) @map("interest_recalculation_enabled")
+  transactionProcessingStrategyCode       String              @map("loan_transaction_strategy_code")
+  graceOnPrincipalPayment                 Int?                @map("grace_on_principal_periods")
+  graceOnInterestPayment                  Int?                @map("grace_on_interest_periods")
+  inArrearsTolerance                      Float?              @map("arrearstolerance_amount")
+  daysInYearType                          Int                 @map("days_in_year_enum")
+  daysInMonthType                         Int                 @map("days_in_month_enum")
+  accountingRule                          Int                 @map("accounting_type")
+  charges                                 LoanProductCharge[]
+  mixAsOwner                              ProductMix[]        @relation("mixOwner")
+  mixAsRestricted                         ProductMix[]        @relation("mixRestricted")
+
+  @@map("m_product_loan")
+}
+
+model LoanProductCharge {
+  productId Int         @map("product_loan_id")
+  product   LoanProduct @relation(fields: [productId], references: [id], onDelete: Cascade)
+  chargeId  Int         @map("charge_id")
+  charge    Charge      @relation(fields: [chargeId], references: [id])
+
+  @@id([productId, chargeId])
+  @@map("m_product_loan_charge")
+}
+
+model ProductMix {
+  id                  Int         @id @default(autoincrement())
+  productId           Int         @map("product_id")
+  product             LoanProduct @relation("mixOwner", fields: [productId], references: [id], onDelete: Cascade)
+  restrictedProductId Int         @map("restricted_product_id")
+  restrictedProduct   LoanProduct @relation("mixRestricted", fields: [restrictedProductId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, restrictedProductId])
+  @@map("m_product_mix")
+}
+
+model WorkingCapitalLoanProduct {
+  id                   Int     @id @default(autoincrement())
+  name                 String  @unique
+  shortName            String  @unique @map("short_name")
+  externalId           String? @unique @map("external_id")
+  description          String?
+  fundId               Int?    @map("fund_id")
+  fund                 Fund?   @relation(fields: [fundId], references: [id])
+  startDate            String? @map("start_date")
+  closeDate            String? @map("close_date")
+  currencyCode         String  @map("currency_code")
+  digitsAfterDecimal   Int     @map("currency_digits")
+  inMultiplesOf        Int?    @map("currency_multiplesof")
+  amortizationType     Int     @map("amortization_type")
+  npvDayCount          Int     @map("npv_day_count")
+  principal            Float   @map("principal_amount")
+  minPrincipal         Float?  @map("min_principal_amount")
+  maxPrincipal         Float?  @map("max_principal_amount")
+  periodPaymentRate    Float   @map("period_payment_rate")
+  minPeriodPaymentRate Float?  @map("min_period_payment_rate")
+  maxPeriodPaymentRate Float?  @map("max_period_payment_rate")
+  discount             Float?
+  repaymentEvery       Int     @map("repayment_every")
+  repaymentFrequencyType Int   @map("repayment_frequency_enum")
+  delinquencyGraceDays Int?    @map("delinquency_grace_days")
+  accountingRule       Int     @map("accounting_type")
+
+  @@map("m_wc_loan_product")
+}
+
+model ShareProduct {
+  id                                        Int                  @id @default(autoincrement())
+  name                                      String               @unique
+  shortName                                 String               @map("short_name")
+  externalId                                String               @map("external_id")
+  description                               String
+  currencyCode                              String               @map("currency_code")
+  digitsAfterDecimal                        Int                  @map("currency_digits")
+  inMultiplesOf                             Int?                 @map("currency_multiplesof")
+  totalShares                               Int                  @map("total_shares")
+  sharesIssued                              Int                  @map("issued_shares")
+  unitPrice                                 Float                @map("unit_price")
+  capitalAmount                             Float                @map("capital_amount")
+  minimumShares                             Int?                 @map("minimum_client_shares")
+  nominalShares                             Int                  @map("nominal_client_shares")
+  maximumShares                             Int?                 @map("maximum_client_shares")
+  allowDividendCalculationForInactiveClients Boolean             @default(false) @map("allow_dividends_inactive_clients")
+  lockinPeriodFrequency                     Int?                 @map("lockin_period_frequency")
+  lockinPeriodFrequencyType                 Int?                 @map("lockin_period_frequency_enum")
+  accountingRule                            Int                  @map("accounting_type")
+  marketPrices                              ShareMarketPrice[]
+  dividends                                 ShareDividend[]
+
+  @@map("m_share_product")
+}
+
+model ShareMarketPrice {
+  id         Int          @id @default(autoincrement())
+  productId  Int          @map("product_id")
+  product    ShareProduct @relation(fields: [productId], references: [id], onDelete: Cascade)
+  fromDate   String       @map("from_date")
+  shareValue Float        @map("share_value")
+
+  @@map("m_share_product_market_price")
+}
+
+model ShareDividend {
+  id                      Int          @id @default(autoincrement())
+  productId               Int          @map("product_id")
+  product                 ShareProduct @relation(fields: [productId], references: [id], onDelete: Cascade)
+  amount                  Float
+  dividendPeriodStartDate String       @map("dividend_period_start_date")
+  dividendPeriodEndDate   String       @map("dividend_period_end_date")
+  status                  Int          @default(1)
+  createdDate             DateTime     @default(now()) @map("created_date")
+
+  @@map("m_share_product_dividend_pay_out")
+}

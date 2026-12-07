@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+test-results
+playwright-report
+packages/shared/src/generated
+apps/api/prisma/migrations
+contracts/openapi.json
+package-lock.json

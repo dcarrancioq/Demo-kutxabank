@@ -1,0 +1,1305 @@
+{
+  "domainId": "DOM-F08",
+  "domainName": "Catálogo de Productos y Precios",
+  "status": "PROPOSED",
+  "source": "dominios to-be_fineract/DOM-F08-Producto-Precios",
+  "functionalRequirements": [
+    {
+      "id": "DOM-F08-FR-001",
+      "title": "Capacidad «Definición de productos de préstamo»",
+      "description": "Catálogo de Productos y Precios debe proporcionar la capacidad «Definición de productos de préstamo» preservando los 627 requisitos AS-IS heredados (VAL 364, FLD 148, ERR 44, BR 28, DATA 13, INT 12, FR 11, TRX 7) de APP-006.",
+      "sourceRequirementCount": 627,
+      "sourceApplications": [
+        "APP-006"
+      ],
+      "mappingTypes": {
+        "SPLIT": 627
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "DOM-F08-FR-002",
+      "title": "Capacidad «Tablas de tipos de interés de depósitos»",
+      "description": "Catálogo de Productos y Precios debe proporcionar la capacidad «Tablas de tipos de interés de depósitos» preservando los 182 requisitos AS-IS heredados (VAL 89, FLD 33, ERR 19, FR 12, INT 12, TRX 8, DATA 6, BR 3) de APP-009.",
+      "sourceRequirementCount": 182,
+      "sourceApplications": [
+        "APP-009"
+      ],
+      "mappingTypes": {
+        "SPLIT": 182
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "DOM-F08-FR-003",
+      "title": "Capacidad «Productos de capital circulante»",
+      "description": "Catálogo de Productos y Precios debe proporcionar la capacidad «Productos de capital circulante» preservando los 179 requisitos AS-IS heredados (VAL 74, FLD 49, ERR 17, BR 12, INT 9, FR 7, DATA 6, TRX 5) de APP-008.",
+      "sourceRequirementCount": 179,
+      "sourceApplications": [
+        "APP-008"
+      ],
+      "mappingTypes": {
+        "SPLIT": 179
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "DOM-F08-FR-004",
+      "title": "Capacidad «Impuestos»",
+      "description": "Catálogo de Productos y Precios debe proporcionar la capacidad «Impuestos» preservando los 101 requisitos AS-IS heredados (VAL 47, FLD 17, ERR 12, FR 10, INT 10, DATA 4, BR 1) de APP-013.",
+      "sourceRequirementCount": 101,
+      "sourceApplications": [
+        "APP-013"
+      ],
+      "mappingTypes": {
+        "PRESERVED": 101
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "DOM-F08-FR-005",
+      "title": "Capacidad «Productos de acciones»",
+      "description": "Catálogo de Productos y Precios debe proporcionar la capacidad «Productos de acciones» preservando los 94 requisitos AS-IS heredados (VAL 36, FLD 18, ERR 12, BR 8, FR 7, INT 5, TRX 5, DATA 3) de APP-010.",
+      "sourceRequirementCount": 94,
+      "sourceApplications": [
+        "APP-010"
+      ],
+      "mappingTypes": {
+        "SPLIT": 94
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "DOM-F08-FR-006",
+      "title": "Capacidad «Cargos y comisiones»",
+      "description": "Catálogo de Productos y Precios debe proporcionar la capacidad «Cargos y comisiones» preservando los 68 requisitos AS-IS heredados (ERR 32, BR 11, VAL 11, FLD 6, TRX 4, FR 3, DATA 1) de APP-013.",
+      "sourceRequirementCount": 68,
+      "sourceApplications": [
+        "APP-013"
+      ],
+      "mappingTypes": {
+        "PRESERVED": 68
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "DOM-F08-FR-007",
+      "title": "Capacidad «Tipos (rates)»",
+      "description": "Catálogo de Productos y Precios debe proporcionar la capacidad «Tipos (rates)» preservando los 33 requisitos AS-IS heredados (ERR 12, VAL 6, FR 4, INT 4, FLD 3, TRX 2, BR 1, DATA 1) de APP-013.",
+      "sourceRequirementCount": 33,
+      "sourceApplications": [
+        "APP-013"
+      ],
+      "mappingTypes": {
+        "PRESERVED": 33
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "DOM-F08-FR-008",
+      "title": "Capacidad «Formato de número de cuenta»",
+      "description": "Catálogo de Productos y Precios debe proporcionar la capacidad «Formato de número de cuenta» preservando los 31 requisitos AS-IS heredados (ERR 7, FR 6, INT 6, TRX 4, VAL 4, FLD 3, DATA 1) de APP-001.",
+      "sourceRequirementCount": 31,
+      "sourceApplications": [
+        "APP-001"
+      ],
+      "mappingTypes": {
+        "RELOCATED": 31
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "DOM-F08-FR-009",
+      "title": "Capacidad «Fondos»",
+      "description": "Catálogo de Productos y Precios debe proporcionar la capacidad «Fondos» preservando los 26 requisitos AS-IS heredados (ERR 8, FR 4, INT 4, VAL 4, TRX 3, FLD 2, DATA 1) de APP-013.",
+      "sourceRequirementCount": 26,
+      "sourceApplications": [
+        "APP-013"
+      ],
+      "mappingTypes": {
+        "PRESERVED": 26
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "DOM-F08-FR-010",
+      "title": "Capacidad «Usuarios, roles y permisos»",
+      "description": "Catálogo de Productos y Precios debe proporcionar la capacidad «Usuarios, roles y permisos» preservando los 23 requisitos AS-IS heredados (AUTH 23) de APP-013.",
+      "sourceRequirementCount": 23,
+      "sourceApplications": [
+        "APP-013"
+      ],
+      "mappingTypes": {
+        "CROSS_CUTTING": 23
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "DOM-F08-FR-011",
+      "title": "Capacidad «Tipos de interés flotantes»",
+      "description": "Catálogo de Productos y Precios debe proporcionar la capacidad «Tipos de interés flotantes» preservando los 21 requisitos AS-IS heredados (ERR 8, FR 4, INT 4, TRX 3, DATA 2) de APP-013.",
+      "sourceRequirementCount": 21,
+      "sourceApplications": [
+        "APP-013"
+      ],
+      "mappingTypes": {
+        "PRESERVED": 21
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "DOM-F08-FR-012",
+      "title": "Capacidad «Parametrización financiera: cargos, impuestos, tipos, fondos y medios de pago»",
+      "description": "Catálogo de Productos y Precios debe proporcionar la capacidad «Parametrización financiera: cargos, impuestos, tipos, fondos y medios de pago» preservando los 13 requisitos AS-IS heredados (INT 6, ERR 4, FR 3) de APP-013.",
+      "sourceRequirementCount": 13,
+      "sourceApplications": [
+        "APP-013"
+      ],
+      "mappingTypes": {
+        "PRESERVED": 13
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "DOM-F08-FR-013",
+      "title": "Capacidad «Interfaz de usuario»",
+      "description": "Catálogo de Productos y Precios debe proporcionar la capacidad «Interfaz de usuario» preservando los 1 requisitos AS-IS heredados (UI 1) de APP-013.",
+      "sourceRequirementCount": 1,
+      "sourceApplications": [
+        "APP-013"
+      ],
+      "mappingTypes": {
+        "PRESERVED": 1
+      },
+      "status": "PROPOSED"
+    }
+  ],
+  "inherited": {
+    "total": 1399,
+    "byCapability": [
+      {
+        "key": "Definición de productos de préstamo",
+        "count": 627
+      },
+      {
+        "key": "Tablas de tipos de interés de depósitos",
+        "count": 182
+      },
+      {
+        "key": "Productos de capital circulante",
+        "count": 179
+      },
+      {
+        "key": "Impuestos",
+        "count": 101
+      },
+      {
+        "key": "Productos de acciones",
+        "count": 94
+      },
+      {
+        "key": "Cargos y comisiones",
+        "count": 68
+      },
+      {
+        "key": "Tipos (rates)",
+        "count": 33
+      },
+      {
+        "key": "Formato de número de cuenta",
+        "count": 31
+      },
+      {
+        "key": "Fondos",
+        "count": 26
+      },
+      {
+        "key": "Usuarios, roles y permisos",
+        "count": 23
+      },
+      {
+        "key": "Tipos de interés flotantes",
+        "count": 21
+      },
+      {
+        "key": "Parametrización financiera: cargos, impuestos, tipos, fondos y medios de pago",
+        "count": 13
+      },
+      {
+        "key": "Interfaz de usuario",
+        "count": 1
+      }
+    ],
+    "byType": [
+      {
+        "key": "VAL",
+        "count": 635
+      },
+      {
+        "key": "FLD",
+        "count": 279
+      },
+      {
+        "key": "ERR",
+        "count": 175
+      },
+      {
+        "key": "INT",
+        "count": 72
+      },
+      {
+        "key": "FR",
+        "count": 71
+      },
+      {
+        "key": "BR",
+        "count": 64
+      },
+      {
+        "key": "TRX",
+        "count": 41
+      },
+      {
+        "key": "DATA",
+        "count": 38
+      },
+      {
+        "key": "AUTH",
+        "count": 23
+      },
+      {
+        "key": "UI",
+        "count": 1
+      }
+    ],
+    "byMappingType": [
+      {
+        "key": "SPLIT",
+        "count": 1082
+      },
+      {
+        "key": "PRESERVED",
+        "count": 263
+      },
+      {
+        "key": "RELOCATED",
+        "count": 31
+      },
+      {
+        "key": "CROSS_CUTTING",
+        "count": 23
+      }
+    ],
+    "byApplication": [
+      {
+        "key": "APP-006",
+        "count": 627
+      },
+      {
+        "key": "APP-013",
+        "count": 286
+      },
+      {
+        "key": "APP-009",
+        "count": 182
+      },
+      {
+        "key": "APP-008",
+        "count": 179
+      },
+      {
+        "key": "APP-010",
+        "count": 94
+      },
+      {
+        "key": "APP-001",
+        "count": 31
+      }
+    ],
+    "byApproval": [
+      {
+        "key": "PENDING_APPROVAL",
+        "count": 1082
+      },
+      {
+        "key": "NOT_REQUIRED",
+        "count": 317
+      }
+    ]
+  },
+  "contract": {
+    "openapi": "3.0.3",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/v1/accountnumberformats",
+        "operationId": "retrieveAllAccountNumberFormats",
+        "summary": "List Account number formats",
+        "asIsApplication": "APP-001",
+        "asIsClass": "AccountNumberFormatsApiResource",
+        "requirements": [
+          "APP-001-FR-0001",
+          "APP-001-INT-0001"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v1/accountnumberformats",
+        "operationId": "createAccountNumberFormat",
+        "summary": "Create an Account number format",
+        "asIsApplication": "APP-001",
+        "asIsClass": "AccountNumberFormatsApiResource",
+        "requirements": [
+          "APP-001-INT-0002"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/accountnumberformats/template",
+        "operationId": "retrieveTemplateAccountNumberFormat",
+        "summary": "Retrieve Account number format Template",
+        "asIsApplication": "APP-001",
+        "asIsClass": "AccountNumberFormatsApiResource",
+        "requirements": [
+          "APP-001-FR-0002",
+          "APP-001-INT-0003"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/accountnumberformats/{accountNumberFormatId}",
+        "operationId": "retrieveOneAccountNumberFormat",
+        "summary": "Retrieve an Account number format",
+        "asIsApplication": "APP-001",
+        "asIsClass": "AccountNumberFormatsApiResource",
+        "requirements": [
+          "APP-001-FR-0003",
+          "APP-001-INT-0005"
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/v1/accountnumberformats/{accountNumberFormatId}",
+        "operationId": "updateAccountNumberFormat",
+        "summary": "Update an Account number format",
+        "asIsApplication": "APP-001",
+        "asIsClass": "AccountNumberFormatsApiResource",
+        "requirements": [
+          "APP-001-INT-0006"
+        ]
+      },
+      {
+        "method": "DELETE",
+        "path": "/v1/accountnumberformats/{accountNumberFormatId}",
+        "operationId": "deleteAccountNumberFormat",
+        "summary": "Delete an Account number format",
+        "asIsApplication": "APP-001",
+        "asIsClass": "AccountNumberFormatsApiResource",
+        "requirements": [
+          "APP-001-INT-0004"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v1/floatingrates",
+        "operationId": "createFloatingRate",
+        "summary": "Create a new Floating Rate",
+        "asIsApplication": "APP-013",
+        "asIsClass": "FloatingRatesApiResource",
+        "requirements": [
+          "APP-013-INT-0002"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/floatingrates",
+        "operationId": "retrieveAllFloatingRates",
+        "summary": "List Floating Rates",
+        "asIsApplication": "APP-013",
+        "asIsClass": "FloatingRatesApiResource",
+        "requirements": [
+          "APP-013-FR-0001",
+          "APP-013-INT-0001"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/floatingrates/{floatingRateId}",
+        "operationId": "retrieveOneFloatingRate",
+        "summary": "Retrieve Floating Rate",
+        "asIsApplication": "APP-013",
+        "asIsClass": "FloatingRatesApiResource",
+        "requirements": [
+          "APP-013-FR-0002",
+          "APP-013-INT-0003"
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/v1/floatingrates/{floatingRateId}",
+        "operationId": "updateFloatingRate",
+        "summary": "Update Floating Rate",
+        "asIsApplication": "APP-013",
+        "asIsClass": "FloatingRatesApiResource",
+        "requirements": [
+          "APP-013-INT-0004"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/funds",
+        "operationId": "retrieveFunds",
+        "summary": "Retrieve Funds",
+        "asIsApplication": "APP-013",
+        "asIsClass": "FundsApiResource",
+        "requirements": [
+          "APP-013-FR-0003",
+          "APP-013-INT-0005"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v1/funds",
+        "operationId": "createFund",
+        "summary": "Create a Fund",
+        "asIsApplication": "APP-013",
+        "asIsClass": "FundsApiResource",
+        "requirements": [
+          "APP-013-INT-0006"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/funds/{fundId}",
+        "operationId": "retrieveFund",
+        "summary": "Retrieve a Fund",
+        "asIsApplication": "APP-013",
+        "asIsClass": "FundsApiResource",
+        "requirements": [
+          "APP-013-FR-0004",
+          "APP-013-INT-0007"
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/v1/funds/{fundId}",
+        "operationId": "updateFund",
+        "summary": "Update a Fund",
+        "asIsApplication": "APP-013",
+        "asIsClass": "FundsApiResource",
+        "requirements": [
+          "APP-013-INT-0008"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/interestratecharts",
+        "operationId": "retrieveAllInterestRateCharts",
+        "summary": "Retrieve all Charts",
+        "asIsApplication": "APP-009",
+        "asIsClass": "InterestRateChartsApiResource",
+        "requirements": [
+          "APP-009-FR-0011",
+          "APP-009-INT-0019"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v1/interestratecharts",
+        "operationId": "createInterestRateChart",
+        "summary": "Create a Chart",
+        "asIsApplication": "APP-009",
+        "asIsClass": "InterestRateChartsApiResource",
+        "requirements": [
+          "APP-009-INT-0020"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/interestratecharts/template",
+        "operationId": "retrieveTemplateInterestRateChart",
+        "summary": "Retrieve Chart Details Template",
+        "asIsApplication": "APP-009",
+        "asIsClass": "InterestRateChartsApiResource",
+        "requirements": [
+          "APP-009-FR-0012",
+          "APP-009-INT-0021"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/interestratecharts/{chartId}",
+        "operationId": "retrieveOneInterestRateChart",
+        "summary": "Retrieve a Chart",
+        "asIsApplication": "APP-009",
+        "asIsClass": "InterestRateChartsApiResource",
+        "requirements": [
+          "APP-009-FR-0013",
+          "APP-009-INT-0023"
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/v1/interestratecharts/{chartId}",
+        "operationId": "updateInterestRateChart",
+        "summary": "Update a Chart",
+        "asIsApplication": "APP-009",
+        "asIsClass": "InterestRateChartsApiResource",
+        "requirements": [
+          "APP-009-INT-0024"
+        ]
+      },
+      {
+        "method": "DELETE",
+        "path": "/v1/interestratecharts/{chartId}",
+        "operationId": "deleteInterestRateChart",
+        "summary": "Delete a Chart",
+        "asIsApplication": "APP-009",
+        "asIsClass": "InterestRateChartsApiResource",
+        "requirements": [
+          "APP-009-INT-0022"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/interestratecharts/{chartId}/chartslabs",
+        "operationId": "retrieveAllInterestRateChartSlabs",
+        "summary": "Retrieve all Slabs",
+        "asIsApplication": "APP-009",
+        "asIsClass": "InterestRateChartSlabsApiResource",
+        "requirements": [
+          "APP-009-FR-0014",
+          "APP-009-INT-0025"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v1/interestratecharts/{chartId}/chartslabs",
+        "operationId": "createInterestRateChartSlab",
+        "summary": "Create a Slab",
+        "asIsApplication": "APP-009",
+        "asIsClass": "InterestRateChartSlabsApiResource",
+        "requirements": [
+          "APP-009-INT-0026"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/interestratecharts/{chartId}/chartslabs/template",
+        "operationId": "retrieveTemplateInterestRateChartSlab",
+        "summary": "Retrieve Chart Slab Template",
+        "asIsApplication": "APP-009",
+        "asIsClass": "InterestRateChartSlabsApiResource",
+        "requirements": [
+          "APP-009-FR-0015",
+          "APP-009-INT-0027"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/interestratecharts/{chartId}/chartslabs/{chartSlabId}",
+        "operationId": "retrieveOneInterestRateChartSlab",
+        "summary": "Retrieve a Slab",
+        "asIsApplication": "APP-009",
+        "asIsClass": "InterestRateChartSlabsApiResource",
+        "requirements": [
+          "APP-009-FR-0016",
+          "APP-009-INT-0029"
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/v1/interestratecharts/{chartId}/chartslabs/{chartSlabId}",
+        "operationId": "updateInterestRateChartSlab",
+        "summary": "Update a Slab",
+        "asIsApplication": "APP-009",
+        "asIsClass": "InterestRateChartSlabsApiResource",
+        "requirements": [
+          "APP-009-INT-0030"
+        ]
+      },
+      {
+        "method": "DELETE",
+        "path": "/v1/interestratecharts/{chartId}/chartslabs/{chartSlabId}",
+        "operationId": "deleteInterestRateChartSlab",
+        "summary": "Delete a Slab",
+        "asIsApplication": "APP-009",
+        "asIsClass": "InterestRateChartSlabsApiResource",
+        "requirements": [
+          "APP-009-INT-0028"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v1/loanproducts",
+        "operationId": "createLoanProduct",
+        "summary": "Create a Loan Product",
+        "asIsApplication": "APP-006",
+        "asIsClass": "LoanProductsApiResource",
+        "requirements": [
+          "APP-006-INT-0035"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/loanproducts",
+        "operationId": "retrieveAllLoanProducts",
+        "summary": "List Loan Products",
+        "asIsApplication": "APP-006",
+        "asIsClass": "LoanProductsApiResource",
+        "requirements": [
+          "APP-006-FR-0019",
+          "APP-006-INT-0034"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/loanproducts/basic-details",
+        "operationId": "retrieveAllLoanProductsDetails",
+        "summary": "List Loan Products with basic details",
+        "asIsApplication": "APP-006",
+        "asIsClass": "LoanProductsDetailsApiResource",
+        "requirements": [
+          "APP-006-FR-0020",
+          "APP-006-INT-0036"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/loanproducts/external-id/{externalProductId}",
+        "operationId": "retrieveLoanProductDetailsByExternalId",
+        "summary": "Retrieve a Loan Product",
+        "asIsApplication": "APP-006",
+        "asIsClass": "LoanProductsApiResource",
+        "requirements": [
+          "APP-006-FR-0021",
+          "APP-006-INT-0037"
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/v1/loanproducts/external-id/{externalProductId}",
+        "operationId": "updateLoanProductByExternalId",
+        "summary": "Update a Loan Product",
+        "asIsApplication": "APP-006",
+        "asIsClass": "LoanProductsApiResource",
+        "requirements": [
+          "APP-006-INT-0038"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/loanproducts/template",
+        "operationId": "retrieveTemplateLoanProduct",
+        "summary": "Retrieve Loan Product Details Template",
+        "asIsApplication": "APP-006",
+        "asIsClass": "LoanProductsApiResource",
+        "requirements": [
+          "APP-006-FR-0022",
+          "APP-006-INT-0039"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/loanproducts/{productId}",
+        "operationId": "retrieveOneLoanProduct",
+        "summary": "Retrieve a Loan Product",
+        "asIsApplication": "APP-006",
+        "asIsClass": "LoanProductsApiResource",
+        "requirements": [
+          "APP-006-FR-0023",
+          "APP-006-INT-0040"
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/v1/loanproducts/{productId}",
+        "operationId": "updateLoanProduct",
+        "summary": "Update a Loan Product",
+        "asIsApplication": "APP-006",
+        "asIsClass": "LoanProductsApiResource",
+        "requirements": [
+          "APP-006-INT-0041"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/loanproducts/{productId}/productmix",
+        "operationId": "retrieveTemplateProductMix",
+        "summary": "Retrieve Product Mix Template",
+        "asIsApplication": "APP-006",
+        "asIsClass": "ProductMixApiResource",
+        "requirements": [
+          "APP-006-FR-0024",
+          "APP-006-INT-0043"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v1/loanproducts/{productId}/productmix",
+        "operationId": "createProductMix",
+        "summary": "Create Product Mix",
+        "asIsApplication": "APP-006",
+        "asIsClass": "ProductMixApiResource",
+        "requirements": [
+          "APP-006-INT-0044"
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/v1/loanproducts/{productId}/productmix",
+        "operationId": "updateProductMix",
+        "summary": "Update Product Mix",
+        "asIsApplication": "APP-006",
+        "asIsClass": "ProductMixApiResource",
+        "requirements": [
+          "APP-006-INT-0045"
+        ]
+      },
+      {
+        "method": "DELETE",
+        "path": "/v1/loanproducts/{productId}/productmix",
+        "operationId": "deleteProductMix",
+        "summary": "Delete Product Mix",
+        "asIsApplication": "APP-006",
+        "asIsClass": "ProductMixApiResource",
+        "requirements": [
+          "APP-006-INT-0042"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/products/{type}",
+        "operationId": "retrieveAllShareProducts",
+        "summary": "List Share Products",
+        "asIsApplication": "APP-013",
+        "asIsClass": "ProductsApiResource",
+        "requirements": [
+          "APP-013-FR-0007",
+          "APP-013-INT-0014"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v1/products/{type}",
+        "operationId": "createShareProduct",
+        "summary": "Create a Share Product",
+        "asIsApplication": "APP-013",
+        "asIsClass": "ProductsApiResource",
+        "requirements": [
+          "APP-013-INT-0015"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/products/{type}/template",
+        "operationId": "retrieveTemplateShareProduct",
+        "summary": "Retrieve Share Product Template",
+        "asIsApplication": "APP-013",
+        "asIsClass": "ProductsApiResource",
+        "requirements": [
+          "APP-013-FR-0008",
+          "APP-013-INT-0016"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/products/{type}/{productId}",
+        "operationId": "retrieveOneShareProduct",
+        "summary": "Retrieve a Share Product",
+        "asIsApplication": "APP-013",
+        "asIsClass": "ProductsApiResource",
+        "requirements": [
+          "APP-013-FR-0009",
+          "APP-013-INT-0017"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v1/products/{type}/{productId}",
+        "operationId": "handleCommandsShareProduct",
+        "summary": "Handle Share Product commands",
+        "asIsApplication": "APP-013",
+        "asIsClass": "ProductsApiResource",
+        "requirements": [
+          "APP-013-INT-0018"
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/v1/products/{type}/{productId}",
+        "operationId": "updateShareProduct",
+        "summary": "Update a Share Product",
+        "asIsApplication": "APP-013",
+        "asIsClass": "ProductsApiResource",
+        "requirements": [
+          "APP-013-INT-0019"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v1/rates",
+        "operationId": "createRate",
+        "summary": "Create a rate",
+        "asIsApplication": "APP-013",
+        "asIsClass": "RateApiResource",
+        "requirements": [
+          "APP-013-INT-0021"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/rates",
+        "operationId": "retrieveAllRates",
+        "summary": "List all rates",
+        "asIsApplication": "APP-013",
+        "asIsClass": "RateApiResource",
+        "requirements": [
+          "APP-013-FR-0010",
+          "APP-013-INT-0020"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/rates/{rateId}",
+        "operationId": "retrieveOneRate",
+        "summary": "Retrieve a rate",
+        "asIsApplication": "APP-013",
+        "asIsClass": "RateApiResource",
+        "requirements": [
+          "APP-013-FR-0011",
+          "APP-013-INT-0022"
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/v1/rates/{rateId}",
+        "operationId": "updateRate",
+        "summary": "Update a rate",
+        "asIsApplication": "APP-013",
+        "asIsClass": "RateApiResource",
+        "requirements": [
+          "APP-013-INT-0023"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/shareproduct/{productId}/dividend",
+        "operationId": "retrieveAllShareDividends",
+        "summary": "List all share dividends",
+        "asIsApplication": "APP-010",
+        "asIsClass": "ShareDividendApiResource",
+        "requirements": [
+          "APP-010-FR-0005",
+          "APP-010-INT-0009"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v1/shareproduct/{productId}/dividend",
+        "operationId": "createShareDividend",
+        "summary": "Create a share dividend",
+        "asIsApplication": "APP-010",
+        "asIsClass": "ShareDividendApiResource",
+        "requirements": [
+          "APP-010-INT-0010"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/shareproduct/{productId}/dividend/{dividendId}",
+        "operationId": "retrieveOneShareDividend",
+        "summary": "Retrieve a share dividend",
+        "asIsApplication": "APP-010",
+        "asIsClass": "ShareDividendApiResource",
+        "requirements": [
+          "APP-010-FR-0006",
+          "APP-010-INT-0012"
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/v1/shareproduct/{productId}/dividend/{dividendId}",
+        "operationId": "updateShareDividend",
+        "summary": "Update a share dividend",
+        "asIsApplication": "APP-010",
+        "asIsClass": "ShareDividendApiResource",
+        "requirements": [
+          "APP-010-INT-0013"
+        ]
+      },
+      {
+        "method": "DELETE",
+        "path": "/v1/shareproduct/{productId}/dividend/{dividendId}",
+        "operationId": "deleteShareDividend",
+        "summary": "Delete a share dividend",
+        "asIsApplication": "APP-010",
+        "asIsClass": "ShareDividendApiResource",
+        "requirements": [
+          "APP-010-INT-0011"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/taxes/component",
+        "operationId": "retrieveAllTaxComponents",
+        "summary": "List Tax Components",
+        "asIsApplication": "APP-013",
+        "asIsClass": "TaxComponentApiResource",
+        "requirements": [
+          "APP-013-FR-0012",
+          "APP-013-INT-0024"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v1/taxes/component",
+        "operationId": "createTaxComponent",
+        "summary": "Create a new Tax Component",
+        "asIsApplication": "APP-013",
+        "asIsClass": "TaxComponentApiResource",
+        "requirements": [
+          "APP-013-INT-0025"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/taxes/component/template",
+        "operationId": "retrieveTemplateTaxComponent",
+        "summary": "Retrieve Tax Component Template",
+        "asIsApplication": "APP-013",
+        "asIsClass": "TaxComponentApiResource",
+        "requirements": [
+          "APP-013-FR-0013",
+          "APP-013-INT-0026"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/taxes/component/{taxComponentId}",
+        "operationId": "retrieveOneTaxComponent",
+        "summary": "Retrieve Tax Component",
+        "asIsApplication": "APP-013",
+        "asIsClass": "TaxComponentApiResource",
+        "requirements": [
+          "APP-013-FR-0014",
+          "APP-013-INT-0027"
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/v1/taxes/component/{taxComponentId}",
+        "operationId": "updateTaxComponent",
+        "summary": "Update Tax Component",
+        "asIsApplication": "APP-013",
+        "asIsClass": "TaxComponentApiResource",
+        "requirements": [
+          "APP-013-INT-0028"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/taxes/group",
+        "operationId": "retrieveAllTaxGroups",
+        "summary": "List Tax Group",
+        "asIsApplication": "APP-013",
+        "asIsClass": "TaxGroupApiResource",
+        "requirements": [
+          "APP-013-FR-0015",
+          "APP-013-INT-0029"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v1/taxes/group",
+        "operationId": "createTaxGroup",
+        "summary": "Create a new Tax Group",
+        "asIsApplication": "APP-013",
+        "asIsClass": "TaxGroupApiResource",
+        "requirements": [
+          "APP-013-INT-0030"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/taxes/group/template",
+        "operationId": "retrieveTemplateTaxGroup",
+        "summary": "Retrieve Tax Group Template",
+        "asIsApplication": "APP-013",
+        "asIsClass": "TaxGroupApiResource",
+        "requirements": [
+          "APP-013-FR-0016",
+          "APP-013-INT-0031"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/taxes/group/{taxGroupId}",
+        "operationId": "retrieveOneTaxGroup",
+        "summary": "Retrieve Tax Group",
+        "asIsApplication": "APP-013",
+        "asIsClass": "TaxGroupApiResource",
+        "requirements": [
+          "APP-013-FR-0017",
+          "APP-013-INT-0032"
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/v1/taxes/group/{taxGroupId}",
+        "operationId": "updateTaxGroup",
+        "summary": "Update Tax Group",
+        "asIsApplication": "APP-013",
+        "asIsClass": "TaxGroupApiResource",
+        "requirements": [
+          "APP-013-INT-0033"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v1/working-capital-loan-products",
+        "operationId": "createWorkingCapitalLoanProduct",
+        "summary": "Create a Working Capital Loan Product",
+        "asIsApplication": "APP-008",
+        "asIsClass": "WorkingCapitalLoanProductApiResource",
+        "requirements": [
+          "APP-008-INT-0005"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/working-capital-loan-products",
+        "operationId": "retrieveAllWorkingCapitalLoanProducts",
+        "summary": "List Working Capital Loan Products",
+        "asIsApplication": "APP-008",
+        "asIsClass": "WorkingCapitalLoanProductApiResource",
+        "requirements": [
+          "APP-008-FR-0001",
+          "APP-008-INT-0004"
+        ]
+      },
+      {
+        "method": "DELETE",
+        "path": "/v1/working-capital-loan-products/external-id/{externalProductId}",
+        "operationId": "deleteWorkingCapitalLoanProductByExternalId",
+        "summary": "Delete a Working Capital Loan Product",
+        "asIsApplication": "APP-008",
+        "asIsClass": "WorkingCapitalLoanProductApiResource",
+        "requirements": [
+          "APP-008-INT-0006"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/working-capital-loan-products/external-id/{externalProductId}",
+        "operationId": "retrieveOneWorkingCapitalLoanProductByExternalId",
+        "summary": "Retrieve a Working Capital Loan Product",
+        "asIsApplication": "APP-008",
+        "asIsClass": "WorkingCapitalLoanProductApiResource",
+        "requirements": [
+          "APP-008-FR-0002",
+          "APP-008-INT-0007"
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/v1/working-capital-loan-products/external-id/{externalProductId}",
+        "operationId": "updateWorkingCapitalLoanProductByExternalId",
+        "summary": "Update a Working Capital Loan Product",
+        "asIsApplication": "APP-008",
+        "asIsClass": "WorkingCapitalLoanProductApiResource",
+        "requirements": [
+          "APP-008-INT-0008"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/working-capital-loan-products/template",
+        "operationId": "retrieveTemplateWorkingCapitalLoanProduct",
+        "summary": "Retrieve Working Capital Loan Product Details Template",
+        "asIsApplication": "APP-008",
+        "asIsClass": "WorkingCapitalLoanProductApiResource",
+        "requirements": [
+          "APP-008-FR-0003",
+          "APP-008-INT-0009"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/working-capital-loan-products/{productId}",
+        "operationId": "retrieveOneWorkingCapitalLoanProduct",
+        "summary": "Retrieve a Working Capital Loan Product",
+        "asIsApplication": "APP-008",
+        "asIsClass": "WorkingCapitalLoanProductApiResource",
+        "requirements": [
+          "APP-008-FR-0004",
+          "APP-008-INT-0011"
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/v1/working-capital-loan-products/{productId}",
+        "operationId": "updateWorkingCapitalLoanProduct",
+        "summary": "Update a Working Capital Loan Product",
+        "asIsApplication": "APP-008",
+        "asIsClass": "WorkingCapitalLoanProductApiResource",
+        "requirements": [
+          "APP-008-INT-0012"
+        ]
+      },
+      {
+        "method": "DELETE",
+        "path": "/v1/working-capital-loan-products/{productId}",
+        "operationId": "deleteWorkingCapitalLoanProduct",
+        "summary": "Delete a Working Capital Loan Product",
+        "asIsApplication": "APP-008",
+        "asIsClass": "WorkingCapitalLoanProductApiResource",
+        "requirements": [
+          "APP-008-INT-0010"
+        ]
+      }
+    ]
+  },
+  "tables": [
+    {
+      "name": "m_charge",
+      "columns": 29,
+      "requirement": "APP-013-DATA-0001"
+    },
+    {
+      "name": "m_floating_rates",
+      "columns": 10,
+      "requirement": "APP-013-DATA-0002"
+    },
+    {
+      "name": "m_floating_rates_periods",
+      "columns": 12,
+      "requirement": "APP-013-DATA-0003"
+    },
+    {
+      "name": "m_fund",
+      "columns": 3,
+      "requirement": "APP-013-DATA-0004"
+    },
+    {
+      "name": "m_interest_incentives",
+      "columns": 8,
+      "requirement": "APP-009-DATA-0021"
+    },
+    {
+      "name": "m_interest_rate_chart",
+      "columns": 6,
+      "requirement": "APP-009-DATA-0022"
+    },
+    {
+      "name": "m_interest_rate_slab",
+      "columns": 10,
+      "requirement": "APP-009-DATA-0023"
+    },
+    {
+      "name": "m_loan_product_credit_allocation_rule",
+      "columns": 9,
+      "requirement": "APP-006-DATA-0037"
+    },
+    {
+      "name": "m_loan_product_payment_allocation_rule",
+      "columns": 9,
+      "requirement": "APP-006-DATA-0038"
+    },
+    {
+      "name": "m_product_loan",
+      "columns": 94,
+      "requirement": "APP-006-DATA-0056"
+    },
+    {
+      "name": "m_product_loan_configurable_attributes",
+      "columns": 10,
+      "requirement": "APP-006-DATA-0058"
+    },
+    {
+      "name": "m_product_loan_floating_rates",
+      "columns": 8,
+      "requirement": "APP-006-DATA-0059"
+    },
+    {
+      "name": "m_product_loan_guarantee_details",
+      "columns": 5,
+      "requirement": "APP-006-DATA-0060"
+    },
+    {
+      "name": "m_product_loan_recalculation_details",
+      "columns": 19,
+      "requirement": "APP-006-DATA-0062"
+    },
+    {
+      "name": "m_product_loan_variable_installment_config",
+      "columns": 4,
+      "requirement": "APP-006-DATA-0063"
+    },
+    {
+      "name": "m_product_loan_variations_borrower_cycle",
+      "columns": 8,
+      "requirement": "APP-006-DATA-0064"
+    },
+    {
+      "name": "m_product_mix",
+      "columns": 3,
+      "requirement": "APP-006-DATA-0065"
+    },
+    {
+      "name": "m_rate",
+      "columns": 10,
+      "requirement": "APP-013-DATA-0007"
+    },
+    {
+      "name": "m_share_product",
+      "columns": 28,
+      "requirement": "APP-010-DATA-0006"
+    },
+    {
+      "name": "m_share_product_dividend_pay_out",
+      "columns": 10,
+      "requirement": "APP-010-DATA-0008"
+    },
+    {
+      "name": "m_share_product_market_price",
+      "columns": 4,
+      "requirement": "APP-010-DATA-0009"
+    },
+    {
+      "name": "m_tax_component",
+      "columns": 12,
+      "requirement": "APP-013-DATA-0008"
+    },
+    {
+      "name": "m_tax_component_history",
+      "columns": 9,
+      "requirement": "APP-013-DATA-0009"
+    },
+    {
+      "name": "m_tax_group",
+      "columns": 6,
+      "requirement": "APP-013-DATA-0010"
+    },
+    {
+      "name": "m_tax_group_mappings",
+      "columns": 9,
+      "requirement": "APP-013-DATA-0011"
+    },
+    {
+      "name": "m_wc_loan_product",
+      "columns": 37,
+      "requirement": "APP-008-DATA-0019"
+    },
+    {
+      "name": "m_wc_loan_product_configurable_attributes",
+      "columns": 7,
+      "requirement": "APP-008-DATA-0020"
+    },
+    {
+      "name": "m_wc_loan_product_payment_allocation_rule",
+      "columns": 8,
+      "requirement": "APP-008-DATA-0021"
+    }
+  ]
+}
