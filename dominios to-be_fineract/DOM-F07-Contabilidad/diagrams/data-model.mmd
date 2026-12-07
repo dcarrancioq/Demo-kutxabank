@@ -1,0 +1,193 @@
+erDiagram
+  acc_accounting_rule {
+    BIGINT id PK
+    VARCHAR name
+    BIGINT office_id
+    BIGINT debit_account_id
+    boolean allow_multiple_debits
+    BIGINT credit_account_id
+    boolean allow_multiple_credits
+    VARCHAR description
+    boolean system_defined
+  }
+  acc_gl_account {
+    BIGINT id PK
+    VARCHAR name
+    BIGINT parent_id
+    VARCHAR hierarchy
+    VARCHAR gl_code
+    boolean disabled
+    boolean manual_journal_entries_allowed
+    TINYINT account_usage
+    SMALLINT classification_enum
+    INT tag_id
+    VARCHAR description
+  }
+  acc_gl_closure {
+    BIGINT id PK
+    BIGINT office_id
+    date closing_date
+    boolean is_deleted
+    BIGINT createdby_id
+    BIGINT lastmodifiedby_id
+    datetime created_date
+    datetime lastmodified_date
+    VARCHAR comments
+  }
+  acc_gl_financial_activity_account {
+    BIGINT id PK
+    BIGINT gl_account_id
+    SMALLINT financial_activity_type
+  }
+  acc_gl_journal_entry {
+    datetime created_on_utc
+    datetime last_modified_on_utc
+    DATE submitted_on_date
+    BIGINT id PK
+    BIGINT account_id
+    BIGINT office_id
+    BIGINT reversal_id
+    VARCHAR currency_code
+    VARCHAR transaction_id
+    BIGINT loan_transaction_id
+    BIGINT savings_transaction_id
+    BIGINT client_transaction_id
+  }
+  acc_gl_journal_entry_annual_summary {
+    BIGINT id PK
+    VARCHAR gl_code
+    BIGINT product_id
+    BIGINT office_id
+    DECIMAL opening_balance_amount
+    VARCHAR currency_code
+    VARCHAR owner_external_id
+    boolean manual_entry
+    DATE year_end_date
+    BIGINT created_by
+    DATETIME created_on_utc
+    BIGINT last_modified_by
+  }
+  acc_product_mapping {
+    INT charge_off_reason_id
+    INT capitalized_income_classification_id
+    INT buydown_fee_classification_id
+    BIGINT write_off_reason_id
+    BIGINT id PK
+    BIGINT gl_account_id
+    BIGINT product_id
+    SMALLINT product_type
+    INT payment_type
+    BIGINT charge_id
+    SMALLINT financial_account_type
+  }
+  acc_rule_tags {
+    BIGINT id PK
+    BIGINT acc_rule_id
+    INT tag_id
+    SMALLINT acc_type_enum
+  }
+  m_loanproduct_provisioning_entry {
+    BIGINT id PK
+    BIGINT history_id
+    BIGINT criteria_id
+    VARCHAR currency_code
+    BIGINT office_id
+    BIGINT product_id
+    BIGINT category_id
+    BIGINT overdue_in_days
+    DECIMAL reseve_amount
+    BIGINT liability_account
+    BIGINT expense_account
+  }
+  m_loanproduct_provisioning_mapping {
+    BIGINT id PK
+    BIGINT product_id
+    BIGINT criteria_id
+  }
+  m_provision_category {
+    BIGINT id PK
+    VARCHAR category_name
+    VARCHAR description
+  }
+  m_provisioning_criteria {
+    BIGINT id PK
+    VARCHAR criteria_name
+    BIGINT createdby_id
+    datetime created_date
+    BIGINT lastmodifiedby_id
+    datetime lastmodified_date
+  }
+  m_provisioning_criteria_definition {
+    BIGINT id PK
+    BIGINT criteria_id
+    BIGINT category_id
+    BIGINT min_age
+    BIGINT max_age
+    DECIMAL provision_percentage
+    BIGINT liability_account
+    BIGINT expense_account
+  }
+  m_provisioning_history {
+    BIGINT id PK
+    boolean journal_entry_created
+    BIGINT createdby_id
+    date created_date
+    BIGINT lastmodifiedby_id
+    date lastmodified_date
+  }
+  m_trial_balance {
+    BIGINT office_id
+    BIGINT account_id
+    DECIMAL amount
+    date entry_date
+    date created_date
+    DECIMAL closing_balance
+  }
+  acc_gl_account ||--o{ acc_accounting_rule : "FK_acc_accounting_rule_acc_gl_account_credit"
+  acc_gl_account ||--o{ acc_accounting_rule : "FK_acc_accounting_rule_acc_gl_account_debit"
+  m_office ||--o{ acc_accounting_rule : "FK_acc_accounting_rule_m_office"
+  m_code_value ||--o{ acc_gl_account : "FKGLACC000000002"
+  acc_gl_account ||--o{ acc_gl_account : "FK_ACC_0000000001"
+  m_appuser ||--o{ acc_gl_closure : "FK_acc_gl_closure_m_appuser"
+  m_appuser ||--o{ acc_gl_closure : "FK_acc_gl_closure_m_appuser_2"
+  m_office ||--o{ acc_gl_closure : "FK_acc_gl_closure_m_office"
+  acc_gl_account ||--o{ acc_gl_financial_activity_account : "FK_office_mapping_acc_gl_account"
+  m_appuser ||--o{ acc_gl_journal_entry : "FK_journal_entry_created_by"
+  m_appuser ||--o{ acc_gl_journal_entry : "FK_journal_entry_last_modified_by"
+  acc_gl_account ||--o{ acc_gl_journal_entry : "FK_acc_gl_journal_entry_acc_gl_account"
+  acc_gl_journal_entry ||--o{ acc_gl_journal_entry : "FK_acc_gl_journal_entry_acc_gl_journal_entry"
+  m_appuser ||--o{ acc_gl_journal_entry : "FK_acc_gl_journal_entry_m_appuser"
+  m_appuser ||--o{ acc_gl_journal_entry : "FK_acc_gl_journal_entry_m_appuser_2"
+  m_client_transaction ||--o{ acc_gl_journal_entry : "FK_acc_gl_journal_entry_m_client_transaction"
+  m_loan_transaction ||--o{ acc_gl_journal_entry : "FK_acc_gl_journal_entry_m_loan_transaction"
+  m_office ||--o{ acc_gl_journal_entry : "FK_acc_gl_journal_entry_m_office"
+  m_payment_detail ||--o{ acc_gl_journal_entry : "FK_acc_gl_journal_entry_m_payment_detail"
+  m_savings_account_transaction ||--o{ acc_gl_journal_entry : "FK_acc_gl_journal_entry_m_savings_account_transaction"
+  m_share_account_transactions ||--o{ acc_gl_journal_entry : "FK_acc_gl_journal_entry_m_share_account_transaction"
+  m_appuser ||--o{ acc_gl_journal_entry_annual_summary : "FK_annual_report_created_by"
+  m_appuser ||--o{ acc_gl_journal_entry_annual_summary : "FK_annual_report_last_modified_by"
+  m_code_value ||--o{ acc_product_mapping : "fk_acc_product_mapping_charge_off_reason"
+  acc_gl_account ||--o{ acc_product_mapping : "FK_acc_product_mapping_gl_account_id"
+  m_code_value ||--o{ acc_product_mapping : "fk_acc_product_mapping_capitalized_income_classification"
+  m_code_value ||--o{ acc_product_mapping : "fk_acc_product_mapping_buydown_fee_classification"
+  m_charge ||--o{ acc_product_mapping : "FK_acc_product_mapping_m_charge"
+  m_payment_type ||--o{ acc_product_mapping : "FK_acc_product_mapping_m_payment_type"
+  acc_accounting_rule ||--o{ acc_rule_tags : "FK_acc_accounting_rule_id"
+  m_code_value ||--o{ acc_rule_tags : "FK_m_code_value_id"
+  m_provisioning_history ||--o{ m_loanproduct_provisioning_entry : "m_loanproduct_provisioning_entry_ibfk_1"
+  m_provisioning_criteria ||--o{ m_loanproduct_provisioning_entry : "m_loanproduct_provisioning_entry_ibfk_2"
+  m_office ||--o{ m_loanproduct_provisioning_entry : "m_loanproduct_provisioning_entry_ibfk_3"
+  m_product_loan ||--o{ m_loanproduct_provisioning_entry : "m_loanproduct_provisioning_entry_ibfk_4"
+  m_provision_category ||--o{ m_loanproduct_provisioning_entry : "m_loanproduct_provisioning_entry_ibfk_5"
+  acc_gl_account ||--o{ m_loanproduct_provisioning_entry : "m_loanproduct_provisioning_entry_ibfk_6"
+  acc_gl_account ||--o{ m_loanproduct_provisioning_entry : "m_loanproduct_provisioning_entry_ibfk_7"
+  m_product_loan ||--o{ m_loanproduct_provisioning_mapping : "m_loanproduct_provisioning_mapping_ibfk_1"
+  m_provisioning_criteria ||--o{ m_loanproduct_provisioning_mapping : "m_loanproduct_provisioning_mapping_ibfk_2"
+  m_appuser ||--o{ m_provisioning_criteria : "m_provisioning_criteria_ibfk_1"
+  m_appuser ||--o{ m_provisioning_criteria : "m_provisioning_criteria_ibfk_2"
+  m_provisioning_criteria ||--o{ m_provisioning_criteria_definition : "m_provisioning_criteria_definition_ibfk_1"
+  m_provision_category ||--o{ m_provisioning_criteria_definition : "m_provisioning_criteria_definition_ibfk_2"
+  acc_gl_account ||--o{ m_provisioning_criteria_definition : "m_provisioning_criteria_definition_ibfk_3"
+  acc_gl_account ||--o{ m_provisioning_criteria_definition : "m_provisioning_criteria_definition_ibfk_4"
+  m_appuser ||--o{ m_provisioning_history : "m_provisioning_history_ibfk_1"
+  m_appuser ||--o{ m_provisioning_history : "m_provisioning_history_ibfk_2"

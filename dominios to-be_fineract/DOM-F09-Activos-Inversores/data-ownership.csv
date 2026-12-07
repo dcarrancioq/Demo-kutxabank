@@ -1,0 +1,10 @@
+table,owner_domain,consumer_domains,columns,as_is_requirement,write_access
+m_external_asset_owner,DOM-F09,DOM-T03,6,APP-021-DATA-0001,OWNER_ONLY (PROPOSED)
+m_external_asset_owner_journal_entry_mapping,DOM-F09,,7,APP-021-DATA-0002,OWNER_ONLY (PROPOSED)
+m_external_asset_owner_loan_attribute,DOM-F09,,8,APP-021-DATA-0003,OWNER_ONLY (PROPOSED)
+m_external_asset_owner_loan_attribute_snapshot,DOM-F09,,7,APP-021-DATA-0004,OWNER_ONLY (PROPOSED)
+m_external_asset_owner_loan_product_configurable_attributes,DOM-F09,,8,APP-021-DATA-0005,OWNER_ONLY (PROPOSED)
+m_external_asset_owner_transfer,DOM-F09,,17,APP-021-DATA-0006,OWNER_ONLY (PROPOSED)
+m_external_asset_owner_transfer_details,DOM-F09,,12,APP-021-DATA-0007,OWNER_ONLY (PROPOSED)
+m_external_asset_owner_transfer_journal_entry_mapping,DOM-F09,,7,APP-021-DATA-0008,OWNER_ONLY (PROPOSED)
+m_external_asset_owner_transfer_loan_mapping,DOM-F09,,7,APP-021-DATA-0009,OWNER_ONLY (PROPOSED)

@@ -1,0 +1,10 @@
+flowchart LR
+  APP_022["APP-022 Integración con buró de crédito"]:::main
+  APP_001["APP-001 Plataforma núcleo, configuración y multi-tenancy"] --> APP_022
+  APP_022 --> APP_001["APP-001 Plataforma núcleo, configuración y multi-tenancy"]
+  APP_022 --> APP_002["APP-002 Seguridad, usuarios y control de acceso"]
+  APP_022 --> APP_003["APP-003 Procesamiento de comandos, maker-checker, auditoría y Batch API"]
+  APP_022 --> APP_006["APP-006 Préstamos (cartera crediticia)"]
+  APP_022 -.-> EXT_RDBMS[("Base de datos relacional del tenant")]
+  APP_022 -.-> EXT_THITSAWORKS[("Buró de crédito ThitsaWorks")]
+  classDef main fill:#ffecc8,stroke:#c88228

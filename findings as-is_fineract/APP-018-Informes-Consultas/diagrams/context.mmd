@@ -1,0 +1,27 @@
+flowchart LR
+  APP_018["APP-018 Informes, consultas ad-hoc y tablas de datos"]:::main
+  APP_001["APP-001 Plataforma núcleo, configuración y multi-tenancy"] --> APP_018
+  APP_003["APP-003 Procesamiento de comandos, maker-checker, auditoría y Batch API"] --> APP_018
+  APP_005["APP-005 Clientes, grupos, centros y reuniones"] --> APP_018
+  APP_006["APP-006 Préstamos (cartera crediticia)"] --> APP_018
+  APP_008["APP-008 Préstamos de capital circulante (Working Capital Loan)"] --> APP_018
+  APP_009["APP-009 Ahorro y depósitos"] --> APP_018
+  APP_014["APP-014 Close-of-Business (COB) y planificación de jobs"] --> APP_018
+  APP_015["APP-015 Eventos de negocio internos y externos"] --> APP_018
+  APP_017["APP-017 Comunicaciones: campañas SMS/email, notificaciones y push"] --> APP_018
+  APP_019["APP-019 Gestión documental e imágenes"] --> APP_018
+  APP_020["APP-020 Carga masiva (bulk import)"] --> APP_018
+  APP_024["APP-024 Encuestas y medición de desempeño social (SPM)"] --> APP_018
+  APP_018 --> APP_001["APP-001 Plataforma núcleo, configuración y multi-tenancy"]
+  APP_018 --> APP_002["APP-002 Seguridad, usuarios y control de acceso"]
+  APP_018 --> APP_003["APP-003 Procesamiento de comandos, maker-checker, auditoría y Batch API"]
+  APP_018 --> APP_005["APP-005 Clientes, grupos, centros y reuniones"]
+  APP_018 --> APP_006["APP-006 Préstamos (cartera crediticia)"]
+  APP_018 --> APP_009["APP-009 Ahorro y depósitos"]
+  APP_018 --> APP_015["APP-015 Eventos de negocio internos y externos"]
+  APP_018 -.-> EXT_OTEL[("Observabilidad")]
+  APP_018 -.-> EXT_PENTAHO[("Motor de informes Pentaho")]
+  APP_018 -.-> EXT_RDBMS[("Base de datos relacional del tenant")]
+  APP_018 -.-> EXT_S3[("Amazon S3")]
+  APP_018 -.-> EXT_SMTP[("Servidor SMTP")]
+  classDef main fill:#ffecc8,stroke:#c88228

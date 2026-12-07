@@ -1,0 +1,739 @@
+{
+ "domain_id": "DOM-T02",
+ "status": "PROPOSED",
+ "tables": [
+  {
+   "name": "m_external_event",
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "line": 27,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0043_add_external_event_table.xml",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "autoincrement": true,
+     "fk_ref": null
+    },
+    {
+     "name": "type",
+     "type": "VARCHAR(100)",
+     "line": 30,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0043_add_external_event_table.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp(6)",
+     "line": 36,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0043_add_external_event_table.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "status",
+     "type": "VARCHAR(100)",
+     "line": 39,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0043_add_external_event_table.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "business_date",
+     "type": "date",
+     "line": 48,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0043_add_external_event_table.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "data",
+     "type": "BYTEA",
+     "line": 38,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0045_external_event_table_data_binary.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "idempotency_key",
+     "type": "VARCHAR(100)",
+     "line": 46,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0045_external_event_table_data_binary.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "sent_at",
+     "type": "timestamp(6) NULL",
+     "line": 54,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0045_external_event_table_data_binary.xml",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "schema",
+     "type": "VARCHAR(300)",
+     "line": 30,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0046_external_event_table_schema_info.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "category",
+     "type": "VARCHAR(100)",
+     "line": 27,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0051_external_event_table_category_info.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "aggregate_root_id",
+     "type": "BIGINT",
+     "line": 27,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0085_add_aggregate_root_id_external_events.xml",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    }
+   ],
+   "fks": [],
+   "as_is_requirement": "APP-015-DATA-0001"
+  },
+  {
+   "name": "m_external_event_configuration",
+   "columns": [
+    {
+     "name": "type",
+     "type": "VARCHAR(100)",
+     "line": 65,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0043_add_external_event_table.xml",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "enabled",
+     "type": "boolean",
+     "line": 68,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0043_add_external_event_table.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    }
+   ],
+   "fks": [],
+   "as_is_requirement": "APP-015-DATA-0002"
+  },
+  {
+   "name": "m_hook",
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "line": 1815,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "autoincrement": true,
+     "fk_ref": null
+    },
+    {
+     "name": "template_id",
+     "type": "SMALLINT",
+     "line": 1818,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "is_active",
+     "type": "boolean",
+     "line": 1821,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": "true",
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "name",
+     "type": "VARCHAR(45)",
+     "line": 1824,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "createdby_id",
+     "type": "BIGINT",
+     "line": 1827,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": "NULL",
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "created_date",
+     "type": "datetime",
+     "line": 1828,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": "NULL",
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "lastmodifiedby_id",
+     "type": "BIGINT",
+     "line": 1829,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": "NULL",
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "lastmodified_date",
+     "type": "datetime",
+     "line": 1830,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": "NULL",
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "ugd_template_id",
+     "type": "BIGINT",
+     "line": 1831,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": "NULL",
+     "autoincrement": false,
+     "fk_ref": null
+    }
+   ],
+   "fks": [
+    {
+     "name": "fk_template_id",
+     "columns": "template_id",
+     "ref_table": "m_hook_templates",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "line": 8865,
+     "changeset": "887",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "fk_ugd_template_id",
+     "columns": "ugd_template_id",
+     "ref_table": "m_template",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "line": 8883,
+     "changeset": "890",
+     "dbms": null,
+     "context": null
+    }
+   ],
+   "as_is_requirement": "APP-016-DATA-0001"
+  },
+  {
+   "name": "m_hook_configuration",
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "line": 1836,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "autoincrement": true,
+     "fk_ref": null
+    },
+    {
+     "name": "hook_id",
+     "type": "BIGINT",
+     "line": 1839,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": "NULL",
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "field_type",
+     "type": "VARCHAR(45)",
+     "line": 1840,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "field_name",
+     "type": "VARCHAR(100)",
+     "line": 1843,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "field_value",
+     "type": "VARCHAR(100)",
+     "line": 1846,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    }
+   ],
+   "fks": [
+    {
+     "name": "fk_hook_id_cfg",
+     "columns": "hook_id",
+     "ref_table": "m_hook",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "line": 8780,
+     "changeset": "873",
+     "dbms": null,
+     "context": null
+    }
+   ],
+   "as_is_requirement": "APP-016-DATA-0002"
+  },
+  {
+   "name": "m_hook_registered_events",
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "line": 1853,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "autoincrement": true,
+     "fk_ref": null
+    },
+    {
+     "name": "hook_id",
+     "type": "BIGINT",
+     "line": 1856,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "entity_name",
+     "type": "VARCHAR(45)",
+     "line": 1859,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "action_name",
+     "type": "VARCHAR(45)",
+     "line": 1862,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    }
+   ],
+   "fks": [
+    {
+     "name": "fk_hook_idc",
+     "columns": "hook_id",
+     "ref_table": "m_hook",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "line": 8786,
+     "changeset": "874",
+     "dbms": null,
+     "context": null
+    }
+   ],
+   "as_is_requirement": "APP-016-DATA-0003"
+  },
+  {
+   "name": "m_hook_schema",
+   "columns": [
+    {
+     "name": "id",
+     "type": "SMALLINT",
+     "line": 1869,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "autoincrement": true,
+     "fk_ref": null
+    },
+    {
+     "name": "hook_template_id",
+     "type": "SMALLINT",
+     "line": 1872,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "field_type",
+     "type": "VARCHAR(45)",
+     "line": 1875,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "field_name",
+     "type": "VARCHAR(100)",
+     "line": 1878,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "placeholder",
+     "type": "VARCHAR(100)",
+     "line": 1881,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "optional",
+     "type": "boolean",
+     "line": 1882,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": "false",
+     "autoincrement": false,
+     "fk_ref": null
+    }
+   ],
+   "fks": [
+    {
+     "name": "fk_hook_template_id",
+     "columns": "hook_template_id",
+     "ref_table": "m_hook_templates",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "line": 8792,
+     "changeset": "875",
+     "dbms": null,
+     "context": null
+    }
+   ],
+   "as_is_requirement": "APP-016-DATA-0004"
+  },
+  {
+   "name": "m_hook_templates",
+   "columns": [
+    {
+     "name": "id",
+     "type": "SMALLINT",
+     "line": 1889,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "autoincrement": true,
+     "fk_ref": null
+    },
+    {
+     "name": "name",
+     "type": "VARCHAR(45)",
+     "line": 1892,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    }
+   ],
+   "fks": [],
+   "as_is_requirement": "APP-016-DATA-0005"
+  },
+  {
+   "name": "m_import_document",
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "line": 1908,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "autoincrement": true,
+     "fk_ref": null
+    },
+    {
+     "name": "document_id",
+     "type": "INT",
+     "line": 1911,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "import_time",
+     "type": "datetime",
+     "line": 1914,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "end_time",
+     "type": "datetime",
+     "line": 1917,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": "NULL",
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "entity_type",
+     "type": "TINYINT",
+     "line": 1918,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "completed",
+     "type": "boolean",
+     "line": 1921,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": "false",
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "total_records",
+     "type": "BIGINT",
+     "line": 1922,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": "0",
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "success_count",
+     "type": "BIGINT",
+     "line": 1923,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": "0",
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "failure_count",
+     "type": "BIGINT",
+     "line": 1924,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": "0",
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "createdby_id",
+     "type": "BIGINT",
+     "line": 1925,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": "NULL",
+     "autoincrement": false,
+     "fk_ref": null
+    }
+   ],
+   "fks": [
+    {
+     "name": "FK_m_import_m_appuser",
+     "columns": "createdby_id",
+     "ref_table": "m_appuser",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "line": 8209,
+     "changeset": "780",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_m_import_m_document",
+     "columns": "document_id",
+     "ref_table": "m_document",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "line": 8215,
+     "changeset": "781",
+     "dbms": null,
+     "context": null
+    }
+   ],
+   "as_is_requirement": "APP-020-DATA-0001"
+  }
+ ]
+}

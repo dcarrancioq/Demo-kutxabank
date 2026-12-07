@@ -1,0 +1,29 @@
+flowchart LR
+  APP_004["APP-004 Organización: oficinas, personal, cajas, festivos y divisas"]:::main
+  APP_001["APP-001 Plataforma núcleo, configuración y multi-tenancy"] --> APP_004
+  APP_002["APP-002 Seguridad, usuarios y control de acceso"] --> APP_004
+  APP_003["APP-003 Procesamiento de comandos, maker-checker, auditoría y Batch API"] --> APP_004
+  APP_005["APP-005 Clientes, grupos, centros y reuniones"] --> APP_004
+  APP_006["APP-006 Préstamos (cartera crediticia)"] --> APP_004
+  APP_008["APP-008 Préstamos de capital circulante (Working Capital Loan)"] --> APP_004
+  APP_009["APP-009 Ahorro y depósitos"] --> APP_004
+  APP_010["APP-010 Capital social (acciones)"] --> APP_004
+  APP_011["APP-011 Contabilidad general, cierres y provisiones"] --> APP_004
+  APP_012["APP-012 Transferencias entre cuentas e instrucciones permanentes"] --> APP_004
+  APP_013["APP-013 Parametrización financiera: cargos, impuestos, tipos, fondos y medios de pago"] --> APP_004
+  APP_015["APP-015 Eventos de negocio internos y externos"] --> APP_004
+  APP_017["APP-017 Comunicaciones: campañas SMS/email, notificaciones y push"] --> APP_004
+  APP_020["APP-020 Carga masiva (bulk import)"] --> APP_004
+  APP_021["APP-021 Propietarios externos de activos (inversores)"] --> APP_004
+  APP_023["APP-023 Interoperabilidad de pagos"] --> APP_004
+  APP_004 --> APP_001["APP-001 Plataforma núcleo, configuración y multi-tenancy"]
+  APP_004 --> APP_002["APP-002 Seguridad, usuarios y control de acceso"]
+  APP_004 --> APP_003["APP-003 Procesamiento de comandos, maker-checker, auditoría y Batch API"]
+  APP_004 --> APP_005["APP-005 Clientes, grupos, centros y reuniones"]
+  APP_004 --> APP_006["APP-006 Préstamos (cartera crediticia)"]
+  APP_004 --> APP_009["APP-009 Ahorro y depósitos"]
+  APP_004 --> APP_011["APP-011 Contabilidad general, cierres y provisiones"]
+  APP_004 --> APP_019["APP-019 Gestión documental e imágenes"]
+  APP_004 --> APP_020["APP-020 Carga masiva (bulk import)"]
+  APP_004 -.-> EXT_RDBMS[("Base de datos relacional del tenant")]
+  classDef main fill:#ffecc8,stroke:#c88228

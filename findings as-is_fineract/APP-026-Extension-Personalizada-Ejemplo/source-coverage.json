@@ -1,0 +1,36 @@
+{
+ "application_id": "APP-026",
+ "commit": "0c1124ac75b8a143edb24fcbcd1ab6c97e1e8fca",
+ "files_total": 53,
+ "files_by_category": {
+  "build": 16,
+  "production_code": 13,
+  "configuration": 4,
+  "resource": 3,
+  "test": 16,
+  "deployment": 1
+ },
+ "files_by_language": {
+  "Gradle (Groovy DSL)": 17,
+  "Java": 21,
+  "XML": 6,
+  "Other": 3,
+  "Properties": 4,
+  "Gherkin": 2
+ },
+ "modules": {
+  "custom": 53
+ },
+ "files_with_evidence": 11,
+ "files_analyzed": 53,
+ "files_without_requirement_evidence": [
+  "custom/acme/event/starter/src/main/java/com/acme/fineract/event/starter/AcmeEventAutoConfiguration.java",
+  "custom/acme/loan/cob/src/main/java/com/acme/fineract/loan/cob/AcmeNoopBusinessStep.java",
+  "custom/acme/loan/job/src/main/java/com/acme/fineract/loan/job/AcmeJobName.java",
+  "custom/acme/loan/job/src/main/java/com/acme/fineract/loan/job/AcmeNoopJobTasklet.java",
+  "custom/acme/loan/starter/src/main/java/com/acme/fineract/loan/starter/AcmeLoanAutoConfiguration.java",
+  "custom/acme/note/service/src/main/java/com/acme/fineract/portfolio/note/service/AcmeNoteReadPlatformService.java",
+  "custom/acme/note/starter/src/main/java/com/acme/fineract/portfolio/note/starter/AcmeNoteAutoConfiguration.java"
+ ],
+ "analysis_method": "Extracción estática determinista (extract.py) sobre la totalidad de ficheros asignados; sin ejecución."
+}

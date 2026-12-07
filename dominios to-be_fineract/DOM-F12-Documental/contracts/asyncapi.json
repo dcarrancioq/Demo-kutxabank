@@ -1,0 +1,49 @@
+{
+ "asyncapi": "2.6.0",
+ "info": {
+  "title": "DOM-F12 Gestión Documental — eventos (PROPOSED)",
+  "version": "0.1.0-proposed"
+ },
+ "servers": {
+  "kafka": {
+   "url": "kafka:9092",
+   "protocol": "kafka",
+   "description": "Placeholder de entorno; el broker real depende del despliegue"
+  }
+ },
+ "defaultContentType": "application/avro",
+ "channels": {
+  "DocumentCreatedBusinessEvent": {
+   "description": "Evento heredado DocumentCreatedBusinessEvent (extiende DocumentBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "DocumentCreatedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-document/src/main/java/org/apache/fineract/infrastructure/event/business/domain/document/DocumentCreatedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-019-INT-0007"
+      ]
+     }
+    }
+   }
+  },
+  "DocumentDeletedBusinessEvent": {
+   "description": "Evento heredado DocumentDeletedBusinessEvent (extiende DocumentBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "DocumentDeletedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-document/src/main/java/org/apache/fineract/infrastructure/event/business/domain/document/DocumentDeletedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-019-INT-0008"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

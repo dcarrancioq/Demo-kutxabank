@@ -1,0 +1,22 @@
+flowchart LR
+  DOM_F13["DOM-F13 Informes y Analítica"]:::main
+  DOM_F01["DOM-F01 Gestión de Parte y Cliente"] --> DOM_F13
+  DOM_F03["DOM-F03 Cumplimiento de Préstamos"] --> DOM_F13
+  DOM_F04["DOM-F04 Depósitos y Ahorro"] --> DOM_F13
+  DOM_F11["DOM-F11 Comunicaciones y Compromiso de Cliente"] --> DOM_F13
+  DOM_F12["DOM-F12 Gestión Documental"] --> DOM_F13
+  DOM_T01["DOM-T01 Identidad y Control de Acceso"] --> DOM_F13
+  DOM_T02["DOM-T02 Integración y Eventos"] --> DOM_F13
+  DOM_T03["DOM-T03 Orquestación de Operaciones y COB"] --> DOM_F13
+  DOM_T04["DOM-T04 Plataforma Núcleo e Ingeniería"] --> DOM_F13
+  DOM_F13 --> DOM_F01["DOM-F01 Gestión de Parte y Cliente"]
+  DOM_F13 --> DOM_F03["DOM-F03 Cumplimiento de Préstamos"]
+  DOM_F13 --> DOM_F04["DOM-F04 Depósitos y Ahorro"]
+  DOM_F13 --> DOM_T01["DOM-T01 Identidad y Control de Acceso"]
+  DOM_F13 --> DOM_T02["DOM-T02 Integración y Eventos"]
+  DOM_F13 --> DOM_T04["DOM-T04 Plataforma Núcleo e Ingeniería"]
+  DOM_F13 -.-> EXT_OTEL[("Observabilidad")]
+  DOM_F13 -.-> EXT_PENTAHO[("Motor de informes Pentaho")]
+  DOM_F13 -.-> EXT_S3[("Amazon S3")]
+  DOM_F13 -.-> EXT_SMTP[("Servidor SMTP")]
+  classDef main fill:#ffecc8,stroke:#c88228

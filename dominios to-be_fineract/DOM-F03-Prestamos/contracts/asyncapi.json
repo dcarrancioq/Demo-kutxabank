@@ -1,0 +1,2593 @@
+{
+ "asyncapi": "2.6.0",
+ "info": {
+  "title": "DOM-F03 Cumplimiento de Préstamos — eventos (PROPOSED)",
+  "version": "0.1.0-proposed"
+ },
+ "servers": {
+  "kafka": {
+   "url": "kafka:9092",
+   "protocol": "kafka",
+   "description": "Placeholder de entorno; el broker real depende del despliegue"
+  }
+ },
+ "defaultContentType": "application/avro",
+ "channels": {
+  "LoanAcceptTransferBusinessEvent": {
+   "description": "Evento heredado LoanAcceptTransferBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanAcceptTransferBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanAcceptTransferBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0147"
+      ]
+     }
+    }
+   }
+  },
+  "LoanAccountCustomSnapshotBusinessEvent": {
+   "description": "Evento heredado LoanAccountCustomSnapshotBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanAccountCustomSnapshotBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanAccountCustomSnapshotBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0148"
+      ]
+     }
+    }
+   }
+  },
+  "LoanAccountDelinquencyPauseChangedBusinessEvent": {
+   "description": "Evento heredado LoanAccountDelinquencyPauseChangedBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanAccountDelinquencyPauseChangedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanAccountDelinquencyPauseChangedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0149"
+      ]
+     }
+    }
+   }
+  },
+  "LoanAccountSnapshotBusinessEvent": {
+   "description": "Evento heredado LoanAccountSnapshotBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanAccountSnapshotBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanAccountSnapshotBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0150"
+      ]
+     }
+    }
+   }
+  },
+  "LoanAccountsStayedLockedBusinessEvent": {
+   "description": "Evento heredado LoanAccountsStayedLockedBusinessEvent (extiende AbstractBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanAccountsStayedLockedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/cob/loan/LoanAccountsStayedLockedBusinessEvent.java",
+      "line": 27,
+      "requirements": [
+       "APP-006-INT-0151"
+      ]
+     }
+    }
+   }
+  },
+  "LoanAccrualAdjustmentTransactionBusinessEvent": {
+   "description": "Evento heredado LoanAccrualAdjustmentTransactionBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanAccrualAdjustmentTransactionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanAccrualAdjustmentTransactionBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0152"
+      ]
+     }
+    }
+   }
+  },
+  "LoanAccrualTransactionCreatedBusinessEvent": {
+   "description": "Evento heredado LoanAccrualTransactionCreatedBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanAccrualTransactionCreatedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanAccrualTransactionCreatedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0153"
+      ]
+     }
+    }
+   }
+  },
+  "LoanAddChargeBusinessEvent": {
+   "description": "Evento heredado LoanAddChargeBusinessEvent (extiende LoanChargeBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanAddChargeBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/charge/LoanAddChargeBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0154"
+      ]
+     }
+    }
+   }
+  },
+  "LoanAdjustTransactionBusinessEvent": {
+   "description": "Evento heredado LoanAdjustTransactionBusinessEvent (extiende AbstractBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanAdjustTransactionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanAdjustTransactionBusinessEvent.java",
+      "line": 37,
+      "requirements": [
+       "APP-006-INT-0155"
+      ]
+     }
+    }
+   }
+  },
+  "LoanApplicationModifiedBusinessEvent": {
+   "description": "Evento heredado LoanApplicationModifiedBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanApplicationModifiedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanApplicationModifiedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0156"
+      ]
+     }
+    }
+   }
+  },
+  "LoanApplyOverdueChargeBusinessEvent": {
+   "description": "Evento heredado LoanApplyOverdueChargeBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanApplyOverdueChargeBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanApplyOverdueChargeBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0157"
+      ]
+     }
+    }
+   }
+  },
+  "LoanApprovedAmountChangedBusinessEvent": {
+   "description": "Evento heredado LoanApprovedAmountChangedBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanApprovedAmountChangedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanApprovedAmountChangedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0158"
+      ]
+     }
+    }
+   }
+  },
+  "LoanApprovedBusinessEvent": {
+   "description": "Evento heredado LoanApprovedBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanApprovedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanApprovedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0159"
+      ]
+     }
+    }
+   }
+  },
+  "LoanBalanceChangedBusinessEvent": {
+   "description": "Evento heredado LoanBalanceChangedBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanBalanceChangedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanBalanceChangedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0160"
+      ]
+     }
+    }
+   }
+  },
+  "LoanBuyDownFeeAdjustmentTransactionCreatedBusinessEvent": {
+   "description": "Evento heredado LoanBuyDownFeeAdjustmentTransactionCreatedBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanBuyDownFeeAdjustmentTransactionCreatedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanBuyDownFeeAdjustmentTransactionCreatedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0161"
+      ]
+     }
+    }
+   }
+  },
+  "LoanBuyDownFeeAmortizationAdjustmentTransactionCreatedBusinessEvent": {
+   "description": "Evento heredado LoanBuyDownFeeAmortizationAdjustmentTransactionCreatedBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanBuyDownFeeAmortizationAdjustmentTransactionCreatedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanBuyDownFeeAmortizationAdjustmentTransactionCreatedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0162"
+      ]
+     }
+    }
+   }
+  },
+  "LoanBuyDownFeeAmortizationTransactionCreatedBusinessEvent": {
+   "description": "Evento heredado LoanBuyDownFeeAmortizationTransactionCreatedBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanBuyDownFeeAmortizationTransactionCreatedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanBuyDownFeeAmortizationTransactionCreatedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0163"
+      ]
+     }
+    }
+   }
+  },
+  "LoanBuyDownFeeTransactionCreatedBusinessEvent": {
+   "description": "Evento heredado LoanBuyDownFeeTransactionCreatedBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanBuyDownFeeTransactionCreatedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanBuyDownFeeTransactionCreatedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0164"
+      ]
+     }
+    }
+   }
+  },
+  "LoanCapitalizedIncomeAdjustmentTransactionCreatedBusinessEvent": {
+   "description": "Evento heredado LoanCapitalizedIncomeAdjustmentTransactionCreatedBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanCapitalizedIncomeAdjustmentTransactionCreatedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanCapitalizedIncomeAdjustmentTransactionCreatedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0165"
+      ]
+     }
+    }
+   }
+  },
+  "LoanCapitalizedIncomeAmortizationAdjustmentTransactionCreatedBusinessEvent": {
+   "description": "Evento heredado LoanCapitalizedIncomeAmortizationAdjustmentTransactionCreatedBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanCapitalizedIncomeAmortizationAdjustmentTransactionCreatedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanCapitalizedIncomeAmortizationAdjustmentTransactionCreatedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0166"
+      ]
+     }
+    }
+   }
+  },
+  "LoanCapitalizedIncomeAmortizationTransactionCreatedBusinessEvent": {
+   "description": "Evento heredado LoanCapitalizedIncomeAmortizationTransactionCreatedBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanCapitalizedIncomeAmortizationTransactionCreatedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanCapitalizedIncomeAmortizationTransactionCreatedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0167"
+      ]
+     }
+    }
+   }
+  },
+  "LoanCapitalizedIncomeTransactionCreatedBusinessEvent": {
+   "description": "Evento heredado LoanCapitalizedIncomeTransactionCreatedBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanCapitalizedIncomeTransactionCreatedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanCapitalizedIncomeTransactionCreatedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0168"
+      ]
+     }
+    }
+   }
+  },
+  "LoanChargeAdjustmentPostBusinessEvent": {
+   "description": "Evento heredado LoanChargeAdjustmentPostBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanChargeAdjustmentPostBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanChargeAdjustmentPostBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0169"
+      ]
+     }
+    }
+   }
+  },
+  "LoanChargeAdjustmentPreBusinessEvent": {
+   "description": "Evento heredado LoanChargeAdjustmentPreBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanChargeAdjustmentPreBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanChargeAdjustmentPreBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-006-INT-0170"
+      ]
+     }
+    }
+   }
+  },
+  "LoanChargeOffPostBusinessEvent": {
+   "description": "Evento heredado LoanChargeOffPostBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanChargeOffPostBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanChargeOffPostBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0171"
+      ]
+     }
+    }
+   }
+  },
+  "LoanChargeOffPreBusinessEvent": {
+   "description": "Evento heredado LoanChargeOffPreBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanChargeOffPreBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanChargeOffPreBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-006-INT-0172"
+      ]
+     }
+    }
+   }
+  },
+  "LoanChargePaymentPostBusinessEvent": {
+   "description": "Evento heredado LoanChargePaymentPostBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanChargePaymentPostBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanChargePaymentPostBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0173"
+      ]
+     }
+    }
+   }
+  },
+  "LoanChargePaymentPreBusinessEvent": {
+   "description": "Evento heredado LoanChargePaymentPreBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanChargePaymentPreBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanChargePaymentPreBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-006-INT-0174"
+      ]
+     }
+    }
+   }
+  },
+  "LoanChargeRefundBusinessEvent": {
+   "description": "Evento heredado LoanChargeRefundBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanChargeRefundBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanChargeRefundBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0175"
+      ]
+     }
+    }
+   }
+  },
+  "LoanCloseAsRescheduleBusinessEvent": {
+   "description": "Evento heredado LoanCloseAsRescheduleBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanCloseAsRescheduleBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanCloseAsRescheduleBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0176"
+      ]
+     }
+    }
+   }
+  },
+  "LoanCloseBusinessEvent": {
+   "description": "Evento heredado LoanCloseBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanCloseBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanCloseBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0177"
+      ]
+     }
+    }
+   }
+  },
+  "LoanCreatedBusinessEvent": {
+   "description": "Evento heredado LoanCreatedBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanCreatedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanCreatedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0178"
+      ]
+     }
+    }
+   }
+  },
+  "LoanCreditBalanceRefundPostBusinessEvent": {
+   "description": "Evento heredado LoanCreditBalanceRefundPostBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanCreditBalanceRefundPostBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanCreditBalanceRefundPostBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0179"
+      ]
+     }
+    }
+   }
+  },
+  "LoanCreditBalanceRefundPreBusinessEvent": {
+   "description": "Evento heredado LoanCreditBalanceRefundPreBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanCreditBalanceRefundPreBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanCreditBalanceRefundPreBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-006-INT-0180"
+      ]
+     }
+    }
+   }
+  },
+  "LoanDeferredChargeAmortizationAdjustmentTransactionCreatedBusinessEvent": {
+   "description": "Evento heredado LoanDeferredChargeAmortizationAdjustmentTransactionCreatedBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanDeferredChargeAmortizationAdjustmentTransactionCreatedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanDeferredChargeAmortizationAdjustmentTransactionCreatedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0181"
+      ]
+     }
+    }
+   }
+  },
+  "LoanDeferredChargeAmortizationTransactionCreatedBusinessEvent": {
+   "description": "Evento heredado LoanDeferredChargeAmortizationTransactionCreatedBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanDeferredChargeAmortizationTransactionCreatedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanDeferredChargeAmortizationTransactionCreatedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0182"
+      ]
+     }
+    }
+   }
+  },
+  "LoanDeferredChargeTransactionCreatedBusinessEvent": {
+   "description": "Evento heredado LoanDeferredChargeTransactionCreatedBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanDeferredChargeTransactionCreatedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanDeferredChargeTransactionCreatedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0183"
+      ]
+     }
+    }
+   }
+  },
+  "LoanDeleteChargeBusinessEvent": {
+   "description": "Evento heredado LoanDeleteChargeBusinessEvent (extiende LoanChargeBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanDeleteChargeBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/charge/LoanDeleteChargeBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0184"
+      ]
+     }
+    }
+   }
+  },
+  "LoanDelinquencyRangeChangeBusinessEvent": {
+   "description": "Evento heredado LoanDelinquencyRangeChangeBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanDelinquencyRangeChangeBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanDelinquencyRangeChangeBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0185"
+      ]
+     }
+    }
+   }
+  },
+  "LoanDisbursalBusinessEvent": {
+   "description": "Evento heredado LoanDisbursalBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanDisbursalBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanDisbursalBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0186"
+      ]
+     }
+    }
+   }
+  },
+  "LoanDisbursalTransactionBusinessEvent": {
+   "description": "Evento heredado LoanDisbursalTransactionBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanDisbursalTransactionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanDisbursalTransactionBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0187"
+      ]
+     }
+    }
+   }
+  },
+  "LoanForeClosurePostBusinessEvent": {
+   "description": "Evento heredado LoanForeClosurePostBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanForeClosurePostBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanForeClosurePostBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0188"
+      ]
+     }
+    }
+   }
+  },
+  "LoanForeClosurePreBusinessEvent": {
+   "description": "Evento heredado LoanForeClosurePreBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanForeClosurePreBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanForeClosurePreBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-006-INT-0189"
+      ]
+     }
+    }
+   }
+  },
+  "LoanInitiateTransferBusinessEvent": {
+   "description": "Evento heredado LoanInitiateTransferBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanInitiateTransferBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanInitiateTransferBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0190"
+      ]
+     }
+    }
+   }
+  },
+  "LoanInterestRecalculationBusinessEvent": {
+   "description": "Evento heredado LoanInterestRecalculationBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanInterestRecalculationBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanInterestRecalculationBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0191"
+      ]
+     }
+    }
+   }
+  },
+  "LoanProductCreateBusinessEvent": {
+   "description": "Evento heredado LoanProductCreateBusinessEvent (extiende LoanProductBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanProductCreateBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/product/LoanProductCreateBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0192"
+      ]
+     }
+    }
+   }
+  },
+  "LoanReAgeBusinessEvent": {
+   "description": "Evento heredado LoanReAgeBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanReAgeBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/reaging/LoanReAgeBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-006-INT-0193"
+      ]
+     }
+    }
+   }
+  },
+  "LoanReAgeTransactionBusinessEvent": {
+   "description": "Evento heredado LoanReAgeTransactionBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanReAgeTransactionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/reaging/LoanReAgeTransactionBusinessEvent.java",
+      "line": 27,
+      "requirements": [
+       "APP-006-INT-0194"
+      ]
+     }
+    }
+   }
+  },
+  "LoanReAmortizeBusinessEvent": {
+   "description": "Evento heredado LoanReAmortizeBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanReAmortizeBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/reamortization/LoanReAmortizeBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-006-INT-0195"
+      ]
+     }
+    }
+   }
+  },
+  "LoanReAmortizeTransactionBusinessEvent": {
+   "description": "Evento heredado LoanReAmortizeTransactionBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanReAmortizeTransactionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/reamortization/LoanReAmortizeTransactionBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-006-INT-0196"
+      ]
+     }
+    }
+   }
+  },
+  "LoanReassignOfficerBusinessEvent": {
+   "description": "Evento heredado LoanReassignOfficerBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanReassignOfficerBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanReassignOfficerBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0197"
+      ]
+     }
+    }
+   }
+  },
+  "LoanRefundPostBusinessEvent": {
+   "description": "Evento heredado LoanRefundPostBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanRefundPostBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanRefundPostBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0198"
+      ]
+     }
+    }
+   }
+  },
+  "LoanRefundPreBusinessEvent": {
+   "description": "Evento heredado LoanRefundPreBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanRefundPreBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanRefundPreBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-006-INT-0199"
+      ]
+     }
+    }
+   }
+  },
+  "LoanRejectTransferBusinessEvent": {
+   "description": "Evento heredado LoanRejectTransferBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanRejectTransferBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanRejectTransferBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0200"
+      ]
+     }
+    }
+   }
+  },
+  "LoanRejectedBusinessEvent": {
+   "description": "Evento heredado LoanRejectedBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanRejectedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanRejectedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0201"
+      ]
+     }
+    }
+   }
+  },
+  "LoanRemoveOfficerBusinessEvent": {
+   "description": "Evento heredado LoanRemoveOfficerBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanRemoveOfficerBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanRemoveOfficerBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0202"
+      ]
+     }
+    }
+   }
+  },
+  "LoanRepaymentDueBusinessEvent": {
+   "description": "Evento heredado LoanRepaymentDueBusinessEvent (extiende LoanRepaymentBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanRepaymentDueBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/repayment/LoanRepaymentDueBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0203"
+      ]
+     }
+    }
+   }
+  },
+  "LoanRepaymentOverdueBusinessEvent": {
+   "description": "Evento heredado LoanRepaymentOverdueBusinessEvent (extiende LoanRepaymentBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanRepaymentOverdueBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/repayment/LoanRepaymentOverdueBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0204"
+      ]
+     }
+    }
+   }
+  },
+  "LoanRescheduledDueAdjustScheduleBusinessEvent": {
+   "description": "Evento heredado LoanRescheduledDueAdjustScheduleBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanRescheduledDueAdjustScheduleBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanRescheduledDueAdjustScheduleBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0205"
+      ]
+     }
+    }
+   }
+  },
+  "LoanRescheduledDueCalendarChangeBusinessEvent": {
+   "description": "Evento heredado LoanRescheduledDueCalendarChangeBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanRescheduledDueCalendarChangeBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanRescheduledDueCalendarChangeBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0206"
+      ]
+     }
+    }
+   }
+  },
+  "LoanRescheduledDueHolidayBusinessEvent": {
+   "description": "Evento heredado LoanRescheduledDueHolidayBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanRescheduledDueHolidayBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanRescheduledDueHolidayBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0207"
+      ]
+     }
+    }
+   }
+  },
+  "LoanScheduleVariationsAddedBusinessEvent": {
+   "description": "Evento heredado LoanScheduleVariationsAddedBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanScheduleVariationsAddedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanScheduleVariationsAddedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0208"
+      ]
+     }
+    }
+   }
+  },
+  "LoanScheduleVariationsDeletedBusinessEvent": {
+   "description": "Evento heredado LoanScheduleVariationsDeletedBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanScheduleVariationsDeletedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanScheduleVariationsDeletedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0209"
+      ]
+     }
+    }
+   }
+  },
+  "LoanStatusChangedBusinessEvent": {
+   "description": "Evento heredado LoanStatusChangedBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanStatusChangedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanStatusChangedBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-006-INT-0210"
+      ]
+     }
+    }
+   }
+  },
+  "LoanTransactionAccrualActivityPostBusinessEvent": {
+   "description": "Evento heredado LoanTransactionAccrualActivityPostBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanTransactionAccrualActivityPostBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanTransactionAccrualActivityPostBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0211"
+      ]
+     }
+    }
+   }
+  },
+  "LoanTransactionAccrualActivityPreBusinessEvent": {
+   "description": "Evento heredado LoanTransactionAccrualActivityPreBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanTransactionAccrualActivityPreBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanTransactionAccrualActivityPreBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-006-INT-0212"
+      ]
+     }
+    }
+   }
+  },
+  "LoanTransactionContractTerminationPostBusinessEvent": {
+   "description": "Evento heredado LoanTransactionContractTerminationPostBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanTransactionContractTerminationPostBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanTransactionContractTerminationPostBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0213"
+      ]
+     }
+    }
+   }
+  },
+  "LoanTransactionDownPaymentPostBusinessEvent": {
+   "description": "Evento heredado LoanTransactionDownPaymentPostBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanTransactionDownPaymentPostBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanTransactionDownPaymentPostBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0214"
+      ]
+     }
+    }
+   }
+  },
+  "LoanTransactionDownPaymentPreBusinessEvent": {
+   "description": "Evento heredado LoanTransactionDownPaymentPreBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanTransactionDownPaymentPreBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanTransactionDownPaymentPreBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-006-INT-0215"
+      ]
+     }
+    }
+   }
+  },
+  "LoanTransactionFeeRefundPostBusinessEvent": {
+   "description": "Evento heredado LoanTransactionFeeRefundPostBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanTransactionFeeRefundPostBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanTransactionFeeRefundPostBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0216"
+      ]
+     }
+    }
+   }
+  },
+  "LoanTransactionFeeRefundPreBusinessEvent": {
+   "description": "Evento heredado LoanTransactionFeeRefundPreBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanTransactionFeeRefundPreBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanTransactionFeeRefundPreBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-006-INT-0217"
+      ]
+     }
+    }
+   }
+  },
+  "LoanTransactionGoodwillCreditPostBusinessEvent": {
+   "description": "Evento heredado LoanTransactionGoodwillCreditPostBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanTransactionGoodwillCreditPostBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanTransactionGoodwillCreditPostBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0218"
+      ]
+     }
+    }
+   }
+  },
+  "LoanTransactionGoodwillCreditPreBusinessEvent": {
+   "description": "Evento heredado LoanTransactionGoodwillCreditPreBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanTransactionGoodwillCreditPreBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanTransactionGoodwillCreditPreBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-006-INT-0219"
+      ]
+     }
+    }
+   }
+  },
+  "LoanTransactionInterestPaymentWaiverPostBusinessEvent": {
+   "description": "Evento heredado LoanTransactionInterestPaymentWaiverPostBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanTransactionInterestPaymentWaiverPostBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanTransactionInterestPaymentWaiverPostBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0220"
+      ]
+     }
+    }
+   }
+  },
+  "LoanTransactionInterestPaymentWaiverPreBusinessEvent": {
+   "description": "Evento heredado LoanTransactionInterestPaymentWaiverPreBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanTransactionInterestPaymentWaiverPreBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanTransactionInterestPaymentWaiverPreBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-006-INT-0221"
+      ]
+     }
+    }
+   }
+  },
+  "LoanTransactionInterestRefundPostBusinessEvent": {
+   "description": "Evento heredado LoanTransactionInterestRefundPostBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanTransactionInterestRefundPostBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanTransactionInterestRefundPostBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0222"
+      ]
+     }
+    }
+   }
+  },
+  "LoanTransactionInterestRefundPreBusinessEvent": {
+   "description": "Evento heredado LoanTransactionInterestRefundPreBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanTransactionInterestRefundPreBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanTransactionInterestRefundPreBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-006-INT-0223"
+      ]
+     }
+    }
+   }
+  },
+  "LoanTransactionLoanWithdrawalPostBusinessEvent": {
+   "description": "Evento heredado LoanTransactionLoanWithdrawalPostBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanTransactionLoanWithdrawalPostBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanTransactionLoanWithdrawalPostBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0224"
+      ]
+     }
+    }
+   }
+  },
+  "LoanTransactionMakeRepaymentPostBusinessEvent": {
+   "description": "Evento heredado LoanTransactionMakeRepaymentPostBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanTransactionMakeRepaymentPostBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanTransactionMakeRepaymentPostBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0225"
+      ]
+     }
+    }
+   }
+  },
+  "LoanTransactionMakeRepaymentPreBusinessEvent": {
+   "description": "Evento heredado LoanTransactionMakeRepaymentPreBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanTransactionMakeRepaymentPreBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanTransactionMakeRepaymentPreBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-006-INT-0226"
+      ]
+     }
+    }
+   }
+  },
+  "LoanTransactionMerchantIssuedRefundPostBusinessEvent": {
+   "description": "Evento heredado LoanTransactionMerchantIssuedRefundPostBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanTransactionMerchantIssuedRefundPostBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanTransactionMerchantIssuedRefundPostBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0227"
+      ]
+     }
+    }
+   }
+  },
+  "LoanTransactionMerchantIssuedRefundPreBusinessEvent": {
+   "description": "Evento heredado LoanTransactionMerchantIssuedRefundPreBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanTransactionMerchantIssuedRefundPreBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanTransactionMerchantIssuedRefundPreBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-006-INT-0228"
+      ]
+     }
+    }
+   }
+  },
+  "LoanTransactionPayoutRefundPostBusinessEvent": {
+   "description": "Evento heredado LoanTransactionPayoutRefundPostBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanTransactionPayoutRefundPostBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanTransactionPayoutRefundPostBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0229"
+      ]
+     }
+    }
+   }
+  },
+  "LoanTransactionPayoutRefundPreBusinessEvent": {
+   "description": "Evento heredado LoanTransactionPayoutRefundPreBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanTransactionPayoutRefundPreBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanTransactionPayoutRefundPreBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-006-INT-0230"
+      ]
+     }
+    }
+   }
+  },
+  "LoanTransactionRecoveryPaymentPostBusinessEvent": {
+   "description": "Evento heredado LoanTransactionRecoveryPaymentPostBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanTransactionRecoveryPaymentPostBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanTransactionRecoveryPaymentPostBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0231"
+      ]
+     }
+    }
+   }
+  },
+  "LoanTransactionRecoveryPaymentPreBusinessEvent": {
+   "description": "Evento heredado LoanTransactionRecoveryPaymentPreBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanTransactionRecoveryPaymentPreBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanTransactionRecoveryPaymentPreBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-006-INT-0232"
+      ]
+     }
+    }
+   }
+  },
+  "LoanUndoApprovalBusinessEvent": {
+   "description": "Evento heredado LoanUndoApprovalBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanUndoApprovalBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanUndoApprovalBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0233"
+      ]
+     }
+    }
+   }
+  },
+  "LoanUndoChargeOffBusinessEvent": {
+   "description": "Evento heredado LoanUndoChargeOffBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanUndoChargeOffBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanUndoChargeOffBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0234"
+      ]
+     }
+    }
+   }
+  },
+  "LoanUndoContractTerminationBusinessEvent": {
+   "description": "Evento heredado LoanUndoContractTerminationBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanUndoContractTerminationBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanUndoContractTerminationBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0235"
+      ]
+     }
+    }
+   }
+  },
+  "LoanUndoDisbursalBusinessEvent": {
+   "description": "Evento heredado LoanUndoDisbursalBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanUndoDisbursalBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanUndoDisbursalBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0236"
+      ]
+     }
+    }
+   }
+  },
+  "LoanUndoLastDisbursalBusinessEvent": {
+   "description": "Evento heredado LoanUndoLastDisbursalBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanUndoLastDisbursalBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanUndoLastDisbursalBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0237"
+      ]
+     }
+    }
+   }
+  },
+  "LoanUndoLoanWithdrawalBusinessEvent": {
+   "description": "Evento heredado LoanUndoLoanWithdrawalBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanUndoLoanWithdrawalBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanUndoLoanWithdrawalBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0238"
+      ]
+     }
+    }
+   }
+  },
+  "LoanUndoReAgeBusinessEvent": {
+   "description": "Evento heredado LoanUndoReAgeBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanUndoReAgeBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/reaging/LoanUndoReAgeBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-006-INT-0239"
+      ]
+     }
+    }
+   }
+  },
+  "LoanUndoReAgeTransactionBusinessEvent": {
+   "description": "Evento heredado LoanUndoReAgeTransactionBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanUndoReAgeTransactionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/reaging/LoanUndoReAgeTransactionBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-006-INT-0240"
+      ]
+     }
+    }
+   }
+  },
+  "LoanUndoReAmortizeBusinessEvent": {
+   "description": "Evento heredado LoanUndoReAmortizeBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanUndoReAmortizeBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/reamortization/LoanUndoReAmortizeBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-006-INT-0241"
+      ]
+     }
+    }
+   }
+  },
+  "LoanUndoReAmortizeTransactionBusinessEvent": {
+   "description": "Evento heredado LoanUndoReAmortizeTransactionBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanUndoReAmortizeTransactionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/reamortization/LoanUndoReAmortizeTransactionBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-006-INT-0242"
+      ]
+     }
+    }
+   }
+  },
+  "LoanUndoWrittenOffBusinessEvent": {
+   "description": "Evento heredado LoanUndoWrittenOffBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanUndoWrittenOffBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanUndoWrittenOffBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0243"
+      ]
+     }
+    }
+   }
+  },
+  "LoanUpdateChargeBusinessEvent": {
+   "description": "Evento heredado LoanUpdateChargeBusinessEvent (extiende LoanChargeBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanUpdateChargeBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/charge/LoanUpdateChargeBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0244"
+      ]
+     }
+    }
+   }
+  },
+  "LoanUpdateDisbursementDataBusinessEvent": {
+   "description": "Evento heredado LoanUpdateDisbursementDataBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanUpdateDisbursementDataBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanUpdateDisbursementDataBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0245"
+      ]
+     }
+    }
+   }
+  },
+  "LoanWaiveChargeBusinessEvent": {
+   "description": "Evento heredado LoanWaiveChargeBusinessEvent (extiende LoanChargeBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanWaiveChargeBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/charge/LoanWaiveChargeBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0246"
+      ]
+     }
+    }
+   }
+  },
+  "LoanWaiveChargeUndoBusinessEvent": {
+   "description": "Evento heredado LoanWaiveChargeUndoBusinessEvent (extiende LoanChargeBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanWaiveChargeUndoBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/charge/LoanWaiveChargeUndoBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0247"
+      ]
+     }
+    }
+   }
+  },
+  "LoanWaiveInterestBusinessEvent": {
+   "description": "Evento heredado LoanWaiveInterestBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanWaiveInterestBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanWaiveInterestBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0248"
+      ]
+     }
+    }
+   }
+  },
+  "LoanWithdrawTransferBusinessEvent": {
+   "description": "Evento heredado LoanWithdrawTransferBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanWithdrawTransferBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanWithdrawTransferBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0249"
+      ]
+     }
+    }
+   }
+  },
+  "LoanWithdrawnByApplicantBusinessEvent": {
+   "description": "Evento heredado LoanWithdrawnByApplicantBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanWithdrawnByApplicantBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/LoanWithdrawnByApplicantBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0250"
+      ]
+     }
+    }
+   }
+  },
+  "LoanWrittenOffPostBusinessEvent": {
+   "description": "Evento heredado LoanWrittenOffPostBusinessEvent (extiende LoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanWrittenOffPostBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanWrittenOffPostBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-006-INT-0251"
+      ]
+     }
+    }
+   }
+  },
+  "LoanWrittenOffPreBusinessEvent": {
+   "description": "Evento heredado LoanWrittenOffPreBusinessEvent (extiende LoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "LoanWrittenOffPreBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/loan/transaction/LoanWrittenOffPreBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-006-INT-0252"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanAccountsStayedLockedBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanAccountsStayedLockedBusinessEvent (extiende AbstractBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanAccountsStayedLockedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/cob/workingcapitalloan/WorkingCapitalLoanAccountsStayedLockedBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-008-INT-0089"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanAccrualAdjustmentTransactionBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanAccrualAdjustmentTransactionBusinessEvent (extiende WorkingCapitalLoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanAccrualAdjustmentTransactionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/transaction/WorkingCapitalLoanAccrualAdjustmentTransactionBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0090"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanAccrualTransactionBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanAccrualTransactionBusinessEvent (extiende WorkingCapitalLoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanAccrualTransactionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/transaction/WorkingCapitalLoanAccrualTransactionBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0091"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanAddChargeBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanAddChargeBusinessEvent (extiende AbstractBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanAddChargeBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/charge/WorkingCapitalLoanAddChargeBusinessEvent.java",
+      "line": 27,
+      "requirements": [
+       "APP-008-INT-0092"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanAdjustTransactionBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanAdjustTransactionBusinessEvent (extiende AbstractBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanAdjustTransactionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/transaction/WorkingCapitalLoanAdjustTransactionBusinessEvent.java",
+      "line": 40,
+      "requirements": [
+       "APP-008-INT-0093"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanApplicationModifiedBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanApplicationModifiedBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanApplicationModifiedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanApplicationModifiedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0094"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanApprovedBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanApprovedBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanApprovedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanApprovedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0095"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanBalanceChangedBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanBalanceChangedBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanBalanceChangedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanBalanceChangedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0096"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanBreachChangeBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanBreachChangeBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanBreachChangeBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanBreachChangeBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0097"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanBreachDisableBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanBreachDisableBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanBreachDisableBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanBreachDisableBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0098"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanBreachEnableBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanBreachEnableBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanBreachEnableBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanBreachEnableBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0099"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanBreachPastDueChangeBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanBreachPastDueChangeBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanBreachPastDueChangeBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanBreachPastDueChangeBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0100"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanBreachPauseBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanBreachPauseBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanBreachPauseBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanBreachPauseBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0101"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanBreachRescheduleBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanBreachRescheduleBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanBreachRescheduleBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanBreachRescheduleBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0102"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanBreachResetBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanBreachResetBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanBreachResetBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanBreachResetBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0103"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanBreachResumeBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanBreachResumeBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanBreachResumeBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanBreachResumeBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0104"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanBreachScheduleChangedBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanBreachScheduleChangedBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanBreachScheduleChangedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanBreachScheduleChangedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0105"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanBreachUndoResetBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanBreachUndoResetBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanBreachUndoResetBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanBreachUndoResetBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0106"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanChargeAdjustmentTransactionBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanChargeAdjustmentTransactionBusinessEvent (extiende WorkingCapitalLoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanChargeAdjustmentTransactionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/transaction/WorkingCapitalLoanChargeAdjustmentTransactionBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0107"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanChargeOffBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanChargeOffBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanChargeOffBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanChargeOffBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0108"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanChargeOffTransactionBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanChargeOffTransactionBusinessEvent (extiende WorkingCapitalLoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanChargeOffTransactionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/transaction/WorkingCapitalLoanChargeOffTransactionBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0109"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanChargeWaiverTransactionBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanChargeWaiverTransactionBusinessEvent (extiende WorkingCapitalLoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanChargeWaiverTransactionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/transaction/WorkingCapitalLoanChargeWaiverTransactionBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0110"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanCreatedBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanCreatedBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanCreatedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanCreatedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0111"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanCreditBalanceRefundTransactionBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanCreditBalanceRefundTransactionBusinessEvent (extiende WorkingCapitalLoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanCreditBalanceRefundTransactionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/transaction/WorkingCapitalLoanCreditBalanceRefundTransactionBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0112"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanDelinquencyDisableBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanDelinquencyDisableBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanDelinquencyDisableBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanDelinquencyDisableBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0113"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanDelinquencyEnableBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanDelinquencyEnableBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanDelinquencyEnableBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanDelinquencyEnableBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0114"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanDelinquencyPauseBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanDelinquencyPauseBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanDelinquencyPauseBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanDelinquencyPauseBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0115"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanDelinquencyRangeChangeBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanDelinquencyRangeChangeBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanDelinquencyRangeChangeBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanDelinquencyRangeChangeBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0116"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanDelinquencyRescheduleBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanDelinquencyRescheduleBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanDelinquencyRescheduleBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanDelinquencyRescheduleBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0117"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanDelinquencyResetBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanDelinquencyResetBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanDelinquencyResetBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanDelinquencyResetBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0118"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanDelinquencyResumeBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanDelinquencyResumeBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanDelinquencyResumeBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanDelinquencyResumeBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0119"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanDelinquencyScheduleChangedBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanDelinquencyScheduleChangedBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanDelinquencyScheduleChangedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanDelinquencyScheduleChangedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0120"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanDelinquencyUndoResetBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanDelinquencyUndoResetBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanDelinquencyUndoResetBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanDelinquencyUndoResetBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0121"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanDisbursalBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanDisbursalBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanDisbursalBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanDisbursalBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0122"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanDisbursalTransactionBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanDisbursalTransactionBusinessEvent (extiende WorkingCapitalLoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanDisbursalTransactionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/transaction/WorkingCapitalLoanDisbursalTransactionBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0123"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanDiscountFeeAdjustmentTransactionBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanDiscountFeeAdjustmentTransactionBusinessEvent (extiende WorkingCapitalLoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanDiscountFeeAdjustmentTransactionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/transaction/WorkingCapitalLoanDiscountFeeAdjustmentTransactionBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0124"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanDiscountFeeAmortizationAdjustmentTransactionBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanDiscountFeeAmortizationAdjustmentTransactionBusinessEvent (extiende WorkingCapitalLoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanDiscountFeeAmortizationAdjustmentTransactionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/transaction/WorkingCapitalLoanDiscountFeeAmortizationAdjustmentTransactionBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-008-INT-0125"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanDiscountFeeAmortizationTransactionBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanDiscountFeeAmortizationTransactionBusinessEvent (extiende WorkingCapitalLoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanDiscountFeeAmortizationTransactionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/transaction/WorkingCapitalLoanDiscountFeeAmortizationTransactionBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0126"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanDiscountFeeTransactionBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanDiscountFeeTransactionBusinessEvent (extiende WorkingCapitalLoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanDiscountFeeTransactionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/transaction/WorkingCapitalLoanDiscountFeeTransactionBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-008-INT-0127"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanFraudChangedBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanFraudChangedBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanFraudChangedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanFraudChangedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0128"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanGoodwillCreditTransactionBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanGoodwillCreditTransactionBusinessEvent (extiende WorkingCapitalLoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanGoodwillCreditTransactionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/transaction/WorkingCapitalLoanGoodwillCreditTransactionBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0129"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanJournalEntryCreatedBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanJournalEntryCreatedBusinessEvent (extiende WorkingCapitalLoanJournalEntryBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanJournalEntryCreatedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/journalentry/WorkingCapitalLoanJournalEntryCreatedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0130"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanNearBreachChangeBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanNearBreachChangeBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanNearBreachChangeBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanNearBreachChangeBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0131"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanPayoutRefundTransactionBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanPayoutRefundTransactionBusinessEvent (extiende WorkingCapitalLoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanPayoutRefundTransactionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/transaction/WorkingCapitalLoanPayoutRefundTransactionBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0132"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanPeriodPaymentRateChangedBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanPeriodPaymentRateChangedBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanPeriodPaymentRateChangedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanPeriodPaymentRateChangedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0133"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanRecoveryPaymentTransactionBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanRecoveryPaymentTransactionBusinessEvent (extiende WorkingCapitalLoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanRecoveryPaymentTransactionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/transaction/WorkingCapitalLoanRecoveryPaymentTransactionBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0134"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanRejectedBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanRejectedBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanRejectedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanRejectedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0135"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanRepaymentTransactionBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanRepaymentTransactionBusinessEvent (extiende WorkingCapitalLoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanRepaymentTransactionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/transaction/WorkingCapitalLoanRepaymentTransactionBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0136"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanStatusChangedBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanStatusChangedBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanStatusChangedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanStatusChangedBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0137"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanUndoApprovalBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanUndoApprovalBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanUndoApprovalBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanUndoApprovalBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0138"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanUndoChargeOffBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanUndoChargeOffBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanUndoChargeOffBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanUndoChargeOffBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0139"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanUndoDisbursalBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanUndoDisbursalBusinessEvent (extiende WorkingCapitalLoanBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanUndoDisbursalBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/loan/WorkingCapitalLoanUndoDisbursalBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0140"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanUndoDisbursalTransactionBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanUndoDisbursalTransactionBusinessEvent (extiende WorkingCapitalLoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanUndoDisbursalTransactionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/transaction/WorkingCapitalLoanUndoDisbursalTransactionBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0141"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanUndoWriteOffTransactionBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanUndoWriteOffTransactionBusinessEvent (extiende WorkingCapitalLoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanUndoWriteOffTransactionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/transaction/WorkingCapitalLoanUndoWriteOffTransactionBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0142"
+      ]
+     }
+    }
+   }
+  },
+  "WorkingCapitalLoanWriteOffTransactionBusinessEvent": {
+   "description": "Evento heredado WorkingCapitalLoanWriteOffTransactionBusinessEvent (extiende WorkingCapitalLoanTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "WorkingCapitalLoanWriteOffTransactionBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/workingcapitalloan/transaction/WorkingCapitalLoanWriteOffTransactionBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-008-INT-0143"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

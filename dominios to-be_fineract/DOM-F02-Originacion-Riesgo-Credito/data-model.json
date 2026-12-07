@@ -1,0 +1,952 @@
+{
+ "domain_id": "DOM-F02",
+ "status": "PROPOSED",
+ "tables": [
+  {
+   "name": "m_creditbureau",
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "line": 1186,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "autoincrement": true,
+     "fk_ref": null
+    },
+    {
+     "name": "name",
+     "type": "VARCHAR(100)",
+     "line": 1189,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "product",
+     "type": "VARCHAR(100)",
+     "line": 1192,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "country",
+     "type": "VARCHAR(100)",
+     "line": 1195,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "implementationKey",
+     "type": "VARCHAR(100)",
+     "line": 1198,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    }
+   ],
+   "fks": [],
+   "as_is_requirement": "APP-022-DATA-0001"
+  },
+  {
+   "name": "m_creditbureau_configuration",
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "line": 1205,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "autoincrement": true,
+     "fk_ref": null
+    },
+    {
+     "name": "configkey",
+     "type": "VARCHAR(50)",
+     "line": 1208,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "value",
+     "type": "LONGTEXT",
+     "line": 1209,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "organisation_creditbureau_id",
+     "type": "BIGINT",
+     "line": 1210,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": "NULL",
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "description",
+     "type": "VARCHAR(50)",
+     "line": 1211,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    }
+   ],
+   "fks": [
+    {
+     "name": "cbConfigfk1",
+     "columns": "organisation_creditbureau_id",
+     "ref_table": "m_creditbureau",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "line": 8703,
+     "changeset": "860",
+     "dbms": null,
+     "context": null
+    }
+   ],
+   "as_is_requirement": "APP-022-DATA-0002"
+  },
+  {
+   "name": "m_creditbureau_loanproduct_mapping",
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "line": 1216,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "autoincrement": true,
+     "fk_ref": null
+    },
+    {
+     "name": "organisation_creditbureau_id",
+     "type": "BIGINT",
+     "line": 1219,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "loan_product_id",
+     "type": "BIGINT",
+     "line": 1222,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "is_creditcheck_mandatory",
+     "type": "boolean",
+     "line": 1225,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": "NULL",
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "skip_creditcheck_in_failure",
+     "type": "boolean",
+     "line": 1226,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": "NULL",
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "stale_period",
+     "type": "INT",
+     "line": 1227,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": "NULL",
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "isActive",
+     "type": "boolean",
+     "line": 1228,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": "NULL",
+     "autoincrement": false,
+     "fk_ref": null
+    }
+   ],
+   "fks": [
+    {
+     "name": "cblpfk2",
+     "columns": "organisation_creditbureau_id",
+     "ref_table": "m_organisation_creditbureau",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "line": 8715,
+     "changeset": "862",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "fk_cb_lp2",
+     "columns": "loan_product_id",
+     "ref_table": "m_product_loan",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "line": 8774,
+     "changeset": "872",
+     "dbms": null,
+     "context": null
+    }
+   ],
+   "as_is_requirement": "APP-022-DATA-0003"
+  },
+  {
+   "name": "m_creditbureau_token",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INT",
+     "line": 1233,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "autoincrement": true,
+     "fk_ref": null
+    },
+    {
+     "name": "username",
+     "type": "VARCHAR(128)",
+     "line": 1236,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "token",
+     "type": "MEDIUMTEXT",
+     "line": 1237,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "tokenType",
+     "type": "VARCHAR(128)",
+     "line": 1238,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "expiresIn",
+     "type": "VARCHAR(128)",
+     "line": 1239,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "issued",
+     "type": "VARCHAR(128)",
+     "line": 1240,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "expiryDate",
+     "type": "date",
+     "line": 1241,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": "NULL",
+     "autoincrement": false,
+     "fk_ref": null
+    }
+   ],
+   "fks": [],
+   "as_is_requirement": "APP-022-DATA-0004"
+  },
+  {
+   "name": "m_creditreport",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INT",
+     "line": 1246,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "autoincrement": true,
+     "fk_ref": null
+    },
+    {
+     "name": "creditBureauId",
+     "type": "BIGINT",
+     "line": 1249,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": "NULL",
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "nationalId",
+     "type": "VARCHAR(128)",
+     "line": 1250,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "creditReports",
+     "type": "BLOB",
+     "line": 1251,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": "NULL",
+     "autoincrement": false,
+     "fk_ref": null
+    }
+   ],
+   "fks": [
+    {
+     "name": "cbId",
+     "columns": "creditBureauId",
+     "ref_table": "m_creditbureau",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "line": 8708,
+     "changeset": "861",
+     "dbms": null,
+     "context": null
+    }
+   ],
+   "as_is_requirement": "APP-022-DATA-0005"
+  },
+  {
+   "name": "m_loan_originator",
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "line": 239,
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "autoincrement": true,
+     "fk_ref": null
+    },
+    {
+     "name": "external_id",
+     "type": "VARCHAR(100)",
+     "line": 242,
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": true,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "name",
+     "type": "VARCHAR(255)",
+     "line": 245,
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0001_initial_schema.xml",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "status",
+     "type": "VARCHAR(20)",
+     "line": 248,
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "originator_type_cv_id",
+     "type": "INT",
+     "line": 251,
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0001_initial_schema.xml",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "channel_type_cv_id",
+     "type": "INT",
+     "line": 254,
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0001_initial_schema.xml",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "created_on_utc",
+     "type": "TIMESTAMP WITH TIME ZONE",
+     "line": 257,
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "created_by",
+     "type": "BIGINT",
+     "line": 260,
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "last_modified_on_utc",
+     "type": "TIMESTAMP WITH TIME ZONE",
+     "line": 263,
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "last_modified_by",
+     "type": "BIGINT",
+     "line": 266,
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    }
+   ],
+   "fks": [
+    {
+     "name": "FK_loan_originator_type_cv",
+     "columns": "originator_type_cv_id",
+     "ref_table": "m_code_value",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0001_initial_schema.xml",
+     "line": 280,
+     "changeset": "loan-origination-012",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_loan_originator_channel_cv",
+     "columns": "channel_type_cv_id",
+     "ref_table": "m_code_value",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0001_initial_schema.xml",
+     "line": 290,
+     "changeset": "loan-origination-013",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_loan_originator_created_by",
+     "columns": "created_by",
+     "ref_table": "m_appuser",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0001_initial_schema.xml",
+     "line": 301,
+     "changeset": "loan-origination-014",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_loan_originator_modified_by",
+     "columns": "last_modified_by",
+     "ref_table": "m_appuser",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0001_initial_schema.xml",
+     "line": 305,
+     "changeset": "loan-origination-014",
+     "dbms": null,
+     "context": null
+    }
+   ],
+   "as_is_requirement": "APP-007-DATA-0001"
+  },
+  {
+   "name": "m_loan_originator_mapping",
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "line": 350,
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "autoincrement": true,
+     "fk_ref": null
+    },
+    {
+     "name": "loan_id",
+     "type": "BIGINT",
+     "line": 353,
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "originator_id",
+     "type": "BIGINT",
+     "line": 356,
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "created_on_utc",
+     "type": "TIMESTAMP WITH TIME ZONE",
+     "line": 359,
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "created_by",
+     "type": "BIGINT",
+     "line": 362,
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "last_modified_on_utc",
+     "type": "TIMESTAMP WITH TIME ZONE",
+     "line": 365,
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "last_modified_by",
+     "type": "BIGINT",
+     "line": 368,
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    }
+   ],
+   "fks": [
+    {
+     "name": "FK_loan_originator_mapping_loan",
+     "columns": "loan_id",
+     "ref_table": "m_loan",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0001_initial_schema.xml",
+     "line": 381,
+     "changeset": "loan-origination-016",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_loan_originator_mapping_originator",
+     "columns": "originator_id",
+     "ref_table": "m_loan_originator",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0001_initial_schema.xml",
+     "line": 390,
+     "changeset": "loan-origination-017",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_loan_originator_mapping_created_by",
+     "columns": "created_by",
+     "ref_table": "m_appuser",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0001_initial_schema.xml",
+     "line": 401,
+     "changeset": "loan-origination-018",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_loan_originator_mapping_modified_by",
+     "columns": "last_modified_by",
+     "ref_table": "m_appuser",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0001_initial_schema.xml",
+     "line": 405,
+     "changeset": "loan-origination-018",
+     "dbms": null,
+     "context": null
+    }
+   ],
+   "as_is_requirement": "APP-007-DATA-0002"
+  },
+  {
+   "name": "m_organisation_creditbureau",
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "line": 2904,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "autoincrement": true,
+     "fk_ref": null
+    },
+    {
+     "name": "alias",
+     "type": "VARCHAR(50)",
+     "line": 2907,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "creditbureau_id",
+     "type": "BIGINT",
+     "line": 2910,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "isActive",
+     "type": "boolean",
+     "line": 2913,
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    }
+   ],
+   "fks": [
+    {
+     "name": "orgcb_cbfk",
+     "columns": "creditbureau_id",
+     "ref_table": "m_creditbureau",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-provider/src/main/resources/db/changelog/tenant/parts/0001_initial_schema.xml",
+     "line": 9427,
+     "changeset": "979",
+     "dbms": null,
+     "context": null
+    }
+   ],
+   "as_is_requirement": "APP-022-DATA-0006"
+  },
+  {
+   "name": "m_wc_loan_originator_mapping",
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "line": 67,
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0005_wc_loan_originator_mapping.xml",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "autoincrement": true,
+     "fk_ref": null
+    },
+    {
+     "name": "loan_id",
+     "type": "BIGINT",
+     "line": 70,
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0005_wc_loan_originator_mapping.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "originator_id",
+     "type": "BIGINT",
+     "line": 73,
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0005_wc_loan_originator_mapping.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "created_on_utc",
+     "type": "TIMESTAMP WITH TIME ZONE",
+     "line": 76,
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0005_wc_loan_originator_mapping.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "created_by",
+     "type": "BIGINT",
+     "line": 79,
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0005_wc_loan_originator_mapping.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "last_modified_on_utc",
+     "type": "TIMESTAMP WITH TIME ZONE",
+     "line": 82,
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0005_wc_loan_originator_mapping.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "last_modified_by",
+     "type": "BIGINT",
+     "line": 85,
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0005_wc_loan_originator_mapping.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    }
+   ],
+   "fks": [
+    {
+     "name": "FK_wc_loan_originator_mapping_wc_loan",
+     "columns": "loan_id",
+     "ref_table": "m_wc_loan",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0005_wc_loan_originator_mapping.xml",
+     "line": 98,
+     "changeset": "wc-loan-origination-003",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_wc_loan_originator_mapping_originator",
+     "columns": "originator_id",
+     "ref_table": "m_loan_originator",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0005_wc_loan_originator_mapping.xml",
+     "line": 107,
+     "changeset": "wc-loan-origination-004",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_wc_loan_originator_mapping_created_by",
+     "columns": "created_by",
+     "ref_table": "m_appuser",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0005_wc_loan_originator_mapping.xml",
+     "line": 118,
+     "changeset": "wc-loan-origination-005",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_wc_loan_originator_mapping_modified_by",
+     "columns": "last_modified_by",
+     "ref_table": "m_appuser",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-loan-origination/src/main/resources/db/changelog/tenant/module/loanorigination/parts/0005_wc_loan_originator_mapping.xml",
+     "line": 122,
+     "changeset": "wc-loan-origination-005",
+     "dbms": null,
+     "context": null
+    }
+   ],
+   "as_is_requirement": "APP-007-DATA-0003"
+  }
+ ]
+}

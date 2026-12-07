@@ -1,0 +1,327 @@
+requirement_id,role,mapping_type,as_is_application,requirement_type,capability,title,applicability,approval_status
+APP-014-AUTH-0001,OWNER,CROSS_CUTTING,APP-014,AUTH,"Usuarios, roles y permisos",Permiso CREATE_REPORTMAILINGJOB,APPLICABLE,NOT_REQUIRED
+APP-014-AUTH-0002,OWNER,CROSS_CUTTING,APP-014,AUTH,"Usuarios, roles y permisos",Permiso DELETE_REPORTMAILINGJOB,APPLICABLE,NOT_REQUIRED
+APP-014-AUTH-0003,OWNER,CROSS_CUTTING,APP-014,AUTH,"Usuarios, roles y permisos",Permiso EXECUTEJOB_SCHEDULER,APPLICABLE,NOT_REQUIRED
+APP-014-AUTH-0004,OWNER,CROSS_CUTTING,APP-014,AUTH,"Usuarios, roles y permisos",Permiso EXECUTE_INLINE_JOB,APPLICABLE,NOT_REQUIRED
+APP-014-AUTH-0005,OWNER,CROSS_CUTTING,APP-014,AUTH,"Usuarios, roles y permisos",Permiso READ_REPORTMAILINGJOB,APPLICABLE,NOT_REQUIRED
+APP-014-AUTH-0006,OWNER,CROSS_CUTTING,APP-014,AUTH,"Usuarios, roles y permisos",Permiso READ_SCHEDULER,APPLICABLE,NOT_REQUIRED
+APP-014-AUTH-0007,OWNER,CROSS_CUTTING,APP-014,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_BATCH_BUSINESS_STEP,APPLICABLE,NOT_REQUIRED
+APP-014-AUTH-0008,OWNER,CROSS_CUTTING,APP-014,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_REPORTMAILINGJOB,APPLICABLE,NOT_REQUIRED
+APP-014-AUTH-0009,OWNER,CROSS_CUTTING,APP-014,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_SCHEDULER,APPLICABLE,NOT_REQUIRED
+APP-014-BAT-0001,OWNER,PRESERVED,APP-014,BAT,Planificación de jobs,Job «Execute All Dirty Jobs» (EXECUTE_DIRTY_JOBS),APPLICABLE,NOT_REQUIRED
+APP-014-BAT-0002,OWNER,PRESERVED,APP-014,BAT,Planificación de jobs,Job «Increase Business Date by 1 day» (INCREASE_BUSINESS_DATE_BY_1_DAY),APPLICABLE,NOT_REQUIRED
+APP-014-BAT-0003,OWNER,PRESERVED,APP-014,BAT,Planificación de jobs,Job «Increase COB Date by 1 day» (INCREASE_COB_DATE_BY_1_DAY),APPLICABLE,NOT_REQUIRED
+APP-014-BAT-0004,OWNER,PRESERVED,APP-014,BAT,Planificación de jobs,Job «Journal Entry Aggregation» (JOURNAL_ENTRY_AGGREGATION),APPLICABLE,NOT_REQUIRED
+APP-014-BAT-0005,OWNER,PRESERVED,APP-014,BAT,Close-of-Business,Job «Loan COB» (LOAN_COB),APPLICABLE,NOT_REQUIRED
+APP-014-BAT-0006,OWNER,PRESERVED,APP-014,BAT,Planificación de jobs,Job «Retained Earning Job» (RETAINED_EARNING),APPLICABLE,NOT_REQUIRED
+APP-014-BAT-0007,OWNER,PRESERVED,APP-014,BAT,Planificación de jobs,Job «Update Non Performing Assets» (UPDATE_NPA),APPLICABLE,NOT_REQUIRED
+APP-014-BAT-0008,OWNER,PRESERVED,APP-014,BAT,Planificación de jobs,Job «Working Capital Loan COB» (WORKING_CAPITAL_LOAN_COB_JOB),APPLICABLE,NOT_REQUIRED
+APP-014-BR-0001,OWNER,PRESERVED,APP-014,BR,Planificación de jobs,Regla: error.msg.job.cannot.execute.on.node.,APPLICABLE,NOT_REQUIRED
+APP-014-BR-0002,OWNER,PRESERVED,APP-014,BR,Planificación de jobs,Regla: error.msg.job.cannot.execute.on.node.,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0001,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.job.execute-missed-runs,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0002,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.job.journal-entry-aggregation.enabled,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0003,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.job.journal-entry-aggregation.exclude-recent-N-days,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0004,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.job.loan-cob-enabled,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0005,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.job.reset-scheduler-on-bootup-enabled,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0006,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.partitioned-job.partitioned-job-properties[0].job-name,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0007,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.partitioned-job.partitioned-job-properties[1].job-name,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0008,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.partitioned-job.partitioned-job-properties[2].job-name,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0009,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.partitioned-job.partitioned-job-properties[3].job-name,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0010,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.remote-job-message-handler.jms.broker-password,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0011,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.remote-job-message-handler.jms.broker-url,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0012,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.remote-job-message-handler.jms.broker-username,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0013,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.remote-job-message-handler.jms.enabled,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0014,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.remote-job-message-handler.jms.request-queue-name,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0015,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.remote-job-message-handler.kafka.bootstrap-servers,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0016,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.remote-job-message-handler.kafka.consumer.extra-properties,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0017,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.remote-job-message-handler.kafka.consumer.extra-properties-key-value-separator,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0018,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.remote-job-message-handler.kafka.consumer.extra-properties-separator,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0019,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.remote-job-message-handler.kafka.consumer.group-id,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0020,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.remote-job-message-handler.kafka.enabled,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0021,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.remote-job-message-handler.kafka.producer.extra-properties,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0022,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.remote-job-message-handler.kafka.producer.extra-properties-key-value-separator,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0023,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.remote-job-message-handler.kafka.producer.extra-properties-separator,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0024,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.remote-job-message-handler.kafka.topic.auto-create,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0025,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.remote-job-message-handler.kafka.topic.name,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0026,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.remote-job-message-handler.kafka.topic.partitions,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0027,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.remote-job-message-handler.kafka.topic.replicas,APPLICABLE,NOT_REQUIRED
+APP-014-CFG-0028,OWNER,CROSS_CUTTING,APP-014,CFG,Configuración de plataforma,Propiedad fineract.remote-job-message-handler.spring-events.enabled,APPLICABLE,NOT_REQUIRED
+APP-014-DATA-0001,OWNER,PRESERVED,APP-014,DATA,Close-of-Business,Estructura mapped_superclass AccountLock,APPLICABLE,NOT_REQUIRED
+APP-014-DATA-0002,OWNER,PRESERVED,APP-014,DATA,Close-of-Business (COB) y planificación de jobs,Tabla BATCH_JOB_EXECUTION,APPLICABLE,NOT_REQUIRED
+APP-014-DATA-0003,OWNER,PRESERVED,APP-014,DATA,Close-of-Business (COB) y planificación de jobs,Tabla BATCH_JOB_EXECUTION_PARAMS,APPLICABLE,NOT_REQUIRED
+APP-014-DATA-0004,OWNER,PRESERVED,APP-014,DATA,Close-of-Business (COB) y planificación de jobs,Tabla BATCH_STEP_EXECUTION,APPLICABLE,NOT_REQUIRED
+APP-014-DATA-0005,OWNER,PRESERVED,APP-014,DATA,Planificación de jobs,Tabla batch_custom_job_parameters (entidad CustomJobParameter),APPLICABLE,NOT_REQUIRED
+APP-014-DATA-0006,OWNER,PRESERVED,APP-014,DATA,Planificación de jobs,Tabla job (entidad ScheduledJobDetail),APPLICABLE,NOT_REQUIRED
+APP-014-DATA-0007,OWNER,PRESERVED,APP-014,DATA,Planificación de jobs,Tabla job_parameters (entidad JobParameter),APPLICABLE,NOT_REQUIRED
+APP-014-DATA-0008,OWNER,PRESERVED,APP-014,DATA,Planificación de jobs,Tabla job_run_history (entidad ScheduledJobRunHistory),APPLICABLE,NOT_REQUIRED
+APP-014-DATA-0009,OWNER,PRESERVED,APP-014,DATA,Close-of-Business,Tabla m_batch_business_steps (entidad BatchBusinessStep),APPLICABLE,NOT_REQUIRED
+APP-014-DATA-0010,OWNER,PRESERVED,APP-014,DATA,Planificación de jobs,Tabla m_journal_entry_aggregation_summary (entidad JournalEntrySummary),APPLICABLE,NOT_REQUIRED
+APP-014-DATA-0011,OWNER,PRESERVED,APP-014,DATA,Planificación de jobs,Tabla m_journal_entry_aggregation_tracking (entidad JournalEntryAggregationTracking),APPLICABLE,NOT_REQUIRED
+APP-014-DATA-0012,OWNER,PRESERVED,APP-014,DATA,Close-of-Business,Tabla m_loan_account_locks (entidad LoanAccountLock),APPLICABLE,NOT_REQUIRED
+APP-014-DATA-0013,OWNER,PRESERVED,APP-014,DATA,Close-of-Business,Tabla m_wc_loan_account_locks (entidad WorkingCapitalLoanAccountLock),APPLICABLE,NOT_REQUIRED
+APP-014-DATA-0014,OWNER,PRESERVED,APP-014,DATA,Planificación de jobs,Tabla scheduler_detail (entidad SchedulerDetail),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0001,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error BusinessStepException (Execution map is empty! COB Business step execution skipped!),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0002,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error BusinessStepException (Error happened during business step execution),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0003,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error IllegalStateException (Cannot restart partitioned step '),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0004,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error RuntimeException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0005,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error CustomJobParameterNotFoundException (error.msg.customjobparameter.not.found),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0006,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error CustomJobParameterNotFoundException (error.msg.customjobparameter.not.found),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0007,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error IllegalArgumentException (Unable to convert legacy LoanCOBParameter),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0008,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error IllegalStateException (COB worker step listener failed for step ),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0009,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error IllegalStateException (Missing BusinessDate in JobExecutionContext for jobExecutionId=),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0010,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error IllegalStateException (BusinessDate value is unrecognizable: ),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0011,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error IllegalStateException (isCatchUp value is unrecognizable: ),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0012,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error NoSuchJobException (No job configuration with the name [),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0013,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error IllegalArgumentException (Category not found by name: ),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0014,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0015,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error BusinessStepException (A job needs to have 1 business step at least.),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0016,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error BusinessStepException ( is not a configurable business step job.),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0017,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error BusinessStepException ( Business steps are not configurable for this job.),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0018,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error JobNotFoundException (error.msg.sheduler.job.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0019,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error AccountLockCannotBeOverruledException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0020,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error AccountLockCannotBeOverruledException (Error updating lock on loan account. Locked loan ID: %s),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0021,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error PlatformRequestBodyItemLimitValidationException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0022,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0023,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error LockCannotBeAppliedException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0024,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error COBAccountFailedException (COB of account (id: ),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0025,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error BusinessStepException (COB account (id: ),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0026,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error IllegalStateException (No business steps found in the execution context),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0027,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error JobExecutionException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0028,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error JobIsNotFoundOrNotEnabledException (error.msg.job.disabled),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0029,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error JobIsNotFoundOrNotEnabledException (error.msg.job.disabled),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0030,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error AuthenticationCredentialsNotFoundException (Not Authenticated),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0031,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error LoanIdsHardLockedException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0032,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error LoanIdsHardLockedException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0033,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error NotImplementedException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0034,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error NotImplementedException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0035,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error NotImplementedException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0036,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error NoAuthorizationException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0037,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error UnrecognizedQueryParamException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0038,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error UnrecognizedQueryParamException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0039,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error IllegalArgumentException (databaseType argument was not on the approved list),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0040,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error InvalidJsonException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0041,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0042,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error IllegalStateException (Database type is not supported for json query ),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0043,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error JobIsNotFoundOrNotEnabledException (error.msg.job.disabled),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0044,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error IllegalArgumentException (Inline Job is not found by job name: ),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0045,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error PlatformInternalServerException (error.msg.scheduler.job.execution.failed),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0046,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error JobNotFoundException (error.msg.sheduler.job.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0047,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error JobIsNotFoundOrNotEnabledException (error.msg.job.disabled),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0048,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error JobExecutionException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0049,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error JobNotFoundException (error.msg.sheduler.job.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0050,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error JobNotFoundException (error.msg.sheduler.job.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0051,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error JobNotFoundException (error.msg.sheduler.job.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0052,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error JobNotFoundException (error.msg.sheduler.job.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0053,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error OperationNotAllowedException (error.msg.sheduler.job.currently.running),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0054,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error JobNotFoundException (error.msg.sheduler.job.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0055,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error JobNotFoundException (error.msg.sheduler.job.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0056,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error JobNotFoundException (error.msg.sheduler.job.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0057,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error RuntimeException (Exception while handling a stuck job),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0058,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error RuntimeException (Exception while handling a stuck job),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0059,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error NoSuchJobExecutionException (Job execution id must not be null),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0060,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error NoSuchJobExecutionException (No job execution found for id ),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0061,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error IllegalArgumentException (Job not found by name: ),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0062,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error PlatformInternalServerException (error.retained.earning.office.id.not.configured),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0063,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error IllegalStateException (Job execution context is missing ),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0064,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error RuntimeException (Error initializing reader: ),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0065,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error IllegalStateException (Trial balance report returned HTTP ),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0066,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error IllegalArgumentException (Retained earning is not supported for product type ),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0067,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error IllegalArgumentException (Failed to parse trial balance data: ),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0068,OWNER,PRESERVED,APP-014,ERR,Particionado Spring Batch,Error IllegalStateException (stepExecution cannot be null),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0069,OWNER,PRESERVED,APP-014,ERR,Particionado Spring Batch,Error BatchPartitionMessageException (Could not process a batch partition message),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0070,OWNER,PRESERVED,APP-014,ERR,Particionado Spring Batch,Error BatchPartitionMessageException (Could not process a batch partition message),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0071,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error JobIsNotFoundOrNotEnabledException (error.msg.job.disabled),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0072,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Error JobIsNotFoundOrNotEnabledException (error.msg.job.disabled),APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0073,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error LoanIdsHardLockedException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0074,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error LoanIdsHardLockedException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0075,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error NotImplementedException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0076,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error NotImplementedException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0077,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Error NotImplementedException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0078,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Catálogo de error AccountLockCannotBeOverruledException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0079,OWNER,PRESERVED,APP-014,ERR,Particionado Spring Batch,Catálogo de error BatchPartitionMessageException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0080,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Catálogo de error BusinessStepException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0081,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Catálogo de error BusinessStepNotBelongsToJobException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0082,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Catálogo de error COBAccountFailedException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0083,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Catálogo de error CustomJobParameterNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0084,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Catálogo de error JobExecutionException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0085,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Catálogo de error JobNodeIdMismatchingException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0086,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Catálogo de error JobNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0087,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Catálogo de error LoanIdsHardLockedException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0088,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Catálogo de error LockCannotBeAppliedException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0089,OWNER,PRESERVED,APP-014,ERR,Close-of-Business,Catálogo de error LockedReadException,APPLICABLE,NOT_REQUIRED
+APP-014-ERR-0090,OWNER,PRESERVED,APP-014,ERR,Planificación de jobs,Catálogo de error OperationNotAllowedException,APPLICABLE,NOT_REQUIRED
+APP-014-FLD-0001,OWNER,PRESERVED,APP-014,FLD,Planificación de jobs,Campo «active» (JobDetailDataValidator),APPLICABLE,NOT_REQUIRED
+APP-014-FLD-0002,OWNER,PRESERVED,APP-014,FLD,Planificación de jobs,Campo «cronExpression» (JobDetailDataValidator),APPLICABLE,NOT_REQUIRED
+APP-014-FLD-0003,OWNER,PRESERVED,APP-014,FLD,Planificación de jobs,Campo «displayName» (JobDetailDataValidator),APPLICABLE,NOT_REQUIRED
+APP-014-FR-0001,OWNER,PRESERVED,APP-014,FR,Close-of-Business,Consultar: /v1/internal/cob/partitions/{partitionSize},APPLICABLE,NOT_REQUIRED
+APP-014-FR-0002,OWNER,PRESERVED,APP-014,FR,Planificación de jobs,Consultar: Retrieve Scheduler Jobs,APPLICABLE,NOT_REQUIRED
+APP-014-FR-0003,OWNER,PRESERVED,APP-014,FR,Close-of-Business,Consultar: List Business Jobs,APPLICABLE,NOT_REQUIRED
+APP-014-FR-0004,OWNER,PRESERVED,APP-014,FR,Planificación de jobs,Consultar: Retrieve a Job,APPLICABLE,NOT_REQUIRED
+APP-014-FR-0005,OWNER,PRESERVED,APP-014,FR,Planificación de jobs,Consultar: Retrieve Job Run History,APPLICABLE,NOT_REQUIRED
+APP-014-FR-0006,OWNER,PRESERVED,APP-014,FR,Planificación de jobs,Consultar: Retrieve a Job,APPLICABLE,NOT_REQUIRED
+APP-014-FR-0007,OWNER,PRESERVED,APP-014,FR,Planificación de jobs,Consultar: Retrieve Job Run History,APPLICABLE,NOT_REQUIRED
+APP-014-FR-0008,OWNER,PRESERVED,APP-014,FR,Close-of-Business,Consultar: List Business Step Configurations for a Job,APPLICABLE,NOT_REQUIRED
+APP-014-FR-0009,OWNER,PRESERVED,APP-014,FR,Close-of-Business,Consultar: List Business Step Configurations for a Job,APPLICABLE,NOT_REQUIRED
+APP-014-FR-0010,OWNER,PRESERVED,APP-014,FR,Close-of-Business,Consultar: Retrieves whether Loan COB catch up is running,APPLICABLE,NOT_REQUIRED
+APP-014-FR-0011,OWNER,PRESERVED,APP-014,FR,Close-of-Business,Consultar: List locked loan accounts,APPLICABLE,NOT_REQUIRED
+APP-014-FR-0012,OWNER,PRESERVED,APP-014,FR,Close-of-Business,Consultar: Retrieves the oldest COB processed loan,APPLICABLE,NOT_REQUIRED
+APP-014-FR-0013,OWNER,PRESERVED,APP-014,FR,Planificación de jobs,Consultar: Retrieve Scheduler Status,APPLICABLE,NOT_REQUIRED
+APP-014-FR-0014,OWNER,PRESERVED,APP-014,FR,Close-of-Business,Consultar: Retrieves whether Working Capital Loan COB catch up is running,APPLICABLE,NOT_REQUIRED
+APP-014-FR-0015,OWNER,PRESERVED,APP-014,FR,Close-of-Business,Consultar: Retrieves the oldest COB processed Working Capital Loan,APPLICABLE,NOT_REQUIRED
+APP-014-FR-0016,OWNER,PRESERVED,APP-014,FR,Close-of-Business,UPDATE Batch Business Step,APPLICABLE,NOT_REQUIRED
+APP-014-FR-0017,OWNER,PRESERVED,APP-014,FR,Planificación de jobs,Procesar JobExecuteRequest,APPLICABLE,NOT_REQUIRED
+APP-014-FR-0018,OWNER,PRESERVED,APP-014,FR,Planificación de jobs,Procesar JobUpdateRequest,APPLICABLE,NOT_REQUIRED
+APP-014-FR-0019,OWNER,PRESERVED,APP-014,FR,Planificación de jobs,UPDATE Scheduler,APPLICABLE,NOT_REQUIRED
+APP-014-FR-0020,OWNER,PRESERVED,APP-014,FR,Planificación de jobs,EXECUTE Inline Job,APPLICABLE,NOT_REQUIRED
+APP-014-INT-0001,OWNER,PRESERVED,APP-014,INT,Close-of-Business,API POST /api/v1/internal/cob/fast-forward-cob-date-of-loan/{loanId},APPLICABLE,NOT_REQUIRED
+APP-014-INT-0002,OWNER,PRESERVED,APP-014,INT,Close-of-Business,API POST /api/v1/internal/cob/loan-reprocess/{loanId},APPLICABLE,NOT_REQUIRED
+APP-014-INT-0003,OWNER,PRESERVED,APP-014,INT,Close-of-Business,API GET /api/v1/internal/cob/partitions/{partitionSize},APPLICABLE,NOT_REQUIRED
+APP-014-INT-0004,OWNER,PRESERVED,APP-014,INT,Close-of-Business,API POST /api/v1/internal/loans/{loanId}/place-lock/{lockOwner},APPLICABLE,NOT_REQUIRED
+APP-014-INT-0005,OWNER,PRESERVED,APP-014,INT,Close-of-Business,API DELETE /api/v1/internal/working-capital-loans/internal/lastCobRun,APPLICABLE,NOT_REQUIRED
+APP-014-INT-0006,OWNER,PRESERVED,APP-014,INT,Close-of-Business,API POST /api/v1/internal/working-capital-loans/internal/lastCobRun,APPLICABLE,NOT_REQUIRED
+APP-014-INT-0007,OWNER,PRESERVED,APP-014,INT,Close-of-Business,API POST /api/v1/internal/working-capital-loans/{loanId}/place-lock/{lockOwner},APPLICABLE,NOT_REQUIRED
+APP-014-INT-0008,OWNER,PRESERVED,APP-014,INT,Planificación de jobs,API GET /api/v1/jobs,APPLICABLE,NOT_REQUIRED
+APP-014-INT-0009,OWNER,PRESERVED,APP-014,INT,Close-of-Business,API GET /api/v1/jobs/names,APPLICABLE,NOT_REQUIRED
+APP-014-INT-0010,OWNER,PRESERVED,APP-014,INT,Planificación de jobs,API GET /api/v1/jobs/short-name/{shortName},APPLICABLE,NOT_REQUIRED
+APP-014-INT-0011,OWNER,PRESERVED,APP-014,INT,Planificación de jobs,API POST /api/v1/jobs/short-name/{shortName},APPLICABLE,NOT_REQUIRED
+APP-014-INT-0012,OWNER,PRESERVED,APP-014,INT,Planificación de jobs,API PUT /api/v1/jobs/short-name/{shortName},APPLICABLE,NOT_REQUIRED
+APP-014-INT-0013,OWNER,PRESERVED,APP-014,INT,Planificación de jobs,API GET /api/v1/jobs/short-name/{shortName}/runhistory,APPLICABLE,NOT_REQUIRED
+APP-014-INT-0014,OWNER,PRESERVED,APP-014,INT,Planificación de jobs,API GET /api/v1/jobs/{jobId},APPLICABLE,NOT_REQUIRED
+APP-014-INT-0015,OWNER,PRESERVED,APP-014,INT,Planificación de jobs,API POST /api/v1/jobs/{jobId},APPLICABLE,NOT_REQUIRED
+APP-014-INT-0016,OWNER,PRESERVED,APP-014,INT,Planificación de jobs,API PUT /api/v1/jobs/{jobId},APPLICABLE,NOT_REQUIRED
+APP-014-INT-0017,OWNER,PRESERVED,APP-014,INT,Planificación de jobs,API GET /api/v1/jobs/{jobId}/runhistory,APPLICABLE,NOT_REQUIRED
+APP-014-INT-0018,OWNER,PRESERVED,APP-014,INT,Close-of-Business,API GET /api/v1/jobs/{jobName}/available-steps,APPLICABLE,NOT_REQUIRED
+APP-014-INT-0019,OWNER,PRESERVED,APP-014,INT,Planificación de jobs,API POST /api/v1/jobs/{jobName}/inline,APPLICABLE,NOT_REQUIRED
+APP-014-INT-0020,OWNER,PRESERVED,APP-014,INT,Close-of-Business,API GET /api/v1/jobs/{jobName}/steps,APPLICABLE,NOT_REQUIRED
+APP-014-INT-0021,OWNER,PRESERVED,APP-014,INT,Close-of-Business,API PUT /api/v1/jobs/{jobName}/steps,APPLICABLE,NOT_REQUIRED
+APP-014-INT-0022,OWNER,PRESERVED,APP-014,INT,Close-of-Business,API POST /api/v1/loans/catch-up,APPLICABLE,NOT_REQUIRED
+APP-014-INT-0023,OWNER,PRESERVED,APP-014,INT,Close-of-Business,API GET /api/v1/loans/is-catch-up-running,APPLICABLE,NOT_REQUIRED
+APP-014-INT-0024,OWNER,PRESERVED,APP-014,INT,Close-of-Business,API GET /api/v1/loans/locked,APPLICABLE,NOT_REQUIRED
+APP-014-INT-0025,OWNER,PRESERVED,APP-014,INT,Close-of-Business,API GET /api/v1/loans/oldest-cob-closed,APPLICABLE,NOT_REQUIRED
+APP-014-INT-0026,OWNER,PRESERVED,APP-014,INT,Planificación de jobs,API GET /api/v1/scheduler,APPLICABLE,NOT_REQUIRED
+APP-014-INT-0027,OWNER,PRESERVED,APP-014,INT,Planificación de jobs,API POST /api/v1/scheduler,APPLICABLE,NOT_REQUIRED
+APP-014-INT-0028,OWNER,PRESERVED,APP-014,INT,Close-of-Business,API POST /api/v1/working-capital-loans/catch-up,APPLICABLE,NOT_REQUIRED
+APP-014-INT-0029,OWNER,PRESERVED,APP-014,INT,Close-of-Business,API GET /api/v1/working-capital-loans/is-catch-up-running,APPLICABLE,NOT_REQUIRED
+APP-014-INT-0030,OWNER,PRESERVED,APP-014,INT,Close-of-Business,API GET /api/v1/working-capital-loans/oldest-cob-closed,APPLICABLE,NOT_REQUIRED
+APP-014-INT-0031,OWNER,CROSS_CUTTING,APP-014,INT,Integración externa,Integración con Apache ActiveMQ / broker JMS,APPLICABLE,NOT_REQUIRED
+APP-014-INT-0032,OWNER,CROSS_CUTTING,APP-014,INT,Integración externa,Integración con Apache Kafka (broker de eventos externos y particionado remoto COB),APPLICABLE,NOT_REQUIRED
+APP-014-INT-0033,OWNER,CROSS_CUTTING,APP-014,INT,Integración externa,Integración con Quartz scheduler (JobStore en BD),APPLICABLE,NOT_REQUIRED
+APP-014-INT-0034,OWNER,CROSS_CUTTING,APP-014,INT,Integración externa,Integración con Message Gateway SMS externo,APPLICABLE,NOT_REQUIRED
+APP-014-NFR-0001,OWNER,CROSS_CUTTING,APP-014,NFR,Configuración de plataforma,Propiedad fineract.job.journal-entry-aggregation.chunk-size,APPLICABLE,NOT_REQUIRED
+APP-014-NFR-0002,OWNER,CROSS_CUTTING,APP-014,NFR,Configuración de plataforma,Propiedad fineract.job.retainedEarning-chunk-size,APPLICABLE,NOT_REQUIRED
+APP-014-NFR-0003,OWNER,CROSS_CUTTING,APP-014,NFR,Configuración de plataforma,Propiedad fineract.job.stuck-partition-timeout,APPLICABLE,NOT_REQUIRED
+APP-014-NFR-0004,OWNER,CROSS_CUTTING,APP-014,NFR,Configuración de plataforma,Propiedad fineract.job.stuck-retry-threshold,APPLICABLE,NOT_REQUIRED
+APP-014-NFR-0005,OWNER,CROSS_CUTTING,APP-014,NFR,Configuración de plataforma,Propiedad fineract.partitioned-job.partitioned-job-properties[0].chunk-size,APPLICABLE,NOT_REQUIRED
+APP-014-NFR-0006,OWNER,CROSS_CUTTING,APP-014,NFR,Configuración de plataforma,Propiedad fineract.partitioned-job.partitioned-job-properties[0].partition-size,APPLICABLE,NOT_REQUIRED
+APP-014-NFR-0007,OWNER,CROSS_CUTTING,APP-014,NFR,Configuración de plataforma,Propiedad fineract.partitioned-job.partitioned-job-properties[0].poll-interval,APPLICABLE,NOT_REQUIRED
+APP-014-NFR-0008,OWNER,CROSS_CUTTING,APP-014,NFR,Configuración de plataforma,Propiedad fineract.partitioned-job.partitioned-job-properties[0].skip-limit,APPLICABLE,NOT_REQUIRED
+APP-014-NFR-0009,OWNER,CROSS_CUTTING,APP-014,NFR,Configuración de plataforma,Propiedad fineract.partitioned-job.partitioned-job-properties[1].chunk-size,APPLICABLE,NOT_REQUIRED
+APP-014-NFR-0010,OWNER,CROSS_CUTTING,APP-014,NFR,Configuración de plataforma,Propiedad fineract.partitioned-job.partitioned-job-properties[1].partition-size,APPLICABLE,NOT_REQUIRED
+APP-014-NFR-0011,OWNER,CROSS_CUTTING,APP-014,NFR,Configuración de plataforma,Propiedad fineract.partitioned-job.partitioned-job-properties[1].poll-interval,APPLICABLE,NOT_REQUIRED
+APP-014-NFR-0012,OWNER,CROSS_CUTTING,APP-014,NFR,Configuración de plataforma,Propiedad fineract.partitioned-job.partitioned-job-properties[1].skip-limit,APPLICABLE,NOT_REQUIRED
+APP-014-NFR-0013,OWNER,CROSS_CUTTING,APP-014,NFR,Configuración de plataforma,Propiedad fineract.partitioned-job.partitioned-job-properties[2].chunk-size,APPLICABLE,NOT_REQUIRED
+APP-014-NFR-0014,OWNER,CROSS_CUTTING,APP-014,NFR,Configuración de plataforma,Propiedad fineract.partitioned-job.partitioned-job-properties[2].partition-size,APPLICABLE,NOT_REQUIRED
+APP-014-NFR-0015,OWNER,CROSS_CUTTING,APP-014,NFR,Configuración de plataforma,Propiedad fineract.partitioned-job.partitioned-job-properties[2].poll-interval,APPLICABLE,NOT_REQUIRED
+APP-014-NFR-0016,OWNER,CROSS_CUTTING,APP-014,NFR,Configuración de plataforma,Propiedad fineract.partitioned-job.partitioned-job-properties[3].chunk-size,APPLICABLE,NOT_REQUIRED
+APP-014-NFR-0017,OWNER,CROSS_CUTTING,APP-014,NFR,Configuración de plataforma,Propiedad fineract.partitioned-job.partitioned-job-properties[3].partition-size,APPLICABLE,NOT_REQUIRED
+APP-014-NFR-0018,OWNER,CROSS_CUTTING,APP-014,NFR,Configuración de plataforma,Propiedad fineract.partitioned-job.partitioned-job-properties[3].poll-interval,APPLICABLE,NOT_REQUIRED
+APP-014-NFR-0019,OWNER,CROSS_CUTTING,APP-014,NFR,Configuración de plataforma,Propiedad fineract.partitioned-job.partitioned-job-properties[3].skip-limit,APPLICABLE,NOT_REQUIRED
+APP-014-NFR-0020,OWNER,CROSS_CUTTING,APP-014,NFR,Configuración de plataforma,Propiedad fineract.remote-job-message-handler.kafka.admin.extra-properties,APPLICABLE,NOT_REQUIRED
+APP-014-NFR-0021,OWNER,CROSS_CUTTING,APP-014,NFR,Configuración de plataforma,Propiedad fineract.remote-job-message-handler.kafka.admin.extra-properties-key-value-separator,APPLICABLE,NOT_REQUIRED
+APP-014-NFR-0022,OWNER,CROSS_CUTTING,APP-014,NFR,Configuración de plataforma,Propiedad fineract.remote-job-message-handler.kafka.admin.extra-properties-separator,APPLICABLE,NOT_REQUIRED
+APP-014-TRX-0001,OWNER,PRESERVED,APP-014,TRX,Close-of-Business,Límite transaccional de COBBusinessStepServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-014-TRX-0002,OWNER,PRESERVED,APP-014,TRX,Close-of-Business,Límite transaccional de AbstractAccountLockService,APPLICABLE,NOT_REQUIRED
+APP-014-TRX-0003,OWNER,PRESERVED,APP-014,TRX,Close-of-Business,Límite transaccional de BusinessStepConfigUpdateHandler,APPLICABLE,NOT_REQUIRED
+APP-014-TRX-0004,OWNER,PRESERVED,APP-014,TRX,Close-of-Business,Límite transaccional de InlineCommonLockableCOBExecutorService,APPLICABLE,NOT_REQUIRED
+APP-014-TRX-0005,OWNER,PRESERVED,APP-014,TRX,Close-of-Business,Límite transaccional de InternalCOBApiResource,APPLICABLE,NOT_REQUIRED
+APP-014-TRX-0006,OWNER,PRESERVED,APP-014,TRX,Planificación de jobs,Límite transaccional de SchedulerWritePlatformServiceJpaRepositoryImpl,APPLICABLE,NOT_REQUIRED
+APP-014-TRX-0007,OWNER,PRESERVED,APP-014,TRX,Planificación de jobs,Límite transaccional de LoanCOBJobParameterProvider,APPLICABLE,NOT_REQUIRED
+APP-014-TRX-0008,OWNER,PRESERVED,APP-014,TRX,Planificación de jobs,Límite transaccional de SavingsCOBJobParameterProvider,APPLICABLE,NOT_REQUIRED
+APP-014-TRX-0009,OWNER,PRESERVED,APP-014,TRX,Planificación de jobs,Límite transaccional de RetainedEarningJobWriter,APPLICABLE,NOT_REQUIRED
+APP-014-UI-0001,OWNER,PRESERVED,APP-014,UI,Interfaz de usuario,Pantallas de usuario,NOT_APPLICABLE,NOT_REQUIRED
+APP-014-VAL-0001,OWNER,PRESERVED,APP-014,VAL,Planificación de jobs,Validar «displayName»: obligatorio y no vacío,APPLICABLE,NOT_REQUIRED
+APP-014-VAL-0002,OWNER,PRESERVED,APP-014,VAL,Planificación de jobs,"Validar «cronExpression»: obligatorio y no vacío, validateCronExpression()",APPLICABLE,NOT_REQUIRED
+APP-014-VAL-0003,OWNER,PRESERVED,APP-014,VAL,Planificación de jobs,"Validar «active»: obligatorio y no vacío, booleano válido",APPLICABLE,NOT_REQUIRED
+APP-003-BAT-0001,ORCHESTRATOR,TECHNICAL_REPLACEMENT_PROPOSED,APP-003,BAT,Procesamiento de comandos,Job «Purge Processed Commands» (PURGE_PROCESSED_COMMANDS),APPLICABLE,PENDING_APPROVAL
+APP-006-BAT-0001,ORCHESTRATOR,CROSS_CUTTING,APP-006,BAT,Close-of-Business,Paso COB ACCRUAL_ACTIVITY_POSTING,APPLICABLE,NOT_REQUIRED
+APP-006-BAT-0002,ORCHESTRATOR,CROSS_CUTTING,APP-006,BAT,Close-of-Business,Paso COB ADD_PERIODIC_ACCRUAL_ENTRIES,APPLICABLE,NOT_REQUIRED
+APP-006-BAT-0003,ORCHESTRATOR,CROSS_CUTTING,APP-006,BAT,Close-of-Business,Paso COB APPLY_CHARGE_TO_OVERDUE_LOANS,APPLICABLE,NOT_REQUIRED
+APP-006-BAT-0004,ORCHESTRATOR,CROSS_CUTTING,APP-006,BAT,Close-of-Business,Paso COB BUY_DOWN_FEE_AMORTIZATION,APPLICABLE,NOT_REQUIRED
+APP-006-BAT-0005,ORCHESTRATOR,CROSS_CUTTING,APP-006,BAT,Close-of-Business,Paso COB CAPITALIZED_INCOME_AMORTIZATION,APPLICABLE,NOT_REQUIRED
+APP-006-BAT-0006,ORCHESTRATOR,CROSS_CUTTING,APP-006,BAT,Close-of-Business,Paso COB CHECK_DUE_INSTALLMENTS,APPLICABLE,NOT_REQUIRED
+APP-006-BAT-0007,ORCHESTRATOR,CROSS_CUTTING,APP-006,BAT,Close-of-Business,Paso COB CHECK_LOAN_REPAYMENT_DUE,APPLICABLE,NOT_REQUIRED
+APP-006-BAT-0008,ORCHESTRATOR,CROSS_CUTTING,APP-006,BAT,Close-of-Business,Paso COB CHECK_LOAN_REPAYMENT_OVERDUE,APPLICABLE,NOT_REQUIRED
+APP-006-BAT-0009,ORCHESTRATOR,CROSS_CUTTING,APP-006,BAT,Close-of-Business,Paso COB LOAN_DELINQUENCY_CLASSIFICATION,APPLICABLE,NOT_REQUIRED
+APP-006-BAT-0010,ORCHESTRATOR,CROSS_CUTTING,APP-006,BAT,Close-of-Business,Paso COB LOAN_INTEREST_RECALCULATION,APPLICABLE,NOT_REQUIRED
+APP-006-BAT-0011,ORCHESTRATOR,CROSS_CUTTING,APP-006,BAT,Close-of-Business,Paso COB UPDATE_LOAN_ARREARS_AGING,APPLICABLE,NOT_REQUIRED
+APP-006-BAT-0012,ORCHESTRATOR,CROSS_CUTTING,APP-006,BAT,Gestión de cuentas de préstamo,Job «Accrual Activity Posting» (ACCRUAL_ACTIVITY_POSTING),APPLICABLE,NOT_REQUIRED
+APP-006-BAT-0013,ORCHESTRATOR,CROSS_CUTTING,APP-006,BAT,Gestión de cuentas de préstamo,Job «Add Accrual Transactions» (ADD_ACCRUAL_ENTRIES),APPLICABLE,NOT_REQUIRED
+APP-006-BAT-0014,ORCHESTRATOR,CROSS_CUTTING,APP-006,BAT,Gestión de cuentas de préstamo,Job «Add Periodic Accrual Transactions» (ADD_PERIODIC_ACCRUAL_ENTRIES),APPLICABLE,NOT_REQUIRED
+APP-006-BAT-0015,ORCHESTRATOR,CROSS_CUTTING,APP-006,BAT,Gestión de cuentas de préstamo,Job «Add Accrual Transactions For Loans With Income Posted As Transactions» (ADD_PERIODIC_ACCRUAL_ENTRIES_FOR_LOANS_WITH_INCOME_POSTED_AS_TRANSACTIONS),APPLICABLE,NOT_REQUIRED
+APP-006-BAT-0016,ORCHESTRATOR,CROSS_CUTTING,APP-006,BAT,Gestión de cuentas de préstamo,Job «Apply penalty to overdue loans» (APPLY_CHARGE_TO_OVERDUE_LOAN_INSTALLMENT),APPLICABLE,NOT_REQUIRED
+APP-006-BAT-0017,ORCHESTRATOR,CROSS_CUTTING,APP-006,BAT,Gestión de cuentas de préstamo,Job «Apply Holidays To Loans» (APPLY_HOLIDAYS_TO_LOANS),APPLICABLE,NOT_REQUIRED
+APP-006-BAT-0018,ORCHESTRATOR,CROSS_CUTTING,APP-006,BAT,Gestión de cuentas de préstamo,Job «Generate Loan Loss Provisioning» (GENERATE_LOANLOSS_PROVISIONING),APPLICABLE,NOT_REQUIRED
+APP-006-BAT-0019,ORCHESTRATOR,CROSS_CUTTING,APP-006,BAT,Gestión de cuentas de préstamo,Job «Loan Delinquency Classification» (LOAN_DELINQUENCY_CLASSIFICATION),APPLICABLE,NOT_REQUIRED
+APP-006-BAT-0020,ORCHESTRATOR,CROSS_CUTTING,APP-006,BAT,Gestión de cuentas de préstamo,Job «Recalculate Interest For Loans» (RECALCULATE_INTEREST_FOR_LOAN),APPLICABLE,NOT_REQUIRED
+APP-006-BAT-0021,ORCHESTRATOR,CROSS_CUTTING,APP-006,BAT,Gestión de cuentas de préstamo,Job «Transfer Fee For Loans From Savings» (TRANSFER_FEE_CHARGE_FOR_LOANS),APPLICABLE,NOT_REQUIRED
+APP-006-BAT-0022,ORCHESTRATOR,CROSS_CUTTING,APP-006,BAT,Gestión de cuentas de préstamo,Job «Update Loan Arrears Ageing» (UPDATE_LOAN_ARREARS_AGEING),APPLICABLE,NOT_REQUIRED
+APP-006-ERR-0001,ORCHESTRATOR,CROSS_CUTTING,APP-006,ERR,Close-of-Business,Error BusinessStepException (Fail to process period accrual for loan id [%s]),APPLICABLE,NOT_REQUIRED
+APP-006-ERR-0002,ORCHESTRATOR,CROSS_CUTTING,APP-006,ERR,Close-of-Business,Error CustomJobParameterNotFoundException (error.msg.customjobparameter.not.found),APPLICABLE,NOT_REQUIRED
+APP-006-ERR-0003,ORCHESTRATOR,CROSS_CUTTING,APP-006,ERR,Close-of-Business,Error CustomJobParameterNotFoundException (error.msg.customjobparameter.not.found),APPLICABLE,NOT_REQUIRED
+APP-006-ERR-0004,ORCHESTRATOR,CROSS_CUTTING,APP-006,ERR,Close-of-Business,Error CustomJobParameterNotFoundException (error.msg.customjobparameter.not.found),APPLICABLE,NOT_REQUIRED
+APP-006-ERR-0005,ORCHESTRATOR,CROSS_CUTTING,APP-006,ERR,Close-of-Business,Error CustomJobParameterNotFoundException (error.msg.customjobparameter.not.found),APPLICABLE,NOT_REQUIRED
+APP-006-TRX-0001,ORCHESTRATOR,CROSS_CUTTING,APP-006,TRX,Close-of-Business,Límite transaccional de BuyDownFeeAmortizationBusinessStep,APPLICABLE,NOT_REQUIRED
+APP-006-TRX-0002,ORCHESTRATOR,CROSS_CUTTING,APP-006,TRX,Close-of-Business,Límite transaccional de CapitalizedIncomeAmortizationBusinessStep,APPLICABLE,NOT_REQUIRED
+APP-008-BAT-0001,ORCHESTRATOR,CROSS_CUTTING,APP-008,BAT,Close-of-Business,Paso COB DUMMY_BUSINESS_STEP,APPLICABLE,NOT_REQUIRED
+APP-008-BAT-0002,ORCHESTRATOR,CROSS_CUTTING,APP-008,BAT,Close-of-Business,Paso COB WC_BREACH_SCHEDULE,APPLICABLE,NOT_REQUIRED
+APP-008-BAT-0003,ORCHESTRATOR,CROSS_CUTTING,APP-008,BAT,Close-of-Business,Paso COB WC_CHARGE_ACCRUAL,APPLICABLE,NOT_REQUIRED
+APP-008-BAT-0004,ORCHESTRATOR,CROSS_CUTTING,APP-008,BAT,Close-of-Business,Paso COB WC_DELINQUENCY_RANGE_SCHEDULE,APPLICABLE,NOT_REQUIRED
+APP-008-BAT-0005,ORCHESTRATOR,CROSS_CUTTING,APP-008,BAT,Close-of-Business,Paso COB WC_DISCOUNT_FEE_AMORTIZATION,APPLICABLE,NOT_REQUIRED
+APP-008-BAT-0006,ORCHESTRATOR,CROSS_CUTTING,APP-008,BAT,Close-of-Business,Paso COB WC_LOAN_DELINQUENCY_CLASSIFICATION,APPLICABLE,NOT_REQUIRED
+APP-008-BAT-0007,ORCHESTRATOR,CROSS_CUTTING,APP-008,BAT,Close-of-Business,Paso COB WC_MISSED_PAYMENT_ACKNOWLEDGEMENT,APPLICABLE,NOT_REQUIRED
+APP-008-BAT-0008,ORCHESTRATOR,CROSS_CUTTING,APP-008,BAT,Close-of-Business,Paso COB WC_NEAR_BREACH_EVALUATION,APPLICABLE,NOT_REQUIRED
+APP-009-BAT-0001,ORCHESTRATOR,CROSS_CUTTING,APP-009,BAT,Close-of-Business,Paso COB ADD_ACCRUAL_TRANSACTIONS_FOR_SAVINGS,APPLICABLE,NOT_REQUIRED
+APP-009-BAT-0002,ORCHESTRATOR,CROSS_CUTTING,APP-009,BAT,Close-of-Business,Paso COB APPLY_ANNUAL_FEE_FOR_SAVINGS,APPLICABLE,NOT_REQUIRED
+APP-009-BAT-0003,ORCHESTRATOR,CROSS_CUTTING,APP-009,BAT,Close-of-Business,Paso COB PAY_DUE_SAVINGS_CHARGES,APPLICABLE,NOT_REQUIRED
+APP-009-BAT-0004,ORCHESTRATOR,CROSS_CUTTING,APP-009,BAT,Close-of-Business,Paso COB POST_INTEREST_FOR_SAVINGS,APPLICABLE,NOT_REQUIRED
+APP-009-BAT-0005,ORCHESTRATOR,CROSS_CUTTING,APP-009,BAT,Close-of-Business,Paso COB UPDATE_DEPOSITS_ACCOUNT_MATURITY_DETAILS,APPLICABLE,NOT_REQUIRED
+APP-009-BAT-0006,ORCHESTRATOR,CROSS_CUTTING,APP-009,BAT,Close-of-Business,Paso COB UPDATE_SAVINGS_DORMANT_STATUS,APPLICABLE,NOT_REQUIRED
+APP-009-BAT-0007,ORCHESTRATOR,CROSS_CUTTING,APP-009,BAT,Gestión de cuentas de ahorro y depósito,Job «Add Accrual Transactions For Savings» (ADD_PERIODIC_ACCRUAL_ENTRIES_FOR_SAVINGS_WITH_INCOME_POSTED_AS_TRANSACTIONS),APPLICABLE,NOT_REQUIRED
+APP-009-BAT-0008,ORCHESTRATOR,CROSS_CUTTING,APP-009,BAT,Gestión de cuentas de ahorro y depósito,Job «Apply Annual Fee For Savings» (APPLY_ANNUAL_FEE_FOR_SAVINGS),APPLICABLE,NOT_REQUIRED
+APP-009-BAT-0009,ORCHESTRATOR,CROSS_CUTTING,APP-009,BAT,Gestión de cuentas de ahorro y depósito,Job «Generate AdhocClient Schedule» (GENERATE_ADHOC_CLIENT_SCHEDULE),APPLICABLE,NOT_REQUIRED
+APP-009-BAT-0010,ORCHESTRATOR,CROSS_CUTTING,APP-009,BAT,Gestión de cuentas de ahorro y depósito,Job «Generate Mandatory Savings Schedule» (GENERATE_RD_SCEHDULE),APPLICABLE,NOT_REQUIRED
+APP-009-BAT-0011,ORCHESTRATOR,CROSS_CUTTING,APP-009,BAT,Gestión de cuentas de ahorro y depósito,Job «Pay Due Savings Charges» (PAY_DUE_SAVINGS_CHARGES),APPLICABLE,NOT_REQUIRED
+APP-009-BAT-0012,ORCHESTRATOR,CROSS_CUTTING,APP-009,BAT,Gestión de cuentas de ahorro y depósito,Job «Post Interest For Savings» (POST_INTEREST_FOR_SAVINGS),APPLICABLE,NOT_REQUIRED
+APP-009-BAT-0013,ORCHESTRATOR,CROSS_CUTTING,APP-009,BAT,Close-of-Business,Job «Savings COB» (SAVINGS_COB),APPLICABLE,NOT_REQUIRED
+APP-009-BAT-0014,ORCHESTRATOR,CROSS_CUTTING,APP-009,BAT,Gestión de cuentas de ahorro y depósito,Job «Transfer Interest To Savings» (TRANSFER_INTEREST_TO_SAVINGS),APPLICABLE,NOT_REQUIRED
+APP-009-BAT-0015,ORCHESTRATOR,CROSS_CUTTING,APP-009,BAT,Gestión de cuentas de ahorro y depósito,Job «Update Deposit Accounts Maturity details» (UPDATE_DEPOSITS_ACCOUNT_MATURITY_DETAILS),APPLICABLE,NOT_REQUIRED
+APP-009-BAT-0016,ORCHESTRATOR,CROSS_CUTTING,APP-009,BAT,Gestión de cuentas de ahorro y depósito,Job «Update Savings Dormant Accounts» (UPDATE_SAVINGS_DORMANT_ACCOUNTS),APPLICABLE,NOT_REQUIRED
+APP-009-DATA-0030,ORCHESTRATOR,CROSS_CUTTING,APP-009,DATA,Close-of-Business,Tabla m_savings_account_locks (entidad SavingsAccountLock),APPLICABLE,NOT_REQUIRED
+APP-009-ERR-0003,ORCHESTRATOR,CROSS_CUTTING,APP-009,ERR,Close-of-Business,Error BusinessStepException (Fail to process accrual transactions for savings account id [%s]),APPLICABLE,NOT_REQUIRED
+APP-009-ERR-0191,ORCHESTRATOR,CROSS_CUTTING,APP-009,ERR,Close-of-Business,Catálogo de error SavingsLockCannotBeAppliedException,APPLICABLE,NOT_REQUIRED
+APP-009-ERR-0197,ORCHESTRATOR,CROSS_CUTTING,APP-009,ERR,Close-of-Business,Catálogo de error SavingsReadException,APPLICABLE,NOT_REQUIRED
+APP-010-BAT-0001,ORCHESTRATOR,CROSS_CUTTING,APP-010,BAT,Cuentas de acciones,Job «Post Dividends For Shares» (POST_DIVIDENTS_FOR_SHARES),APPLICABLE,NOT_REQUIRED
+APP-011-BAT-0001,ORCHESTRATOR,CROSS_CUTTING,APP-011,BAT,"Contabilidad general, cierres y provisiones",Job «Update Accounting Running Balances» (ACCOUNTING_RUNNING_BALANCE_UPDATE),APPLICABLE,NOT_REQUIRED
+APP-011-BAT-0002,ORCHESTRATOR,CROSS_CUTTING,APP-011,BAT,Plan de cuentas contable,Job «Update Trial Balance Details» (UPDATE_TRIAL_BALANCE_DETAILS),APPLICABLE,NOT_REQUIRED
+APP-012-BAT-0001,ORCHESTRATOR,CROSS_CUTTING,APP-012,BAT,Transferencias entre cuentas e instrucciones permanentes,Job «Execute Standing Instruction» (EXECUTE_STANDING_INSTRUCTIONS),APPLICABLE,NOT_REQUIRED
+APP-015-BAT-0001,ORCHESTRATOR,CROSS_CUTTING,APP-015,BAT,Eventos de negocio,Job «Purge External Events» (PURGE_EXTERNAL_EVENTS),APPLICABLE,NOT_REQUIRED
+APP-015-BAT-0002,ORCHESTRATOR,CROSS_CUTTING,APP-015,BAT,Eventos de negocio,Job «Send Asynchronous Events» (SEND_ASYNCHRONOUS_EVENTS),APPLICABLE,NOT_REQUIRED
+APP-017-BAT-0001,ORCHESTRATOR,CROSS_CUTTING,APP-017,BAT,Campañas SMS/email,Job «Execute Email» (EXECUTE_EMAIL),APPLICABLE,NOT_REQUIRED
+APP-017-BAT-0002,ORCHESTRATOR,CROSS_CUTTING,APP-017,BAT,Campañas SMS/email,Job «Execute Report Mailing Jobs» (EXECUTE_REPORT_MAILING_JOBS),APPLICABLE,NOT_REQUIRED
+APP-017-BAT-0003,ORCHESTRATOR,CROSS_CUTTING,APP-017,BAT,Campañas SMS/email,Job «Get Delivery Reports from SMS Gateway» (GET_DELIVERY_REPORTS_FROM_SMS_GATEWAY),APPLICABLE,NOT_REQUIRED
+APP-017-BAT-0004,ORCHESTRATOR,CROSS_CUTTING,APP-017,BAT,Campañas SMS/email,Job «Send Messages to SMS Gateway» (SEND_MESSAGES_TO_SMS_GATEWAY),APPLICABLE,NOT_REQUIRED
+APP-017-BAT-0005,ORCHESTRATOR,CROSS_CUTTING,APP-017,BAT,Campañas SMS/email,Job «Update Email Outbound with campaign message» (UPDATE_EMAIL_OUTBOUND_WITH_CAMPAIGN_MESSAGE),APPLICABLE,NOT_REQUIRED
+APP-017-BAT-0006,ORCHESTRATOR,CROSS_CUTTING,APP-017,BAT,Campañas SMS/email,Job «Update SMS Outbound with Campaign Message» (UPDATE_SMS_OUTBOUND_WITH_CAMPAIGN_MESSAGE),APPLICABLE,NOT_REQUIRED
+APP-021-BAT-0001,ORCHESTRATOR,CROSS_CUTTING,APP-021,BAT,Close-of-Business,Paso COB EXTERNAL_ASSET_OWNER_TRANSFER,APPLICABLE,NOT_REQUIRED
+APP-001-BR-0001,CONSUMER,CONSOLIDATED,APP-001,BR,Fecha de negocio,Regla: business.date.is.not.enabled,APPLICABLE,NOT_REQUIRED
+APP-001-DATA-0012,CONSUMER,CONSOLIDATED,APP-001,DATA,Fecha de negocio,Tabla m_business_date (entidad BusinessDate),APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0003,CONSUMER,CONSOLIDATED,APP-001,ERR,Fecha de negocio,Error JobExecutionException,APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0167,CONSUMER,CONSOLIDATED,APP-001,ERR,Fecha de negocio,Catálogo de error BusinessDateActionException,APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0168,CONSUMER,CONSOLIDATED,APP-001,ERR,Fecha de negocio,Catálogo de error BusinessDateNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-001-FR-0004,CONSUMER,CONSOLIDATED,APP-001,FR,Fecha de negocio,Consultar: List all business dates,APPLICABLE,NOT_REQUIRED
+APP-001-FR-0005,CONSUMER,CONSOLIDATED,APP-001,FR,Fecha de negocio,Consultar: Retrieve a specific Business date,APPLICABLE,NOT_REQUIRED
+APP-001-FR-0024,CONSUMER,CONSOLIDATED,APP-001,FR,Fecha de negocio,Procesar BusinessDateUpdateRequest,APPLICABLE,NOT_REQUIRED
+APP-001-INT-0007,CONSUMER,CONSOLIDATED,APP-001,INT,Fecha de negocio,API GET /api/v1/businessdate,APPLICABLE,NOT_REQUIRED
+APP-001-INT-0008,CONSUMER,CONSOLIDATED,APP-001,INT,Fecha de negocio,API POST /api/v1/businessdate,APPLICABLE,NOT_REQUIRED
+APP-001-INT-0009,CONSUMER,CONSOLIDATED,APP-001,INT,Fecha de negocio,API GET /api/v1/businessdate/{type},APPLICABLE,NOT_REQUIRED
+APP-001-TRX-0001,CONSUMER,CONSOLIDATED,APP-001,TRX,Fecha de negocio,Límite transaccional de BusinessDateUpdateHandler,APPLICABLE,NOT_REQUIRED

@@ -1,0 +1,26 @@
+reference_id,reference,type,status,iteration,iteration_resolved,resolution
+CAP-GAP-CAP-16,Capacidad CAP-16 Descubiertos (overdraft),CAPABILITY_GAP,RESOLVED_PARTIAL,3,4,Evidencia sólo parcial (pruebas).
+CAP-GAP-CAP-21,Capacidad CAP-21 Pagos externos (SWIFT/SEPA/RTGS),CAPABILITY_GAP,RESOLVED_ABSENT,3,4,"Sin evidencia tras búsqueda en código, BD, endpoints, documentación y pruebas: capacidad no implementada en el repositorio (ausencia de evidencia; puede existir en sistemas externos no accesibles)."
+CAP-GAP-CAP-23,Capacidad CAP-23 Tarjetas,CAPABILITY_GAP,RESOLVED_ABSENT,3,4,"Sin evidencia tras búsqueda en código, BD, endpoints, documentación y pruebas: capacidad no implementada en el repositorio (ausencia de evidencia; puede existir en sistemas externos no accesibles)."
+EXT-WEB-APP,Mifos/Fineract Community web-app (openMF/web-app),EXTERNAL_APPLICATION,NOT_ACCESSIBLE,1,,SECURITY.md §3: UI en repositorio externo
+EXT-SELFSERVICE,Self-service plugin (openMF/selfservice-plugin),EXTERNAL_APPLICATION,NOT_ACCESSIBLE,1,,SECURITY.md §3: self-service externo
+EXT-RDBMS,Base de datos relacional del tenant (PostgreSQL / MariaDB / MySQL),DATABASE,EXTERNAL_REFERENCE_DOCUMENTED,1,,SECURITY.md §4/§5: PostgreSQL recomendado
+EXT-REVERSE-PROXY,Reverse proxy / WAF / API gateway (responsabilidad del operador),INFRASTRUCTURE,EXTERNAL_REFERENCE_DOCUMENTED,1,,SECURITY.md §10: reverse proxy/WAF obligatorio
+EXT-KAFKA,Apache Kafka (eventos externos y mensajería de jobs remotos),MIDDLEWARE,EXTERNAL_REFERENCE_DOCUMENTED,2,,Patrones de integración (10 ficheros)
+EXT-ACTIVEMQ,ActiveMQ / JMS (eventos externos y particionado remoto),MIDDLEWARE,EXTERNAL_REFERENCE_DOCUMENTED,2,,Patrones de integración (17 ficheros)
+EXT-S3,Amazon S3 (almacenamiento de documentos),EXTERNAL_SERVICE,EXTERNAL_REFERENCE_DOCUMENTED,2,,Patrones de integración (10 ficheros)
+EXT-SMTP,Servidor SMTP (correo),EXTERNAL_SERVICE,EXTERNAL_REFERENCE_DOCUMENTED,2,,Patrones de integración (19 ficheros)
+EXT-SMS-GATEWAY,Pasarela SMS (message-gateway),EXTERNAL_SERVICE,EXTERNAL_REFERENCE_DOCUMENTED,2,,Patrones de integración (13 ficheros)
+EXT-FCM,Firebase Cloud Messaging / GCM (push),EXTERNAL_SERVICE,EXTERNAL_REFERENCE_DOCUMENTED,2,,Patrones de integración (4 ficheros)
+EXT-THITSAWORKS,Buró de crédito ThitsaWorks,EXTERNAL_SERVICE,EXTERNAL_REFERENCE_DOCUMENTED,2,,Patrones de integración (3 ficheros)
+EXT-PENTAHO,Motor de informes Pentaho (plugin externo),EXTERNAL_SERVICE,EXTERNAL_REFERENCE_DOCUMENTED,2,,Patrones de integración (7 ficheros)
+EXT-TWILIO,Twilio (hook SMS),EXTERNAL_SERVICE,EXTERNAL_REFERENCE_DOCUMENTED,2,,Patrones de integración (2 ficheros)
+EXT-WEBHOOK-TARGETS,Destinos HTTP de webhooks configurados por el usuario,EXTERNAL_SERVICE,EXTERNAL_REFERENCE_DOCUMENTED,2,,Patrones de integración (7 ficheros)
+EXT-OAUTH2-IDP,Proveedor de identidad OAuth2/OIDC (p. ej. Keycloak),EXTERNAL_SERVICE,EXTERNAL_REFERENCE_DOCUMENTED,2,,Patrones de integración (5 ficheros)
+EXT-INTEROP-SWITCH,Switch de interoperabilidad (Mojaloop u otro) consumidor de /interoperation,EXTERNAL_APPLICATION,NOT_ACCESSIBLE,2,,Patrones de integración (1 ficheros)
+EXT-OTEL,Observabilidad (OpenTelemetry / Prometheus / Grafana / Tempo / Loki),MIDDLEWARE,EXTERNAL_REFERENCE_DOCUMENTED,2,,Patrones de integración (14 ficheros)
+EXT-QUARTZ-STORE,Almacén de Quartz/planificador en BD,DATABASE,EXTERNAL_REFERENCE_DOCUMENTED,2,,Patrones de integración (13 ficheros)
+EXT-LOCALSTACK,LocalStack (emulación AWS en pruebas),TEST_INFRASTRUCTURE,EXTERNAL_REFERENCE_DOCUMENTED,2,,Patrones de integración (4 ficheros)
+EXT-GITHUB-ACTIONS,GitHub Actions (CI),INFRASTRUCTURE,EXTERNAL_REFERENCE_DOCUMENTED,4,,Workflows .github/workflows
+EXT-MAVEN-REPOS,Repositorios de artefactos Maven/Gradle,INFRASTRUCTURE,EXTERNAL_REFERENCE_DOCUMENTED,4,,Resolución de dependencias Gradle
+EXT-CONTAINER-REGISTRY,Registro de imágenes de contenedor (Docker Hub),INFRASTRUCTURE,EXTERNAL_REFERENCE_DOCUMENTED,4,,Publicación/consumo de imágenes (jib/docker)

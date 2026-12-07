@@ -1,0 +1,290 @@
+erDiagram
+  m_savings_account_transaction {
+    BIGINT original_transaction_id
+    BOOLEAN is_reversal
+    VARCHAR reason_for_block
+    boolean is_lien_transaction
+    DATE submitted_on_date
+    BIGINT last_modified_by
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+    TIME transaction_time
+    INT transaction_time_offset
+    boolean is_force_transaction
+    BIGINT id PK
+  }
+  m_savings_account {
+    VARCHAR reason_for_block
+    DECIMAL max_allowed_lien_limit
+    boolean is_lien_allowed
+    BIGINT created_by
+    BIGINT last_modified_by
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+    BIGINT id PK
+    VARCHAR account_no
+    VARCHAR external_id
+    BIGINT client_id
+    BIGINT group_id
+  }
+  m_savings_product {
+    DECIMAL max_allowed_lien_limit
+    boolean is_lien_allowed
+    DATE start_date
+    DATE close_date
+    BIGINT id PK
+    VARCHAR name
+    VARCHAR short_name
+    VARCHAR description
+    SMALLINT deposit_type_enum
+    VARCHAR currency_code
+    SMALLINT currency_digits
+    SMALLINT currency_multiplesof
+  }
+  m_deposit_account_on_hold_transaction {
+    BIGINT created_by
+    BIGINT last_modified_by
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+    BIGINT id PK
+    BIGINT savings_account_id
+    DECIMAL amount
+    SMALLINT transaction_type_enum
+    date transaction_date
+    boolean is_reversed
+    datetime created_date
+  }
+  m_mandatory_savings_schedule {
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+    BIGINT id PK
+    BIGINT savings_account_id
+    date fromdate
+    date duedate
+    SMALLINT installment
+    DECIMAL deposit_amount
+    DECIMAL deposit_amount_completed_derived
+    DECIMAL total_paid_in_advance_derived
+    DECIMAL total_paid_late_derived
+    boolean completed_derived
+  }
+  m_savings_officer_assignment_history {
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+    BIGINT id PK
+    BIGINT account_id
+    BIGINT savings_officer_id
+    date start_date
+    date end_date
+    BIGINT createdby_id
+    datetime created_date
+    datetime lastmodified_date
+    BIGINT lastmodifiedby_id
+  }
+  m_savings_account_charge {
+    BIGINT created_by
+    BIGINT last_modified_by
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+    BIGINT id PK
+    BIGINT savings_account_id
+    BIGINT charge_id
+    boolean is_penalty
+    SMALLINT charge_time_enum
+    date charge_due_date
+    SMALLINT fee_on_month
+    SMALLINT fee_on_day
+  }
+  gsim_accounts {
+    BIGINT id PK
+    BIGINT group_id
+    VARCHAR account_number
+    DECIMAL parent_deposit
+    INT child_accounts_count
+    boolean accepting_child
+    SMALLINT savings_status_id
+    DECIMAL application_id
+  }
+  m_deposit_account_recurring_detail {
+    BIGINT id PK
+    BIGINT savings_account_id
+    DECIMAL mandatory_recommended_deposit_amount
+    boolean is_mandatory
+    boolean allow_withdrawal
+    boolean adjust_advance_towards_future_payments
+    boolean is_calendar_inherited
+    DECIMAL total_overdue_amount
+    INT no_of_overdue_installments
+  }
+  m_deposit_account_term_and_preclosure {
+    BIGINT id PK
+    BIGINT savings_account_id
+    INT min_deposit_term
+    INT max_deposit_term
+    SMALLINT min_deposit_term_type_enum
+    SMALLINT max_deposit_term_type_enum
+    INT in_multiples_of_deposit_term
+    SMALLINT in_multiples_of_deposit_term_type_enum
+    boolean pre_closure_penal_applicable
+    DECIMAL pre_closure_penal_interest
+    SMALLINT pre_closure_penal_interest_on_enum
+    INT deposit_period
+  }
+  m_deposit_product_interest_rate_chart {
+    BIGINT deposit_product_id
+    BIGINT interest_rate_chart_id
+  }
+  m_deposit_product_recurring_detail {
+    BIGINT id PK
+    BIGINT savings_product_id
+    boolean is_mandatory
+    boolean allow_withdrawal
+    boolean adjust_advance_towards_future_payments
+  }
+  m_deposit_product_term_and_preclosure {
+    BIGINT id PK
+    BIGINT savings_product_id
+    INT min_deposit_term
+    INT max_deposit_term
+    SMALLINT min_deposit_term_type_enum
+    SMALLINT max_deposit_term_type_enum
+    INT in_multiples_of_deposit_term
+    SMALLINT in_multiples_of_deposit_term_type_enum
+    boolean pre_closure_penal_applicable
+    DECIMAL pre_closure_penal_interest
+    SMALLINT pre_closure_penal_interest_on_enum
+    DECIMAL min_deposit_amount
+  }
+  m_interest_incentives {
+    BIGINT id PK
+    BIGINT interest_rate_slab_id
+    SMALLINT entiry_type
+    SMALLINT attribute_name
+    SMALLINT condition_type
+    VARCHAR attribute_value
+    SMALLINT incentive_type
+    DECIMAL amount
+  }
+  m_interest_rate_chart {
+    BIGINT id PK
+    VARCHAR name
+    VARCHAR description
+    date from_date
+    date end_date
+    boolean is_primary_grouping_by_amount
+  }
+  m_interest_rate_slab {
+    BIGINT id PK
+    BIGINT interest_rate_chart_id
+    VARCHAR description
+    SMALLINT period_type_enum
+    INT from_period
+    INT to_period
+    DECIMAL amount_range_from
+    DECIMAL amount_range_to
+    DECIMAL annual_interest_rate
+    VARCHAR currency_code
+  }
+  m_savings_account_charge_paid_by {
+    BIGINT id PK
+    BIGINT savings_account_transaction_id
+    BIGINT savings_account_charge_id
+    DECIMAL amount
+  }
+  m_savings_account_interest_rate_chart {
+    BIGINT id PK
+    BIGINT savings_account_id
+    VARCHAR name
+    VARCHAR description
+    date from_date
+    date end_date
+    boolean is_primary_grouping_by_amount
+  }
+  m_savings_account_interest_rate_slab {
+    BIGINT id PK
+    BIGINT savings_account_interest_rate_chart_id
+    VARCHAR description
+    SMALLINT period_type_enum
+    INT from_period
+    INT to_period
+    DECIMAL amount_range_from
+    DECIMAL amount_range_to
+    DECIMAL annual_interest_rate
+    VARCHAR currency_code
+  }
+  m_savings_account_transaction_tax_details {
+    BIGINT id PK
+    BIGINT savings_transaction_id
+    BIGINT tax_component_id
+    DECIMAL amount
+  }
+  m_savings_interest_incentives {
+    BIGINT id PK
+    BIGINT deposit_account_interest_rate_slab_id
+    SMALLINT entiry_type
+    SMALLINT attribute_name
+    SMALLINT condition_type
+    VARCHAR attribute_value
+    SMALLINT incentive_type
+    DECIMAL amount
+  }
+  m_savings_product_charge {
+    BIGINT savings_product_id PK
+    BIGINT charge_id PK
+  }
+  m_savings_account_locks {
+    BIGINT savings_id PK
+    VARCHAR lock_owner
+    DATE lock_placed_on_cob_business_date
+    VARCHAR error
+    TEXT stacktrace
+    BIGINT version
+    TIMESTAMP_WITH_TIME_ZONE lock_placed_on
+  }
+  m_appuser ||--o{ m_savings_account_transaction : "FK_savings_account_transaction_created_by"
+  m_appuser ||--o{ m_savings_account_transaction : "FK_savings_account_transaction_last_modified_by"
+  m_savings_account ||--o{ m_savings_account_transaction : "FKSAT0000000001"
+  m_office ||--o{ m_savings_account_transaction : "FK_m_savings_account_transaction_m_office"
+  m_payment_detail ||--o{ m_savings_account_transaction : "FK_m_savings_account_transaction_m_payment_detail"
+  m_appuser ||--o{ m_savings_account : "FK_savings_account_created_by"
+  m_appuser ||--o{ m_savings_account : "FK_savings_account_last_modified_by"
+  m_client ||--o{ m_savings_account : "FKSA00000000000001"
+  m_group ||--o{ m_savings_account : "FKSA00000000000002"
+  m_savings_product ||--o{ m_savings_account : "FKSA00000000000003"
+  gsim_accounts ||--o{ m_savings_account : "FK_gsim_id"
+  m_tax_group ||--o{ m_savings_account : "FK_savings_account_tax_group"
+  m_tax_group ||--o{ m_savings_product : "FK_savings_product_tax_group"
+  m_appuser ||--o{ m_deposit_account_on_hold_transaction : "FK_deposit_account_on_hold_transaction_created_by"
+  m_appuser ||--o{ m_deposit_account_on_hold_transaction : "FK_deposit_account_on_hold_transaction_last_modified_by"
+  m_savings_account ||--o{ m_deposit_account_on_hold_transaction : "FK_deposit_on_hold_transaction_m_savings_account"
+  m_appuser ||--o{ m_mandatory_savings_schedule : "FK_mandatory_savings_schedule_created_by"
+  m_appuser ||--o{ m_mandatory_savings_schedule : "FK_mandatory_savings_schedule_last_modified_by"
+  m_savings_account ||--o{ m_mandatory_savings_schedule : "FKMSS0000000001"
+  m_appuser ||--o{ m_savings_officer_assignment_history : "FK_savings_officer_assignment_history_created_by"
+  m_appuser ||--o{ m_savings_officer_assignment_history : "FK_savings_officer_assignment_history_last_modified_by"
+  m_savings_account ||--o{ m_savings_officer_assignment_history : "fk_m_savings_officer_assignment_history_0001"
+  m_staff ||--o{ m_savings_officer_assignment_history : "fk_m_savings_officer_assignment_history_0002"
+  m_appuser ||--o{ m_savings_account_charge : "FK_savings_account_charge_created_by"
+  m_appuser ||--o{ m_savings_account_charge : "FK_savings_account_charge_last_modified_by"
+  m_charge ||--o{ m_savings_account_charge : "m_savings_account_charge_ibfk_1"
+  m_savings_account ||--o{ m_savings_account_charge : "m_savings_account_charge_ibfk_2"
+  m_group ||--o{ gsim_accounts : "FK_gsim_group_id"
+  m_savings_account ||--o{ m_deposit_account_recurring_detail : "FKDARD00000000000001"
+  m_savings_account ||--o{ m_deposit_account_term_and_preclosure : "FKDATP00000000000001"
+  m_savings_account ||--o{ m_deposit_account_term_and_preclosure : "m_deposit_account_term_and_preclosure_ibfk_1"
+  m_savings_product ||--o{ m_deposit_product_interest_rate_chart : "FKDPIRC00000000000001"
+  m_interest_rate_chart ||--o{ m_deposit_product_interest_rate_chart : "FKDPIRC00000000000002"
+  m_savings_product ||--o{ m_deposit_product_recurring_detail : "FKDPRD00000000000001"
+  m_savings_product ||--o{ m_deposit_product_term_and_preclosure : "FKDPTP00000000000001"
+  m_interest_rate_slab ||--o{ m_interest_incentives : "FK_m_interest_incentives_m_interest_rate_slab"
+  m_interest_rate_chart ||--o{ m_interest_rate_slab : "FKIRS00000000000001"
+  m_savings_account_charge ||--o{ m_savings_account_charge_paid_by : "FK__m_savings_account_charge"
+  m_savings_account_transaction ||--o{ m_savings_account_charge_paid_by : "FK__m_savings_account_transaction"
+  m_savings_account ||--o{ m_savings_account_interest_rate_chart : "FKSAIRC00000000000001"
+  m_savings_account_interest_rate_chart ||--o{ m_savings_account_interest_rate_slab : "FKSAIRS00000000000001"
+  m_savings_account_transaction ||--o{ m_savings_account_transaction_tax_details : "FK_savings_account_transaction_tax_details_savings_transaction"
+  m_tax_component ||--o{ m_savings_account_transaction_tax_details : "FK_savings_account_transaction_tax_details_tax_component"
+  m_savings_account_interest_rate_slab ||--o{ m_savings_interest_incentives : "FK_m_savings_interest_incentives_m_savings_interest_rate_slab"
+  m_charge ||--o{ m_savings_product_charge : "m_savings_product_charge_ibfk_1"
+  m_savings_product ||--o{ m_savings_product_charge : "m_savings_product_charge_ibfk_2"
+  m_savings_account ||--o{ m_savings_account_locks : "fk_savings_account_lock_savings_id"

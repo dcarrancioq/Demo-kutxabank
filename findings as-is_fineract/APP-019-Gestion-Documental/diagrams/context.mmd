@@ -1,0 +1,14 @@
+flowchart LR
+  APP_019["APP-019 Gestión documental e imágenes"]:::main
+  APP_004["APP-004 Organización: oficinas, personal, cajas, festivos y divisas"] --> APP_019
+  APP_005["APP-005 Clientes, grupos, centros y reuniones"] --> APP_019
+  APP_015["APP-015 Eventos de negocio internos y externos"] --> APP_019
+  APP_020["APP-020 Carga masiva (bulk import)"] --> APP_019
+  APP_019 --> APP_001["APP-001 Plataforma núcleo, configuración y multi-tenancy"]
+  APP_019 --> APP_003["APP-003 Procesamiento de comandos, maker-checker, auditoría y Batch API"]
+  APP_019 --> APP_015["APP-015 Eventos de negocio internos y externos"]
+  APP_019 --> APP_018["APP-018 Informes, consultas ad-hoc y tablas de datos"]
+  APP_019 -.-> EXT_LOCALSTACK[("LocalStack")]
+  APP_019 -.-> EXT_RDBMS[("Base de datos relacional del tenant")]
+  APP_019 -.-> EXT_S3[("Amazon S3")]
+  classDef main fill:#ffecc8,stroke:#c88228

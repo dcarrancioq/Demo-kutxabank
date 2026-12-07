@@ -1,0 +1,241 @@
+requirement_id,role,mapping_type,as_is_application,requirement_type,capability,title,applicability,approval_status
+APP-021-AUTH-0001,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso ADJUST_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0002,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso ADJUST_LOAN_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0003,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso APPROVALUNDO_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0004,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso APPROVALUNDO_LOAN_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0005,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso APPROVE_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0006,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso APPROVE_LOAN_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0007,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso BULKREASSIGN_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0008,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso BULKREASSIGN_LOAN_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0009,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso BUYBACK_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0010,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso BUYDOWNFEEADJUSTMENT_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0011,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso BUYDOWNFEE_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0012,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso BYPASS_LOAN_WRITE_PROTECTION,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0013,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso CANCEL_ASSET_OWNER_TRANSACTION,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0014,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso CAPITALIZEDINCOMEADJUSTMENT_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0015,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso CAPITALIZEDINCOME_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0016,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso CHARGEBACK_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0017,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso CHARGEOFF_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0018,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso CHARGEREFUND_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0019,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso CLOSEASRESCHEDULED_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0020,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso CLOSEASRESCHEDULED_LOAN_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0021,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso CLOSE_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0022,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso CLOSE_LOAN_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0023,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso CONTRACT_TERMINATION_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0024,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso CONTRACT_TERMINATION_UNDO_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0025,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso CREATESCHEDULEEXCEPTIONS_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0026,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso CREATESCHEDULEEXCEPTIONS_LOAN_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0027,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso CREATE_EXTERNAL_ASSET_OWNER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0028,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso CREATE_EXTERNAL_ASSET_OWNER_LOAN_PRODUCT_ATTRIBUTE,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0029,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso CREATE_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0030,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso CREATE_LOAN_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0031,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso CREDITBALANCEREFUND_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0032,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso DELETESCHEDULEEXCEPTIONS_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0033,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso DELETESCHEDULEEXCEPTIONS_LOAN_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0034,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso DELETE_EXTERNAL_ASSET_OWNER_LOAN_PRODUCT_ATTRIBUTE,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0035,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso DELETE_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0036,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso DELETE_LOAN_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0037,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso DISBURSALLASTUNDO_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0038,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso DISBURSALLASTUNDO_LOAN_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0039,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso DISBURSALUNDO_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0040,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso DISBURSALUNDO_LOAN_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0041,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso DISBURSETOSAVINGS_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0042,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso DISBURSEWITHOUTAUTODOWNPAYMENT_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0043,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso DISBURSE_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0044,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso DISBURSE_LOAN_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0045,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso DOWNPAYMENT_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0046,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso FORECLOSURE_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0047,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso FORECLOSURE_LOAN_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0048,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso GOODWILLCREDIT_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0049,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso INTERESTPAYMENTWAIVER_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0050,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso INTERMEDIARYSALE_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0051,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso LOAN_WITHDRAWAL_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0052,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso LOAN_WITHDRAWAL_UNDO_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0053,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso MANUAL_FEE_REFUND_TRANSACTION_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0054,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso MANUAL_FEE_REFUND_TRANSACTION_LOAN_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0055,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso MANUAL_INTEREST_REFUND_TRANSACTION_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0056,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso MERCHANTISSUEDREFUND_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0057,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso PAYOUTREFUND_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0058,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso READ_EXTERNAL_ASSET_OWNER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0059,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso READ_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0060,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso REAGE_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0061,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso REAMORTIZE_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0062,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso RECALCULATE_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0063,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso RECALCULATE_LOAN_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0064,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso RECOVERGUARANTEES_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0065,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso RECOVERGUARANTEES_LOAN_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0066,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso RECOVERYPAYMENT_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0067,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso REFUNDBYCASH_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0068,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso REFUNDBYCASH_LOAN_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0069,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso REJECT_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0070,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso REJECT_LOAN_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0071,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso REMOVELOANOFFICER_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0072,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso REMOVELOANOFFICER_LOAN_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0073,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso REPAYMENT_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0074,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso REPAYMENT_LOAN_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0075,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso SALE_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0076,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso SETFRAUD_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0077,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso UNDOCHARGEOFF_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0078,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso UNDOWRITEOFF_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0079,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso UNDO_REAGE_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0080,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso UNDO_REAMORTIZE_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0081,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso UPDATEDELINQUENCY_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0082,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso UPDATELOANOFFICER_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0083,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso UPDATELOANOFFICER_LOAN_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0084,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_APPROVED_AMOUNT_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0085,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_EXTERNAL_ASSET_OWNER_LOAN_ATTRIBUTE,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0086,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_EXTERNAL_ASSET_OWNER_LOAN_ATTRIBUTE_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0087,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_EXTERNAL_ASSET_OWNER_LOAN_PRODUCT_ATTRIBUTE,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0088,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0089,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso UPDATE_LOAN_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0090,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso WAIVEINTERESTPORTION_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0091,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso WAIVEINTERESTPORTION_LOAN_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0092,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso WITHDRAW_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0093,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso WITHDRAW_LOAN_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0094,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso WRITEOFF_LOAN,APPLICABLE,NOT_REQUIRED
+APP-021-AUTH-0095,OWNER,CROSS_CUTTING,APP-021,AUTH,"Usuarios, roles y permisos",Permiso WRITEOFF_LOAN_CHECKER,APPLICABLE,NOT_REQUIRED
+APP-021-BAT-0001,OWNER,CROSS_CUTTING,APP-021,BAT,Close-of-Business,Paso COB EXTERNAL_ASSET_OWNER_TRANSFER,APPLICABLE,NOT_REQUIRED
+APP-021-BR-0001,OWNER,PRESERVED,APP-021,BR,Propietarios externos de activos,Regla: JournalEntryInvalidException,APPLICABLE,NOT_REQUIRED
+APP-021-BR-0002,OWNER,PRESERVED,APP-021,BR,Propietarios externos de activos,Regla: The given attribute value is not valid for the attribute key: ,APPLICABLE,NOT_REQUIRED
+APP-021-BR-0003,OWNER,PRESERVED,APP-021,BR,Propietarios externos de activos,Regla: The given attribute key or attribute value is not valid.,APPLICABLE,NOT_REQUIRED
+APP-021-BR-0004,OWNER,PRESERVED,APP-021,BR,Propietarios externos de activos,Regla: attributeKey already exists for the loanProductId: ,APPLICABLE,NOT_REQUIRED
+APP-021-BR-0005,OWNER,PRESERVED,APP-021,BR,Propietarios externos de activos,Regla: The requested attribute does not belong to the loanProductId: ,APPLICABLE,NOT_REQUIRED
+APP-021-BR-0006,OWNER,PRESERVED,APP-021,BR,Propietarios externos de activos,Regla: The attribute key of requested update attribute does not match the attribute key from database.,APPLICABLE,NOT_REQUIRED
+APP-021-BR-0007,OWNER,PRESERVED,APP-021,BR,Propietarios externos de activos,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-021-BR-0008,OWNER,PRESERVED,APP-021,BR,Propietarios externos de activos,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-021-BR-0009,OWNER,PRESERVED,APP-021,BR,Propietarios externos de activos,Regla: validation.msg.validation.errors.exist,APPLICABLE,NOT_REQUIRED
+APP-021-BR-0010,OWNER,PRESERVED,APP-021,BR,Propietarios externos de activos,Regla: error.msg.provided.external.id.already.exists,APPLICABLE,NOT_REQUIRED
+APP-021-CFG-0001,OWNER,CROSS_CUTTING,APP-021,CFG,Configuración de plataforma,Propiedad fineract.module.investor.enabled,APPLICABLE,NOT_REQUIRED
+APP-021-DATA-0001,OWNER,PRESERVED,APP-021,DATA,Propietarios externos de activos,Tabla m_external_asset_owner (entidad ExternalAssetOwner),APPLICABLE,NOT_REQUIRED
+APP-021-DATA-0002,OWNER,PRESERVED,APP-021,DATA,Propietarios externos de activos,Tabla m_external_asset_owner_journal_entry_mapping (entidad ExternalAssetOwnerJournalEntryMapping),APPLICABLE,NOT_REQUIRED
+APP-021-DATA-0003,OWNER,PRESERVED,APP-021,DATA,Propietarios externos de activos,Tabla m_external_asset_owner_loan_attribute (entidad ExternalAssetOwnerLoanAttributes),APPLICABLE,NOT_REQUIRED
+APP-021-DATA-0004,OWNER,PRESERVED,APP-021,DATA,Propietarios externos de activos,Tabla m_external_asset_owner_loan_attribute_snapshot (entidad ExternalAssetOwnerLoanAttributeSnapshot),APPLICABLE,NOT_REQUIRED
+APP-021-DATA-0005,OWNER,PRESERVED,APP-021,DATA,Propietarios externos de activos,Tabla m_external_asset_owner_loan_product_configurable_attributes (entidad ExternalAssetOwnerLoanProductAttributes),APPLICABLE,NOT_REQUIRED
+APP-021-DATA-0006,OWNER,PRESERVED,APP-021,DATA,Propietarios externos de activos,Tabla m_external_asset_owner_transfer (entidad ExternalAssetOwnerTransfer),APPLICABLE,NOT_REQUIRED
+APP-021-DATA-0007,OWNER,PRESERVED,APP-021,DATA,Propietarios externos de activos,Tabla m_external_asset_owner_transfer_details (entidad ExternalAssetOwnerTransferDetails),APPLICABLE,NOT_REQUIRED
+APP-021-DATA-0008,OWNER,PRESERVED,APP-021,DATA,Propietarios externos de activos,Tabla m_external_asset_owner_transfer_journal_entry_mapping (entidad ExternalAssetOwnerTransferJournalEntryMapping),APPLICABLE,NOT_REQUIRED
+APP-021-DATA-0009,OWNER,PRESERVED,APP-021,DATA,Propietarios externos de activos,Tabla m_external_asset_owner_transfer_loan_mapping (entidad ExternalAssetOwnerTransferLoanMapping),APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0001,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Error ProductToGLAccountMappingNotFoundException (error.msg.productToAccountMapping.not.found),APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0002,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Error IllegalStateException (Expected a effective transfer of ACTIVE_INTERMEDIATE status to be present.),APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0003,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,"Error IllegalStateException (Delayed Settlement enabled, but found 2 transfers of statuses: %s and %s)",APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0004,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,"Error IllegalStateException (Illegal transfer found. Expected %s and %s, found: %s and %s)",APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0005,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Error PlatformApiDataValidationException (validation.msg.validation.errors.exist),APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0006,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Error IllegalArgumentException (Given journalEntry has invalid type: ),APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0007,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Error LoanNotFoundException (error.msg.loan.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0008,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Error IllegalStateException (Unable to create external asset owner loan product attribute: ),APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0009,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Error IllegalArgumentException (At least one of the following parameters must be provided: loanProductId),APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0010,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Error LoanProductNotFoundException (error.msg.loanproduct.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0011,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Error LoanProductNotFoundException (error.msg.loanproduct.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0012,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Error ExternalAssetOwnerLoanProductAttributeNotFoundException (Loan product attribute with id ),APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0013,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Error ExternalAssetOwnerTransferNotFoundException (error.msg.external.asset.owner.transfer.external.id.and.status),APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0014,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Error ExternalAssetOwnerTransferNotFoundException (error.msg.external.asset.owner.transfer.external.id.and.status),APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0015,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Error ExternalAssetOwnerTransferNotFoundException (error.msg.external.asset.owner.transfer.external.id.and.status),APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0016,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,"Error IllegalArgumentException (At least one of the following parameters must be provided: loanId, externalLoanId, transferExternalId)",APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0017,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,"Error IllegalArgumentException (At least one of the following parameters must be provided: loanId, externalLoanId, transferExternalId)",APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0018,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Error ExternalAssetOwnerInitiateTransferException (Delayed Settlement Configuration is not enabled for the loan product: %s),APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0019,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Error ExternalAssetOwnerInitiateTransferException (Already existing an asset transfer with the provided transfer external id: %s),APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0020,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Error LoanNotFoundException (error.msg.loan.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0021,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,"Error ExternalAssetOwnerInitiateTransferException (This loan cannot be sold, there is already an in progress transfer)",APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0022,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Error ExternalAssetOwnerInitiateTransferException (External asset owner transfer is already in PENDING state for this loan),APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0023,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,"Error ExternalAssetOwnerInitiateTransferException (This loan cannot be sold, because it is incorrect state! (transferId = %s))",APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0024,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,"Error ExternalAssetOwnerInitiateTransferException (This loan cannot be sold, there is already an in progress transfer)",APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0025,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,"Error ExternalAssetOwnerInitiateTransferException (This loan cannot be sold, because it is not in ACTIVE-INTERMEDIATE state.)",APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0026,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,"Error ExternalAssetOwnerInitiateTransferException (This loan cannot be sold, no effective transfer found.)",APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0027,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,"Error ExternalAssetOwnerInitiateTransferException (This loan cannot be sold, there is already an in progress transfer)",APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0028,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Error ExternalAssetOwnerInitiateTransferException (External asset owner transfer is already in PENDING_INTERMEDIATE state for this loan),APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0029,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,"Error ExternalAssetOwnerInitiateTransferException (This loan cannot be sold, because it is incorrect state! (transferId = %s))",APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0030,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,"Error ExternalAssetOwnerInitiateTransferException (This loan cannot be bought back, it is not owned by an external asset owner)",APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0031,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,"Error ExternalAssetOwnerInitiateTransferException (This loan cannot be bought back, external asset owner buyback transfer is already in progress)",APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0032,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,"Error ExternalAssetOwnerInitiateTransferException (This loan cannot be bought back, effective transfer is not in right state: %s)",APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0033,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,"Error ExternalAssetOwnerInitiateTransferException (This loan cannot be bought back, settlement date is earlier than effective transfer settlement date: %s)",APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0034,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,"Error ExternalAssetOwnerInitiateTransferException (This loan cannot be bought back, it is not owned by an external asset owner)",APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0035,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,"Error ExternalAssetOwnerInitiateTransferException (This loan cannot be bought back, external asset owner sale is pending)",APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0036,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,"Error ExternalAssetOwnerInitiateTransferException (This loan cannot be bought back, external asset owner buyback transfer is already in progress)",APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0037,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,"Error ExternalAssetOwnerInitiateTransferException (This loan cannot be bought back, effective transfer is not in right state: %s)",APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0038,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,"Error ExternalAssetOwnerInitiateTransferException (This loan cannot be bought back, settlement date is earlier than effective transfer settlement date: %s)",APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0039,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,"Error ExternalAssetOwnerInitiateTransferException (This loan cannot be cancelled, transfer with id %s does not exist)",APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0040,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,"Error ExternalAssetOwnerInitiateTransferException (This loan cannot be cancelled, there is no effective transfer for this loan)",APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0041,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,"Error ExternalAssetOwnerInitiateTransferException (This loan cannot be cancelled, selected transfer is not the latest)",APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0042,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,"Error ExternalAssetOwnerInitiateTransferException (This loan cannot be cancelled, the selected transfer status is not pending or buyback)",APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0043,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,"Error ExternalAssetOwnerInitiateTransferException (This loan cannot be bought back, effective transfer is not in right state: %s)",APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0044,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Error ExternalAssetOwnerInitiateTransferException (Settlement date cannot be in the past),APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0045,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Error ExternalAssetOwnerInitiateTransferException (Loan status %s is not valid for transfer.),APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0046,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Error ExternalAssetOwnerInitiateTransferException (Loan status %s is not valid for transfer.),APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0047,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Catálogo de error ExternalAssetOwnerDuplicateException,APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0048,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Catálogo de error ExternalAssetOwnerInitiateTransferException,APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0049,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Catálogo de error ExternalAssetOwnerLoanAttributeException,APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0050,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Catálogo de error ExternalAssetOwnerLoanProductAttributeAlreadyExistsException,APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0051,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Catálogo de error ExternalAssetOwnerLoanProductAttributeInvalidSettlementAttributeException,APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0052,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Catálogo de error ExternalAssetOwnerLoanProductAttributeInvalidValueException,APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0053,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Catálogo de error ExternalAssetOwnerLoanProductAttributeNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0054,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Catálogo de error ExternalAssetOwnerLoanProductAttributesException,APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0055,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Catálogo de error ExternalAssetOwnerNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-021-ERR-0056,OWNER,PRESERVED,APP-021,ERR,Propietarios externos de activos,Catálogo de error ExternalAssetOwnerTransferNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-021-FLD-0001,OWNER,PRESERVED,APP-021,FLD,Propietarios externos de activos,Campo «attributeKey» (ExternalAssetOwnerAttributeValidator),APPLICABLE,NOT_REQUIRED
+APP-021-FLD-0002,OWNER,PRESERVED,APP-021,FLD,Propietarios externos de activos,Campo «attributeValue» (ExternalAssetOwnerAttributeValidator),APPLICABLE,NOT_REQUIRED
+APP-021-FLD-0003,OWNER,PRESERVED,APP-021,FLD,Propietarios externos de activos,Campo «ownerExternalId» (ExternalAssetOwnerValidator),APPLICABLE,NOT_REQUIRED
+APP-021-FLD-0004,OWNER,PRESERVED,APP-021,FLD,Propietarios externos de activos,Campo «ownerExternalId» (ExternalAssetOwnersWriteServiceImpl),APPLICABLE,NOT_REQUIRED
+APP-021-FLD-0005,OWNER,PRESERVED,APP-021,FLD,Propietarios externos de activos,Campo «purchasePriceRatio» (ExternalAssetOwnersWriteServiceImpl),APPLICABLE,NOT_REQUIRED
+APP-021-FLD-0006,OWNER,PRESERVED,APP-021,FLD,Propietarios externos de activos,Campo «settlementDate» (ExternalAssetOwnersWriteServiceImpl),APPLICABLE,NOT_REQUIRED
+APP-021-FLD-0007,OWNER,PRESERVED,APP-021,FLD,Propietarios externos de activos,Campo «transferExternalGroupId» (ExternalAssetOwnersWriteServiceImpl),APPLICABLE,NOT_REQUIRED
+APP-021-FLD-0008,OWNER,PRESERVED,APP-021,FLD,Propietarios externos de activos,Campo «transferExternalId» (ExternalAssetOwnersWriteServiceImpl),APPLICABLE,NOT_REQUIRED
+APP-021-FR-0001,OWNER,PRESERVED,APP-021,FR,Propietarios externos de activos,Consultar: Get all External Asset Owner with details,APPLICABLE,NOT_REQUIRED
+APP-021-FR-0002,OWNER,PRESERVED,APP-021,FR,Propietarios externos de activos,Consultar: Retrieve External Asset Owner Loan Product Attributes Template,APPLICABLE,NOT_REQUIRED
+APP-021-FR-0003,OWNER,PRESERVED,APP-021,FR,Propietarios externos de activos,Consultar: Retrieve All Loan Product Attributes,APPLICABLE,NOT_REQUIRED
+APP-021-FR-0004,OWNER,PRESERVED,APP-021,FR,Propietarios externos de activos,Consultar: Retrieve the loan-level external asset owner attributes of a loan by loan external id,APPLICABLE,NOT_REQUIRED
+APP-021-FR-0005,OWNER,PRESERVED,APP-021,FR,Propietarios externos de activos,Consultar: Retrieve the loan-level external asset owner attributes of a loan,APPLICABLE,NOT_REQUIRED
+APP-021-FR-0006,OWNER,PRESERVED,APP-021,FR,Propietarios externos de activos,Consultar: Retrieve Journal Entries of Owner,APPLICABLE,NOT_REQUIRED
+APP-021-FR-0007,OWNER,PRESERVED,APP-021,FR,Propietarios externos de activos,Consultar: Retrieve External Asset Owner Transfers,APPLICABLE,NOT_REQUIRED
+APP-021-FR-0008,OWNER,PRESERVED,APP-021,FR,Propietarios externos de activos,Consultar: Retrieve Active Asset Owner Transfer,APPLICABLE,NOT_REQUIRED
+APP-021-FR-0009,OWNER,PRESERVED,APP-021,FR,Propietarios externos de activos,Consultar: Retrieve Journal Entries of Transfer,APPLICABLE,NOT_REQUIRED
+APP-021-FR-0010,OWNER,PRESERVED,APP-021,FR,Propietarios externos de activos,BUYBACK Loan,APPLICABLE,NOT_REQUIRED
+APP-021-FR-0011,OWNER,PRESERVED,APP-021,FR,Propietarios externos de activos,CANCEL Asset Owner Transaction,APPLICABLE,NOT_REQUIRED
+APP-021-FR-0012,OWNER,PRESERVED,APP-021,FR,Propietarios externos de activos,CANCEL Loan,APPLICABLE,NOT_REQUIRED
+APP-021-FR-0013,OWNER,PRESERVED,APP-021,FR,Propietarios externos de activos,CREATE External Asset Owner,APPLICABLE,NOT_REQUIRED
+APP-021-FR-0014,OWNER,PRESERVED,APP-021,FR,Propietarios externos de activos,CREATE External Asset Owner Loan Product Attribute,APPLICABLE,NOT_REQUIRED
+APP-021-FR-0015,OWNER,PRESERVED,APP-021,FR,Propietarios externos de activos,DELETE External Asset Owner Loan Product Attribute,APPLICABLE,NOT_REQUIRED
+APP-021-FR-0016,OWNER,PRESERVED,APP-021,FR,Propietarios externos de activos,INTERMEDIARYSALE Loan,APPLICABLE,NOT_REQUIRED
+APP-021-FR-0017,OWNER,PRESERVED,APP-021,FR,Propietarios externos de activos,SALE Loan,APPLICABLE,NOT_REQUIRED
+APP-021-FR-0018,OWNER,PRESERVED,APP-021,FR,Propietarios externos de activos,UPDATE External Asset Owner Loan Attribute,APPLICABLE,NOT_REQUIRED
+APP-021-FR-0019,OWNER,PRESERVED,APP-021,FR,Propietarios externos de activos,UPDATE External Asset Owner Loan Product Attribute,APPLICABLE,NOT_REQUIRED
+APP-021-INT-0001,OWNER,PRESERVED,APP-021,INT,Propietarios externos de activos,API GET /api/v1/external-asset-owners,APPLICABLE,NOT_REQUIRED
+APP-021-INT-0002,OWNER,PRESERVED,APP-021,INT,Propietarios externos de activos,API POST /api/v1/external-asset-owners,APPLICABLE,NOT_REQUIRED
+APP-021-INT-0003,OWNER,PRESERVED,APP-021,INT,Propietarios externos de activos,API GET /api/v1/external-asset-owners/loan-product/template,APPLICABLE,NOT_REQUIRED
+APP-021-INT-0004,OWNER,PRESERVED,APP-021,INT,Propietarios externos de activos,API GET /api/v1/external-asset-owners/loan-product/{loanProductId}/attributes,APPLICABLE,NOT_REQUIRED
+APP-021-INT-0005,OWNER,PRESERVED,APP-021,INT,Propietarios externos de activos,API POST /api/v1/external-asset-owners/loan-product/{loanProductId}/attributes,APPLICABLE,NOT_REQUIRED
+APP-021-INT-0006,OWNER,PRESERVED,APP-021,INT,Propietarios externos de activos,API DELETE /api/v1/external-asset-owners/loan-product/{loanProductId}/attributes/{id},APPLICABLE,NOT_REQUIRED
+APP-021-INT-0007,OWNER,PRESERVED,APP-021,INT,Propietarios externos de activos,API PUT /api/v1/external-asset-owners/loan-product/{loanProductId}/attributes/{id},APPLICABLE,NOT_REQUIRED
+APP-021-INT-0008,OWNER,PRESERVED,APP-021,INT,Propietarios externos de activos,API GET /api/v1/external-asset-owners/loans/external-id/{loanExternalId}/attributes,APPLICABLE,NOT_REQUIRED
+APP-021-INT-0009,OWNER,PRESERVED,APP-021,INT,Propietarios externos de activos,API GET /api/v1/external-asset-owners/loans/{loanId}/attributes,APPLICABLE,NOT_REQUIRED
+APP-021-INT-0010,OWNER,PRESERVED,APP-021,INT,Propietarios externos de activos,API PUT /api/v1/external-asset-owners/loans/{loanId}/attributes,APPLICABLE,NOT_REQUIRED
+APP-021-INT-0011,OWNER,PRESERVED,APP-021,INT,Propietarios externos de activos,API GET /api/v1/external-asset-owners/owners/external-id/{ownerExternalId}/journal-entries,APPLICABLE,NOT_REQUIRED
+APP-021-INT-0012,OWNER,PRESERVED,APP-021,INT,Propietarios externos de activos,API POST /api/v1/external-asset-owners/search,APPLICABLE,NOT_REQUIRED
+APP-021-INT-0013,OWNER,PRESERVED,APP-021,INT,Propietarios externos de activos,API GET /api/v1/external-asset-owners/transfers,APPLICABLE,NOT_REQUIRED
+APP-021-INT-0014,OWNER,PRESERVED,APP-021,INT,Propietarios externos de activos,API GET /api/v1/external-asset-owners/transfers/active-transfer,APPLICABLE,NOT_REQUIRED
+APP-021-INT-0015,OWNER,PRESERVED,APP-021,INT,Propietarios externos de activos,API POST /api/v1/external-asset-owners/transfers/external-id/{externalId},APPLICABLE,NOT_REQUIRED
+APP-021-INT-0016,OWNER,PRESERVED,APP-021,INT,Propietarios externos de activos,API POST /api/v1/external-asset-owners/transfers/loans/external-id/{loanExternalId},APPLICABLE,NOT_REQUIRED
+APP-021-INT-0017,OWNER,PRESERVED,APP-021,INT,Propietarios externos de activos,API POST /api/v1/external-asset-owners/transfers/loans/{loanId},APPLICABLE,NOT_REQUIRED
+APP-021-INT-0018,OWNER,PRESERVED,APP-021,INT,Propietarios externos de activos,API POST /api/v1/external-asset-owners/transfers/{id},APPLICABLE,NOT_REQUIRED
+APP-021-INT-0019,OWNER,PRESERVED,APP-021,INT,Propietarios externos de activos,API GET /api/v1/external-asset-owners/transfers/{transferId}/journal-entries,APPLICABLE,NOT_REQUIRED
+APP-021-INT-0020,OWNER,CROSS_CUTTING,APP-021,INT,Eventos de negocio,Evento de negocio LoanOwnershipTransferBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-021-TRX-0001,OWNER,PRESERVED,APP-021,TRX,Propietarios externos de activos,Límite transaccional de ExternalAssetOwnerHelper,APPLICABLE,NOT_REQUIRED
+APP-021-TRX-0002,OWNER,PRESERVED,APP-021,TRX,Propietarios externos de activos,Límite transaccional de ExternalAssetOwnerLoanAttributesWriteServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-021-TRX-0003,OWNER,PRESERVED,APP-021,TRX,Propietarios externos de activos,Límite transaccional de ExternalAssetOwnerLoanProductAttributesWriteServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-021-TRX-0004,OWNER,PRESERVED,APP-021,TRX,Propietarios externos de activos,Límite transaccional de ExternalAssetOwnersWriteServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-021-TRX-0005,OWNER,PRESERVED,APP-021,TRX,Propietarios externos de activos,Límite transaccional de LoanAccountOwnerTransferServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-021-UI-0001,OWNER,PRESERVED,APP-021,UI,Interfaz de usuario,Pantallas de usuario,NOT_APPLICABLE,NOT_REQUIRED
+APP-021-VAL-0001,OWNER,PRESERVED,APP-021,VAL,Propietarios externos de activos,"Validar «attributeKey»: obligatorio y no vacío, longitud máxima ATTRIBUTE_KEY_MAX_LENGTH",APPLICABLE,NOT_REQUIRED
+APP-021-VAL-0002,OWNER,PRESERVED,APP-021,VAL,Propietarios externos de activos,"Validar «attributeValue»: obligatorio y no vacío, longitud máxima ATTRIBUTE_VALUE_MAX_LENGTH",APPLICABLE,NOT_REQUIRED
+APP-021-VAL-0003,OWNER,PRESERVED,APP-021,VAL,Propietarios externos de activos,Validar «ownerExternalId»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-021-VAL-0004,OWNER,PRESERVED,APP-021,VAL,Propietarios externos de activos,"Validar «ownerExternalId»: obligatorio y no vacío, longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-021-VAL-0005,OWNER,PRESERVED,APP-021,VAL,Propietarios externos de activos,"Validar «transferExternalId»: opcional (se valida sólo si se informa), longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-021-VAL-0006,OWNER,PRESERVED,APP-021,VAL,Propietarios externos de activos,"Validar «purchasePriceRatio»: obligatorio y no vacío, longitud máxima 50",APPLICABLE,NOT_REQUIRED
+APP-021-VAL-0007,OWNER,PRESERVED,APP-021,VAL,Propietarios externos de activos,Validar «settlementDate»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-021-VAL-0008,OWNER,PRESERVED,APP-021,VAL,Propietarios externos de activos,"Validar «transferExternalGroupId»: opcional (se valida sólo si se informa), longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-021-VAL-0009,OWNER,PRESERVED,APP-021,VAL,Propietarios externos de activos,"Validar «ownerExternalId»: obligatorio y no vacío, longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-021-VAL-0010,OWNER,PRESERVED,APP-021,VAL,Propietarios externos de activos,"Validar «transferExternalId»: opcional (se valida sólo si se informa), longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-021-VAL-0011,OWNER,PRESERVED,APP-021,VAL,Propietarios externos de activos,"Validar «purchasePriceRatio»: obligatorio y no vacío, longitud máxima 50",APPLICABLE,NOT_REQUIRED
+APP-021-VAL-0012,OWNER,PRESERVED,APP-021,VAL,Propietarios externos de activos,Validar «settlementDate»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED
+APP-021-VAL-0013,OWNER,PRESERVED,APP-021,VAL,Propietarios externos de activos,"Validar «transferExternalGroupId»: opcional (se valida sólo si se informa), longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-021-VAL-0014,OWNER,PRESERVED,APP-021,VAL,Propietarios externos de activos,"Validar «transferExternalId»: opcional (se valida sólo si se informa), longitud máxima 100",APPLICABLE,NOT_REQUIRED
+APP-021-VAL-0015,OWNER,PRESERVED,APP-021,VAL,Propietarios externos de activos,Validar «settlementDate»: obligatorio (no nulo),APPLICABLE,NOT_REQUIRED

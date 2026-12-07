@@ -1,0 +1,211 @@
+{
+ "domain_id": "DOM-F12",
+ "outbound": [
+  {
+   "dependency_id": "TDEP-0116",
+   "source_domain": "DOM-F12",
+   "target": "DOM-F13",
+   "target_kind": "DOMAIN",
+   "weight": 2,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1
+   },
+   "proposed_styles": [
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014240",
+    "EVD-014241"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0117",
+   "source_domain": "DOM-F12",
+   "target": "DOM-T02",
+   "target_kind": "DOMAIN",
+   "weight": 3,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1
+   },
+   "proposed_styles": [
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013995",
+    "EVD-013996"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0118",
+   "source_domain": "DOM-F12",
+   "target": "DOM-T04",
+   "target_kind": "DOMAIN",
+   "weight": 54,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 2
+   },
+   "proposed_styles": [
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013989",
+    "EVD-013990",
+    "EVD-013992",
+    "EVD-013993"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0119",
+   "source_domain": "DOM-F12",
+   "target": "EXT-LOCALSTACK",
+   "target_kind": "EXTERNAL_SYSTEM",
+   "weight": 1,
+   "as_is_basis": {
+    "AS-IS EXTERNAL_INTEGRATION": 1
+   },
+   "proposed_styles": [
+    "ADAPTER"
+   ],
+   "evidence_ids": [
+    "EVD-010385"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0120",
+   "source_domain": "DOM-F12",
+   "target": "EXT-S3",
+   "target_kind": "EXTERNAL_SYSTEM",
+   "weight": 1,
+   "as_is_basis": {
+    "AS-IS EXTERNAL_INTEGRATION": 1
+   },
+   "proposed_styles": [
+    "ADAPTER"
+   ],
+   "evidence_ids": [
+    "EVD-010302",
+    "EVD-010306"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  }
+ ],
+ "inbound": [
+  {
+   "dependency_id": "TDEP-0007",
+   "source_domain": "DOM-F01",
+   "target": "DOM-F12",
+   "target_kind": "DOMAIN",
+   "weight": 3,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1,
+    "AS-IS DATA_FOREIGN_KEY": 1,
+    "DATA_REFERENCE": 1
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013942",
+    "EVD-014433"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0096",
+   "source_domain": "DOM-F10",
+   "target": "DOM-F12",
+   "target_kind": "DOMAIN",
+   "weight": 3,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 1,
+    "AS-IS DATA_FOREIGN_KEY": 1,
+    "DATA_REFERENCE": 1
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-014286",
+    "EVD-014593"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0105",
+   "source_domain": "DOM-F11",
+   "target": "DOM-F12",
+   "target_kind": "DOMAIN",
+   "weight": 34,
+   "as_is_basis": {
+    "REQ CONSUMER": 34
+   },
+   "proposed_styles": [
+    "SYNC_API"
+   ],
+   "evidence_ids": [],
+   "status": "PROPOSED",
+   "classification": "DERIVED_FROM_MAPPING"
+  },
+  {
+   "dependency_id": "TDEP-0159",
+   "source_domain": "DOM-T02",
+   "target": "DOM-F12",
+   "target_kind": "DOMAIN",
+   "weight": 22,
+   "as_is_basis": {
+    "AS-IS CODE_IMPORT": 2,
+    "AS-IS DATA_FOREIGN_KEY": 1,
+    "REQ PARTICIPANT": 4,
+    "DATA_REFERENCE": 2
+   },
+   "proposed_styles": [
+    "ID_REFERENCE + QUERY_API",
+    "POLICY/EVENT_HOOK",
+    "SYNC_API"
+   ],
+   "evidence_ids": [
+    "EVD-013998",
+    "EVD-013999",
+    "EVD-014125",
+    "EVD-014126",
+    "EVD-014503"
+   ],
+   "status": "PROPOSED",
+   "classification": "OBSERVED_AS_IS_DEPENDENCY"
+  },
+  {
+   "dependency_id": "TDEP-0196",
+   "source_domain": "DOM-T04",
+   "target": "DOM-F12",
+   "target_kind": "DOMAIN",
+   "weight": 14,
+   "as_is_basis": {
+    "REQ CONSUMER": 14
+   },
+   "proposed_styles": [
+    "SYNC_API"
+   ],
+   "evidence_ids": [],
+   "status": "PROPOSED",
+   "classification": "DERIVED_FROM_MAPPING"
+  }
+ ],
+ "apis": 14,
+ "events": [
+  "DocumentCreatedBusinessEvent",
+  "DocumentDeletedBusinessEvent"
+ ]
+}

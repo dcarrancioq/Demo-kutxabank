@@ -1,0 +1,144 @@
+erDiagram
+  m_floating_rates_periods {
+    datetime created_on_utc
+    datetime last_modified_on_utc
+    BIGINT id PK
+    BIGINT floating_rates_id
+    datetime from_date
+    DECIMAL interest_rate
+    boolean is_differential_to_base_lending_rate
+    boolean is_active
+    BIGINT createdby_id
+    datetime created_date
+    BIGINT lastmodifiedby_id
+    datetime lastmodified_date
+  }
+  m_floating_rates {
+    datetime created_on_utc
+    datetime last_modified_on_utc
+    BIGINT id PK
+    VARCHAR name
+    boolean is_base_lending_rate
+    boolean is_active
+    BIGINT createdby_id
+    datetime created_date
+    BIGINT lastmodifiedby_id
+    datetime lastmodified_date
+  }
+  m_payment_type {
+    VARCHAR code_name
+    boolean is_system_defined
+    INT id PK
+    VARCHAR value
+    VARCHAR description
+    boolean is_cash_payment
+    INT order_position
+  }
+  m_rate {
+    BIGINT id PK
+    VARCHAR name
+    DECIMAL percentage
+    boolean active
+    SMALLINT product_apply
+    datetime created_date
+    BIGINT createdby_id
+    BIGINT lastmodifiedby_id
+    datetime lastmodified_date
+    BIGINT approve_user
+  }
+  m_tax_component {
+    BIGINT id PK
+    VARCHAR name
+    DECIMAL percentage
+    SMALLINT debit_account_type_enum
+    BIGINT debit_account_id
+    SMALLINT credit_account_type_enum
+    BIGINT credit_account_id
+    date start_date
+    BIGINT createdby_id
+    datetime created_date
+    BIGINT lastmodifiedby_id
+    datetime lastmodified_date
+  }
+  m_tax_component_history {
+    BIGINT id PK
+    BIGINT tax_component_id
+    DECIMAL percentage
+    date start_date
+    date end_date
+    BIGINT createdby_id
+    datetime created_date
+    BIGINT lastmodifiedby_id
+    datetime lastmodified_date
+  }
+  m_tax_group {
+    BIGINT id PK
+    VARCHAR name
+    BIGINT createdby_id
+    datetime created_date
+    BIGINT lastmodifiedby_id
+    datetime lastmodified_date
+  }
+  m_tax_group_mappings {
+    BIGINT id PK
+    BIGINT tax_group_id
+    BIGINT tax_component_id
+    date start_date
+    date end_date
+    BIGINT createdby_id
+    datetime created_date
+    BIGINT lastmodifiedby_id
+    datetime lastmodified_date
+  }
+  m_payment_detail {
+    BIGINT id PK
+    INT payment_type_id
+    VARCHAR account_number
+    VARCHAR check_number
+    VARCHAR receipt_number
+    VARCHAR bank_number
+    VARCHAR routing_code
+  }
+  m_charge {
+    VARCHAR amortization_period_type
+    INT amortization_days
+    VARCHAR amortization_calculation_type
+    VARCHAR amortization_income_type
+    BIGINT id PK
+    VARCHAR name
+    VARCHAR currency_code
+    SMALLINT charge_applies_to_enum
+    SMALLINT charge_time_enum
+    SMALLINT charge_calculation_enum
+    SMALLINT charge_payment_mode_enum
+    DECIMAL amount
+  }
+  m_fund {
+    BIGINT id PK
+    VARCHAR name
+    VARCHAR external_id
+  }
+  m_appuser ||--o{ m_floating_rates_periods : "FK_floating_rates_period_created_by"
+  m_appuser ||--o{ m_floating_rates_periods : "FK_floating_rates_period_last_modified_by"
+  m_floating_rates ||--o{ m_floating_rates_periods : "FK_mappings_m_floating_rates"
+  m_appuser ||--o{ m_floating_rates : "FK_floating_rates_created_by"
+  m_appuser ||--o{ m_floating_rates : "FK_floating_rates_last_modified_by"
+  m_appuser ||--o{ m_rate : "FK_M_RATE_APPROVE_USER"
+  m_appuser ||--o{ m_rate : "FK_M_RATE_CREATE_USER"
+  m_appuser ||--o{ m_tax_component : "FK_tax_component_createdby"
+  acc_gl_account ||--o{ m_tax_component : "FK_tax_component_credit_gl_account"
+  acc_gl_account ||--o{ m_tax_component : "FK_tax_component_debit_gl_account"
+  m_appuser ||--o{ m_tax_component : "FK_tax_component_lastmodifiedby"
+  m_appuser ||--o{ m_tax_component_history : "FK_tax_component_history_createdby"
+  m_appuser ||--o{ m_tax_component_history : "FK_tax_component_history_lastmodifiedby"
+  m_tax_component ||--o{ m_tax_component_history : "FK_tax_component_history_tax_component_id"
+  m_appuser ||--o{ m_tax_group : "FK_tax_group_createdby"
+  m_appuser ||--o{ m_tax_group : "FK_tax_group_lastmodifiedby"
+  m_appuser ||--o{ m_tax_group_mappings : "FK_tax_group_mappings_createdby"
+  m_appuser ||--o{ m_tax_group_mappings : "FK_tax_group_mappings_lastmodifiedby"
+  m_tax_component ||--o{ m_tax_group_mappings : "FK_tax_group_mappings_tax_component"
+  m_tax_group ||--o{ m_tax_group_mappings : "FK_tax_group_mappings_tax_group"
+  m_payment_type ||--o{ m_payment_detail : "FK_m_payment_detail_m_payment_type"
+  acc_gl_account ||--o{ m_charge : "FK_m_charge_acc_gl_account"
+  m_tax_group ||--o{ m_charge : "FK_m_charge_m_tax_group"
+  m_payment_type ||--o{ m_charge : "FK_m_payment_detail_m_payment_types"

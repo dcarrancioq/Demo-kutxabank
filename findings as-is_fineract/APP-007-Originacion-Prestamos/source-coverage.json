@@ -1,0 +1,48 @@
+{
+ "application_id": "APP-007",
+ "commit": "0c1124ac75b8a143edb24fcbcd1ab6c97e1e8fca",
+ "files_total": 77,
+ "files_by_category": {
+  "production_code": 59,
+  "build": 2,
+  "db_migration": 6,
+  "test": 10
+ },
+ "files_by_language": {
+  "Java": 69,
+  "Gradle (Groovy DSL)": 2,
+  "XML": 6
+ },
+ "modules": {
+  "fineract-core": 1,
+  "fineract-loan-origination": 76
+ },
+ "files_with_evidence": 42,
+ "files_analyzed": 77,
+ "files_without_requirement_evidence": [
+  "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/LoanOriginatorApiConstants.java",
+  "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/LoanOriginatorApiResourceSwagger.java",
+  "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/config/LoanOriginationModuleIsEnabledCondition.java",
+  "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/data/LoanApplicationOriginatorData.java",
+  "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/data/LoanOriginatorRequestData.java",
+  "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/data/LoanOriginatorTemplateData.java",
+  "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/data/LoanOriginatorsResponse.java",
+  "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/domain/LoanOriginatorMappingRepository.java",
+  "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/domain/LoanOriginatorRepository.java",
+  "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/domain/WorkingCapitalLoanOriginatorMappingRepository.java",
+  "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/enricher/LoanAccountDataV1OriginatorEnricher.java",
+  "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/enricher/LoanAccountDelinquencyRangeDataV1OriginatorEnricher.java",
+  "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/enricher/LoanChargeDataV1OriginatorEnricher.java",
+  "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/enricher/LoanOriginatorAvroMapper.java",
+  "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/enricher/LoanRepaymentDueDataV1OriginatorEnricher.java",
+  "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/enricher/LoanTransactionAdjustmentDataV1OriginatorEnricher.java",
+  "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/enricher/LoanTransactionDataV1OriginatorEnricher.java",
+  "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/helper/LoanOriginatorDetailsResolver.java",
+  "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/mapper/LoanOriginatorMapper.java",
+  "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/service/LoanOriginatorReadPlatformService.java",
+  "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/service/LoanOriginatorWritePlatformService.java",
+  "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/service/WorkingCapitalLoanOriginatorLinkingServiceImpl.java",
+  "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/service/WorkingCapitalLoanOriginatorWritePlatformService.java"
+ ],
+ "analysis_method": "Extracción estática determinista (extract.py) sobre la totalidad de ficheros asignados; sin ejecución."
+}

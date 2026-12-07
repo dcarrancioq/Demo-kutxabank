@@ -1,0 +1,2559 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "DOM-F11 Comunicaciones y Compromiso de Cliente — API heredada (PROPOSED)",
+  "version": "0.1.0-proposed",
+  "description": "Superficie de API heredada de apache/fineract@0c1124ac75b8. Rutas preservadas; contrato propuesto, no implementado."
+ },
+ "servers": [
+  {
+   "url": "/fineract-provider/api",
+   "description": "Base path AS-IS"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "basicAuth": {
+    "type": "http",
+    "scheme": "basic"
+   },
+   "oauth2": {
+    "type": "oauth2",
+    "flows": {}
+   }
+  },
+  "parameters": {
+   "tenant": {
+    "name": "Fineract-Platform-TenantId",
+    "in": "header",
+    "required": true,
+    "schema": {
+     "type": "string"
+    }
+   }
+  }
+ },
+ "security": [
+  {
+   "basicAuth": []
+  },
+  {
+   "oauth2": []
+  }
+ ],
+ "paths": {
+  "/v1/email": {
+   "get": {
+    "operationId": "retrieveAllEmails",
+    "summary": "List all email messages",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "EmailApiResource",
+     "method": "retrieveAllEmails",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/email/api/EmailApiResource.java",
+     "line": 76,
+     "application": "APP-017",
+     "permissions": [
+      "Email"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-FR-0001",
+      "APP-017-INT-0001"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createEmail",
+    "summary": "Create an email message",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "EmailApiResource",
+     "method": "create",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/email/api/EmailApiResource.java",
+     "line": 166,
+     "application": "APP-017",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-INT-0002"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/email/campaign": {
+   "get": {
+    "operationId": "retrieveAllEmailCampaigns",
+    "summary": "List all email campaigns",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "EmailCampaignApiResource",
+     "method": "retrieveAllCampaign",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/email/api/EmailCampaignApiResource.java",
+     "line": 102,
+     "application": "APP-017",
+     "permissions": [
+      "EMAIL_CAMPAIGN"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-FR-0002",
+      "APP-017-INT-0003"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createEmailCampaign",
+    "summary": "Create an email campaign",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "EmailCampaignApiResource",
+     "method": "createCampaign",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/email/api/EmailCampaignApiResource.java",
+     "line": 117,
+     "application": "APP-017",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-INT-0004"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/email/campaign/preview": {
+   "post": {
+    "operationId": "previewEmailCampaign",
+    "summary": "Preview email campaign message",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "EmailCampaignApiResource",
+     "method": "preview",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/email/api/EmailCampaignApiResource.java",
+     "line": 174,
+     "application": "APP-017",
+     "permissions": [
+      "EMAIL_CAMPAIGN"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-INT-0005"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/email/campaign/template": {
+   "get": {
+    "operationId": "retrieveAllTemplatesEmailCampaign",
+    "summary": "Retrieve email campaign template",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "EmailCampaignApiResource",
+     "method": "template",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/email/api/EmailCampaignApiResource.java",
+     "line": 190,
+     "application": "APP-017",
+     "permissions": [
+      "EMAIL_CAMPAIGN"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-FR-0003",
+      "APP-017-INT-0006"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/email/campaign/template/{resourceId}": {
+   "get": {
+    "operationId": "retrieveOneTemplateEmailCampaign",
+    "summary": "Retrieve an email campaign template detail by ID",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "EmailCampaignApiResource",
+     "method": "retrieveOneTemplate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/email/api/EmailCampaignApiResource.java",
+     "line": 203,
+     "application": "APP-017",
+     "permissions": [
+      "EMAIL_CAMPAIGN"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-FR-0004",
+      "APP-017-INT-0007"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/email/campaign/{resourceId}": {
+   "get": {
+    "operationId": "retrieveOneEmailCampaign",
+    "summary": "Retrieve an email campaign",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "EmailCampaignApiResource",
+     "method": "retrieveOneCampaign",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/email/api/EmailCampaignApiResource.java",
+     "line": 89,
+     "application": "APP-017",
+     "permissions": [
+      "EMAIL_CAMPAIGN"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-FR-0005",
+      "APP-017-INT-0009"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateEmailCampaign",
+    "summary": "Update an email campaign",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "EmailCampaignApiResource",
+     "method": "updateCampaign",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/email/api/EmailCampaignApiResource.java",
+     "line": 132,
+     "application": "APP-017",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-INT-0011"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "handleCommandsEmailCampaign",
+    "summary": "Activate, close, or reactivate an email campaign",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "EmailCampaignApiResource",
+     "method": "activate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/email/api/EmailCampaignApiResource.java",
+     "line": 149,
+     "application": "APP-017",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-INT-0010"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteEmailCampaign",
+    "summary": "Delete an email campaign",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "EmailCampaignApiResource",
+     "method": "delete",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/email/api/EmailCampaignApiResource.java",
+     "line": 216,
+     "application": "APP-017",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-INT-0008"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/email/configuration": {
+   "get": {
+    "operationId": "retrieveAllEmailConfigurations",
+    "summary": "List all email configurations",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "EmailConfigurationApiResource",
+     "method": "retrieveAll",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/email/api/EmailConfigurationApiResource.java",
+     "line": 61,
+     "application": "APP-017",
+     "permissions": [
+      "EMAIL_CONFIGURATION"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-FR-0006",
+      "APP-017-INT-0012"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateEmailConfiguration",
+    "summary": "Update email configuration",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "EmailConfigurationApiResource",
+     "method": "updateConfiguration",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/email/api/EmailConfigurationApiResource.java",
+     "line": 75,
+     "application": "APP-017",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-INT-0013"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/email/failedEmail": {
+   "get": {
+    "operationId": "retrieveFailedEmail",
+    "summary": "Retrieve failed email messages",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "EmailApiResource",
+     "method": "retrieveFailedEmail",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/email/api/EmailApiResource.java",
+     "line": 145,
+     "application": "APP-017",
+     "permissions": [
+      "Email"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-FR-0007",
+      "APP-017-INT-0014"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "orderBy",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sortOrder",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/email/messageByStatus": {
+   "get": {
+    "operationId": "retrieveAllEmailByStatus",
+    "summary": "Retrieve email messages by status",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "EmailApiResource",
+     "method": "retrieveAllEmailByStatus",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/email/api/EmailApiResource.java",
+     "line": 120,
+     "application": "APP-017",
+     "permissions": [
+      "Email"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-FR-0008",
+      "APP-017-INT-0015"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "dateFormat",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "fromDate",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "locale",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "orderBy",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sortOrder",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "toDate",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/email/pendingEmail": {
+   "get": {
+    "operationId": "retrievePendingEmail",
+    "summary": "Retrieve pending email messages",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "EmailApiResource",
+     "method": "retrievePendingEmail",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/email/api/EmailApiResource.java",
+     "line": 86,
+     "application": "APP-017",
+     "permissions": [
+      "Email"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-FR-0009",
+      "APP-017-INT-0016"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "orderBy",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sortOrder",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/email/sentEmail": {
+   "get": {
+    "operationId": "retrieveSentEmail",
+    "summary": "Retrieve sent email messages",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "EmailApiResource",
+     "method": "retrieveSentEmail",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/email/api/EmailApiResource.java",
+     "line": 102,
+     "application": "APP-017",
+     "permissions": [
+      "Email"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-FR-0010",
+      "APP-017-INT-0017"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "orderBy",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sortOrder",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/email/{resourceId}": {
+   "get": {
+    "operationId": "retrieveOneEmail",
+    "summary": "Retrieve an email message",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "EmailApiResource",
+     "method": "retrieveOne",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/email/api/EmailApiResource.java",
+     "line": 180,
+     "application": "APP-017",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-FR-0011",
+      "APP-017-INT-0019"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateEmail",
+    "summary": "Update an email message",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "EmailApiResource",
+     "method": "update",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/email/api/EmailApiResource.java",
+     "line": 195,
+     "application": "APP-017",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-INT-0020"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteEmail",
+    "summary": "Delete an email message",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "EmailApiResource",
+     "method": "delete",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/email/api/EmailApiResource.java",
+     "line": 209,
+     "application": "APP-017",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-INT-0018"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/likelihood/{ppiName}": {
+   "get": {
+    "operationId": "retrieveAll_5",
+    "summary": "retrieveAll",
+    "tags": [
+     "Likelihood"
+    ],
+    "x-as-is": {
+     "class": "LikelihoodApiResource",
+     "method": "retrieveAll",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/api/LikelihoodApiResource.java",
+     "line": 62,
+     "application": "APP-024",
+     "permissions": [
+      "PovertyLine"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-024-FR-0001",
+      "APP-024-INT-0001"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/likelihood/{ppiName}/{likelihoodId}": {
+   "get": {
+    "operationId": "retrieve_1",
+    "summary": "retrieve",
+    "tags": [
+     "Likelihood"
+    ],
+    "x-as-is": {
+     "class": "LikelihoodApiResource",
+     "method": "retrieve",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/api/LikelihoodApiResource.java",
+     "line": 76,
+     "application": "APP-024",
+     "permissions": [
+      "PovertyLine"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-024-FR-0002",
+      "APP-024-INT-0002"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "update_2",
+    "summary": "update",
+    "tags": [
+     "Likelihood"
+    ],
+    "x-as-is": {
+     "class": "LikelihoodApiResource",
+     "method": "update",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/api/LikelihoodApiResource.java",
+     "line": 91,
+     "application": "APP-024",
+     "permissions": [
+      "PovertyLine"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-024-INT-0003"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/notifications": {
+   "get": {
+    "operationId": "getAllNotifications",
+    "summary": "Retrieve all Notifications",
+    "tags": [
+     "Notification"
+    ],
+    "x-as-is": {
+     "class": "NotificationApiResource",
+     "method": "getAllNotifications",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/notification/api/NotificationApiResource.java",
+     "line": 66,
+     "application": "APP-017",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-FR-0012",
+      "APP-017-INT-0021"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "isRead",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "orderBy",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sortOrder",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateNotificationReadStatus",
+    "summary": "Update Notification Read Status",
+    "tags": [
+     "Notification"
+    ],
+    "x-as-is": {
+     "class": "NotificationApiResource",
+     "method": "update",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/notification/api/NotificationApiResource.java",
+     "line": 94,
+     "application": "APP-017",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-INT-0022"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/povertyLine/{ppiName}": {
+   "get": {
+    "operationId": "retrieveAll_6",
+    "summary": "retrieveAll",
+    "tags": [
+     "Poverty Line"
+    ],
+    "x-as-is": {
+     "class": "PovertyLineApiResource",
+     "method": "retrieveAll",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/api/PovertyLineApiResource.java",
+     "line": 53,
+     "application": "APP-024",
+     "permissions": [
+      "PovertyLine"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-024-FR-0003",
+      "APP-024-INT-0004"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/povertyLine/{ppiName}/{likelihoodId}": {
+   "get": {
+    "operationId": "retrieveAll_7",
+    "summary": "retrieveAll",
+    "tags": [
+     "Poverty Line"
+    ],
+    "x-as-is": {
+     "class": "PovertyLineApiResource",
+     "method": "retrieveAll",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/api/PovertyLineApiResource.java",
+     "line": 67,
+     "application": "APP-024",
+     "permissions": [
+      "PovertyLine"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-024-FR-0004",
+      "APP-024-INT-0005"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/sms": {
+   "get": {
+    "operationId": "retrieveAllSms",
+    "summary": "List all SMS messages",
+    "tags": [
+     "SMS"
+    ],
+    "x-as-is": {
+     "class": "SmsApiResource",
+     "method": "retrieveAll",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/sms/api/SmsApiResource.java",
+     "line": 74,
+     "application": "APP-017",
+     "permissions": [
+      "SMS"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-FR-0013",
+      "APP-017-INT-0023"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createSms",
+    "summary": "Create a SMS message",
+    "tags": [
+     "SMS"
+    ],
+    "x-as-is": {
+     "class": "SmsApiResource",
+     "method": "create",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/sms/api/SmsApiResource.java",
+     "line": 83,
+     "application": "APP-017",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-INT-0024"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/sms/{campaignId}/messageByStatus": {
+   "get": {
+    "operationId": "retrieveAllSmsByStatus",
+    "summary": "Retrieve SMS messages by status",
+    "tags": [
+     "SMS"
+    ],
+    "x-as-is": {
+     "class": "SmsApiResource",
+     "method": "retrieveAllSmsByStatus",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/sms/api/SmsApiResource.java",
+     "line": 100,
+     "application": "APP-017",
+     "permissions": [
+      "SMS"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-FR-0014",
+      "APP-017-INT-0025"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/sms/{resourceId}": {
+   "get": {
+    "operationId": "retrieveOneSms",
+    "summary": "Retrieve a SMS message",
+    "tags": [
+     "SMS"
+    ],
+    "x-as-is": {
+     "class": "SmsApiResource",
+     "method": "retrieveOne",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/sms/api/SmsApiResource.java",
+     "line": 93,
+     "application": "APP-017",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-FR-0015",
+      "APP-017-INT-0027"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateSms",
+    "summary": "Update a SMS message",
+    "tags": [
+     "SMS"
+    ],
+    "x-as-is": {
+     "class": "SmsApiResource",
+     "method": "update",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/sms/api/SmsApiResource.java",
+     "line": 122,
+     "application": "APP-017",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-INT-0028"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteSms",
+    "summary": "Delete a SMS message",
+    "tags": [
+     "SMS"
+    ],
+    "x-as-is": {
+     "class": "SmsApiResource",
+     "method": "delete",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/sms/api/SmsApiResource.java",
+     "line": 132,
+     "application": "APP-017",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-INT-0026"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/smscampaigns": {
+   "post": {
+    "operationId": "createSmsCampaign",
+    "summary": "Create a SMS Campaign",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "SmsCampaignApiResource",
+     "method": "createCampaign",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/sms/api/SmsCampaignApiResource.java",
+     "line": 112,
+     "application": "APP-017",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-INT-0030"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "get": {
+    "operationId": "retrieveAllSmsCampaigns",
+    "summary": "List SMS Campaigns",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "SmsCampaignApiResource",
+     "method": "retrieveAllEmails",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/sms/api/SmsCampaignApiResource.java",
+     "line": 142,
+     "application": "APP-017",
+     "permissions": [
+      "SMSCAMPAIGN"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-FR-0016",
+      "APP-017-INT-0029"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "orderBy",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sortOrder",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/smscampaigns/preview": {
+   "post": {
+    "operationId": "previewSmsCampaign",
+    "summary": "Preview SMS Campaign message",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "SmsCampaignApiResource",
+     "method": "preview",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/sms/api/SmsCampaignApiResource.java",
+     "line": 185,
+     "application": "APP-017",
+     "permissions": [
+      "SMSCAMPAIGN"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-INT-0031"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/smscampaigns/template": {
+   "get": {
+    "operationId": "retrieveTemplateSmsCampaign",
+    "summary": "Retrieve a SMS Campaign",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "SmsCampaignApiResource",
+     "method": "template",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/sms/api/SmsCampaignApiResource.java",
+     "line": 95,
+     "application": "APP-017",
+     "permissions": [
+      "SMSCAMPAIGN"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-FR-0017",
+      "APP-017-INT-0032"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/smscampaigns/{campaignId}": {
+   "put": {
+    "operationId": "updateSmsCampaign",
+    "summary": "Update a Campaign",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "SmsCampaignApiResource",
+     "method": "updateCampaign",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/sms/api/SmsCampaignApiResource.java",
+     "line": 158,
+     "application": "APP-017",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-INT-0035"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "handleCommandsSmsCampaign",
+    "summary": "SMS Campaign",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "SmsCampaignApiResource",
+     "method": "handleCommands",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/sms/api/SmsCampaignApiResource.java",
+     "line": 173,
+     "application": "APP-017",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-INT-0034"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteSmsCampaign",
+    "summary": "Delete a SMS Campaign",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "SmsCampaignApiResource",
+     "method": "delete",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/sms/api/SmsCampaignApiResource.java",
+     "line": 198,
+     "application": "APP-017",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-INT-0033"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/smscampaigns/{resourceId}": {
+   "get": {
+    "operationId": "retrieveOneSmsCampaign",
+    "summary": "Retrieve a SMS Campaign",
+    "tags": [
+     "Comunicaciones y Compromiso de Cliente"
+    ],
+    "x-as-is": {
+     "class": "SmsCampaignApiResource",
+     "method": "retrieveCampaign",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/sms/api/SmsCampaignApiResource.java",
+     "line": 129,
+     "application": "APP-017",
+     "permissions": [
+      "SMSCAMPAIGN"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-017-FR-0018",
+      "APP-017-INT-0036"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/survey": {
+   "get": {
+    "operationId": "retrieveAllSurveys",
+    "summary": "Retrieve surveys",
+    "tags": [
+     "Survey"
+    ],
+    "x-as-is": {
+     "class": "SurveyApiResource",
+     "method": "retrieveSurveys",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/api/SurveyApiResource.java",
+     "line": 76,
+     "application": "APP-024",
+     "permissions": [
+      "Survey"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-024-FR-0005",
+      "APP-024-INT-0006"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/survey/register/{surveyName}/{apptable}": {
+   "put": {
+    "operationId": "register",
+    "summary": "register",
+    "tags": [
+     "Survey"
+    ],
+    "x-as-is": {
+     "class": "SurveyApiResource",
+     "method": "register",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/api/SurveyApiResource.java",
+     "line": 153,
+     "application": "APP-024",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-024-INT-0007"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/survey/{surveyName}": {
+   "get": {
+    "operationId": "retrieveOneSurvey",
+    "summary": "Retrieve survey",
+    "tags": [
+     "Survey"
+    ],
+    "x-as-is": {
+     "class": "SurveyApiResource",
+     "method": "retrieveSurvey",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/api/SurveyApiResource.java",
+     "line": 90,
+     "application": "APP-024",
+     "permissions": [
+      "Survey"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-024-FR-0006",
+      "APP-024-INT-0008"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/survey/{surveyName}/{apptableId}": {
+   "post": {
+    "operationId": "createSurveyEntry",
+    "summary": "Create an entry in the survey table",
+    "tags": [
+     "Survey"
+    ],
+    "x-as-is": {
+     "class": "SurveyApiResource",
+     "method": "createDatatableEntry",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/api/SurveyApiResource.java",
+     "line": 109,
+     "application": "APP-024",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-024-INT-0009"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/survey/{surveyName}/{clientId}": {
+   "get": {
+    "operationId": "getClientSurveyOverview",
+    "summary": "getClientSurveyOverview",
+    "tags": [
+     "Survey"
+    ],
+    "x-as-is": {
+     "class": "SurveyApiResource",
+     "method": "getClientSurveyOverview",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/api/SurveyApiResource.java",
+     "line": 126,
+     "application": "APP-024",
+     "permissions": [
+      "Survey"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-024-FR-0007",
+      "APP-024-INT-0010"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/survey/{surveyName}/{clientId}/{entryId}": {
+   "get": {
+    "operationId": "getSurveyEntry",
+    "summary": "getSurveyEntry",
+    "tags": [
+     "Survey"
+    ],
+    "x-as-is": {
+     "class": "SurveyApiResource",
+     "method": "getSurveyEntry",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/api/SurveyApiResource.java",
+     "line": 138,
+     "application": "APP-024",
+     "permissions": [
+      "Survey"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-024-FR-0008",
+      "APP-024-INT-0011"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/survey/{surveyName}/{clientId}/{fulfilledId}": {
+   "delete": {
+    "operationId": "deleteDatatableEntries",
+    "summary": "deleteDatatableEntries",
+    "tags": [
+     "Survey"
+    ],
+    "x-as-is": {
+     "class": "SurveyApiResource",
+     "method": "deleteDatatableEntries",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/api/SurveyApiResource.java",
+     "line": 168,
+     "application": "APP-024",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-024-INT-0012"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/surveys": {
+   "get": {
+    "operationId": "fetchAllSurveys",
+    "summary": "List all Surveys",
+    "tags": [
+     "Spm-Surveys"
+    ],
+    "x-as-is": {
+     "class": "SpmApiResource",
+     "method": "fetchAllSurveys",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/spm/api/SpmApiResource.java",
+     "line": 69,
+     "application": "APP-024",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-024-FR-0009",
+      "APP-024-INT-0013"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "isActive",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createSurvey",
+    "summary": "Create a Survey",
+    "tags": [
+     "Spm-Surveys"
+    ],
+    "x-as-is": {
+     "class": "SpmApiResource",
+     "method": "createSurvey",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/spm/api/SpmApiResource.java",
+     "line": 106,
+     "application": "APP-024",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-024-INT-0014"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/surveys/scorecards/clients/{clientId}": {
+   "get": {
+    "operationId": "findByClient",
+    "summary": "findByClient",
+    "tags": [
+     "Score Card"
+    ],
+    "x-as-is": {
+     "class": "ScorecardApiResource",
+     "method": "findByClient",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/spm/api/ScorecardApiResource.java",
+     "line": 114,
+     "application": "APP-024",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-024-FR-0010",
+      "APP-024-INT-0015",
+      "APP-024-TRX-0006"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/surveys/scorecards/{surveyId}": {
+   "get": {
+    "operationId": "findBySurvey",
+    "summary": "List all Scorecard entries",
+    "tags": [
+     "Score Card"
+    ],
+    "x-as-is": {
+     "class": "ScorecardApiResource",
+     "method": "findBySurvey",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/spm/api/ScorecardApiResource.java",
+     "line": 72,
+     "application": "APP-024",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-024-FR-0011",
+      "APP-024-INT-0016"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createScorecard",
+    "summary": "Create a Scorecard entry",
+    "tags": [
+     "Score Card"
+    ],
+    "x-as-is": {
+     "class": "ScorecardApiResource",
+     "method": "createScorecard",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/spm/api/ScorecardApiResource.java",
+     "line": 87,
+     "application": "APP-024",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-024-INT-0017"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/surveys/scorecards/{surveyId}/clients/{clientId}": {
+   "get": {
+    "operationId": "findBySurveyAndClient",
+    "summary": "findBySurveyAndClient",
+    "tags": [
+     "Score Card"
+    ],
+    "x-as-is": {
+     "class": "ScorecardApiResource",
+     "method": "findBySurveyAndClient",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/spm/api/ScorecardApiResource.java",
+     "line": 99,
+     "application": "APP-024",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-024-FR-0012",
+      "APP-024-INT-0018",
+      "APP-024-TRX-0006"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/surveys/{id}": {
+   "get": {
+    "operationId": "findSurvey",
+    "summary": "Retrieve a Survey",
+    "tags": [
+     "Spm-Surveys"
+    ],
+    "x-as-is": {
+     "class": "SpmApiResource",
+     "method": "findSurvey",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/spm/api/SpmApiResource.java",
+     "line": 93,
+     "application": "APP-024",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-024-FR-0013",
+      "APP-024-INT-0019"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "editSurvey",
+    "summary": "editSurvey",
+    "tags": [
+     "Spm-Surveys"
+    ],
+    "x-as-is": {
+     "class": "SpmApiResource",
+     "method": "editSurvey",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/spm/api/SpmApiResource.java",
+     "line": 119,
+     "application": "APP-024",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-024-INT-0021",
+      "APP-024-TRX-0007"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "activateOrDeactivateSurvey",
+    "summary": "Deactivate Survey",
+    "tags": [
+     "Spm-Surveys"
+    ],
+    "x-as-is": {
+     "class": "SpmApiResource",
+     "method": "activateOrDeactivateSurvey",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/spm/api/SpmApiResource.java",
+     "line": 134,
+     "application": "APP-024",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-024-INT-0020",
+      "APP-024-TRX-0007"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/surveys/{surveyId}/lookuptables": {
+   "get": {
+    "operationId": "fetchLookupTables",
+    "summary": "List all Lookup Table entries",
+    "tags": [
+     "SPM API - LookUp Table"
+    ],
+    "x-as-is": {
+     "class": "LookupTableApiResource",
+     "method": "fetchLookupTables",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/spm/api/LookupTableApiResource.java",
+     "line": 65,
+     "application": "APP-024",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-024-FR-0014",
+      "APP-024-INT-0022",
+      "APP-024-TRX-0005"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createLookupTable",
+    "summary": "Create a Lookup Table entry",
+    "tags": [
+     "SPM API - LookUp Table"
+    ],
+    "x-as-is": {
+     "class": "LookupTableApiResource",
+     "method": "createLookupTable",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/spm/api/LookupTableApiResource.java",
+     "line": 107,
+     "application": "APP-024",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-024-INT-0023"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/surveys/{surveyId}/lookuptables/{key}": {
+   "get": {
+    "operationId": "findLookupTable",
+    "summary": "Retrieve a Lookup Table entry",
+    "tags": [
+     "SPM API - LookUp Table"
+    ],
+    "x-as-is": {
+     "class": "LookupTableApiResource",
+     "method": "findLookupTable",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/spm/api/LookupTableApiResource.java",
+     "line": 85,
+     "application": "APP-024",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-024-FR-0015",
+      "APP-024-INT-0024",
+      "APP-024-TRX-0005"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1616 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "DOM-T01 Identidad y Control de Acceso — API heredada (PROPOSED)",
+  "version": "0.1.0-proposed",
+  "description": "Superficie de API heredada de apache/fineract@0c1124ac75b8. Rutas preservadas; contrato propuesto, no implementado."
+ },
+ "servers": [
+  {
+   "url": "/fineract-provider/api",
+   "description": "Base path AS-IS"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "basicAuth": {
+    "type": "http",
+    "scheme": "basic"
+   },
+   "oauth2": {
+    "type": "oauth2",
+    "flows": {}
+   }
+  },
+  "parameters": {
+   "tenant": {
+    "name": "Fineract-Platform-TenantId",
+    "in": "header",
+    "required": true,
+    "schema": {
+     "type": "string"
+    }
+   }
+  }
+ },
+ "security": [
+  {
+   "basicAuth": []
+  },
+  {
+   "oauth2": []
+  }
+ ],
+ "paths": {
+  "/v1/authentication": {
+   "post": {
+    "operationId": "authenticate",
+    "summary": "Verify authentication",
+    "tags": [
+     "Authentication HTTP Basic"
+    ],
+    "x-as-is": {
+     "class": "AuthenticationApiResource",
+     "method": "authenticate",
+     "file": "fineract-security/src/main/java/org/apache/fineract/infrastructure/security/api/AuthenticationApiResource.java",
+     "line": 85,
+     "application": "APP-002",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-INT-0001"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/entitytoentitymapping": {
+   "get": {
+    "operationId": "retrieveAll_3",
+    "summary": "retrieveAll",
+    "tags": [
+     "Fineract Entity"
+    ],
+    "x-as-is": {
+     "class": "FineractEntityApiResource",
+     "method": "retrieveAll",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/entityaccess/api/FineractEntityApiResource.java",
+     "line": 66,
+     "application": "APP-001",
+     "permissions": [
+      "ENTITYMAPPING"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-001-FR-0016",
+      "APP-001-INT-0031"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/entitytoentitymapping/{mapId}": {
+   "get": {
+    "operationId": "retrieveOne",
+    "summary": "retrieveOne",
+    "tags": [
+     "Fineract Entity"
+    ],
+    "x-as-is": {
+     "class": "FineractEntityApiResource",
+     "method": "retrieveOne",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/entityaccess/api/FineractEntityApiResource.java",
+     "line": 78,
+     "application": "APP-001",
+     "permissions": [
+      "ENTITYMAPPING"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-001-FR-0017",
+      "APP-001-INT-0033"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateMap",
+    "summary": "updateMap",
+    "tags": [
+     "Fineract Entity"
+    ],
+    "x-as-is": {
+     "class": "FineractEntityApiResource",
+     "method": "updateMap",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/entityaccess/api/FineractEntityApiResource.java",
+     "line": 114,
+     "application": "APP-001",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-001-INT-0034"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "delete",
+    "summary": "delete",
+    "tags": [
+     "Fineract Entity"
+    ],
+    "x-as-is": {
+     "class": "FineractEntityApiResource",
+     "method": "delete",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/entityaccess/api/FineractEntityApiResource.java",
+     "line": 129,
+     "application": "APP-001",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-001-INT-0032"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/entitytoentitymapping/{mapId}/{fromId}/{toId}": {
+   "get": {
+    "operationId": "getEntityToEntityMappings",
+    "summary": "getEntityToEntityMappings",
+    "tags": [
+     "Fineract Entity"
+    ],
+    "x-as-is": {
+     "class": "FineractEntityApiResource",
+     "method": "getEntityToEntityMappings",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/entityaccess/api/FineractEntityApiResource.java",
+     "line": 88,
+     "application": "APP-001",
+     "permissions": [
+      "ENTITYMAPPING"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-001-FR-0018",
+      "APP-001-INT-0035"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/entitytoentitymapping/{relId}": {
+   "post": {
+    "operationId": "createMap",
+    "summary": "createMap",
+    "tags": [
+     "Fineract Entity"
+    ],
+    "x-as-is": {
+     "class": "FineractEntityApiResource",
+     "method": "createMap",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/entityaccess/api/FineractEntityApiResource.java",
+     "line": 100,
+     "application": "APP-001",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-001-INT-0036"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/password/forgot": {
+   "post": {
+    "operationId": "forgotPassword",
+    "summary": "Request password reset",
+    "tags": [
+     "Password Management"
+    ],
+    "x-as-is": {
+     "class": "ForgotPasswordApiResource",
+     "method": "forgotPassword",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/useradministration/api/ForgotPasswordApiResource.java",
+     "line": 55,
+     "application": "APP-002",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-INT-0002"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/passwordpreferences": {
+   "get": {
+    "operationId": "retrieveAllPasswordPreferences",
+    "summary": "List Password Preferences",
+    "tags": [
+     "Password preferences"
+    ],
+    "x-as-is": {
+     "class": "PasswordPreferencesApiResource",
+     "method": "retrieve",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/useradministration/api/PasswordPreferencesApiResource.java",
+     "line": 72,
+     "application": "APP-002",
+     "permissions": [
+      "PASSWORD_PREFERENCES"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-FR-0001",
+      "APP-002-INT-0003"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updatePasswordPreferences",
+    "summary": "Update password preferences",
+    "tags": [
+     "Password preferences"
+    ],
+    "x-as-is": {
+     "class": "PasswordPreferencesApiResource",
+     "method": "update",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/useradministration/api/PasswordPreferencesApiResource.java",
+     "line": 90,
+     "application": "APP-002",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-INT-0004"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/passwordpreferences/template": {
+   "get": {
+    "operationId": "retrieveTemplatePasswordPreferences",
+    "summary": "List Application Password validation policies",
+    "tags": [
+     "Password preferences"
+    ],
+    "x-as-is": {
+     "class": "PasswordPreferencesApiResource",
+     "method": "template",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/useradministration/api/PasswordPreferencesApiResource.java",
+     "line": 112,
+     "application": "APP-002",
+     "permissions": [
+      "PASSWORD_PREFERENCES"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-FR-0002",
+      "APP-002-INT-0005"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/permissions": {
+   "get": {
+    "operationId": "retrieveAllPermissions",
+    "summary": "List Application Permissions",
+    "tags": [
+     "Permissions"
+    ],
+    "x-as-is": {
+     "class": "PermissionsApiResource",
+     "method": "retrieveAllPermissions",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/useradministration/api/PermissionsApiResource.java",
+     "line": 81,
+     "application": "APP-002",
+     "permissions": [
+      "PERMISSION"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-FR-0003",
+      "APP-002-INT-0006"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updatePermissions",
+    "summary": "Enable/Disable Permissions for Maker Checker",
+    "tags": [
+     "Permissions"
+    ],
+    "x-as-is": {
+     "class": "PermissionsApiResource",
+     "method": "updatePermissionsDetails",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/useradministration/api/PermissionsApiResource.java",
+     "line": 106,
+     "application": "APP-002",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-INT-0007"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/roles": {
+   "get": {
+    "operationId": "retrieveAllRoles",
+    "summary": "List Roles",
+    "tags": [
+     "Roles"
+    ],
+    "x-as-is": {
+     "class": "RolesApiResource",
+     "method": "retrieveAllRoles",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/useradministration/api/RolesApiResource.java",
+     "line": 88,
+     "application": "APP-002",
+     "permissions": [
+      "ROLE"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-FR-0004",
+      "APP-002-INT-0008"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createRole",
+    "summary": "Create a New Role",
+    "tags": [
+     "Roles"
+    ],
+    "x-as-is": {
+     "class": "RolesApiResource",
+     "method": "createRole",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/useradministration/api/RolesApiResource.java",
+     "line": 105,
+     "application": "APP-002",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-INT-0009"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/roles/{roleId}": {
+   "get": {
+    "operationId": "retrieveOneRole",
+    "summary": "Retrieve a Role",
+    "tags": [
+     "Roles"
+    ],
+    "x-as-is": {
+     "class": "RolesApiResource",
+     "method": "retrieveRole",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/useradministration/api/RolesApiResource.java",
+     "line": 126,
+     "application": "APP-002",
+     "permissions": [
+      "ROLE"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-FR-0005",
+      "APP-002-INT-0011"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "handleCommandsRole",
+    "summary": "Enable Role | Disable Role",
+    "tags": [
+     "Roles"
+    ],
+    "x-as-is": {
+     "class": "RolesApiResource",
+     "method": "actionsOnRoles",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/useradministration/api/RolesApiResource.java",
+     "line": 156,
+     "application": "APP-002",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-INT-0012"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateRole",
+    "summary": "Update a Role",
+    "tags": [
+     "Roles"
+    ],
+    "x-as-is": {
+     "class": "RolesApiResource",
+     "method": "updateRole",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/useradministration/api/RolesApiResource.java",
+     "line": 182,
+     "application": "APP-002",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-INT-0013"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteRole",
+    "summary": "Delete a Role",
+    "tags": [
+     "Roles"
+    ],
+    "x-as-is": {
+     "class": "RolesApiResource",
+     "method": "deleteRole",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/useradministration/api/RolesApiResource.java",
+     "line": 248,
+     "application": "APP-002",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-INT-0010"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/roles/{roleId}/permissions": {
+   "get": {
+    "operationId": "retrieveRolePermissions",
+    "summary": "Retrieve a Role's Permissions",
+    "tags": [
+     "Roles"
+    ],
+    "x-as-is": {
+     "class": "RolesApiResource",
+     "method": "retrieveRolePermissions",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/useradministration/api/RolesApiResource.java",
+     "line": 203,
+     "application": "APP-002",
+     "permissions": [
+      "ROLE"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-FR-0006",
+      "APP-002-INT-0014"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateRolePermissions",
+    "summary": "Update a Role's Permissions",
+    "tags": [
+     "Roles"
+    ],
+    "x-as-is": {
+     "class": "RolesApiResource",
+     "method": "updateRolePermissions",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/useradministration/api/RolesApiResource.java",
+     "line": 222,
+     "application": "APP-002",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-INT-0015"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/tenants/{tenantId}/oidc-config": {
+   "get": {
+    "operationId": "retrieve",
+    "summary": "Retrieve OIDC configuration for a tenant",
+    "tags": [
+     "Tenant OIDC Configuration"
+    ],
+    "x-as-is": {
+     "class": "TenantOidcConfigApiResource",
+     "method": "retrieve",
+     "file": "fineract-security/src/main/java/org/apache/fineract/infrastructure/security/api/TenantOidcConfigApiResource.java",
+     "line": 78,
+     "application": "APP-002",
+     "permissions": [
+      "MANAGE_TENANT_OIDC_CONFIG"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-FR-0007",
+      "APP-002-INT-0017"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "create",
+    "summary": "Create OIDC configuration for a tenant",
+    "tags": [
+     "Tenant OIDC Configuration"
+    ],
+    "x-as-is": {
+     "class": "TenantOidcConfigApiResource",
+     "method": "create",
+     "file": "fineract-security/src/main/java/org/apache/fineract/infrastructure/security/api/TenantOidcConfigApiResource.java",
+     "line": 96,
+     "application": "APP-002",
+     "permissions": [
+      "MANAGE_TENANT_OIDC_CONFIG"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-INT-0018"
+     ],
+     "consumes": "@Consumes(MediaType.APPLICATION_JSON)"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "update",
+    "summary": "Update OIDC configuration for a tenant",
+    "tags": [
+     "Tenant OIDC Configuration"
+    ],
+    "x-as-is": {
+     "class": "TenantOidcConfigApiResource",
+     "method": "update",
+     "file": "fineract-security/src/main/java/org/apache/fineract/infrastructure/security/api/TenantOidcConfigApiResource.java",
+     "line": 111,
+     "application": "APP-002",
+     "permissions": [
+      "MANAGE_TENANT_OIDC_CONFIG"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-INT-0019"
+     ],
+     "consumes": "@Consumes(MediaType.APPLICATION_JSON)"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "delete",
+    "summary": "Delete OIDC configuration for a tenant",
+    "tags": [
+     "Tenant OIDC Configuration"
+    ],
+    "x-as-is": {
+     "class": "TenantOidcConfigApiResource",
+     "method": "delete",
+     "file": "fineract-security/src/main/java/org/apache/fineract/infrastructure/security/api/TenantOidcConfigApiResource.java",
+     "line": 131,
+     "application": "APP-002",
+     "permissions": [
+      "MANAGE_TENANT_OIDC_CONFIG"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-INT-0016"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/twofactor": {
+   "get": {
+    "operationId": "getOTPDeliveryMethods",
+    "summary": "getOTPDeliveryMethods",
+    "tags": [
+     "Two Factor"
+    ],
+    "x-as-is": {
+     "class": "TwoFactorApiResource",
+     "method": "getOTPDeliveryMethods",
+     "file": "fineract-security/src/main/java/org/apache/fineract/infrastructure/security/api/TwoFactorApiResource.java",
+     "line": 70,
+     "application": "APP-002",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-FR-0008",
+      "APP-002-INT-0020"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "requestToken",
+    "summary": "requestToken",
+    "tags": [
+     "Two Factor"
+    ],
+    "x-as-is": {
+     "class": "TwoFactorApiResource",
+     "method": "requestToken",
+     "file": "fineract-security/src/main/java/org/apache/fineract/infrastructure/security/api/TwoFactorApiResource.java",
+     "line": 80,
+     "application": "APP-002",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-INT-0021"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "deliveryMethod",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "extendedToken",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/twofactor/configure": {
+   "get": {
+    "operationId": "retrieveAll_4",
+    "summary": "retrieveAll",
+    "tags": [
+     "Identidad y Control de Acceso"
+    ],
+    "x-as-is": {
+     "class": "TwoFactorConfigurationApiResource",
+     "method": "retrieveAll",
+     "file": "fineract-security/src/main/java/org/apache/fineract/infrastructure/security/api/TwoFactorConfigurationApiResource.java",
+     "line": 62,
+     "application": "APP-002",
+     "permissions": [
+      "TWOFACTOR_CONFIGURATION"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-FR-0009",
+      "APP-002-INT-0022"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateConfiguration_1",
+    "summary": "updateConfiguration",
+    "tags": [
+     "Identidad y Control de Acceso"
+    ],
+    "x-as-is": {
+     "class": "TwoFactorConfigurationApiResource",
+     "method": "updateConfiguration",
+     "file": "fineract-security/src/main/java/org/apache/fineract/infrastructure/security/api/TwoFactorConfigurationApiResource.java",
+     "line": 74,
+     "application": "APP-002",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-INT-0023"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/twofactor/invalidate": {
+   "post": {
+    "operationId": "updateConfiguration",
+    "summary": "updateConfiguration",
+    "tags": [
+     "Two Factor"
+    ],
+    "x-as-is": {
+     "class": "TwoFactorApiResource",
+     "method": "updateConfiguration",
+     "file": "fineract-security/src/main/java/org/apache/fineract/infrastructure/security/api/TwoFactorApiResource.java",
+     "line": 107,
+     "application": "APP-002",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-INT-0024"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/twofactor/validate": {
+   "post": {
+    "operationId": "validate",
+    "summary": "validate",
+    "tags": [
+     "Two Factor"
+    ],
+    "x-as-is": {
+     "class": "TwoFactorApiResource",
+     "method": "validate",
+     "file": "fineract-security/src/main/java/org/apache/fineract/infrastructure/security/api/TwoFactorApiResource.java",
+     "line": 92,
+     "application": "APP-002",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-INT-0025"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "token",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/userdetails": {
+   "get": {
+    "operationId": "fetchAuthenticatedUserData",
+    "summary": "Fetch authenticated user details\\n",
+    "tags": [
+     "Fetch authenticated user details"
+    ],
+    "x-as-is": {
+     "class": "UserDetailsApiResource",
+     "method": "fetchAuthenticatedUserData",
+     "file": "fineract-security/src/main/java/org/apache/fineract/infrastructure/security/api/UserDetailsApiResource.java",
+     "line": 68,
+     "application": "APP-002",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-FR-0010",
+      "APP-002-INT-0026"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/users": {
+   "get": {
+    "operationId": "retrieveAllUsers",
+    "summary": "Retrieve list of users",
+    "tags": [
+     "Users"
+    ],
+    "x-as-is": {
+     "class": "UsersApiResource",
+     "method": "retrieveAll",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/useradministration/api/UsersApiResource.java",
+     "line": 94,
+     "application": "APP-002",
+     "permissions": [
+      "USER"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-FR-0011",
+      "APP-002-INT-0027"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createUser",
+    "summary": "Create a User",
+    "tags": [
+     "Users"
+    ],
+    "x-as-is": {
+     "class": "UsersApiResource",
+     "method": "create",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/useradministration/api/UsersApiResource.java",
+     "line": 163,
+     "application": "APP-002",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-INT-0028"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/users/downloadtemplate": {
+   "get": {
+    "operationId": "getBulkTemplateUser",
+    "summary": "Download users template",
+    "tags": [
+     "Users"
+    ],
+    "x-as-is": {
+     "class": "UsersApiResource",
+     "method": "getUserTemplate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/useradministration/api/UsersApiResource.java",
+     "line": 245,
+     "application": "APP-002",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-FR-0012",
+      "APP-002-INT-0029"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "dateFormat",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "officeId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "staffId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/users/template": {
+   "get": {
+    "operationId": "retrieveTemplateUser",
+    "summary": "Retrieve User Details Template",
+    "tags": [
+     "Users"
+    ],
+    "x-as-is": {
+     "class": "UsersApiResource",
+     "method": "template",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/useradministration/api/UsersApiResource.java",
+     "line": 142,
+     "application": "APP-002",
+     "permissions": [
+      "USER"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-FR-0013",
+      "APP-002-INT-0030"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/users/uploadtemplate": {
+   "post": {
+    "operationId": "postBulkTemplateUser",
+    "summary": "Upload users template",
+    "tags": [
+     "Users"
+    ],
+    "x-as-is": {
+     "class": "UsersApiResource",
+     "method": "postUsersTemplate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/useradministration/api/UsersApiResource.java",
+     "line": 259,
+     "application": "APP-002",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-INT-0031"
+     ],
+     "consumes": "@Consumes(MediaType.MULTIPART_FORM_DATA)"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/users/{userId}": {
+   "get": {
+    "operationId": "retrieveOneUser",
+    "summary": "Retrieve a User",
+    "tags": [
+     "Users"
+    ],
+    "x-as-is": {
+     "class": "UsersApiResource",
+     "method": "retrieveOne",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/useradministration/api/UsersApiResource.java",
+     "line": 114,
+     "application": "APP-002",
+     "permissions": [
+      "USER"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-FR-0014",
+      "APP-002-INT-0033"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateUser",
+    "summary": "Update a User",
+    "tags": [
+     "Users"
+    ],
+    "x-as-is": {
+     "class": "UsersApiResource",
+     "method": "update",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/useradministration/api/UsersApiResource.java",
+     "line": 184,
+     "application": "APP-002",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-INT-0034"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteUser",
+    "summary": "Delete a User",
+    "tags": [
+     "Users"
+    ],
+    "x-as-is": {
+     "class": "UsersApiResource",
+     "method": "delete",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/useradministration/api/UsersApiResource.java",
+     "line": 228,
+     "application": "APP-002",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-INT-0032"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/users/{userId}/pwd": {
+   "post": {
+    "operationId": "changePasswordUser",
+    "summary": "Change the password of a User",
+    "tags": [
+     "Users"
+    ],
+    "x-as-is": {
+     "class": "UsersApiResource",
+     "method": "changePassword",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/useradministration/api/UsersApiResource.java",
+     "line": 207,
+     "application": "APP-002",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-002-INT-0035"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  }
+ }
+}

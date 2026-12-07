@@ -1,0 +1,43 @@
+erDiagram
+  m_loan_originator {
+    BIGINT id PK
+    VARCHAR external_id
+    VARCHAR name
+    VARCHAR status
+    INT originator_type_cv_id
+    INT channel_type_cv_id
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    BIGINT created_by
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+    BIGINT last_modified_by
+  }
+  m_loan_originator_mapping {
+    BIGINT id PK
+    BIGINT loan_id
+    BIGINT originator_id
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    BIGINT created_by
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+    BIGINT last_modified_by
+  }
+  m_wc_loan_originator_mapping {
+    BIGINT id PK
+    BIGINT loan_id
+    BIGINT originator_id
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    BIGINT created_by
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+    BIGINT last_modified_by
+  }
+  m_code_value ||--o{ m_loan_originator : "FK_loan_originator_type_cv"
+  m_code_value ||--o{ m_loan_originator : "FK_loan_originator_channel_cv"
+  m_appuser ||--o{ m_loan_originator : "FK_loan_originator_created_by"
+  m_appuser ||--o{ m_loan_originator : "FK_loan_originator_modified_by"
+  m_loan ||--o{ m_loan_originator_mapping : "FK_loan_originator_mapping_loan"
+  m_loan_originator ||--o{ m_loan_originator_mapping : "FK_loan_originator_mapping_originator"
+  m_appuser ||--o{ m_loan_originator_mapping : "FK_loan_originator_mapping_created_by"
+  m_appuser ||--o{ m_loan_originator_mapping : "FK_loan_originator_mapping_modified_by"
+  m_wc_loan ||--o{ m_wc_loan_originator_mapping : "FK_wc_loan_originator_mapping_wc_loan"
+  m_loan_originator ||--o{ m_wc_loan_originator_mapping : "FK_wc_loan_originator_mapping_originator"
+  m_appuser ||--o{ m_wc_loan_originator_mapping : "FK_wc_loan_originator_mapping_created_by"
+  m_appuser ||--o{ m_wc_loan_originator_mapping : "FK_wc_loan_originator_mapping_modified_by"

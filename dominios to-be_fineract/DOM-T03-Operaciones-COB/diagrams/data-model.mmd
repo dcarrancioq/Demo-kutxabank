@@ -1,0 +1,117 @@
+erDiagram
+  batch_custom_job_parameters {
+    BIGINT id PK
+    json parameter_json
+  }
+  BATCH_JOB_EXECUTION {
+  }
+  BATCH_JOB_EXECUTION_PARAMS {
+  }
+  BATCH_STEP_EXECUTION {
+  }
+  job {
+    VARCHAR short_name
+    BIGINT id PK
+    VARCHAR name
+    VARCHAR display_name
+    VARCHAR cron_expression
+    datetime create_time
+    SMALLINT task_priority
+    VARCHAR group_name
+    datetime previous_run_start_time
+    datetime next_run_time
+    VARCHAR job_key
+    TEXT initializing_errorlog
+  }
+  job_parameters {
+    BIGINT id PK
+    BIGINT job_id
+    VARCHAR parameter_name
+    INT parameter_value
+  }
+  job_run_history {
+    BIGINT id PK
+    BIGINT job_id
+    BIGINT version
+    datetime start_time
+    datetime end_time
+    VARCHAR status
+    TEXT error_message
+    VARCHAR trigger_type
+    TEXT error_log
+  }
+  m_batch_business_steps {
+    BIGINT id PK
+    VARCHAR job_name
+    VARCHAR step_name
+    SMALLINT step_order
+  }
+  m_journal_entry_aggregation_summary {
+    BIGINT id PK
+    BIGINT gl_account_id
+    BIGINT product_id
+    BIGINT office_id
+    SMALLINT entity_type_enum
+    DATE aggregated_on_date
+    DATE submitted_on_date
+    BIGINT external_owner_id
+    DECIMAL debit_amount
+    DECIMAL credit_amount
+    boolean manual_entry
+    BIGINT job_execution_id
+  }
+  m_journal_entry_aggregation_tracking {
+    BIGINT id PK
+    DATE aggregated_on_date_from
+    DATE aggregated_on_date_to
+    DATE submitted_on_date
+    BIGINT job_execution_id
+    BIGINT created_by
+    DATETIME created_on_utc
+    BIGINT last_modified_by
+    DATETIME last_modified_on_utc
+  }
+  m_loan_account_locks {
+    BIGINT loan_id PK
+    VARCHAR lock_owner
+    VARCHAR error
+    BIGINT version
+    TEXT stacktrace
+    datetime lock_placed_on
+    DATE lock_placed_on_cob_business_date
+  }
+  m_wc_loan_account_locks {
+    BIGINT loan_id PK
+    BIGINT version
+    VARCHAR lock_owner
+    DATETIME lock_placed_on
+    VARCHAR error
+    TEXT stacktrace
+    DATE lock_placed_on_cob_business_date
+  }
+  scheduler_detail {
+    SMALLINT id PK
+    boolean is_suspended
+    boolean execute_misfired_jobs
+    boolean reset_scheduler_on_bootup
+  }
+  job ||--o{ job_parameters : "FK_job_id"
+  job ||--o{ job_run_history : "scheduledjobsFK"
+  m_appuser ||--o{ m_journal_entry_aggregation_summary : "FK_GL_JOURNAL_ENTRY_AGGREGATION_SUMMARY_ON_CREATED_BY"
+  m_appuser ||--o{ m_journal_entry_aggregation_summary : "FK_GL_JOURNAL_ENTRY_AGGREGATION_SUMMARY_ON_LAST_MODIFIED_BY"
+  m_office ||--o{ m_journal_entry_aggregation_summary : "FK_GL_JOURNAL_ENTRY_AGGREGATION_SUMMARY_ON_OFFICE_ID"
+  acc_gl_account ||--o{ m_journal_entry_aggregation_summary : "FK_GL_JOURNAL_ENTRY_AGGREGATION_SUMMARY_ON_GL_ACCOUNT_ID"
+  batch_job_execution ||--o{ m_journal_entry_aggregation_summary : "FK_GL_JOURNAL_ENTRY_AGGREGATION_SUMMARY_ON_JOB_EXECUTION_ID"
+  m_appuser ||--o{ m_journal_entry_aggregation_summary : "FK_GL_JOURNAL_ENTRY_AGGREGATION_SUMMARY_ON_CREATED_BY"
+  m_appuser ||--o{ m_journal_entry_aggregation_summary : "FK_GL_JOURNAL_ENTRY_AGGREGATION_SUMMARY_ON_LAST_MODIFIED_BY"
+  m_office ||--o{ m_journal_entry_aggregation_summary : "FK_GL_JOURNAL_ENTRY_AGGREGATION_SUMMARY_ON_OFFICE_ID"
+  acc_gl_account ||--o{ m_journal_entry_aggregation_summary : "FK_GL_JOURNAL_ENTRY_AGGREGATION_SUMMARY_ON_GL_ACCOUNT_ID"
+  BATCH_JOB_EXECUTION ||--o{ m_journal_entry_aggregation_summary : "FK_GL_JOURNAL_ENTRY_AGGREGATION_SUMMARY_ON_JOB_EXECUTION_ID"
+  m_external_asset_owner ||--o{ m_journal_entry_aggregation_summary : "FK_GL_JOURNAL_ENTRY_AGGREGATION_SUMMARY_ON_EXTERNAL_OWNER_ID"
+  batch_job_execution ||--o{ m_journal_entry_aggregation_tracking : "FK_GL_JOURNAL_ENTRY_AGGREGATION_TRACKING_ON_JOB_EXECUTION_ID"
+  m_appuser ||--o{ m_journal_entry_aggregation_tracking : "FK_GL_JOURNAL_ENTRY_AGGREGATION_TRACKING_ON_CREATED_BY"
+  m_appuser ||--o{ m_journal_entry_aggregation_tracking : "FK_GL_JOURNAL_ENTRY_AGGREGATION_TRACKING_ON_LAST_MODIFIED_BY"
+  BATCH_JOB_EXECUTION ||--o{ m_journal_entry_aggregation_tracking : "FK_GL_JOURNAL_ENTRY_AGGREGATION_TRACKING_ON_JOB_EXECUTION_ID"
+  m_appuser ||--o{ m_journal_entry_aggregation_tracking : "FK_GL_JOURNAL_ENTRY_AGGREGATION_TRACKING_ON_CREATED_BY"
+  m_appuser ||--o{ m_journal_entry_aggregation_tracking : "FK_GL_JOURNAL_ENTRY_AGGREGATION_TRACKING_ON_LAST_MODIFIED_BY"
+  m_loan ||--o{ m_loan_account_locks : "fk_loan_id"

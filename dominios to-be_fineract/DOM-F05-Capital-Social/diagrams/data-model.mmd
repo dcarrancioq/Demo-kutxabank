@@ -1,0 +1,80 @@
+erDiagram
+  m_share_account {
+    BIGINT id PK
+    VARCHAR account_no
+    BIGINT product_id
+    BIGINT client_id
+    VARCHAR external_id
+    SMALLINT status_enum
+    BIGINT total_approved_shares
+    BIGINT total_pending_shares
+    date submitted_date
+    BIGINT submitted_userid
+    date approved_date
+    BIGINT approved_userid
+  }
+  m_share_account_charge {
+    BIGINT id PK
+    BIGINT account_id
+    BIGINT charge_id
+    SMALLINT charge_time_enum
+    SMALLINT charge_calculation_enum
+    SMALLINT charge_payment_mode_enum
+    DECIMAL calculation_percentage
+    DECIMAL calculation_on_amount
+    DECIMAL charge_amount_or_percentage
+    DECIMAL amount
+    DECIMAL amount_paid_derived
+    DECIMAL amount_waived_derived
+  }
+  m_share_account_charge_paid_by {
+    BIGINT id PK
+    BIGINT share_transaction_id
+    BIGINT charge_transaction_id
+    DECIMAL amount
+  }
+  m_share_account_dividend_details {
+    BIGINT id PK
+    BIGINT dividend_pay_out_id
+    BIGINT account_id
+    DECIMAL amount
+    SMALLINT status
+    BIGINT savings_transaction_id
+  }
+  m_share_account_transactions {
+    BIGINT payment_detail_id
+    BIGINT id PK
+    BIGINT account_id
+    date transaction_date
+    BIGINT total_shares
+    DECIMAL unit_price
+    DECIMAL amount
+    DECIMAL charge_amount
+    DECIMAL amount_paid
+    SMALLINT status_enum
+    SMALLINT type_enum
+    boolean is_active
+  }
+  m_share_product_charge {
+    BIGINT product_id PK
+    BIGINT charge_id PK
+  }
+  m_share_product ||--o{ m_share_account : "m_share_account_ibfk_1"
+  m_savings_account ||--o{ m_share_account : "m_share_account_ibfk_2"
+  m_appuser ||--o{ m_share_account : "m_share_account_ibfk_3"
+  m_appuser ||--o{ m_share_account : "m_share_account_ibfk_4"
+  m_appuser ||--o{ m_share_account : "m_share_account_ibfk_5"
+  m_appuser ||--o{ m_share_account : "m_share_account_ibfk_6"
+  m_appuser ||--o{ m_share_account : "m_share_account_ibfk_7"
+  m_appuser ||--o{ m_share_account : "m_share_account_ibfk_8"
+  m_client ||--o{ m_share_account : "m_share_account_ibfk_9"
+  m_charge ||--o{ m_share_account_charge : "m_share_account_charge_ibfk_1"
+  m_share_account ||--o{ m_share_account_charge : "m_share_account_charge_ibfk_2"
+  m_share_account_transactions ||--o{ m_share_account_charge_paid_by : "m_share_account_transactions_charge_mapping_ibfk1"
+  m_share_account_charge ||--o{ m_share_account_charge_paid_by : "m_share_account_transactions_charge_mapping_ibfk2"
+  m_share_account ||--o{ m_share_account_dividend_details : "FK_m_share_account_dividend_details_account_id"
+  m_share_product_dividend_pay_out ||--o{ m_share_account_dividend_details : "FK_m_share_account_dividend_details_dividend_pay_out_id"
+  m_payment_detail ||--o{ m_share_account_transactions : "FK_m_share_account_transactions_m_payment_detail"
+  m_share_account ||--o{ m_share_account_transactions : "m_share_account_purchased_shares_ibfk_1"
+  m_charge ||--o{ m_share_product_charge : "m_share_product_charge_ibfk_1"
+  m_share_product ||--o{ m_share_product_charge : "m_share_product_charge_ibfk_2"

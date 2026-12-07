@@ -1,0 +1,519 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "DOM-F12 Gestión Documental — API heredada (PROPOSED)",
+  "version": "0.1.0-proposed",
+  "description": "Superficie de API heredada de apache/fineract@0c1124ac75b8. Rutas preservadas; contrato propuesto, no implementado."
+ },
+ "servers": [
+  {
+   "url": "/fineract-provider/api",
+   "description": "Base path AS-IS"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "basicAuth": {
+    "type": "http",
+    "scheme": "basic"
+   },
+   "oauth2": {
+    "type": "oauth2",
+    "flows": {}
+   }
+  },
+  "parameters": {
+   "tenant": {
+    "name": "Fineract-Platform-TenantId",
+    "in": "header",
+    "required": true,
+    "schema": {
+     "type": "string"
+    }
+   }
+  }
+ },
+ "security": [
+  {
+   "basicAuth": []
+  },
+  {
+   "oauth2": []
+  }
+ ],
+ "paths": {
+  "/v1/templates": {
+   "get": {
+    "operationId": "retrieveAllTemplates",
+    "summary": "Retrieve all UGDs",
+    "tags": [
+     "templates"
+    ],
+    "x-as-is": {
+     "class": "TemplatesApiResource",
+     "method": "retrieveAllTemplates",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/template/api/TemplatesApiResource.java",
+     "line": 104,
+     "application": "APP-001",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-001-FR-0020",
+      "APP-001-INT-0041"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "entityId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "typeId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createTemplate",
+    "summary": "Add a UGD",
+    "tags": [
+     "templates"
+    ],
+    "x-as-is": {
+     "class": "TemplatesApiResource",
+     "method": "createTemplate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/template/api/TemplatesApiResource.java",
+     "line": 163,
+     "application": "APP-001",
+     "permissions": [],
+     "typed_dispatch": true,
+     "requirements": [
+      "APP-001-INT-0042"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/templates/template": {
+   "get": {
+    "operationId": "retrieveTemplateDetails",
+    "summary": "Retrieve UGD Details Template",
+    "tags": [
+     "templates"
+    ],
+    "x-as-is": {
+     "class": "TemplatesApiResource",
+     "method": "retrieveTemplateDetails",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/template/api/TemplatesApiResource.java",
+     "line": 130,
+     "application": "APP-001",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-001-FR-0021",
+      "APP-001-INT-0043"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/templates/{templateId}": {
+   "get": {
+    "operationId": "retrieveOneTemplate",
+    "summary": "Retrieve a UGD",
+    "tags": [
+     "templates"
+    ],
+    "x-as-is": {
+     "class": "TemplatesApiResource",
+     "method": "retrieveOneTemplate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/template/api/TemplatesApiResource.java",
+     "line": 141,
+     "application": "APP-001",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-001-FR-0022",
+      "APP-001-INT-0045"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "saveTemplate",
+    "summary": "Update a UGD",
+    "tags": [
+     "templates"
+    ],
+    "x-as-is": {
+     "class": "TemplatesApiResource",
+     "method": "saveTemplate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/template/api/TemplatesApiResource.java",
+     "line": 175,
+     "application": "APP-001",
+     "permissions": [],
+     "typed_dispatch": true,
+     "requirements": [
+      "APP-001-INT-0047"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteTemplate",
+    "summary": "Delete a UGD",
+    "tags": [
+     "templates"
+    ],
+    "x-as-is": {
+     "class": "TemplatesApiResource",
+     "method": "deleteTemplate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/template/api/TemplatesApiResource.java",
+     "line": 190,
+     "application": "APP-001",
+     "permissions": [],
+     "typed_dispatch": true,
+     "requirements": [
+      "APP-001-INT-0044"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "mergeTemplate",
+    "summary": "mergeTemplate",
+    "tags": [
+     "templates"
+    ],
+    "x-as-is": {
+     "class": "TemplatesApiResource",
+     "method": "mergeTemplate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/template/api/TemplatesApiResource.java",
+     "line": 202,
+     "application": "APP-001",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-001-INT-0046"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/templates/{templateId}/template": {
+   "get": {
+    "operationId": "retrieveTemplateById",
+    "summary": "retrieveTemplateById",
+    "tags": [
+     "templates"
+    ],
+    "x-as-is": {
+     "class": "TemplatesApiResource",
+     "method": "retrieveTemplateById",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/template/api/TemplatesApiResource.java",
+     "line": 149,
+     "application": "APP-001",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-001-FR-0023",
+      "APP-001-INT-0048"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/{entityType}/{entityId}/images": {
+   "get": {
+    "operationId": "retrieveImage",
+    "summary": "retrieveImage",
+    "tags": [
+     "Gestión Documental"
+    ],
+    "x-as-is": {
+     "class": "ImagesApiResource",
+     "method": "retrieveImage",
+     "file": "fineract-document/src/main/java/org/apache/fineract/infrastructure/documentmanagement/api/ImagesApiResource.java",
+     "line": 111,
+     "application": "APP-019",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-019-FR-0001",
+      "APP-019-INT-0002"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createImage",
+    "summary": "createImage",
+    "tags": [
+     "Gestión Documental"
+    ],
+    "x-as-is": {
+     "class": "ImagesApiResource",
+     "method": "createImage",
+     "file": "fineract-document/src/main/java/org/apache/fineract/infrastructure/documentmanagement/api/ImagesApiResource.java",
+     "line": 167,
+     "application": "APP-019",
+     "permissions": [],
+     "typed_dispatch": true,
+     "requirements": [
+      "APP-019-INT-0003"
+     ],
+     "consumes": "@Consumes({ MediaType.MULTIPART_FORM_DATA })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    },
+    "x-as-is-variants": [
+     {
+      "class": "ImagesApiResource",
+      "method": "createImage",
+      "file": "fineract-document/src/main/java/org/apache/fineract/infrastructure/documentmanagement/api/ImagesApiResource.java",
+      "line": 188,
+      "application": "APP-019",
+      "permissions": [],
+      "typed_dispatch": true,
+      "requirements": [
+       "APP-019-INT-0004"
+      ],
+      "consumes": "@Consumes({ MediaType.TEXT_PLAIN, MediaType.TEXT_HTML, MediaType.APPLICATION_JSON })"
+     }
+    ]
+   },
+   "put": {
+    "operationId": "updateImage",
+    "summary": "updateImage",
+    "tags": [
+     "Gestión Documental"
+    ],
+    "x-as-is": {
+     "class": "ImagesApiResource",
+     "method": "updateImage",
+     "file": "fineract-document/src/main/java/org/apache/fineract/infrastructure/documentmanagement/api/ImagesApiResource.java",
+     "line": 208,
+     "application": "APP-019",
+     "permissions": [],
+     "typed_dispatch": true,
+     "requirements": [
+      "APP-019-INT-0005"
+     ],
+     "consumes": "@Consumes(MediaType.MULTIPART_FORM_DATA)"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    },
+    "x-as-is-variants": [
+     {
+      "class": "ImagesApiResource",
+      "method": "updateImage",
+      "file": "fineract-document/src/main/java/org/apache/fineract/infrastructure/documentmanagement/api/ImagesApiResource.java",
+      "line": 218,
+      "application": "APP-019",
+      "permissions": [],
+      "typed_dispatch": true,
+      "requirements": [
+       "APP-019-INT-0006"
+      ],
+      "consumes": "@Consumes({ MediaType.TEXT_PLAIN, MediaType.TEXT_HTML, MediaType.APPLICATION_JSON })"
+     }
+    ]
+   },
+   "delete": {
+    "operationId": "deleteImage",
+    "summary": "deleteImage",
+    "tags": [
+     "Gestión Documental"
+    ],
+    "x-as-is": {
+     "class": "ImagesApiResource",
+     "method": "deleteImage",
+     "file": "fineract-document/src/main/java/org/apache/fineract/infrastructure/documentmanagement/api/ImagesApiResource.java",
+     "line": 224,
+     "application": "APP-019",
+     "permissions": [],
+     "typed_dispatch": true,
+     "requirements": [
+      "APP-019-INT-0001",
+      "APP-019-INT-0006"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  }
+ }
+}

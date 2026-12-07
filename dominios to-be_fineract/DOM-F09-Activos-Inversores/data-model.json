@@ -1,0 +1,1410 @@
+{
+ "domain_id": "DOM-F09",
+ "status": "PROPOSED",
+ "tables": [
+  {
+   "name": "m_external_asset_owner",
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "line": 45,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "autoincrement": true,
+     "fk_ref": null
+    },
+    {
+     "name": "external_id",
+     "type": "varchar(100)",
+     "line": 48,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": true,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "created_by",
+     "type": "bigint",
+     "line": 52,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "created_on_utc",
+     "type": "datetime(6)",
+     "line": 53,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "last_modified_by",
+     "type": "bigint",
+     "line": 54,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "last_modified_on_utc",
+     "type": "datetime(6)",
+     "line": 55,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    }
+   ],
+   "fks": [
+    {
+     "name": "FK_external_asset_owner_created_by",
+     "columns": "created_by",
+     "ref_table": "m_appuser",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "line": 64,
+     "changeset": "2",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_external_asset_owner_modified_by",
+     "columns": "last_modified_by",
+     "ref_table": "m_appuser",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "line": 70,
+     "changeset": "2",
+     "dbms": null,
+     "context": null
+    }
+   ],
+   "as_is_requirement": "APP-021-DATA-0001"
+  },
+  {
+   "name": "m_external_asset_owner_journal_entry_mapping",
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "line": 111,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0008_add_mappings.xml",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "autoincrement": true,
+     "fk_ref": null
+    },
+    {
+     "name": "journal_entry_id",
+     "type": "bigint",
+     "line": 114,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0008_add_mappings.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "owner_id",
+     "type": "bigint",
+     "line": 117,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0008_add_mappings.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "created_by",
+     "type": "bigint",
+     "line": 119,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0008_add_mappings.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "created_on_utc",
+     "type": "datetime(6)",
+     "line": 120,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0008_add_mappings.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "last_modified_by",
+     "type": "bigint",
+     "line": 121,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0008_add_mappings.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "last_modified_on_utc",
+     "type": "datetime(6)",
+     "line": 122,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0008_add_mappings.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    }
+   ],
+   "fks": [
+    {
+     "name": "FK_ext_asset_owner_je_mapping_created_by",
+     "columns": "created_by",
+     "ref_table": "m_appuser",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0008_add_mappings.xml",
+     "line": 132,
+     "changeset": "4",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_ext_asset_owner_je_mapping_modified_by",
+     "columns": "last_modified_by",
+     "ref_table": "m_appuser",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0008_add_mappings.xml",
+     "line": 138,
+     "changeset": "4",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_ext_asset_owner_je_mapping_journal_entry_id",
+     "columns": "journal_entry_id",
+     "ref_table": "acc_gl_journal_entry",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0008_add_mappings.xml",
+     "line": 145,
+     "changeset": "4",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_ext_asset_owner_je_mapping_owner_id",
+     "columns": "owner_id",
+     "ref_table": "m_external_asset_owner",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0008_add_mappings.xml",
+     "line": 151,
+     "changeset": "4",
+     "dbms": null,
+     "context": null
+    }
+   ],
+   "as_is_requirement": "APP-021-DATA-0002"
+  },
+  {
+   "name": "m_external_asset_owner_loan_attribute",
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "line": 79,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0025_add_external_asset_owner_loan_attributes.xml",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "autoincrement": true,
+     "fk_ref": null
+    },
+    {
+     "name": "snapshot_id",
+     "type": "BIGINT",
+     "line": 82,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0025_add_external_asset_owner_loan_attributes.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "attribute_key",
+     "type": "VARCHAR(255)",
+     "line": 85,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0025_add_external_asset_owner_loan_attributes.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "attribute_value",
+     "type": "VARCHAR(2000)",
+     "line": 88,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0025_add_external_asset_owner_loan_attributes.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "created_by",
+     "type": "BIGINT",
+     "line": 91,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0025_add_external_asset_owner_loan_attributes.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "created_on_utc",
+     "type": "DATETIME(6)",
+     "line": 92,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0025_add_external_asset_owner_loan_attributes.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "last_modified_by",
+     "type": "BIGINT",
+     "line": 93,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0025_add_external_asset_owner_loan_attributes.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "last_modified_on_utc",
+     "type": "DATETIME(6)",
+     "line": 94,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0025_add_external_asset_owner_loan_attributes.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    }
+   ],
+   "fks": [
+    {
+     "name": "FK_ext_asset_owner_loan_attr_snapshot_id",
+     "columns": "snapshot_id",
+     "ref_table": "m_external_asset_owner_loan_attribute_snapshot",
+     "ref_columns": "id",
+     "on_delete": "CASCADE",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0025_add_external_asset_owner_loan_attributes.xml",
+     "line": 121,
+     "changeset": "2",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_ext_asset_owner_loan_attr_created_by",
+     "columns": "created_by",
+     "ref_table": "m_appuser",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0025_add_external_asset_owner_loan_attributes.xml",
+     "line": 125,
+     "changeset": "2",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_ext_asset_owner_loan_attr_modified_by",
+     "columns": "last_modified_by",
+     "ref_table": "m_appuser",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0025_add_external_asset_owner_loan_attributes.xml",
+     "line": 129,
+     "changeset": "2",
+     "dbms": null,
+     "context": null
+    }
+   ],
+   "as_is_requirement": "APP-021-DATA-0003"
+  },
+  {
+   "name": "m_external_asset_owner_loan_attribute_snapshot",
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "line": 64,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0025_add_external_asset_owner_loan_attributes.xml",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "autoincrement": true,
+     "fk_ref": null
+    },
+    {
+     "name": "loan_id",
+     "type": "BIGINT",
+     "line": 67,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0025_add_external_asset_owner_loan_attributes.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": true,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "external_asset_owner_transfer_id",
+     "type": "BIGINT",
+     "line": 70,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0025_add_external_asset_owner_loan_attributes.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "created_by",
+     "type": "BIGINT",
+     "line": 73,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0025_add_external_asset_owner_loan_attributes.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "created_on_utc",
+     "type": "DATETIME(6)",
+     "line": 74,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0025_add_external_asset_owner_loan_attributes.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "last_modified_by",
+     "type": "BIGINT",
+     "line": 75,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0025_add_external_asset_owner_loan_attributes.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "last_modified_on_utc",
+     "type": "DATETIME(6)",
+     "line": 76,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0025_add_external_asset_owner_loan_attributes.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    }
+   ],
+   "fks": [
+    {
+     "name": "FK_ext_asset_owner_loan_attr_snapshot_loan_id",
+     "columns": "loan_id",
+     "ref_table": "m_loan",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0025_add_external_asset_owner_loan_attributes.xml",
+     "line": 104,
+     "changeset": "2",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_ext_asset_owner_loan_attr_snapshot_transfer_id",
+     "columns": "external_asset_owner_transfer_id",
+     "ref_table": "m_external_asset_owner_transfer",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0025_add_external_asset_owner_loan_attributes.xml",
+     "line": 109,
+     "changeset": "2",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_ext_asset_owner_loan_attr_snapshot_created_by",
+     "columns": "created_by",
+     "ref_table": "m_appuser",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0025_add_external_asset_owner_loan_attributes.xml",
+     "line": 113,
+     "changeset": "2",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_ext_asset_owner_loan_attr_snapshot_modified_by",
+     "columns": "last_modified_by",
+     "ref_table": "m_appuser",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0025_add_external_asset_owner_loan_attributes.xml",
+     "line": 117,
+     "changeset": "2",
+     "dbms": null,
+     "context": null
+    }
+   ],
+   "as_is_requirement": "APP-021-DATA-0004"
+  },
+  {
+   "name": "m_external_asset_owner_loan_product_configurable_attributes",
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "line": 52,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0014_add_external_asset_owner_loan_product_configurable_attributes.xml",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "autoincrement": true,
+     "fk_ref": null
+    },
+    {
+     "name": "loan_product_id",
+     "type": "BIGINT",
+     "line": 55,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0014_add_external_asset_owner_loan_product_configurable_attributes.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "attribute_key",
+     "type": "VARCHAR(255)",
+     "line": 58,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0014_add_external_asset_owner_loan_product_configurable_attributes.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "attribute_value",
+     "type": "VARCHAR(2000)",
+     "line": 61,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0014_add_external_asset_owner_loan_product_configurable_attributes.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "created_by",
+     "type": "BIGINT",
+     "line": 65,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0014_add_external_asset_owner_loan_product_configurable_attributes.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "created_on_utc",
+     "type": "DATETIME",
+     "line": 66,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0014_add_external_asset_owner_loan_product_configurable_attributes.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "last_modified_by",
+     "type": "BIGINT",
+     "line": 67,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0014_add_external_asset_owner_loan_product_configurable_attributes.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "last_modified_on_utc",
+     "type": "DATETIME",
+     "line": 68,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0014_add_external_asset_owner_loan_product_configurable_attributes.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    }
+   ],
+   "fks": [
+    {
+     "name": "FK_ext_asset_owner_lp_conf_attr_created_by",
+     "columns": "created_by",
+     "ref_table": "m_appuser",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0014_add_external_asset_owner_loan_product_configurable_attributes.xml",
+     "line": 79,
+     "changeset": "2",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_ext_asset_owner_lp_conf_attr_modified_by",
+     "columns": "last_modified_by",
+     "ref_table": "m_appuser",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0014_add_external_asset_owner_loan_product_configurable_attributes.xml",
+     "line": 86,
+     "changeset": "2",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_ext_asset_owner_lp_conf_attr_loan_product_id",
+     "columns": "loan_product_id",
+     "ref_table": "m_product_loan",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0014_add_external_asset_owner_loan_product_configurable_attributes.xml",
+     "line": 93,
+     "changeset": "2",
+     "dbms": null,
+     "context": null
+    }
+   ],
+   "as_is_requirement": "APP-021-DATA-0005"
+  },
+  {
+   "name": "m_external_asset_owner_transfer",
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "line": 95,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "autoincrement": true,
+     "fk_ref": null
+    },
+    {
+     "name": "owner_id",
+     "type": "BIGINT",
+     "line": 98,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "external_id",
+     "type": "VARCHAR(100)",
+     "line": 99,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "status",
+     "type": "VARCHAR(50)",
+     "line": 100,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "purchase_price_ratio",
+     "type": "VARCHAR(50)",
+     "line": 101,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "settlement_date",
+     "type": "DATE",
+     "line": 102,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "effective_date_from",
+     "type": "DATE",
+     "line": 103,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "effective_date_to",
+     "type": "DATe",
+     "line": 104,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "created_by",
+     "type": "bigint",
+     "line": 105,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "created_on_utc",
+     "type": "datetime(6)",
+     "line": 106,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "last_modified_by",
+     "type": "bigint",
+     "line": 107,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "last_modified_on_utc",
+     "type": "datetime(6)",
+     "line": 108,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "external_loan_id",
+     "type": "varchar(100)",
+     "line": 50,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0003_asset_schemas.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "loan_id",
+     "type": "bigint",
+     "line": 51,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0003_asset_schemas.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "sub_status",
+     "type": "VARCHAR(50)",
+     "line": 28,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0006_asset_schemas.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "external_group_id",
+     "type": "VARCHAR(100)",
+     "line": 27,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0016_add_external_reference_id.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "previous_owner_id",
+     "type": "BIGINT",
+     "line": 28,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0020_add_previous_owner_reference.xml",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    }
+   ],
+   "fks": [
+    {
+     "name": "FK_external_asset_owner_transfer_created_by",
+     "columns": "created_by",
+     "ref_table": "m_appuser",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "line": 139,
+     "changeset": "4",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_external_asset_owner_transfer_modified_by",
+     "columns": "last_modified_by",
+     "ref_table": "m_appuser",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "line": 145,
+     "changeset": "4",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_external_asset_owner_transfer_owner_id",
+     "columns": "owner_id",
+     "ref_table": "m_external_asset_owner",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "line": 152,
+     "changeset": "4",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_external_asset_owner_transfer_loan_id",
+     "columns": "loan_id",
+     "ref_table": "m_loan",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0003_asset_schemas.xml",
+     "line": 43,
+     "changeset": "2",
+     "dbms": null,
+     "context": "postgresql"
+    },
+    {
+     "name": "FK_external_asset_owner_transfer_loan_id",
+     "columns": "loan_id",
+     "ref_table": "m_loan",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0003_asset_schemas.xml",
+     "line": 63,
+     "changeset": "4",
+     "dbms": null,
+     "context": "mysql"
+    },
+    {
+     "name": "FK_external_asset_owner_transfer_previous_owner",
+     "columns": "previous_owner_id",
+     "ref_table": "m_external_asset_owner",
+     "ref_columns": "id",
+     "on_delete": null,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0020_add_previous_owner_reference.xml",
+     "line": 36,
+     "changeset": "1",
+     "dbms": null,
+     "context": null
+    }
+   ],
+   "as_is_requirement": "APP-021-DATA-0006"
+  },
+  {
+   "name": "m_external_asset_owner_transfer_details",
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "line": 68,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0007_add_external_asset_owner_transfer_details.xml",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "autoincrement": true,
+     "fk_ref": null
+    },
+    {
+     "name": "asset_owner_transfer_id",
+     "type": "BIGINT",
+     "line": 72,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0007_add_external_asset_owner_transfer_details.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": true,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "total_outstanding_derived",
+     "type": "DECIMAL(19, 6)",
+     "line": 77,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0007_add_external_asset_owner_transfer_details.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "principal_outstanding_derived",
+     "type": "DECIMAL(19, 6)",
+     "line": 80,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0007_add_external_asset_owner_transfer_details.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "interest_outstanding_derived",
+     "type": "DECIMAL(19, 6)",
+     "line": 83,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0007_add_external_asset_owner_transfer_details.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "fee_charges_outstanding_derived",
+     "type": "DECIMAL(19, 6)",
+     "line": 86,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0007_add_external_asset_owner_transfer_details.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "penalty_charges_outstanding_derived",
+     "type": "DECIMAL(19, 6)",
+     "line": 89,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0007_add_external_asset_owner_transfer_details.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "total_overpaid_derived",
+     "type": "DECIMAL(19, 6)",
+     "line": 92,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0007_add_external_asset_owner_transfer_details.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "created_by",
+     "type": "BIGINT",
+     "line": 96,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0007_add_external_asset_owner_transfer_details.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "created_on_utc",
+     "type": "datetime(6)",
+     "line": 97,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0007_add_external_asset_owner_transfer_details.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "last_modified_by",
+     "type": "BIGINT",
+     "line": 98,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0007_add_external_asset_owner_transfer_details.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "last_modified_on_utc",
+     "type": "datetime(6)",
+     "line": 99,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0007_add_external_asset_owner_transfer_details.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    }
+   ],
+   "fks": [
+    {
+     "name": "FK_external_asset_owner_transfer_details_created_by",
+     "columns": "created_by",
+     "ref_table": "m_appuser",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0007_add_external_asset_owner_transfer_details.xml",
+     "line": 109,
+     "changeset": "2",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_external_asset_owner_transfer_details_modified_by",
+     "columns": "last_modified_by",
+     "ref_table": "m_appuser",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0007_add_external_asset_owner_transfer_details.xml",
+     "line": 115,
+     "changeset": "2",
+     "dbms": null,
+     "context": null
+    }
+   ],
+   "as_is_requirement": "APP-021-DATA-0007"
+  },
+  {
+   "name": "m_external_asset_owner_transfer_journal_entry_mapping",
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "line": 47,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0008_add_mappings.xml",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "autoincrement": true,
+     "fk_ref": null
+    },
+    {
+     "name": "journal_entry_id",
+     "type": "bigint",
+     "line": 50,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0008_add_mappings.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "owner_transfer_id",
+     "type": "bigint",
+     "line": 53,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0008_add_mappings.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "created_by",
+     "type": "bigint",
+     "line": 55,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0008_add_mappings.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "created_on_utc",
+     "type": "datetime(6)",
+     "line": 56,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0008_add_mappings.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "last_modified_by",
+     "type": "bigint",
+     "line": 57,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0008_add_mappings.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "last_modified_on_utc",
+     "type": "datetime(6)",
+     "line": 58,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0008_add_mappings.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    }
+   ],
+   "fks": [
+    {
+     "name": "FK_ext_asset_owner_transfer_je_mapping_created_by",
+     "columns": "created_by",
+     "ref_table": "m_appuser",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0008_add_mappings.xml",
+     "line": 68,
+     "changeset": "2",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_ext_asset_owner_transfer_je_mapping_modified_by",
+     "columns": "last_modified_by",
+     "ref_table": "m_appuser",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0008_add_mappings.xml",
+     "line": 74,
+     "changeset": "2",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_ext_asset_owner_transfer_je_mapping_journal_entry_id",
+     "columns": "journal_entry_id",
+     "ref_table": "acc_gl_journal_entry",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0008_add_mappings.xml",
+     "line": 81,
+     "changeset": "2",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_ext_asset_owner_transfer_je_mapping_owner_transfer_id",
+     "columns": "owner_transfer_id",
+     "ref_table": "m_external_asset_owner_transfer",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0008_add_mappings.xml",
+     "line": 87,
+     "changeset": "2",
+     "dbms": null,
+     "context": null
+    }
+   ],
+   "as_is_requirement": "APP-021-DATA-0008"
+  },
+  {
+   "name": "m_external_asset_owner_transfer_loan_mapping",
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "line": 176,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "autoincrement": true,
+     "fk_ref": null
+    },
+    {
+     "name": "loan_id",
+     "type": "bigint",
+     "line": 179,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "owner_transfer_id",
+     "type": "bigint",
+     "line": 182,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "nullable": false,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "created_by",
+     "type": "bigint",
+     "line": 184,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "created_on_utc",
+     "type": "datetime(6)",
+     "line": 185,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "last_modified_by",
+     "type": "bigint",
+     "line": 186,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    },
+    {
+     "name": "last_modified_on_utc",
+     "type": "datetime(6)",
+     "line": 187,
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "nullable": null,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "autoincrement": false,
+     "fk_ref": null
+    }
+   ],
+   "fks": [
+    {
+     "name": "FK_external_asset_owner_transfer_loan_mapping_created_by",
+     "columns": "created_by",
+     "ref_table": "m_appuser",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "line": 197,
+     "changeset": "6",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_external_asset_owner_transfer_loan_mapping_modified_by",
+     "columns": "last_modified_by",
+     "ref_table": "m_appuser",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "line": 203,
+     "changeset": "6",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_external_asset_owner_transfer_loan_mapping_loan_id",
+     "columns": "loan_id",
+     "ref_table": "m_loan",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "line": 210,
+     "changeset": "6",
+     "dbms": null,
+     "context": null
+    },
+    {
+     "name": "FK_external_asset_owner_transfer_loan_mapping_owner_transfer_id",
+     "columns": "owner_transfer_id",
+     "ref_table": "m_external_asset_owner_transfer",
+     "ref_columns": "id",
+     "on_delete": "RESTRICT",
+     "file": "fineract-investor/src/main/resources/db/changelog/tenant/module/investor/parts/0002_asset_schemas.xml",
+     "line": 216,
+     "changeset": "6",
+     "dbms": null,
+     "context": null
+    }
+   ],
+   "as_is_requirement": "APP-021-DATA-0009"
+  }
+ ]
+}

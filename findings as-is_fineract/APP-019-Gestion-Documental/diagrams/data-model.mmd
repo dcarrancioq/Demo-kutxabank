@@ -1,0 +1,20 @@
+erDiagram
+  m_document {
+    DATE issuance_date
+    DATE expiry_date
+    INT id PK
+    VARCHAR parent_entity_type
+    INT parent_entity_id
+    VARCHAR name
+    VARCHAR file_name
+    INT size
+    VARCHAR type
+    VARCHAR description
+    VARCHAR location
+    SMALLINT storage_type_enum
+  }
+  m_image {
+    BIGINT id PK
+    VARCHAR location
+    SMALLINT storage_type_enum
+  }

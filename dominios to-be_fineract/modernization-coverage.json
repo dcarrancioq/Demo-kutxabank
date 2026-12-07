@@ -1,0 +1,31 @@
+{
+ "generated": "2026-12-07",
+ "as_is_requirements": 12718,
+ "mapped_requirements": 12718,
+ "unassigned": 0,
+ "mapping_rows": 16295,
+ "mapping_types_owner": {
+  "RELOCATED": 297,
+  "CONSOLIDATED": 5204,
+  "CROSS_CUTTING": 1313,
+  "PRESERVED": 4766,
+  "TECHNICAL_REPLACEMENT_PROPOSED": 51,
+  "SPLIT": 1082,
+  "RETIREMENT_CANDIDATE": 5
+ },
+ "roles": {
+  "OWNER": 12718,
+  "CONSUMER": 2428,
+  "PARTICIPANT": 1078,
+  "ORCHESTRATOR": 71
+ },
+ "domains": 17,
+ "pending_approval": 1138,
+ "retirement_candidates": 5,
+ "functional_requirements": 167,
+ "technical_requirements": 166,
+ "apis": 868,
+ "events": 196,
+ "tables_owned": 297,
+ "dependencies": 211
+}

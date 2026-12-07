@@ -1,0 +1,9 @@
+table,owner_domain,consumer_domains,columns,as_is_requirement,write_access
+interop_identifier,DOM-F06,,9,APP-023-DATA-0001,OWNER_ONLY (PROPOSED)
+m_account_transfer_details,DOM-F06,DOM-F03,10,APP-012-DATA-0001,OWNER_ONLY (PROPOSED)
+m_account_transfer_standing_instructions,DOM-F06,,16,APP-012-DATA-0002,OWNER_ONLY (PROPOSED)
+m_account_transfer_standing_instructions_history,DOM-F06,,6,APP-012-DATA-0003,OWNER_ONLY (PROPOSED)
+m_account_transfer_transaction,DOM-F06,,16,APP-012-DATA-0004,OWNER_ONLY (PROPOSED)
+m_payment_detail,DOM-F06,DOM-F03;DOM-F04;DOM-F05;DOM-F07,7,APP-013-DATA-0005,OWNER_ONLY (PROPOSED)
+m_payment_type,DOM-F06,DOM-F07;DOM-F08,7,APP-013-DATA-0006,OWNER_ONLY (PROPOSED)
+m_portfolio_account_associations,DOM-F06,DOM-F03,7,APP-012-DATA-0005,OWNER_ONLY (PROPOSED)

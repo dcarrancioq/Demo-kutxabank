@@ -1,0 +1,78 @@
+erDiagram
+  m_account_transfer_standing_instructions_history {
+    BIGINT id PK
+    BIGINT standing_instruction_id
+    VARCHAR status
+    datetime execution_time
+    DECIMAL amount
+    VARCHAR error_log
+  }
+  m_account_transfer_transaction {
+    BIGINT payment_detail_id
+    TIME transaction_time
+    INT transaction_time_offset
+    BIGINT id PK
+    BIGINT account_transfer_details_id
+    BIGINT from_savings_transaction_id
+    BIGINT from_loan_transaction_id
+    BIGINT to_savings_transaction_id
+    BIGINT to_loan_transaction_id
+    boolean is_reversed
+    date transaction_date
+    VARCHAR currency_code
+  }
+  m_account_transfer_standing_instructions {
+    BOOLEAN allow_partial_transfer
+    BIGINT id PK
+    VARCHAR name
+    BIGINT account_transfer_details_id
+    TINYINT priority
+    TINYINT status
+    TINYINT instruction_type
+    DECIMAL amount
+    date valid_from
+    date valid_till
+    TINYINT recurrence_type
+    SMALLINT recurrence_frequency
+  }
+  m_account_transfer_details {
+    BIGINT id PK
+    BIGINT from_office_id
+    BIGINT to_office_id
+    BIGINT from_client_id
+    BIGINT to_client_id
+    BIGINT from_savings_account_id
+    BIGINT to_savings_account_id
+    BIGINT from_loan_account_id
+    BIGINT to_loan_account_id
+    SMALLINT transfer_type
+  }
+  m_portfolio_account_associations {
+    BIGINT id PK
+    BIGINT loan_account_id
+    BIGINT savings_account_id
+    BIGINT linked_loan_account_id
+    BIGINT linked_savings_account_id
+    SMALLINT association_type_enum
+    boolean is_active
+  }
+  m_account_transfer_standing_instructions ||--o{ m_account_transfer_standing_instructions_history : "FK_m_account_transfer_standing_instructions_m_history"
+  m_payment_detail ||--o{ m_account_transfer_transaction : "FK_m_account_transfer_transaction_m_payment_detail"
+  m_account_transfer_details ||--o{ m_account_transfer_transaction : "FK_m_account_transfer_transaction_account_detail"
+  m_loan_transaction ||--o{ m_account_transfer_transaction : "FK_m_account_transfer_transaction_from_m_loan_transaction"
+  m_savings_account_transaction ||--o{ m_account_transfer_transaction : "FK_m_account_transfer_transaction_from_m_savings_transaction"
+  m_loan_transaction ||--o{ m_account_transfer_transaction : "FK_m_account_transfer_transaction_to_m_loan_transaction"
+  m_savings_account_transaction ||--o{ m_account_transfer_transaction : "FK_m_account_transfer_transaction_to_m_savings_transaction"
+  m_account_transfer_details ||--o{ m_account_transfer_standing_instructions : "FK_m_standing_instructions_account_transfer_details"
+  m_client ||--o{ m_account_transfer_details : "FK_m_account_transfer_details_from_client"
+  m_loan ||--o{ m_account_transfer_details : "FK_m_account_transfer_details_from_loan_account"
+  m_office ||--o{ m_account_transfer_details : "FK_m_account_transfer_details_from_office"
+  m_savings_account ||--o{ m_account_transfer_details : "FK_m_account_transfer_details_from_savings_account"
+  m_client ||--o{ m_account_transfer_details : "FK_m_account_transfer_details_to_client"
+  m_loan ||--o{ m_account_transfer_details : "FK_m_account_transfer_details_to_loan_account"
+  m_office ||--o{ m_account_transfer_details : "FK_m_account_transfer_details_to_office"
+  m_savings_account ||--o{ m_account_transfer_details : "FK_m_account_transfer_details_to_savings_account"
+  m_loan ||--o{ m_portfolio_account_associations : "account_association_loan_fk"
+  m_savings_account ||--o{ m_portfolio_account_associations : "account_association_savings_fk"
+  m_loan ||--o{ m_portfolio_account_associations : "linked_loan_fk"
+  m_savings_account ||--o{ m_portfolio_account_associations : "linked_savings_fk"

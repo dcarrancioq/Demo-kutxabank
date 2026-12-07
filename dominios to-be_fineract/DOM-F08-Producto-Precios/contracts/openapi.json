@@ -1,0 +1,2825 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "DOM-F08 Catálogo de Productos y Precios — API heredada (PROPOSED)",
+  "version": "0.1.0-proposed",
+  "description": "Superficie de API heredada de apache/fineract@0c1124ac75b8. Rutas preservadas; contrato propuesto, no implementado."
+ },
+ "servers": [
+  {
+   "url": "/fineract-provider/api",
+   "description": "Base path AS-IS"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "basicAuth": {
+    "type": "http",
+    "scheme": "basic"
+   },
+   "oauth2": {
+    "type": "oauth2",
+    "flows": {}
+   }
+  },
+  "parameters": {
+   "tenant": {
+    "name": "Fineract-Platform-TenantId",
+    "in": "header",
+    "required": true,
+    "schema": {
+     "type": "string"
+    }
+   }
+  }
+ },
+ "security": [
+  {
+   "basicAuth": []
+  },
+  {
+   "oauth2": []
+  }
+ ],
+ "paths": {
+  "/v1/accountnumberformats": {
+   "get": {
+    "operationId": "retrieveAllAccountNumberFormats",
+    "summary": "List Account number formats",
+    "tags": [
+     "Account number format"
+    ],
+    "x-as-is": {
+     "class": "AccountNumberFormatsApiResource",
+     "method": "retrieveAll",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/accountnumberformat/api/AccountNumberFormatsApiResource.java",
+     "line": 92,
+     "application": "APP-001",
+     "permissions": [
+      "accountNumberFormat"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-001-FR-0001",
+      "APP-001-INT-0001"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createAccountNumberFormat",
+    "summary": "Create an Account number format",
+    "tags": [
+     "Account number format"
+    ],
+    "x-as-is": {
+     "class": "AccountNumberFormatsApiResource",
+     "method": "create",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/accountnumberformat/api/AccountNumberFormatsApiResource.java",
+     "line": 133,
+     "application": "APP-001",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-001-INT-0002"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/accountnumberformats/template": {
+   "get": {
+    "operationId": "retrieveTemplateAccountNumberFormat",
+    "summary": "Retrieve Account number format Template",
+    "tags": [
+     "Account number format"
+    ],
+    "x-as-is": {
+     "class": "AccountNumberFormatsApiResource",
+     "method": "retrieveTemplate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/accountnumberformat/api/AccountNumberFormatsApiResource.java",
+     "line": 78,
+     "application": "APP-001",
+     "permissions": [
+      "accountNumberFormat"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-001-FR-0002",
+      "APP-001-INT-0003"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/accountnumberformats/{accountNumberFormatId}": {
+   "get": {
+    "operationId": "retrieveOneAccountNumberFormat",
+    "summary": "Retrieve an Account number format",
+    "tags": [
+     "Account number format"
+    ],
+    "x-as-is": {
+     "class": "AccountNumberFormatsApiResource",
+     "method": "retrieveOne",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/accountnumberformat/api/AccountNumberFormatsApiResource.java",
+     "line": 107,
+     "application": "APP-001",
+     "permissions": [
+      "accountNumberFormat"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-001-FR-0003",
+      "APP-001-INT-0005"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateAccountNumberFormat",
+    "summary": "Update an Account number format",
+    "tags": [
+     "Account number format"
+    ],
+    "x-as-is": {
+     "class": "AccountNumberFormatsApiResource",
+     "method": "update",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/accountnumberformat/api/AccountNumberFormatsApiResource.java",
+     "line": 151,
+     "application": "APP-001",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-001-INT-0006"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteAccountNumberFormat",
+    "summary": "Delete an Account number format",
+    "tags": [
+     "Account number format"
+    ],
+    "x-as-is": {
+     "class": "AccountNumberFormatsApiResource",
+     "method": "delete",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/accountnumberformat/api/AccountNumberFormatsApiResource.java",
+     "line": 169,
+     "application": "APP-001",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-001-INT-0004"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/floatingrates": {
+   "post": {
+    "operationId": "createFloatingRate",
+    "summary": "Create a new Floating Rate",
+    "tags": [
+     "Floating Rates"
+    ],
+    "x-as-is": {
+     "class": "FloatingRatesApiResource",
+     "method": "createFloatingRate",
+     "file": "fineract-rates/src/main/java/org/apache/fineract/portfolio/floatingrates/api/FloatingRatesApiResource.java",
+     "line": 63,
+     "application": "APP-013",
+     "permissions": [],
+     "typed_dispatch": true,
+     "requirements": [
+      "APP-013-INT-0002"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "get": {
+    "operationId": "retrieveAllFloatingRates",
+    "summary": "List Floating Rates",
+    "tags": [
+     "Floating Rates"
+    ],
+    "x-as-is": {
+     "class": "FloatingRatesApiResource",
+     "method": "retrieveAll",
+     "file": "fineract-rates/src/main/java/org/apache/fineract/portfolio/floatingrates/api/FloatingRatesApiResource.java",
+     "line": 76,
+     "application": "APP-013",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-013-FR-0001",
+      "APP-013-INT-0001"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/floatingrates/{floatingRateId}": {
+   "get": {
+    "operationId": "retrieveOneFloatingRate",
+    "summary": "Retrieve Floating Rate",
+    "tags": [
+     "Floating Rates"
+    ],
+    "x-as-is": {
+     "class": "FloatingRatesApiResource",
+     "method": "retrieveOne",
+     "file": "fineract-rates/src/main/java/org/apache/fineract/portfolio/floatingrates/api/FloatingRatesApiResource.java",
+     "line": 84,
+     "application": "APP-013",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-013-FR-0002",
+      "APP-013-INT-0003"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateFloatingRate",
+    "summary": "Update Floating Rate",
+    "tags": [
+     "Floating Rates"
+    ],
+    "x-as-is": {
+     "class": "FloatingRatesApiResource",
+     "method": "updateFloatingRate",
+     "file": "fineract-rates/src/main/java/org/apache/fineract/portfolio/floatingrates/api/FloatingRatesApiResource.java",
+     "line": 92,
+     "application": "APP-013",
+     "permissions": [],
+     "typed_dispatch": true,
+     "requirements": [
+      "APP-013-INT-0004"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/funds": {
+   "get": {
+    "operationId": "retrieveFunds",
+    "summary": "Retrieve Funds",
+    "tags": [
+     "Funds"
+    ],
+    "x-as-is": {
+     "class": "FundsApiResource",
+     "method": "retrieveFunds",
+     "file": "fineract-fund/src/main/java/org/apache/fineract/portfolio/fund/api/FundsApiResource.java",
+     "line": 65,
+     "application": "APP-013",
+     "permissions": [
+      "FUND"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-013-FR-0003",
+      "APP-013-INT-0005"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createFund",
+    "summary": "Create a Fund",
+    "tags": [
+     "Funds"
+    ],
+    "x-as-is": {
+     "class": "FundsApiResource",
+     "method": "createFund",
+     "file": "fineract-fund/src/main/java/org/apache/fineract/portfolio/fund/api/FundsApiResource.java",
+     "line": 76,
+     "application": "APP-013",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-013-INT-0006"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/funds/{fundId}": {
+   "get": {
+    "operationId": "retrieveFund",
+    "summary": "Retrieve a Fund",
+    "tags": [
+     "Funds"
+    ],
+    "x-as-is": {
+     "class": "FundsApiResource",
+     "method": "retrieveFund",
+     "file": "fineract-fund/src/main/java/org/apache/fineract/portfolio/fund/api/FundsApiResource.java",
+     "line": 87,
+     "application": "APP-013",
+     "permissions": [
+      "FUND"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-013-FR-0004",
+      "APP-013-INT-0007"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateFund",
+    "summary": "Update a Fund",
+    "tags": [
+     "Funds"
+    ],
+    "x-as-is": {
+     "class": "FundsApiResource",
+     "method": "updateFund",
+     "file": "fineract-fund/src/main/java/org/apache/fineract/portfolio/fund/api/FundsApiResource.java",
+     "line": 99,
+     "application": "APP-013",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-013-INT-0008"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/interestratecharts": {
+   "get": {
+    "operationId": "retrieveAllInterestRateCharts",
+    "summary": "Retrieve all Charts",
+    "tags": [
+     "Interest Rate Chart"
+    ],
+    "x-as-is": {
+     "class": "InterestRateChartsApiResource",
+     "method": "retrieveAll",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/interestratechart/api/InterestRateChartsApiResource.java",
+     "line": 87,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0011",
+      "APP-009-INT-0019"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "productId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createInterestRateChart",
+    "summary": "Create a Chart",
+    "tags": [
+     "Interest Rate Chart"
+    ],
+    "x-as-is": {
+     "class": "InterestRateChartsApiResource",
+     "method": "create",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/interestratechart/api/InterestRateChartsApiResource.java",
+     "line": 114,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": true,
+     "requirements": [
+      "APP-009-INT-0020"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/interestratecharts/template": {
+   "get": {
+    "operationId": "retrieveTemplateInterestRateChart",
+    "summary": "Retrieve Chart Details Template",
+    "tags": [
+     "Interest Rate Chart"
+    ],
+    "x-as-is": {
+     "class": "InterestRateChartsApiResource",
+     "method": "template",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/interestratechart/api/InterestRateChartsApiResource.java",
+     "line": 76,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0012",
+      "APP-009-INT-0021"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/interestratecharts/{chartId}": {
+   "get": {
+    "operationId": "retrieveOneInterestRateChart",
+    "summary": "Retrieve a Chart",
+    "tags": [
+     "Interest Rate Chart"
+    ],
+    "x-as-is": {
+     "class": "InterestRateChartsApiResource",
+     "method": "retrieveOne",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/interestratechart/api/InterestRateChartsApiResource.java",
+     "line": 98,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0013",
+      "APP-009-INT-0023"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "associations",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateInterestRateChart",
+    "summary": "Update a Chart",
+    "tags": [
+     "Interest Rate Chart"
+    ],
+    "x-as-is": {
+     "class": "InterestRateChartsApiResource",
+     "method": "update",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/interestratechart/api/InterestRateChartsApiResource.java",
+     "line": 128,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": true,
+     "requirements": [
+      "APP-009-INT-0024"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteInterestRateChart",
+    "summary": "Delete a Chart",
+    "tags": [
+     "Interest Rate Chart"
+    ],
+    "x-as-is": {
+     "class": "InterestRateChartsApiResource",
+     "method": "delete",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/interestratechart/api/InterestRateChartsApiResource.java",
+     "line": 141,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": true,
+     "requirements": [
+      "APP-009-INT-0022"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/interestratecharts/{chartId}/chartslabs": {
+   "get": {
+    "operationId": "retrieveAllInterestRateChartSlabs",
+    "summary": "Retrieve all Slabs",
+    "tags": [
+     "Interest Rate Slab (A.K.A interest bands)"
+    ],
+    "x-as-is": {
+     "class": "InterestRateChartSlabsApiResource",
+     "method": "retrieveAll",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/interestratechart/api/InterestRateChartSlabsApiResource.java",
+     "line": 78,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0014",
+      "APP-009-INT-0025"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createInterestRateChartSlab",
+    "summary": "Create a Slab",
+    "tags": [
+     "Interest Rate Slab (A.K.A interest bands)"
+    ],
+    "x-as-is": {
+     "class": "InterestRateChartSlabsApiResource",
+     "method": "create",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/interestratechart/api/InterestRateChartSlabsApiResource.java",
+     "line": 119,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": true,
+     "requirements": [
+      "APP-009-INT-0026"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/interestratecharts/{chartId}/chartslabs/template": {
+   "get": {
+    "operationId": "retrieveTemplateInterestRateChartSlab",
+    "summary": "Retrieve Chart Slab Template",
+    "tags": [
+     "Interest Rate Slab (A.K.A interest bands)"
+    ],
+    "x-as-is": {
+     "class": "InterestRateChartSlabsApiResource",
+     "method": "template",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/interestratechart/api/InterestRateChartSlabsApiResource.java",
+     "line": 70,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0015",
+      "APP-009-INT-0027"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/interestratecharts/{chartId}/chartslabs/{chartSlabId}": {
+   "get": {
+    "operationId": "retrieveOneInterestRateChartSlab",
+    "summary": "Retrieve a Slab",
+    "tags": [
+     "Interest Rate Slab (A.K.A interest bands)"
+    ],
+    "x-as-is": {
+     "class": "InterestRateChartSlabsApiResource",
+     "method": "retrieveOne",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/interestratechart/api/InterestRateChartSlabsApiResource.java",
+     "line": 92,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-009-FR-0016",
+      "APP-009-INT-0029"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateInterestRateChartSlab",
+    "summary": "Update a Slab",
+    "tags": [
+     "Interest Rate Slab (A.K.A interest bands)"
+    ],
+    "x-as-is": {
+     "class": "InterestRateChartSlabsApiResource",
+     "method": "update",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/interestratechart/api/InterestRateChartSlabsApiResource.java",
+     "line": 134,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": true,
+     "requirements": [
+      "APP-009-INT-0030"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteInterestRateChartSlab",
+    "summary": "Delete a Slab",
+    "tags": [
+     "Interest Rate Slab (A.K.A interest bands)"
+    ],
+    "x-as-is": {
+     "class": "InterestRateChartSlabsApiResource",
+     "method": "delete",
+     "file": "fineract-savings/src/main/java/org/apache/fineract/portfolio/interestratechart/api/InterestRateChartSlabsApiResource.java",
+     "line": 152,
+     "application": "APP-009",
+     "permissions": [],
+     "typed_dispatch": true,
+     "requirements": [
+      "APP-009-INT-0028"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/loanproducts": {
+   "post": {
+    "operationId": "createLoanProduct",
+    "summary": "Create a Loan Product",
+    "tags": [
+     "Loan Products"
+    ],
+    "x-as-is": {
+     "class": "LoanProductsApiResource",
+     "method": "createLoanProduct",
+     "file": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanproduct/api/LoanProductsApiResource.java",
+     "line": 206,
+     "application": "APP-006",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-006-INT-0035"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "get": {
+    "operationId": "retrieveAllLoanProducts",
+    "summary": "List Loan Products",
+    "tags": [
+     "Loan Products"
+    ],
+    "x-as-is": {
+     "class": "LoanProductsApiResource",
+     "method": "retrieveAllLoanProducts",
+     "file": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanproduct/api/LoanProductsApiResource.java",
+     "line": 222,
+     "application": "APP-006",
+     "permissions": [
+      "LOANPRODUCT",
+      "PRODUCTMIX"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-006-FR-0019",
+      "APP-006-INT-0034"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/loanproducts/basic-details": {
+   "get": {
+    "operationId": "retrieveAllLoanProductsDetails",
+    "summary": "List Loan Products with basic details",
+    "tags": [
+     "Loan Products Details"
+    ],
+    "x-as-is": {
+     "class": "LoanProductsDetailsApiResource",
+     "method": "fetchProducts",
+     "file": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanproduct/api/LoanProductsDetailsApiResource.java",
+     "line": 52,
+     "application": "APP-006",
+     "permissions": [
+      "LOANPRODUCT"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-006-FR-0020",
+      "APP-006-INT-0036"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/loanproducts/external-id/{externalProductId}": {
+   "get": {
+    "operationId": "retrieveLoanProductDetailsByExternalId",
+    "summary": "Retrieve a Loan Product",
+    "tags": [
+     "Loan Products"
+    ],
+    "x-as-is": {
+     "class": "LoanProductsApiResource",
+     "method": "retrieveLoanProductDetails",
+     "file": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanproduct/api/LoanProductsApiResource.java",
+     "line": 311,
+     "application": "APP-006",
+     "permissions": [
+      "LOANPRODUCT"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-006-FR-0021",
+      "APP-006-INT-0037"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateLoanProductByExternalId",
+    "summary": "Update a Loan Product",
+    "tags": [
+     "Loan Products"
+    ],
+    "x-as-is": {
+     "class": "LoanProductsApiResource",
+     "method": "updateLoanProduct",
+     "file": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanproduct/api/LoanProductsApiResource.java",
+     "line": 336,
+     "application": "APP-006",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-006-INT-0038"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/loanproducts/template": {
+   "get": {
+    "operationId": "retrieveTemplateLoanProduct",
+    "summary": "Retrieve Loan Product Details Template",
+    "tags": [
+     "Loan Products"
+    ],
+    "x-as-is": {
+     "class": "LoanProductsApiResource",
+     "method": "retrieveTemplate",
+     "file": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanproduct/api/LoanProductsApiResource.java",
+     "line": 247,
+     "application": "APP-006",
+     "permissions": [
+      "LOANPRODUCT",
+      "PRODUCTMIX"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-006-FR-0022",
+      "APP-006-INT-0039"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "isProductMixTemplate",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/loanproducts/{productId}": {
+   "get": {
+    "operationId": "retrieveOneLoanProduct",
+    "summary": "Retrieve a Loan Product",
+    "tags": [
+     "Loan Products"
+    ],
+    "x-as-is": {
+     "class": "LoanProductsApiResource",
+     "method": "retrieveLoanProductDetails",
+     "file": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanproduct/api/LoanProductsApiResource.java",
+     "line": 279,
+     "application": "APP-006",
+     "permissions": [
+      "LOANPRODUCT"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-006-FR-0023",
+      "APP-006-INT-0040"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateLoanProduct",
+    "summary": "Update a Loan Product",
+    "tags": [
+     "Loan Products"
+    ],
+    "x-as-is": {
+     "class": "LoanProductsApiResource",
+     "method": "updateLoanProduct",
+     "file": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanproduct/api/LoanProductsApiResource.java",
+     "line": 295,
+     "application": "APP-006",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-006-INT-0041"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/loanproducts/{productId}/productmix": {
+   "get": {
+    "operationId": "retrieveTemplateProductMix",
+    "summary": "Retrieve Product Mix Template",
+    "tags": [
+     "Product Mix"
+    ],
+    "x-as-is": {
+     "class": "ProductMixApiResource",
+     "method": "retrieveTemplate",
+     "file": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanproduct/productmix/api/ProductMixApiResource.java",
+     "line": 69,
+     "application": "APP-006",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-006-FR-0024",
+      "APP-006-INT-0043"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createProductMix",
+    "summary": "Create Product Mix",
+    "tags": [
+     "Product Mix"
+    ],
+    "x-as-is": {
+     "class": "ProductMixApiResource",
+     "method": "createProductMix",
+     "file": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanproduct/productmix/api/ProductMixApiResource.java",
+     "line": 86,
+     "application": "APP-006",
+     "permissions": [],
+     "typed_dispatch": true,
+     "requirements": [
+      "APP-006-INT-0044"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateProductMix",
+    "summary": "Update Product Mix",
+    "tags": [
+     "Product Mix"
+    ],
+    "x-as-is": {
+     "class": "ProductMixApiResource",
+     "method": "updateProductMix",
+     "file": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanproduct/productmix/api/ProductMixApiResource.java",
+     "line": 102,
+     "application": "APP-006",
+     "permissions": [],
+     "typed_dispatch": true,
+     "requirements": [
+      "APP-006-INT-0045"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteProductMix",
+    "summary": "Delete Product Mix",
+    "tags": [
+     "Product Mix"
+    ],
+    "x-as-is": {
+     "class": "ProductMixApiResource",
+     "method": "deleteProductMix",
+     "file": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanproduct/productmix/api/ProductMixApiResource.java",
+     "line": 117,
+     "application": "APP-006",
+     "permissions": [],
+     "typed_dispatch": true,
+     "requirements": [
+      "APP-006-INT-0042"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/products/{type}": {
+   "get": {
+    "operationId": "retrieveAllShareProducts",
+    "summary": "List Share Products",
+    "tags": [
+     "Products"
+    ],
+    "x-as-is": {
+     "class": "ProductsApiResource",
+     "method": "retrieveAllProducts",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/products/api/ProductsApiResource.java",
+     "line": 117,
+     "application": "APP-013",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-013-FR-0007",
+      "APP-013-INT-0014"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createShareProduct",
+    "summary": "Create a Share Product",
+    "tags": [
+     "Products"
+    ],
+    "x-as-is": {
+     "class": "ProductsApiResource",
+     "method": "createProduct",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/products/api/ProductsApiResource.java",
+     "line": 142,
+     "application": "APP-013",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-013-INT-0015"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/products/{type}/template": {
+   "get": {
+    "operationId": "retrieveTemplateShareProduct",
+    "summary": "Retrieve Share Product Template",
+    "tags": [
+     "Products"
+    ],
+    "x-as-is": {
+     "class": "ProductsApiResource",
+     "method": "retrieveTemplate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/products/api/ProductsApiResource.java",
+     "line": 76,
+     "application": "APP-013",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-013-FR-0008",
+      "APP-013-INT-0016"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/products/{type}/{productId}": {
+   "get": {
+    "operationId": "retrieveOneShareProduct",
+    "summary": "Retrieve a Share Product",
+    "tags": [
+     "Products"
+    ],
+    "x-as-is": {
+     "class": "ProductsApiResource",
+     "method": "retrieveProduct",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/products/api/ProductsApiResource.java",
+     "line": 97,
+     "application": "APP-013",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-013-FR-0009",
+      "APP-013-INT-0017"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "handleCommandsShareProduct",
+    "summary": "Handle Share Product commands",
+    "tags": [
+     "Products"
+    ],
+    "x-as-is": {
+     "class": "ProductsApiResource",
+     "method": "handleCommands",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/products/api/ProductsApiResource.java",
+     "line": 157,
+     "application": "APP-013",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-013-INT-0018"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateShareProduct",
+    "summary": "Update a Share Product",
+    "tags": [
+     "Products"
+    ],
+    "x-as-is": {
+     "class": "ProductsApiResource",
+     "method": "updateProduct",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/products/api/ProductsApiResource.java",
+     "line": 176,
+     "application": "APP-013",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-013-INT-0019"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/rates": {
+   "post": {
+    "operationId": "createRate",
+    "summary": "Create a rate",
+    "tags": [
+     "Rate"
+    ],
+    "x-as-is": {
+     "class": "RateApiResource",
+     "method": "createRate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/rate/api/RateApiResource.java",
+     "line": 82,
+     "application": "APP-013",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-013-INT-0021"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "get": {
+    "operationId": "retrieveAllRates",
+    "summary": "List all rates",
+    "tags": [
+     "Rate"
+    ],
+    "x-as-is": {
+     "class": "RateApiResource",
+     "method": "getAllRates",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/rate/api/RateApiResource.java",
+     "line": 93,
+     "application": "APP-013",
+     "permissions": [
+      "RATE"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-013-FR-0010",
+      "APP-013-INT-0020"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/rates/{rateId}": {
+   "get": {
+    "operationId": "retrieveOneRate",
+    "summary": "Retrieve a rate",
+    "tags": [
+     "Rate"
+    ],
+    "x-as-is": {
+     "class": "RateApiResource",
+     "method": "retrieveRate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/rate/api/RateApiResource.java",
+     "line": 71,
+     "application": "APP-013",
+     "permissions": [
+      "RATE"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-013-FR-0011",
+      "APP-013-INT-0022"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateRate",
+    "summary": "Update a rate",
+    "tags": [
+     "Rate"
+    ],
+    "x-as-is": {
+     "class": "RateApiResource",
+     "method": "updateRate",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/rate/api/RateApiResource.java",
+     "line": 105,
+     "application": "APP-013",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-013-INT-0023"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/shareproduct/{productId}/dividend": {
+   "get": {
+    "operationId": "retrieveAllShareDividends",
+    "summary": "List all share dividends",
+    "tags": [
+     "Self Dividend"
+    ],
+    "x-as-is": {
+     "class": "ShareDividendApiResource",
+     "method": "retrieveAll",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/shareproducts/api/ShareDividendApiResource.java",
+     "line": 78,
+     "application": "APP-010",
+     "permissions": [
+      "DIVIDEND_SHAREPRODUCT"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-010-FR-0005",
+      "APP-010-INT-0009"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "orderBy",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sortOrder",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createShareDividend",
+    "summary": "Create a share dividend",
+    "tags": [
+     "Self Dividend"
+    ],
+    "x-as-is": {
+     "class": "ShareDividendApiResource",
+     "method": "createDividendDetail",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/shareproducts/api/ShareDividendApiResource.java",
+     "line": 121,
+     "application": "APP-010",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-010-INT-0010"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/shareproduct/{productId}/dividend/{dividendId}": {
+   "get": {
+    "operationId": "retrieveOneShareDividend",
+    "summary": "Retrieve a share dividend",
+    "tags": [
+     "Self Dividend"
+    ],
+    "x-as-is": {
+     "class": "ShareDividendApiResource",
+     "method": "retrieveDividendDetails",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/shareproducts/api/ShareDividendApiResource.java",
+     "line": 98,
+     "application": "APP-010",
+     "permissions": [
+      "DIVIDEND_SHAREPRODUCT"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-010-FR-0006",
+      "APP-010-INT-0012"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "accountNo",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "orderBy",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sortOrder",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateShareDividend",
+    "summary": "Update a share dividend",
+    "tags": [
+     "Self Dividend"
+    ],
+    "x-as-is": {
+     "class": "ShareDividendApiResource",
+     "method": "updateDividendDetail",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/shareproducts/api/ShareDividendApiResource.java",
+     "line": 137,
+     "application": "APP-010",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-010-INT-0013"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [
+     {
+      "name": "command",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteShareDividend",
+    "summary": "Delete a share dividend",
+    "tags": [
+     "Self Dividend"
+    ],
+    "x-as-is": {
+     "class": "ShareDividendApiResource",
+     "method": "deleteDividendDetail",
+     "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/shareproducts/api/ShareDividendApiResource.java",
+     "line": 156,
+     "application": "APP-010",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-010-INT-0011"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/taxes/component": {
+   "get": {
+    "operationId": "retrieveAllTaxComponents",
+    "summary": "List Tax Components",
+    "tags": [
+     "Tax Components"
+    ],
+    "x-as-is": {
+     "class": "TaxComponentApiResource",
+     "method": "retrieveAllTaxComponents",
+     "file": "fineract-tax/src/main/java/org/apache/fineract/portfolio/tax/api/TaxComponentApiResource.java",
+     "line": 70,
+     "application": "APP-013",
+     "permissions": [
+      "TAXCOMPONENT"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-013-FR-0012",
+      "APP-013-INT-0024"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createTaxComponent",
+    "summary": "Create a new Tax Component",
+    "tags": [
+     "Tax Components"
+    ],
+    "x-as-is": {
+     "class": "TaxComponentApiResource",
+     "method": "createTaxComponent",
+     "file": "fineract-tax/src/main/java/org/apache/fineract/portfolio/tax/api/TaxComponentApiResource.java",
+     "line": 107,
+     "application": "APP-013",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-013-INT-0025"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/taxes/component/template": {
+   "get": {
+    "operationId": "retrieveTemplateTaxComponent",
+    "summary": "Retrieve Tax Component Template",
+    "tags": [
+     "Tax Components"
+    ],
+    "x-as-is": {
+     "class": "TaxComponentApiResource",
+     "method": "retrieveTemplate",
+     "file": "fineract-tax/src/main/java/org/apache/fineract/portfolio/tax/api/TaxComponentApiResource.java",
+     "line": 93,
+     "application": "APP-013",
+     "permissions": [
+      "TAXCOMPONENT"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-013-FR-0013",
+      "APP-013-INT-0026"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/taxes/component/{taxComponentId}": {
+   "get": {
+    "operationId": "retrieveOneTaxComponent",
+    "summary": "Retrieve Tax Component",
+    "tags": [
+     "Tax Components"
+    ],
+    "x-as-is": {
+     "class": "TaxComponentApiResource",
+     "method": "retrieveTaxComponent",
+     "file": "fineract-tax/src/main/java/org/apache/fineract/portfolio/tax/api/TaxComponentApiResource.java",
+     "line": 82,
+     "application": "APP-013",
+     "permissions": [
+      "TAXCOMPONENT"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-013-FR-0014",
+      "APP-013-INT-0027"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateTaxComponent",
+    "summary": "Update Tax Component",
+    "tags": [
+     "Tax Components"
+    ],
+    "x-as-is": {
+     "class": "TaxComponentApiResource",
+     "method": "updateTaxCompoent",
+     "file": "fineract-tax/src/main/java/org/apache/fineract/portfolio/tax/api/TaxComponentApiResource.java",
+     "line": 122,
+     "application": "APP-013",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-013-INT-0028"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/taxes/group": {
+   "get": {
+    "operationId": "retrieveAllTaxGroups",
+    "summary": "List Tax Group",
+    "tags": [
+     "Tax Group"
+    ],
+    "x-as-is": {
+     "class": "TaxGroupApiResource",
+     "method": "retrieveAllTaxGroups",
+     "file": "fineract-tax/src/main/java/org/apache/fineract/portfolio/tax/api/TaxGroupApiResource.java",
+     "line": 73,
+     "application": "APP-013",
+     "permissions": [
+      "TAXGROUP"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-013-FR-0015",
+      "APP-013-INT-0029"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createTaxGroup",
+    "summary": "Create a new Tax Group",
+    "tags": [
+     "Tax Group"
+    ],
+    "x-as-is": {
+     "class": "TaxGroupApiResource",
+     "method": "createTaxGroup",
+     "file": "fineract-tax/src/main/java/org/apache/fineract/portfolio/tax/api/TaxGroupApiResource.java",
+     "line": 110,
+     "application": "APP-013",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-013-INT-0030"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/taxes/group/template": {
+   "get": {
+    "operationId": "retrieveTemplateTaxGroup",
+    "summary": "Retrieve Tax Group Template",
+    "tags": [
+     "Tax Group"
+    ],
+    "x-as-is": {
+     "class": "TaxGroupApiResource",
+     "method": "retrieveTemplate",
+     "file": "fineract-tax/src/main/java/org/apache/fineract/portfolio/tax/api/TaxGroupApiResource.java",
+     "line": 97,
+     "application": "APP-013",
+     "permissions": [
+      "TAXGROUP"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-013-FR-0016",
+      "APP-013-INT-0031"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/taxes/group/{taxGroupId}": {
+   "get": {
+    "operationId": "retrieveOneTaxGroup",
+    "summary": "Retrieve Tax Group",
+    "tags": [
+     "Tax Group"
+    ],
+    "x-as-is": {
+     "class": "TaxGroupApiResource",
+     "method": "retrieveTaxGroup",
+     "file": "fineract-tax/src/main/java/org/apache/fineract/portfolio/tax/api/TaxGroupApiResource.java",
+     "line": 84,
+     "application": "APP-013",
+     "permissions": [
+      "TAXGROUP"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-013-FR-0017",
+      "APP-013-INT-0032"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateTaxGroup",
+    "summary": "Update Tax Group",
+    "tags": [
+     "Tax Group"
+    ],
+    "x-as-is": {
+     "class": "TaxGroupApiResource",
+     "method": "updateTaxGroup",
+     "file": "fineract-tax/src/main/java/org/apache/fineract/portfolio/tax/api/TaxGroupApiResource.java",
+     "line": 123,
+     "application": "APP-013",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-013-INT-0033"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/working-capital-loan-products": {
+   "post": {
+    "operationId": "createWorkingCapitalLoanProduct",
+    "summary": "Create a Working Capital Loan Product",
+    "tags": [
+     "Working Capital Loan Products"
+    ],
+    "x-as-is": {
+     "class": "WorkingCapitalLoanProductApiResource",
+     "method": "createWorkingCapitalLoanProduct",
+     "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloanproduct/api/WorkingCapitalLoanProductApiResource.java",
+     "line": 92,
+     "application": "APP-008",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-008-INT-0005"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "get": {
+    "operationId": "retrieveAllWorkingCapitalLoanProducts",
+    "summary": "List Working Capital Loan Products",
+    "tags": [
+     "Working Capital Loan Products"
+    ],
+    "x-as-is": {
+     "class": "WorkingCapitalLoanProductApiResource",
+     "method": "retrieveAllWorkingCapitalLoanProducts",
+     "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloanproduct/api/WorkingCapitalLoanProductApiResource.java",
+     "line": 104,
+     "application": "APP-008",
+     "permissions": [
+      "WORKINGCAPITALLOANPRODUCT"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-008-FR-0001",
+      "APP-008-INT-0004"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/working-capital-loan-products/external-id/{externalProductId}": {
+   "delete": {
+    "operationId": "deleteWorkingCapitalLoanProductByExternalId",
+    "summary": "Delete a Working Capital Loan Product",
+    "tags": [
+     "Working Capital Loan Products"
+    ],
+    "x-as-is": {
+     "class": "WorkingCapitalLoanProductApiResource",
+     "method": "deleteWorkingCapitalLoanProduct",
+     "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloanproduct/api/WorkingCapitalLoanProductApiResource.java",
+     "line": 170,
+     "application": "APP-008",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-008-INT-0006"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "get": {
+    "operationId": "retrieveOneWorkingCapitalLoanProductByExternalId",
+    "summary": "Retrieve a Working Capital Loan Product",
+    "tags": [
+     "Working Capital Loan Products"
+    ],
+    "x-as-is": {
+     "class": "WorkingCapitalLoanProductApiResource",
+     "method": "retrieveWorkingCapitalLoanProductDetails",
+     "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloanproduct/api/WorkingCapitalLoanProductApiResource.java",
+     "line": 191,
+     "application": "APP-008",
+     "permissions": [
+      "WORKINGCAPITALLOANPRODUCT"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-008-FR-0002",
+      "APP-008-INT-0007"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateWorkingCapitalLoanProductByExternalId",
+    "summary": "Update a Working Capital Loan Product",
+    "tags": [
+     "Working Capital Loan Products"
+    ],
+    "x-as-is": {
+     "class": "WorkingCapitalLoanProductApiResource",
+     "method": "updateWorkingCapitalLoanProduct",
+     "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloanproduct/api/WorkingCapitalLoanProductApiResource.java",
+     "line": 215,
+     "application": "APP-008",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-008-INT-0008"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/working-capital-loan-products/template": {
+   "get": {
+    "operationId": "retrieveTemplateWorkingCapitalLoanProduct",
+    "summary": "Retrieve Working Capital Loan Product Details Template",
+    "tags": [
+     "Working Capital Loan Products"
+    ],
+    "x-as-is": {
+     "class": "WorkingCapitalLoanProductApiResource",
+     "method": "retrieveTemplate",
+     "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloanproduct/api/WorkingCapitalLoanProductApiResource.java",
+     "line": 117,
+     "application": "APP-008",
+     "permissions": [
+      "WORKINGCAPITALLOANPRODUCT"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-008-FR-0003",
+      "APP-008-INT-0009"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  },
+  "/v1/working-capital-loan-products/{productId}": {
+   "get": {
+    "operationId": "retrieveOneWorkingCapitalLoanProduct",
+    "summary": "Retrieve a Working Capital Loan Product",
+    "tags": [
+     "Working Capital Loan Products"
+    ],
+    "x-as-is": {
+     "class": "WorkingCapitalLoanProductApiResource",
+     "method": "retrieveWorkingCapitalLoanProductDetails",
+     "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloanproduct/api/WorkingCapitalLoanProductApiResource.java",
+     "line": 130,
+     "application": "APP-008",
+     "permissions": [
+      "WORKINGCAPITALLOANPRODUCT"
+     ],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-008-FR-0004",
+      "APP-008-INT-0011"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateWorkingCapitalLoanProduct",
+    "summary": "Update a Working Capital Loan Product",
+    "tags": [
+     "Working Capital Loan Products"
+    ],
+    "x-as-is": {
+     "class": "WorkingCapitalLoanProductApiResource",
+     "method": "updateWorkingCapitalLoanProduct",
+     "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloanproduct/api/WorkingCapitalLoanProductApiResource.java",
+     "line": 145,
+     "application": "APP-008",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-008-INT-0012"
+     ],
+     "consumes": "@Consumes({ MediaType.APPLICATION_JSON })"
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteWorkingCapitalLoanProduct",
+    "summary": "Delete a Working Capital Loan Product",
+    "tags": [
+     "Working Capital Loan Products"
+    ],
+    "x-as-is": {
+     "class": "WorkingCapitalLoanProductApiResource",
+     "method": "deleteWorkingCapitalLoanProduct",
+     "file": "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloanproduct/api/WorkingCapitalLoanProductApiResource.java",
+     "line": 158,
+     "application": "APP-008",
+     "permissions": [],
+     "typed_dispatch": false,
+     "requirements": [
+      "APP-008-INT-0010"
+     ]
+    },
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Respuesta heredada del AS-IS"
+     },
+     "400": {
+      "description": "Error de validación (PlatformApiDataValidationException)"
+     },
+     "403": {
+      "description": "Sin permiso"
+     },
+     "404": {
+      "description": "Recurso no encontrado"
+     }
+    }
+   }
+  }
+ }
+}

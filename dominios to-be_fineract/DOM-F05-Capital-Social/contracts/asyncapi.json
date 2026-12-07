@@ -1,0 +1,65 @@
+{
+ "asyncapi": "2.6.0",
+ "info": {
+  "title": "DOM-F05 Capital Social de Socios — eventos (PROPOSED)",
+  "version": "0.1.0-proposed"
+ },
+ "servers": {
+  "kafka": {
+   "url": "kafka:9092",
+   "protocol": "kafka",
+   "description": "Placeholder de entorno; el broker real depende del despliegue"
+  }
+ },
+ "defaultContentType": "application/avro",
+ "channels": {
+  "ShareAccountApproveBusinessEvent": {
+   "description": "Evento heredado ShareAccountApproveBusinessEvent (extiende ShareAccountBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "ShareAccountApproveBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-shares/src/main/java/org/apache/fineract/infrastructure/event/business/domain/share/ShareAccountApproveBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-010-INT-0014"
+      ]
+     }
+    }
+   }
+  },
+  "ShareAccountCreateBusinessEvent": {
+   "description": "Evento heredado ShareAccountCreateBusinessEvent (extiende ShareAccountBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "ShareAccountCreateBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-shares/src/main/java/org/apache/fineract/infrastructure/event/business/domain/share/ShareAccountCreateBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-010-INT-0015"
+      ]
+     }
+    }
+   }
+  },
+  "ShareProductDividentsCreateBusinessEvent": {
+   "description": "Evento heredado ShareProductDividentsCreateBusinessEvent (extiende AbstractBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "ShareProductDividentsCreateBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-shares/src/main/java/org/apache/fineract/infrastructure/event/business/domain/share/ShareProductDividentsCreateBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-010-INT-0016"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

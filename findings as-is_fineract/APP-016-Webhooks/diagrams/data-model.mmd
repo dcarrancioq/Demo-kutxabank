@@ -1,0 +1,42 @@
+erDiagram
+  m_hook {
+    BIGINT id PK
+    SMALLINT template_id
+    boolean is_active
+    VARCHAR name
+    BIGINT createdby_id
+    datetime created_date
+    BIGINT lastmodifiedby_id
+    datetime lastmodified_date
+    BIGINT ugd_template_id
+  }
+  m_hook_configuration {
+    BIGINT id PK
+    BIGINT hook_id
+    VARCHAR field_type
+    VARCHAR field_name
+    VARCHAR field_value
+  }
+  m_hook_registered_events {
+    BIGINT id PK
+    BIGINT hook_id
+    VARCHAR entity_name
+    VARCHAR action_name
+  }
+  m_hook_schema {
+    SMALLINT id PK
+    SMALLINT hook_template_id
+    VARCHAR field_type
+    VARCHAR field_name
+    VARCHAR placeholder
+    boolean optional
+  }
+  m_hook_templates {
+    SMALLINT id PK
+    VARCHAR name
+  }
+  m_hook_templates ||--o{ m_hook : "fk_template_id"
+  m_template ||--o{ m_hook : "fk_ugd_template_id"
+  m_hook ||--o{ m_hook_configuration : "fk_hook_id_cfg"
+  m_hook ||--o{ m_hook_registered_events : "fk_hook_idc"
+  m_hook_templates ||--o{ m_hook_schema : "fk_hook_template_id"

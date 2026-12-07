@@ -1,0 +1,506 @@
+{
+ "phase": "AS-IS completado; TO-BE en curso",
+ "repository": "https://github.com/apache/fineract",
+ "commit": "0c1124ac75b8a143edb24fcbcd1ab6c97e1e8fca",
+ "branch": "develop",
+ "updated": "2026-12-07",
+ "iterations": [
+  {
+   "iteration": 1,
+   "name": "Initial discovery",
+   "objective": "Inventario, puntos de entrada, documentación y límites de aplicación",
+   "actions": [
+    "Lectura de README.md, SECURITY.md, AGENTS.md, settings.gradle y punto de entrada ServerApplication.",
+    "Inventario completo con git ls-files y clasificación por lenguaje/categoría.",
+    "Asignación de ficheros a aplicaciones lógicas por reglas de paquete Java, directorio y changelog Liquibase de módulo.",
+    "Entrada principal: ServerApplication (EVD-013603); límites de alcance en SECURITY.md (EVD-013604)."
+   ],
+   "new_applications": [
+    "APP-001",
+    "APP-002",
+    "APP-003",
+    "APP-004",
+    "APP-005",
+    "APP-006",
+    "APP-007",
+    "APP-008",
+    "APP-009",
+    "APP-010",
+    "APP-011",
+    "APP-012",
+    "APP-013",
+    "APP-014",
+    "APP-015",
+    "APP-016",
+    "APP-017",
+    "APP-018",
+    "APP-019",
+    "APP-020",
+    "APP-021",
+    "APP-022",
+    "APP-023",
+    "APP-024",
+    "APP-025",
+    "APP-026",
+    "APP-027"
+   ],
+   "new_dependencies": 0,
+   "new_external_systems": [
+    "EXT-RDBMS",
+    "EXT-REVERSE-PROXY",
+    "EXT-SELFSERVICE",
+    "EXT-WEB-APP"
+   ],
+   "new_or_changed_capabilities": [],
+   "new_sources": 9485,
+   "stable": false,
+   "pending_accessible_references": 0,
+   "totals": {
+    "applications": 27,
+    "dependencies": 0,
+    "external_systems": 4,
+    "capabilities_covered": 0,
+    "capabilities_partial": 0,
+    "capabilities_not_found": 0,
+    "sources": 9485
+   }
+  },
+  {
+   "iteration": 2,
+   "name": "Dependency expansion",
+   "objective": "Dependencias de build, código, eventos, datos e integraciones externas",
+   "actions": [
+    "Expansión de dependencias Gradle entre módulos (project(...)).",
+    "Dependencias por imports Java entre aplicaciones lógicas.",
+    "Dependencias por eventos de negocio (productor → APP-015).",
+    "Dependencias de datos por claves foráneas entre tablas de distintas aplicaciones.",
+    "Integraciones externas por patrones de código/configuración.",
+    "Variables de entorno y propiedades referenciadas."
+   ],
+   "new_applications": [],
+   "new_dependencies": 392,
+   "new_external_systems": [
+    "EXT-ACTIVEMQ",
+    "EXT-FCM",
+    "EXT-INTEROP-SWITCH",
+    "EXT-KAFKA",
+    "EXT-LOCALSTACK",
+    "EXT-OAUTH2-IDP",
+    "EXT-OTEL",
+    "EXT-PENTAHO",
+    "EXT-QUARTZ-STORE",
+    "EXT-S3",
+    "EXT-SMS-GATEWAY",
+    "EXT-SMTP",
+    "EXT-THITSAWORKS",
+    "EXT-TWILIO",
+    "EXT-WEBHOOK-TARGETS"
+   ],
+   "new_or_changed_capabilities": [],
+   "new_sources": 0,
+   "stable": false,
+   "pending_accessible_references": 0,
+   "totals": {
+    "applications": 27,
+    "dependencies": 392,
+    "external_systems": 19,
+    "capabilities_covered": 0,
+    "capabilities_partial": 0,
+    "capabilities_not_found": 0,
+    "sources": 9485
+   }
+  },
+  {
+   "iteration": 3,
+   "name": "Banking capability gap analysis",
+   "objective": "Contraste con catálogo de capacidades bancarias",
+   "actions": [
+    "Análisis de brechas sobre un catálogo de referencia de 55 capacidades bancarias.",
+    "Búsqueda en paquetes Java, tablas, endpoints REST, títulos de documentación y features Cucumber."
+   ],
+   "new_applications": [],
+   "new_dependencies": 0,
+   "new_external_systems": [],
+   "new_or_changed_capabilities": [
+    "CAP-01",
+    "CAP-02",
+    "CAP-03",
+    "CAP-04",
+    "CAP-05",
+    "CAP-06",
+    "CAP-07",
+    "CAP-08",
+    "CAP-09",
+    "CAP-10",
+    "CAP-11",
+    "CAP-12",
+    "CAP-13",
+    "CAP-14",
+    "CAP-15",
+    "CAP-16",
+    "CAP-17",
+    "CAP-18",
+    "CAP-19",
+    "CAP-20",
+    "CAP-21",
+    "CAP-22",
+    "CAP-23",
+    "CAP-24",
+    "CAP-25",
+    "CAP-26",
+    "CAP-27",
+    "CAP-28",
+    "CAP-29",
+    "CAP-30",
+    "CAP-31",
+    "CAP-32",
+    "CAP-33",
+    "CAP-34",
+    "CAP-35",
+    "CAP-36",
+    "CAP-37",
+    "CAP-38",
+    "CAP-39",
+    "CAP-40",
+    "CAP-41",
+    "CAP-42",
+    "CAP-43",
+    "CAP-44",
+    "CAP-45",
+    "CAP-46",
+    "CAP-47",
+    "CAP-48",
+    "CAP-49",
+    "CAP-50",
+    "CAP-51",
+    "CAP-52",
+    "CAP-53",
+    "CAP-54",
+    "CAP-55"
+   ],
+   "new_sources": 0,
+   "stable": false,
+   "pending_accessible_references": 3,
+   "totals": {
+    "applications": 27,
+    "dependencies": 392,
+    "external_systems": 19,
+    "capabilities_covered": 47,
+    "capabilities_partial": 5,
+    "capabilities_not_found": 3,
+    "sources": 9485
+   }
+  },
+  {
+   "iteration": 4,
+   "name": "Reverse reference verification",
+   "objective": "Proveedores/consumidores inversos, contenedores, pruebas y referencias pendientes",
+   "actions": [
+    "Verificación inversa de proveedores/consumidores: imágenes de contenedor en docker-compose/Kubernetes.",
+    "Búsqueda de capacidades no encontradas con sinónimos en nombres de ficheros de prueba.",
+    "Revisión de ficheros asignados por regla por defecto (posibles aplicaciones no detectadas).",
+    "Resolución de referencias pendientes."
+   ],
+   "new_applications": [],
+   "new_dependencies": 6,
+   "new_external_systems": [
+    "EXT-CONTAINER-REGISTRY",
+    "EXT-GITHUB-ACTIONS",
+    "EXT-MAVEN-REPOS"
+   ],
+   "new_or_changed_capabilities": [
+    "CAP-16"
+   ],
+   "new_sources": 0,
+   "stable": false,
+   "pending_accessible_references": 0,
+   "totals": {
+    "applications": 27,
+    "dependencies": 398,
+    "external_systems": 22,
+    "capabilities_covered": 47,
+    "capabilities_partial": 6,
+    "capabilities_not_found": 2,
+    "sources": 9485
+   }
+  },
+  {
+   "iteration": 5,
+   "name": "Convergence sweep",
+   "objective": "Re-barrido completo para confirmar estabilidad",
+   "actions": [
+    "Re-ejecución completa de todas las búsquedas (estructura, dependencias, integraciones, contenedores y capacidades) para verificar estabilidad."
+   ],
+   "new_applications": [],
+   "new_dependencies": 0,
+   "new_external_systems": [],
+   "new_or_changed_capabilities": [],
+   "new_sources": 0,
+   "stable": true,
+   "pending_accessible_references": 0,
+   "totals": {
+    "applications": 27,
+    "dependencies": 398,
+    "external_systems": 22,
+    "capabilities_covered": 47,
+    "capabilities_partial": 6,
+    "capabilities_not_found": 2,
+    "sources": 9485
+   }
+  },
+  {
+   "iteration": 6,
+   "name": "Convergence sweep",
+   "objective": "Re-barrido completo para confirmar estabilidad",
+   "actions": [
+    "Re-ejecución completa de todas las búsquedas (estructura, dependencias, integraciones, contenedores y capacidades) para verificar estabilidad."
+   ],
+   "new_applications": [],
+   "new_dependencies": 0,
+   "new_external_systems": [],
+   "new_or_changed_capabilities": [],
+   "new_sources": 0,
+   "stable": true,
+   "pending_accessible_references": 0,
+   "totals": {
+    "applications": 27,
+    "dependencies": 398,
+    "external_systems": 22,
+    "capabilities_covered": 47,
+    "capabilities_partial": 6,
+    "capabilities_not_found": 2,
+    "sources": 9485
+   }
+  }
+ ],
+ "converged": true,
+ "stable_consecutive": 2,
+ "applications": {
+  "APP-001": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: dir:fineract-provider, package:infrastructure/core, package:infrastructure/core (test); 1135 ficheros (561 de producción)",
+   "evidence": [
+    "EVD-013605",
+    "EVD-013602"
+   ]
+  },
+  "APP-002": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: package:infrastructure/security, package:useradministration, package:infrastructure/security (test); 220 ficheros (181 de producción)",
+   "evidence": [
+    "EVD-013606",
+    "EVD-013602"
+   ]
+  },
+  "APP-003": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: package:batch, package:command, package:batch (test); 395 ficheros (223 de producción)",
+   "evidence": [
+    "EVD-013607",
+    "EVD-013602"
+   ]
+  },
+  "APP-004": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: package:organisation, package:organisation (test), dir:fineract-branch; 204 ficheros (185 de producción)",
+   "evidence": [
+    "EVD-013608",
+    "EVD-013602"
+   ]
+  },
+  "APP-005": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: package:portfolio/client, package:portfolio/group, package:portfolio/calendar; 567 ficheros (521 de producción)",
+   "evidence": [
+    "EVD-013609",
+    "EVD-013602"
+   ]
+  },
+  "APP-006": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: package:portfolio/loanaccount, package:portfolio/loanproduct, package:portfolio/loanaccount (test); 1212 ficheros (1020 de producción)",
+   "evidence": [
+    "EVD-013610",
+    "EVD-013602"
+   ]
+  },
+  "APP-007": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: package:portfolio/loanorigination, package:portfolio/loanorigination (test), liquibase-module:loanorigination; 77 ficheros (59 de producción)",
+   "evidence": [
+    "EVD-013611",
+    "EVD-013602"
+   ]
+  },
+  "APP-008": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: package:portfolio/workingcapitalloan, liquibase-module:workingcapitalloan, package:portfolio/workingcapitalloan (test); 563 ficheros (379 de producción)",
+   "evidence": [
+    "EVD-013612",
+    "EVD-013602"
+   ]
+  },
+  "APP-009": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: package:portfolio/savings, package:portfolio/interestratechart, package:portfolio/savings (test); 584 ficheros (496 de producción)",
+   "evidence": [
+    "EVD-013613",
+    "EVD-013602"
+   ]
+  },
+  "APP-010": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: package:portfolio/shareaccounts, package:portfolio/shareproducts, package:portfolio/accounts; 97 ficheros (91 de producción)",
+   "evidence": [
+    "EVD-013614",
+    "EVD-013602"
+   ]
+  },
+  "APP-011": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: package:accounting, package:accounting (test), package:organisation/provisioning; 329 ficheros (285 de producción)",
+   "evidence": [
+    "EVD-013615",
+    "EVD-013602"
+   ]
+  },
+  "APP-012": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: package:portfolio/account, package:portfolio/account (test), package:portfolio/transfer; 137 ficheros (114 de producción)",
+   "evidence": [
+    "EVD-013616",
+    "EVD-013602"
+   ]
+  },
+  "APP-013": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: package:portfolio/charge, package:portfolio/tax, package:portfolio/floatingrates; 234 ficheros (212 de producción)",
+   "evidence": [
+    "EVD-013617",
+    "EVD-013602"
+   ]
+  },
+  "APP-014": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: package:cob, package:infrastructure/jobs, package:infrastructure/jobs (test); 347 ficheros (280 de producción)",
+   "evidence": [
+    "EVD-013618",
+    "EVD-013602"
+   ]
+  },
+  "APP-015": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: package:infrastructure/event, dir:fineract-avro-schemas, package:infrastructure/event (test); 491 ficheros (348 de producción)",
+   "evidence": [
+    "EVD-013619",
+    "EVD-013602"
+   ]
+  },
+  "APP-016": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: package:infrastructure/hooks, package:infrastructure/hooks (test); 62 ficheros (56 de producción)",
+   "evidence": [
+    "EVD-013620",
+    "EVD-013602"
+   ]
+  },
+  "APP-017": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: package:infrastructure/campaigns, package:notification, package:infrastructure/sms; 211 ficheros (190 de producción)",
+   "evidence": [
+    "EVD-013621",
+    "EVD-013602"
+   ]
+  },
+  "APP-018": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: package:infrastructure/dataqueries, package:infrastructure/reportmailingjob, package:infrastructure/dataqueries (test); 187 ficheros (161 de producción)",
+   "evidence": [
+    "EVD-013622",
+    "EVD-013602"
+   ]
+  },
+  "APP-019": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: package:infrastructure/documentmanagement, package:infrastructure/contentstore, dir:fineract-document; 100 ficheros (82 de producción)",
+   "evidence": [
+    "EVD-013623",
+    "EVD-013602"
+   ]
+  },
+  "APP-020": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: package:infrastructure/bulkimport, package:infrastructure/bulkimport (test); 158 ficheros (106 de producción)",
+   "evidence": [
+    "EVD-013624",
+    "EVD-013602"
+   ]
+  },
+  "APP-021": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: package:investor, liquibase-module:investor, package:investor (test); 169 ficheros (118 de producción)",
+   "evidence": [
+    "EVD-013625",
+    "EVD-013602"
+   ]
+  },
+  "APP-022": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: package:infrastructure/creditbureau, package:infrastructure/creditbureau (test); 67 ficheros (62 de producción)",
+   "evidence": [
+    "EVD-013626",
+    "EVD-013602"
+   ]
+  },
+  "APP-023": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: package:interoperation, package:interoperation (test); 55 ficheros (54 de producción)",
+   "evidence": [
+    "EVD-013627",
+    "EVD-013602"
+   ]
+  },
+  "APP-024": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: package:spm, package:infrastructure/survey, package:infrastructure/survey (test); 68 ficheros (65 de producción)",
+   "evidence": [
+    "EVD-013628",
+    "EVD-013602"
+   ]
+  },
+  "APP-025": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: package:client, package:client (test), dir:fineract-client; 59 ficheros (29 de producción)",
+   "evidence": [
+    "EVD-013629",
+    "EVD-013602"
+   ]
+  },
+  "APP-026": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: dir:custom; 53 ficheros (13 de producción)",
+   "evidence": [
+    "EVD-013630",
+    "EVD-013602"
+   ]
+  },
+  "APP-027": {
+   "iteration": 1,
+   "method": "Reglas de agrupación: dir:integration-tests, dir:fineract-e2e-tests-core, dir:fineract-doc; 1704 ficheros (0 de producción)",
+   "evidence": [
+    "EVD-013631",
+    "EVD-013602"
+   ]
+  }
+ },
+ "totals": {
+  "applications": 27,
+  "dependencies": 398,
+  "external_systems": 22,
+  "capabilities_covered": 47,
+  "capabilities_partial": 6,
+  "capabilities_not_found": 2,
+  "sources": 9485
+ },
+ "pending_accessible_references": 0
+}

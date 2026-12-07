@@ -1,0 +1,209 @@
+{
+ "asyncapi": "2.6.0",
+ "info": {
+  "title": "DOM-F04 Depósitos y Ahorro — eventos (PROPOSED)",
+  "version": "0.1.0-proposed"
+ },
+ "servers": {
+  "kafka": {
+   "url": "kafka:9092",
+   "protocol": "kafka",
+   "description": "Placeholder de entorno; el broker real depende del despliegue"
+  }
+ },
+ "defaultContentType": "application/avro",
+ "channels": {
+  "FixedDepositAccountCreateBusinessEvent": {
+   "description": "Evento heredado FixedDepositAccountCreateBusinessEvent (extiende FixedDepositAccountBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "FixedDepositAccountCreateBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/event/business/domain/deposit/FixedDepositAccountCreateBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-009-INT-0104"
+      ]
+     }
+    }
+   }
+  },
+  "RecurringDepositAccountCreateBusinessEvent": {
+   "description": "Evento heredado RecurringDepositAccountCreateBusinessEvent (extiende RecurringDepositAccountBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "RecurringDepositAccountCreateBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/event/business/domain/deposit/RecurringDepositAccountCreateBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-009-INT-0105"
+      ]
+     }
+    }
+   }
+  },
+  "SavingsAccountForceWithdrawalBusinessEvent": {
+   "description": "Evento heredado SavingsAccountForceWithdrawalBusinessEvent (extiende SavingsAccountTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "SavingsAccountForceWithdrawalBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/event/business/domain/savings/transaction/SavingsAccountForceWithdrawalBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-009-INT-0106"
+      ]
+     }
+    }
+   }
+  },
+  "SavingsAccountsStayedLockedBusinessEvent": {
+   "description": "Evento heredado SavingsAccountsStayedLockedBusinessEvent (extiende AbstractBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "SavingsAccountsStayedLockedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-savings/src/main/java/org/apache/fineract/cob/savings/SavingsAccountsStayedLockedBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-009-INT-0107"
+      ]
+     }
+    }
+   }
+  },
+  "SavingsActivateBusinessEvent": {
+   "description": "Evento heredado SavingsActivateBusinessEvent (extiende SavingsAccountBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "SavingsActivateBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/event/business/domain/savings/SavingsActivateBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-009-INT-0108"
+      ]
+     }
+    }
+   }
+  },
+  "SavingsApproveBusinessEvent": {
+   "description": "Evento heredado SavingsApproveBusinessEvent (extiende SavingsAccountBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "SavingsApproveBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/event/business/domain/savings/SavingsApproveBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-009-INT-0109"
+      ]
+     }
+    }
+   }
+  },
+  "SavingsCloseBusinessEvent": {
+   "description": "Evento heredado SavingsCloseBusinessEvent (extiende SavingsAccountBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "SavingsCloseBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/event/business/domain/savings/SavingsCloseBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-009-INT-0110"
+      ]
+     }
+    }
+   }
+  },
+  "SavingsCreateBusinessEvent": {
+   "description": "Evento heredado SavingsCreateBusinessEvent (extiende SavingsAccountBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "SavingsCreateBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/event/business/domain/savings/SavingsCreateBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-009-INT-0111"
+      ]
+     }
+    }
+   }
+  },
+  "SavingsDepositBusinessEvent": {
+   "description": "Evento heredado SavingsDepositBusinessEvent (extiende SavingsAccountTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "SavingsDepositBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/event/business/domain/savings/transaction/SavingsDepositBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-009-INT-0112"
+      ]
+     }
+    }
+   }
+  },
+  "SavingsPostInterestBusinessEvent": {
+   "description": "Evento heredado SavingsPostInterestBusinessEvent (extiende SavingsAccountBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "SavingsPostInterestBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/event/business/domain/savings/SavingsPostInterestBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-009-INT-0113"
+      ]
+     }
+    }
+   }
+  },
+  "SavingsRejectBusinessEvent": {
+   "description": "Evento heredado SavingsRejectBusinessEvent (extiende SavingsAccountBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "SavingsRejectBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/event/business/domain/savings/SavingsRejectBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-009-INT-0114"
+      ]
+     }
+    }
+   }
+  },
+  "SavingsWithdrawalBusinessEvent": {
+   "description": "Evento heredado SavingsWithdrawalBusinessEvent (extiende SavingsAccountTransactionBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "SavingsWithdrawalBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/event/business/domain/savings/transaction/SavingsWithdrawalBusinessEvent.java",
+      "line": 25,
+      "requirements": [
+       "APP-009-INT-0115"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

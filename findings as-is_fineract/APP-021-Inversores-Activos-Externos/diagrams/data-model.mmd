@@ -1,0 +1,125 @@
+erDiagram
+  m_external_asset_owner {
+    BIGINT id PK
+    varchar external_id
+    bigint created_by
+    datetime created_on_utc
+    bigint last_modified_by
+    datetime last_modified_on_utc
+  }
+  m_external_asset_owner_transfer {
+    BIGINT id PK
+    BIGINT owner_id
+    VARCHAR external_id
+    VARCHAR status
+    VARCHAR purchase_price_ratio
+    DATE settlement_date
+    DATE effective_date_from
+    DATe effective_date_to
+    bigint created_by
+    datetime created_on_utc
+    bigint last_modified_by
+    datetime last_modified_on_utc
+  }
+  m_external_asset_owner_transfer_loan_mapping {
+    BIGINT id PK
+    bigint loan_id
+    bigint owner_transfer_id
+    bigint created_by
+    datetime created_on_utc
+    bigint last_modified_by
+    datetime last_modified_on_utc
+  }
+  m_external_asset_owner_transfer_details {
+    BIGINT id PK
+    BIGINT asset_owner_transfer_id
+    DECIMAL total_outstanding_derived
+    DECIMAL principal_outstanding_derived
+    DECIMAL interest_outstanding_derived
+    DECIMAL fee_charges_outstanding_derived
+    DECIMAL penalty_charges_outstanding_derived
+    DECIMAL total_overpaid_derived
+    BIGINT created_by
+    datetime created_on_utc
+    BIGINT last_modified_by
+    datetime last_modified_on_utc
+  }
+  m_external_asset_owner_transfer_journal_entry_mapping {
+    BIGINT id PK
+    bigint journal_entry_id
+    bigint owner_transfer_id
+    bigint created_by
+    datetime created_on_utc
+    bigint last_modified_by
+    datetime last_modified_on_utc
+  }
+  m_external_asset_owner_journal_entry_mapping {
+    BIGINT id PK
+    bigint journal_entry_id
+    bigint owner_id
+    bigint created_by
+    datetime created_on_utc
+    bigint last_modified_by
+    datetime last_modified_on_utc
+  }
+  m_external_asset_owner_loan_product_configurable_attributes {
+    BIGINT id PK
+    BIGINT loan_product_id
+    VARCHAR attribute_key
+    VARCHAR attribute_value
+    BIGINT created_by
+    DATETIME created_on_utc
+    BIGINT last_modified_by
+    DATETIME last_modified_on_utc
+  }
+  m_external_asset_owner_loan_attribute_snapshot {
+    BIGINT id PK
+    BIGINT loan_id
+    BIGINT external_asset_owner_transfer_id
+    BIGINT created_by
+    DATETIME created_on_utc
+    BIGINT last_modified_by
+    DATETIME last_modified_on_utc
+  }
+  m_external_asset_owner_loan_attribute {
+    BIGINT id PK
+    BIGINT snapshot_id
+    VARCHAR attribute_key
+    VARCHAR attribute_value
+    BIGINT created_by
+    DATETIME created_on_utc
+    BIGINT last_modified_by
+    DATETIME last_modified_on_utc
+  }
+  m_appuser ||--o{ m_external_asset_owner : "FK_external_asset_owner_created_by"
+  m_appuser ||--o{ m_external_asset_owner : "FK_external_asset_owner_modified_by"
+  m_appuser ||--o{ m_external_asset_owner_transfer : "FK_external_asset_owner_transfer_created_by"
+  m_appuser ||--o{ m_external_asset_owner_transfer : "FK_external_asset_owner_transfer_modified_by"
+  m_external_asset_owner ||--o{ m_external_asset_owner_transfer : "FK_external_asset_owner_transfer_owner_id"
+  m_loan ||--o{ m_external_asset_owner_transfer : "FK_external_asset_owner_transfer_loan_id"
+  m_loan ||--o{ m_external_asset_owner_transfer : "FK_external_asset_owner_transfer_loan_id"
+  m_external_asset_owner ||--o{ m_external_asset_owner_transfer : "FK_external_asset_owner_transfer_previous_owner"
+  m_appuser ||--o{ m_external_asset_owner_transfer_loan_mapping : "FK_external_asset_owner_transfer_loan_mapping_created_by"
+  m_appuser ||--o{ m_external_asset_owner_transfer_loan_mapping : "FK_external_asset_owner_transfer_loan_mapping_modified_by"
+  m_loan ||--o{ m_external_asset_owner_transfer_loan_mapping : "FK_external_asset_owner_transfer_loan_mapping_loan_id"
+  m_external_asset_owner_transfer ||--o{ m_external_asset_owner_transfer_loan_mapping : "FK_external_asset_owner_transfer_loan_mapping_owner_transfer_id"
+  m_appuser ||--o{ m_external_asset_owner_transfer_details : "FK_external_asset_owner_transfer_details_created_by"
+  m_appuser ||--o{ m_external_asset_owner_transfer_details : "FK_external_asset_owner_transfer_details_modified_by"
+  m_appuser ||--o{ m_external_asset_owner_transfer_journal_entry_mapping : "FK_ext_asset_owner_transfer_je_mapping_created_by"
+  m_appuser ||--o{ m_external_asset_owner_transfer_journal_entry_mapping : "FK_ext_asset_owner_transfer_je_mapping_modified_by"
+  acc_gl_journal_entry ||--o{ m_external_asset_owner_transfer_journal_entry_mapping : "FK_ext_asset_owner_transfer_je_mapping_journal_entry_id"
+  m_external_asset_owner_transfer ||--o{ m_external_asset_owner_transfer_journal_entry_mapping : "FK_ext_asset_owner_transfer_je_mapping_owner_transfer_id"
+  m_appuser ||--o{ m_external_asset_owner_journal_entry_mapping : "FK_ext_asset_owner_je_mapping_created_by"
+  m_appuser ||--o{ m_external_asset_owner_journal_entry_mapping : "FK_ext_asset_owner_je_mapping_modified_by"
+  acc_gl_journal_entry ||--o{ m_external_asset_owner_journal_entry_mapping : "FK_ext_asset_owner_je_mapping_journal_entry_id"
+  m_external_asset_owner ||--o{ m_external_asset_owner_journal_entry_mapping : "FK_ext_asset_owner_je_mapping_owner_id"
+  m_appuser ||--o{ m_external_asset_owner_loan_product_configurable_attributes : "FK_ext_asset_owner_lp_conf_attr_created_by"
+  m_appuser ||--o{ m_external_asset_owner_loan_product_configurable_attributes : "FK_ext_asset_owner_lp_conf_attr_modified_by"
+  m_product_loan ||--o{ m_external_asset_owner_loan_product_configurable_attributes : "FK_ext_asset_owner_lp_conf_attr_loan_product_id"
+  m_loan ||--o{ m_external_asset_owner_loan_attribute_snapshot : "FK_ext_asset_owner_loan_attr_snapshot_loan_id"
+  m_external_asset_owner_transfer ||--o{ m_external_asset_owner_loan_attribute_snapshot : "FK_ext_asset_owner_loan_attr_snapshot_transfer_id"
+  m_appuser ||--o{ m_external_asset_owner_loan_attribute_snapshot : "FK_ext_asset_owner_loan_attr_snapshot_created_by"
+  m_appuser ||--o{ m_external_asset_owner_loan_attribute_snapshot : "FK_ext_asset_owner_loan_attr_snapshot_modified_by"
+  m_external_asset_owner_loan_attribute_snapshot ||--o{ m_external_asset_owner_loan_attribute : "FK_ext_asset_owner_loan_attr_snapshot_id"
+  m_appuser ||--o{ m_external_asset_owner_loan_attribute : "FK_ext_asset_owner_loan_attr_created_by"
+  m_appuser ||--o{ m_external_asset_owner_loan_attribute : "FK_ext_asset_owner_loan_attr_modified_by"

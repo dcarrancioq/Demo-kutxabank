@@ -1,0 +1,15 @@
+flowchart LR
+  APP_023["APP-023 Interoperabilidad de pagos"]:::main
+  APP_009["APP-009 Ahorro y depósitos"] --> APP_023
+  APP_023 --> APP_001["APP-001 Plataforma núcleo, configuración y multi-tenancy"]
+  APP_023 --> APP_002["APP-002 Seguridad, usuarios y control de acceso"]
+  APP_023 --> APP_003["APP-003 Procesamiento de comandos, maker-checker, auditoría y Batch API"]
+  APP_023 --> APP_004["APP-004 Organización: oficinas, personal, cajas, festivos y divisas"]
+  APP_023 --> APP_005["APP-005 Clientes, grupos, centros y reuniones"]
+  APP_023 --> APP_006["APP-006 Préstamos (cartera crediticia)"]
+  APP_023 --> APP_009["APP-009 Ahorro y depósitos"]
+  APP_023 --> APP_012["APP-012 Transferencias entre cuentas e instrucciones permanentes"]
+  APP_023 --> APP_013["APP-013 Parametrización financiera: cargos, impuestos, tipos, fondos y medios de pago"]
+  APP_023 -.-> EXT_INTEROP_SWITCH[("Switch de interoperabilidad")]
+  APP_023 -.-> EXT_RDBMS[("Base de datos relacional del tenant")]
+  classDef main fill:#ffecc8,stroke:#c88228

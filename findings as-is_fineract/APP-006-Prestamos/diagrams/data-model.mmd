@@ -1,0 +1,758 @@
+erDiagram
+  m_product_loan {
+    BOOLEAN disallow_expected_disbursements
+    BOOLEAN allow_approved_disbursed_amounts_over_applied
+    VARCHAR over_applied_calculation_type
+    INT over_applied_number
+    BIGINT delinquency_bucket_id
+    VARCHAR loan_transaction_strategy_code
+    VARCHAR loan_transaction_strategy_name
+    INT due_days_for_repayment_event
+    INT overdue_days_for_repayment_event
+    boolean enable_down_payment
+    DECIMAL disbursed_amount_percentage_for_down_payment
+    boolean enable_installment_level_delinquency
+  }
+  m_loan_charge {
+    VARCHAR external_id
+    date submitted_on_date
+    BIGINT loan_disbursement_detail_id
+    BIGINT replaced_loan_charge_id
+    BOOLEAN is_down_payment_fee_override
+    VARCHAR amortization_period_type
+    INT amortization_days
+    VARCHAR amortization_calculation_type
+    VARCHAR amortization_income_type
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+    BIGINT created_by
+  }
+  m_loan_paid_in_advance {
+    BIGINT loan_id PK
+    DECIMAL principal_in_advance_derived
+    DECIMAL interest_in_advance_derived
+    DECIMAL fee_charges_in_advance_derived
+    DECIMAL penalty_charges_in_advance_derived
+    DECIMAL total_in_advance_derived
+  }
+  m_loan_transaction {
+    datetime created_on_utc
+    datetime last_modified_on_utc
+    BIGINT created_by
+    BIGINT last_modified_by
+    VARCHAR charge_refund_charge_type
+    VARCHAR reversal_external_id
+    date reversed_on_date
+    BIGINT version
+    BIGINT classification_cv_id
+    BOOLEAN fee_refund_calculation
+    BOOLEAN is_foreclosure
+    BIGINT id PK
+  }
+  m_loan {
+    datetime created_on_utc
+    BIGINT created_by
+    BIGINT last_modified_by
+    datetime last_modified_on_utc
+    DECIMAL principal_adjustments_derived
+    boolean is_fraud
+    VARCHAR loan_transaction_strategy_code
+    VARCHAR loan_transaction_strategy_name
+    DATE last_closed_business_date
+    date overpaidon_date
+    boolean is_charged_off
+    date charged_off_on_date
+  }
+  m_loan_disbursement_detail {
+    boolean is_reversed
+    BIGINT id PK
+    BIGINT loan_id
+    datetime expected_disburse_date
+    datetime disbursedon_date
+    DECIMAL principal
+    DECIMAL net_disbursal_amount
+  }
+  m_delinquency_range {
+    BIGINT id PK
+    VARCHAR classification
+    BIGINT min_age_days
+    BIGINT max_age_days
+    BIGINT created_by
+    datetime created_on_utc
+    BIGINT version
+    BIGINT last_modified_by
+    datetime last_modified_on_utc
+  }
+  m_delinquency_bucket {
+    BIGINT id PK
+    VARCHAR name
+    BIGINT created_by
+    datetime created_on_utc
+    BIGINT version
+    BIGINT last_modified_by
+    datetime last_modified_on_utc
+    VARCHAR bucket_type
+  }
+  m_delinquency_bucket_mappings {
+    BIGINT id PK
+    BIGINT delinquency_range_id
+    BIGINT delinquency_bucket_id
+    BIGINT created_by
+    datetime created_on_utc
+    BIGINT version
+    BIGINT last_modified_by
+    datetime last_modified_on_utc
+  }
+  m_loan_delinquency_tag_history {
+    BIGINT id PK
+    BIGINT delinquency_range_id
+    BIGINT loan_id
+    DATE addedon_date
+    DATE liftedon_date
+    BIGINT created_by
+    datetime created_on_utc
+    BIGINT version
+    BIGINT last_modified_by
+    datetime last_modified_on_utc
+  }
+  m_loan_repayment_schedule {
+    datetime created_on_utc
+    datetime last_modified_on_utc
+    boolean is_additional
+    DECIMAL credits_amount
+    boolean is_down_payment
+    DECIMAL credited_interest
+    DECIMAL credited_fee
+    DECIMAL credited_penalty
+    boolean is_re_aged
+    BIGINT id PK
+    BIGINT loan_id
+    date fromdate
+  }
+  m_loan_repayment_schedule_history {
+    datetime created_on_utc
+    datetime last_modified_on_utc
+    BIGINT id PK
+    BIGINT loan_id
+    BIGINT loan_reschedule_request_id
+    date fromdate
+    date duedate
+    SMALLINT installment
+    DECIMAL principal_amount
+    DECIMAL interest_amount
+    DECIMAL fee_charges_amount
+    DECIMAL penalty_charges_amount
+  }
+  m_loan_transaction_relation {
+    BIGINT id PK
+    BIGINT from_loan_transaction_id
+    BIGINT to_loan_transaction_id
+    INT relation_type_enum
+    BIGINT created_by
+    datetime created_on_utc
+    BIGINT last_modified_by
+    datetime last_modified_on_utc
+    BIGINT to_loan_charge_id
+  }
+  m_product_loan_configurable_attributes {
+    BIGINT id PK
+    BIGINT loan_product_id
+    boolean amortization_method_enum
+    boolean interest_method_enum
+    boolean loan_transaction_strategy_id
+    boolean interest_calculated_in_period_enum
+    boolean arrearstolerance_amount
+    boolean repay_every
+    boolean moratorium
+    boolean grace_on_arrears_ageing
+  }
+  m_loan_officer_assignment_history {
+    BIGINT id PK
+    BIGINT loan_id
+    BIGINT loan_officer_id
+    date start_date
+    date end_date
+    BIGINT createdby_id
+    datetime created_date
+    datetime lastmodified_date
+    BIGINT lastmodifiedby_id
+  }
+  m_loan_reage_parameter {
+    BIGINT id PK
+    SMALLINT number_of_installments
+    DATE start_date
+    BIGINT created_by
+    BIGINT last_modified_by
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+    BIGINT loan_transaction_id
+    SMALLINT frequency_number
+    VARCHAR frequency_type
+    VARCHAR interest_handling_type
+    INT reage_reason_code_value_id
+  }
+  m_product_loan_recalculation_details {
+    boolean disallow_interest_calc_on_past_due
+    BIGINT id PK
+    BIGINT product_id
+    SMALLINT compound_type_enum
+    SMALLINT reschedule_strategy_enum
+    SMALLINT rest_frequency_type_enum
+    SMALLINT rest_frequency_interval
+    boolean arrears_based_on_original_schedule
+    SMALLINT pre_close_interest_calculation_strategy
+    SMALLINT compounding_frequency_type_enum
+    SMALLINT compounding_frequency_interval
+    INT rest_frequency_nth_day_enum
+  }
+  m_loan_recalculation_details {
+    boolean disallow_interest_calc_on_past_due
+    SMALLINT pre_close_interest_calculation_strategy
+    BIGINT id PK
+    BIGINT loan_id
+    SMALLINT compound_type_enum
+    SMALLINT reschedule_strategy_enum
+    SMALLINT rest_frequency_type_enum
+    SMALLINT rest_frequency_interval
+    SMALLINT compounding_frequency_type_enum
+    SMALLINT compounding_frequency_interval
+    INT rest_frequency_nth_day_enum
+    INT rest_frequency_on_day
+  }
+  m_loan_term_variations {
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    BIGINT created_by
+    BIGINT last_modified_by
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+    BIGINT id PK
+    BIGINT loan_id
+    SMALLINT term_type
+    date applicable_date
+    DECIMAL decimal_value
+    date date_value
+    boolean is_specific_to_installment
+    SMALLINT applied_on_loan_status
+  }
+  m_loan_capitalized_income_balance {
+    BIGINT id PK
+    BIGINT version
+    BIGINT loan_id
+    BIGINT loan_transaction_id
+    DECIMAL amount
+    DATE date
+    DECIMAL unrecognized_amount
+    DECIMAL charged_off_amount
+    DECIMAL amount_adjustment
+    BIGINT created_by
+    DATETIME created_on_utc
+    BIGINT last_modified_by
+  }
+  m_loan_buy_down_fee_balance {
+    BIGINT id PK
+    BIGINT version
+    BIGINT loan_id
+    BIGINT loan_transaction_id
+    DECIMAL amount
+    DATE date
+    DECIMAL unrecognized_amount
+    DECIMAL charged_off_amount
+    DECIMAL amount_adjustment
+    BIGINT created_by
+    DATETIME created_on_utc
+    BIGINT last_modified_by
+  }
+  m_loan_approved_amount_history {
+    BIGINT id PK
+    BIGINT loan_id
+    DECIMAL new_approved_amount
+    DECIMAL old_approved_amount
+    BIGINT created_by
+    DATETIME created_on_utc
+    BIGINT last_modified_by
+    DATETIME last_modified_on_utc
+  }
+  m_loan_amortization_allocation_mapping {
+    BIGINT id PK
+    BIGINT loan_id
+    BIGINT base_loan_transaction_id
+    DATE date
+    BIGINT amortization_loan_transaction_id
+    VARCHAR amortization_type
+    DECIMAL amount
+    BIGINT created_by
+    DATETIME created_on_utc
+    BIGINT last_modified_by
+    DATETIME last_modified_on_utc
+  }
+  m_loan_deferred_charge_balance {
+    BIGINT id PK
+    BIGINT version
+    BIGINT loan_id
+    BIGINT loan_charge_id
+    BIGINT loan_transaction_id
+    DECIMAL amount
+    DECIMAL amount_adjustment
+    DECIMAL unrecognized_amount
+    DECIMAL charged_off_amount
+    DATE date
+    DATE window_end_date
+    VARCHAR period_type
+  }
+  m_loan_product_payment_allocation_rule {
+    BIGINT id PK
+    BIGINT loan_product_id
+    VARCHAR transaction_type
+    TEXT allocation_types
+    VARCHAR future_installment_allocation_rule
+    BIGINT created_by
+    BIGINT last_modified_by
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+  }
+  m_loan_payment_allocation_rule {
+    BIGINT id PK
+    BIGINT loan_id
+    VARCHAR transaction_type
+    TEXT allocation_types
+    VARCHAR future_installment_allocation_rule
+    BIGINT created_by
+    BIGINT last_modified_by
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+  }
+  m_loan_installment_delinquency_tag {
+    BIGINT id PK
+    BIGINT delinquency_range_id
+    BIGINT loan_id
+    BIGINT installment_id
+    DATE addedon_date
+    DATE first_overdue_date
+    DECIMAL outstanding_amount
+    DATE liftedon_date
+    BIGINT created_by
+    BIGINT version
+    BIGINT last_modified_by
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+  }
+  m_loan_delinquency_action {
+    BIGINT id PK
+    BIGINT loan_id
+    VARCHAR action
+    date start_date
+    date end_date
+    BIGINT created_by
+    BIGINT last_modified_by
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+  }
+  m_loan_product_credit_allocation_rule {
+    BIGINT id PK
+    BIGINT loan_product_id
+    VARCHAR transaction_type
+    TEXT allocation_types
+    BIGINT created_by
+    BIGINT last_modified_by
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+    VARCHAR allocation_strategy
+  }
+  m_loan_credit_allocation_rule {
+    BIGINT id PK
+    BIGINT loan_id
+    VARCHAR transaction_type
+    TEXT allocation_types
+    BIGINT created_by
+    BIGINT last_modified_by
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+    VARCHAR allocation_strategy
+  }
+  m_loan_status_change_history {
+    BIGINT id PK
+    BIGINT loan_id
+    VARCHAR status_code
+    date status_change_business_date
+    BIGINT created_by
+    BIGINT last_modified_by
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+  }
+  m_loan_reamortization_parameter {
+    BIGINT id PK
+    BIGINT loan_transaction_id
+    VARCHAR interest_handling_type
+    INT reamortization_reason_code_value_id
+    BIGINT created_by
+    BIGINT last_modified_by
+    TIMESTAMP_WITH_TIME_ZONE created_on_utc
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+  }
+  m_loan_charge_tax_details {
+    BIGINT id PK
+    BIGINT loan_charge_id
+    BIGINT tax_component_id
+    DECIMAL amount
+  }
+  m_loan_progressive_model {
+    BIGINT id PK
+    INT version
+    BIGINT loan_id
+    TEXT json_model
+    DATE business_date
+    TIMESTAMP_WITH_TIME_ZONE last_modified_on_utc
+    VARCHAR json_model_version
+  }
+  glim_accounts {
+    BIGINT id PK
+    BIGINT group_id
+    VARCHAR account_number
+    DECIMAL principal_amount
+    INT child_accounts_count
+    boolean accepting_child
+    SMALLINT loan_status_id
+    DECIMAL application_id
+  }
+  m_client_collateral_management {
+    BIGINT id PK
+    DECIMAL quantity
+    BIGINT client_id
+    BIGINT collateral_id
+  }
+  m_collateral_management {
+    BIGINT id PK
+    VARCHAR name
+    VARCHAR quality
+    DECIMAL base_price
+    VARCHAR unit_type
+    DECIMAL pct_to_base
+    BIGINT currency
+  }
+  m_guarantor {
+    BIGINT id PK
+    BIGINT loan_id
+    INT client_reln_cv_id
+    SMALLINT type_enum
+    BIGINT entity_id
+    VARCHAR firstname
+    VARCHAR lastname
+    date dob
+    VARCHAR address_line_1
+    VARCHAR address_line_2
+    VARCHAR city
+    VARCHAR state
+  }
+  m_guarantor_funding_details {
+    BIGINT id PK
+    BIGINT guarantor_id
+    BIGINT account_associations_id
+    DECIMAL amount
+    DECIMAL amount_released_derived
+    DECIMAL amount_remaining_derived
+    DECIMAL amount_transfered_derived
+    SMALLINT status_enum
+  }
+  m_guarantor_transaction {
+    BIGINT id PK
+    BIGINT guarantor_fund_detail_id
+    BIGINT loan_transaction_id
+    BIGINT deposit_on_hold_transaction_id
+    boolean is_reversed
+  }
+  m_loan_arrears_aging {
+    BIGINT loan_id PK
+    DECIMAL principal_overdue_derived
+    DECIMAL interest_overdue_derived
+    DECIMAL fee_charges_overdue_derived
+    DECIMAL penalty_charges_overdue_derived
+    DECIMAL total_overdue_derived
+    date overdue_since_date_derived
+  }
+  m_loan_charge_paid_by {
+    BIGINT id PK
+    BIGINT loan_transaction_id
+    BIGINT loan_charge_id
+    DECIMAL amount
+    SMALLINT installment_number
+  }
+  m_loan_collateral {
+    BIGINT id PK
+    BIGINT loan_id
+    INT type_cv_id
+    DECIMAL value
+    VARCHAR description
+  }
+  m_loan_collateral_management {
+    BIGINT id PK
+    DECIMAL quantity
+    BIGINT loan_id
+    BIGINT client_collateral_id
+    boolean is_released
+    BIGINT transaction_id
+  }
+  m_loan_installment_charge {
+    BIGINT id PK
+    BIGINT loan_charge_id
+    BIGINT loan_schedule_id
+    date due_date
+    DECIMAL amount
+    DECIMAL amount_paid_derived
+    DECIMAL amount_waived_derived
+    DECIMAL amount_writtenoff_derived
+    DECIMAL amount_outstanding_derived
+    boolean is_paid_derived
+    boolean waived
+    DECIMAL amount_through_charge_payment
+  }
+  m_loan_interest_recalculation_additional_details {
+    BIGINT id PK
+    BIGINT loan_repayment_schedule_id
+    date effective_date
+    DECIMAL amount
+  }
+  m_loan_overdue_installment_charge {
+    BIGINT id PK
+    BIGINT loan_charge_id
+    BIGINT loan_schedule_id
+    INT frequency_number
+  }
+  m_loan_rate {
+    BIGINT loan_id PK
+    BIGINT rate_id PK
+  }
+  m_loan_reschedule_request {
+    BIGINT id PK
+    BIGINT loan_id
+    SMALLINT status_enum
+    SMALLINT reschedule_from_installment
+    date reschedule_from_date
+    boolean recalculate_interest
+    INT reschedule_reason_cv_id
+    VARCHAR reschedule_reason_comment
+    date submitted_on_date
+    BIGINT submitted_by_user_id
+    date approved_on_date
+    BIGINT approved_by_user_id
+  }
+  m_loan_reschedule_request_term_variations_mapping {
+    BIGINT id PK
+    BIGINT loan_reschedule_request_id
+    BIGINT loan_term_variations_id
+  }
+  m_loan_topup {
+    BIGINT id PK
+    BIGINT loan_id
+    BIGINT closure_loan_id
+    BIGINT account_transfer_details_id
+    DECIMAL topup_amount
+  }
+  m_loan_tranche_charges {
+    BIGINT id PK
+    BIGINT loan_id
+    BIGINT charge_id
+  }
+  m_loan_tranche_disbursement_charge {
+    BIGINT id PK
+    BIGINT loan_charge_id
+    BIGINT disbursement_detail_id
+  }
+  m_loan_transaction_repayment_schedule_mapping {
+    BIGINT id PK
+    BIGINT loan_transaction_id
+    BIGINT loan_repayment_schedule_id
+    DECIMAL amount
+    DECIMAL principal_portion_derived
+    DECIMAL interest_portion_derived
+    DECIMAL fee_charges_portion_derived
+    DECIMAL penalty_charges_portion_derived
+  }
+  m_product_loan_charge {
+    BIGINT product_loan_id PK
+    BIGINT charge_id PK
+  }
+  m_product_loan_floating_rates {
+    BIGINT id PK
+    BIGINT loan_product_id
+    BIGINT floating_rates_id
+    DECIMAL interest_rate_differential
+    DECIMAL min_differential_lending_rate
+    DECIMAL default_differential_lending_rate
+    DECIMAL max_differential_lending_rate
+    boolean is_floating_interest_rate_calculation_allowed
+  }
+  m_product_loan_guarantee_details {
+    BIGINT id PK
+    BIGINT loan_product_id
+    DECIMAL mandatory_guarantee
+    DECIMAL minimum_guarantee_from_own_funds
+    DECIMAL minimum_guarantee_from_guarantor_funds
+  }
+  m_product_loan_rate {
+    BIGINT product_loan_id PK
+    BIGINT rate_id PK
+  }
+  m_product_loan_variable_installment_config {
+    BIGINT id PK
+    BIGINT loan_product_id
+    INT minimum_gap
+    INT maximum_gap
+  }
+  m_product_loan_variations_borrower_cycle {
+    BIGINT id PK
+    BIGINT loan_product_id
+    INT borrower_cycle_number
+    INT value_condition
+    INT param_type
+    DECIMAL default_value
+    DECIMAL max_value
+    DECIMAL min_value
+  }
+  m_delinquency_bucket ||--o{ m_product_loan : "FK_m_product_loan_m_delinquency_bucket"
+  m_fund ||--o{ m_product_loan : "FKA6A8A7D77240145"
+  ref_loan_transaction_processing_strategy ||--o{ m_product_loan : "FK_ltp_strategy"
+  m_loan_disbursement_detail ||--o{ m_loan_charge : "FK_m_loan_charge_m_loan_disbursement_detail"
+  m_loan_charge ||--o{ m_loan_charge : "FK_m_loan_charge_replaced_loan_charge"
+  m_appuser ||--o{ m_loan_charge : "FK_loan_charge_created_by"
+  m_appuser ||--o{ m_loan_charge : "FK_loan_charge_last_modified_by"
+  m_charge ||--o{ m_loan_charge : "m_loan_charge_ibfk_1"
+  m_loan ||--o{ m_loan_charge : "m_loan_charge_ibfk_2"
+  m_loan ||--o{ m_loan_paid_in_advance : "m_loan_paid_in_advance_ibfk_1"
+  m_appuser ||--o{ m_loan_transaction : "FK_loan_transaction_created_by"
+  m_appuser ||--o{ m_loan_transaction : "FK_loan_transaction_last_modified_by"
+  m_loan ||--o{ m_loan_transaction : "FKCFCEA42640BE0710"
+  m_office ||--o{ m_loan_transaction : "FK_m_loan_transaction_m_office"
+  m_payment_detail ||--o{ m_loan_transaction : "FK_m_loan_transaction_m_payment_detail"
+  m_appuser ||--o{ m_loan : "FK_loan_created_by"
+  m_appuser ||--o{ m_loan : "FK_loan_last_modified_by"
+  m_fund ||--o{ m_loan : "FK7C885877240145"
+  m_client ||--o{ m_loan : "FKB6F935D87179A0CB"
+  m_product_loan ||--o{ m_loan : "FKB6F935D8C8D4B434"
+  m_appuser ||--o{ m_loan : "FK_approvedon_userid"
+  m_appuser ||--o{ m_loan : "FK_closedon_userid"
+  m_appuser ||--o{ m_loan : "FK_disbursedon_userid"
+  glim_accounts ||--o{ m_loan : "FK_glim_id"
+  ref_loan_transaction_processing_strategy ||--o{ m_loan : "FK_loan_ltp_strategy"
+  m_staff ||--o{ m_loan : "FK_m_loan_m_staff"
+  m_code_value ||--o{ m_loan : "FK_m_loanpurpose_codevalue"
+  m_appuser ||--o{ m_loan : "FK_rejectedon_userid"
+  m_appuser ||--o{ m_loan : "FK_submittedon_userid"
+  m_appuser ||--o{ m_loan : "FK_withdrawnon_userid"
+  m_code_value ||--o{ m_loan : "FK_writeoffreason_m_loan_m_code_value"
+  m_group ||--o{ m_loan : "m_loan_ibfk_1"
+  m_loan ||--o{ m_loan_disbursement_detail : "FK_loan_disbursement_detail_loan_id"
+  m_delinquency_range ||--o{ m_delinquency_bucket_mappings : "FK_m_delinquency_range_mapping"
+  m_delinquency_bucket ||--o{ m_delinquency_bucket_mappings : "FK_m_delinquency_bucket_mapping"
+  m_delinquency_range ||--o{ m_loan_delinquency_tag_history : "FK_m_delinquency_tags_range"
+  m_loan ||--o{ m_loan_delinquency_tag_history : "FK_m_delinquency_tags_loan"
+  m_appuser ||--o{ m_loan_repayment_schedule : "FK_loan_repayment_schedule_created_by"
+  m_appuser ||--o{ m_loan_repayment_schedule : "FK_loan_repayment_schedule_last_modified_by"
+  m_loan ||--o{ m_loan_repayment_schedule : "FK488B92AA40BE0710"
+  m_loan ||--o{ m_loan_repayment_schedule_history : "m_loan_repayment_schedule_history_ibfk_1"
+  m_loan_reschedule_request ||--o{ m_loan_repayment_schedule_history : "m_loan_repayment_schedule_history_ibfk_2"
+  m_loan_transaction ||--o{ m_loan_transaction_relation : "FK_m_loan_transaction_from_relation"
+  m_loan_transaction ||--o{ m_loan_transaction_relation : "FK_m_loan_transaction_to_relation"
+  m_loan_charge ||--o{ m_loan_transaction_relation : "FK_m_loan_charge_to_relation"
+  m_product_loan ||--o{ m_product_loan_configurable_attributes : "fk_m_product_loan_configurable_attributes_0001"
+  m_loan ||--o{ m_loan_officer_assignment_history : "fk_m_loan_officer_assignment_history_0001"
+  m_staff ||--o{ m_loan_officer_assignment_history : "fk_m_loan_officer_assignment_history_0002"
+  m_code_value ||--o{ m_loan_reage_parameter : "FK_reage_reason_code_m_code_value"
+  m_product_loan ||--o{ m_product_loan_recalculation_details : "FK_m_product_loan_m_product_loan_recalculation_details"
+  m_loan ||--o{ m_loan_recalculation_details : "FK_m_loan_m_loan_recalculation_details"
+  m_appuser ||--o{ m_loan_term_variations : "FK_loan_term_variations_created_by"
+  m_appuser ||--o{ m_loan_term_variations : "FK_loan_term_variations_last_modified_by"
+  m_loan ||--o{ m_loan_term_variations : "FK_loan_id_m_loan_id"
+  m_appuser ||--o{ m_loan_capitalized_income_balance : "FK_loan_capitalized_income_balance_created_by"
+  m_appuser ||--o{ m_loan_capitalized_income_balance : "FK_loan_capitalized_income_balance_last_modified_by"
+  m_loan ||--o{ m_loan_capitalized_income_balance : "FK_loan_capitalized_income_balance_loan_id"
+  m_loan_transaction ||--o{ m_loan_capitalized_income_balance : "FK_loan_capitalized_income_balance_transaction_id"
+  m_appuser ||--o{ m_loan_buy_down_fee_balance : "FK_loan_buy_down_fees_balance_created_by"
+  m_appuser ||--o{ m_loan_buy_down_fee_balance : "FK_loan_buy_down_fees_balance_last_modified_by"
+  m_loan ||--o{ m_loan_buy_down_fee_balance : "FK_loan_buy_down_fees_balance_loan_id"
+  m_loan_transaction ||--o{ m_loan_buy_down_fee_balance : "FK_loan_buy_down_fees_balance_transaction_id"
+  m_appuser ||--o{ m_loan_approved_amount_history : "FK_loan_approved_amount_history_created_by"
+  m_appuser ||--o{ m_loan_approved_amount_history : "FK_loan_approved_amount_history_last_modified_by"
+  m_loan ||--o{ m_loan_approved_amount_history : "FK_loan_approved_amount_history_loan_id"
+  m_appuser ||--o{ m_loan_amortization_allocation_mapping : "FK_laam_created_by"
+  m_appuser ||--o{ m_loan_amortization_allocation_mapping : "FK_laam_last_modified_by"
+  m_loan ||--o{ m_loan_amortization_allocation_mapping : "FK_laam_loan_id"
+  m_loan_transaction ||--o{ m_loan_amortization_allocation_mapping : "FK_laam_base_transaction_id"
+  m_loan_transaction ||--o{ m_loan_amortization_allocation_mapping : "FK_laam_amortization_transaction_id"
+  m_appuser ||--o{ m_loan_deferred_charge_balance : "FK_loan_deferred_charge_balance_created_by"
+  m_appuser ||--o{ m_loan_deferred_charge_balance : "FK_loan_deferred_charge_balance_last_modified_by"
+  m_loan ||--o{ m_loan_deferred_charge_balance : "FK_loan_deferred_charge_balance_loan_id"
+  m_loan_charge ||--o{ m_loan_deferred_charge_balance : "FK_loan_deferred_charge_balance_loan_charge_id"
+  m_loan_transaction ||--o{ m_loan_deferred_charge_balance : "FK_loan_deferred_charge_balance_transaction_id"
+  m_appuser ||--o{ m_loan_product_payment_allocation_rule : "FK_loan_product_payment_allocation_rule_created_by"
+  m_appuser ||--o{ m_loan_product_payment_allocation_rule : "FK_loan_product_payment_allocation_rule_last_modified_by"
+  m_appuser ||--o{ m_loan_payment_allocation_rule : "FK_loan_payment_allocation_rule_created_by"
+  m_appuser ||--o{ m_loan_payment_allocation_rule : "FK_loan_payment_allocation_rule_last_modified_by"
+  m_delinquency_range ||--o{ m_loan_installment_delinquency_tag : "FK_m_delinquency_installment_tags_range"
+  m_loan ||--o{ m_loan_installment_delinquency_tag : "FK_m_delinquency_installment_tags_loan"
+  m_loan ||--o{ m_loan_delinquency_action : "FK_m_loan_delinquency_action_loan"
+  m_appuser ||--o{ m_loan_product_credit_allocation_rule : "FK_loan_product_credit_allocation_rule_created_by"
+  m_appuser ||--o{ m_loan_product_credit_allocation_rule : "FK_loan_product_credit_allocation_rule_last_modified_by"
+  m_appuser ||--o{ m_loan_credit_allocation_rule : "FK_loan_credit_allocation_rule_created_by"
+  m_appuser ||--o{ m_loan_credit_allocation_rule : "FK_loan_credit_allocation_rule_last_modified_by"
+  m_appuser ||--o{ m_loan_status_change_history : "FK_oan_status_change_history_created_by"
+  m_appuser ||--o{ m_loan_status_change_history : "FK_loan_status_change_history_last_modified_by"
+  m_code_value ||--o{ m_loan_reamortization_parameter : "FK_reamortization_reason_code_m_code_value"
+  m_loan_charge ||--o{ m_loan_charge_tax_details : "fk_loan_charge_tax_details_charge"
+  m_tax_component ||--o{ m_loan_charge_tax_details : "fk_loan_charge_tax_details_component"
+  m_loan ||--o{ m_loan_progressive_model : "FK_M_LOAN_PROGRESSIVE_MODEL_ON_LOAN"
+  m_group ||--o{ glim_accounts : "FK_group_id"
+  m_client ||--o{ m_client_collateral_management : "fkClient"
+  m_collateral_management ||--o{ m_client_collateral_management : "fkCollateral"
+  m_collateral_management ||--o{ m_client_collateral_management : "fkCollateral"
+  m_client ||--o{ m_client_collateral_management : "fkClient"
+  m_currency ||--o{ m_collateral_management : "fkCurrencyCode"
+  m_currency ||--o{ m_collateral_management : "fkCurrencyCode"
+  m_code_value ||--o{ m_guarantor : "FK_m_guarantor_m_code_value"
+  m_loan ||--o{ m_guarantor : "FK_m_guarantor_m_loan"
+  m_portfolio_account_associations ||--o{ m_guarantor_funding_details : "FK_m_guarantor_fund_details_account_associations_id"
+  m_guarantor ||--o{ m_guarantor_funding_details : "FK_m_guarantor_fund_details_m_guarantor"
+  m_guarantor_funding_details ||--o{ m_guarantor_transaction : "FK_guarantor_transaction_guarantor_fund_detail"
+  m_deposit_account_on_hold_transaction ||--o{ m_guarantor_transaction : "FK_guarantor_transaction_m_deposit_account_on_hold_transaction"
+  m_loan_transaction ||--o{ m_guarantor_transaction : "FK_guarantor_transaction_m_loan_transaction"
+  m_loan ||--o{ m_loan_arrears_aging : "m_loan_arrears_aging_ibfk_1"
+  m_loan_charge ||--o{ m_loan_charge_paid_by : "FK__m_loan_charge"
+  m_loan_transaction ||--o{ m_loan_charge_paid_by : "FK__m_loan_transaction"
+  m_code_value ||--o{ m_loan_collateral : "FK_collateral_code_value"
+  m_loan ||--o{ m_loan_collateral : "FK_collateral_m_loan"
+  m_client_collateral_management ||--o{ m_loan_collateral_management : "fkClientCollateral"
+  m_loan ||--o{ m_loan_collateral_management : "fkLoan"
+  m_loan_transaction ||--o{ m_loan_collateral_management : "fkTransaction"
+  m_client_collateral_management ||--o{ m_loan_collateral_management : "fkClientCollateral"
+  m_loan ||--o{ m_loan_collateral_management : "fkLoan"
+  m_loan_transaction ||--o{ m_loan_collateral_management : "fkTransaction"
+  m_loan_charge ||--o{ m_loan_installment_charge : "FK_loan_charge_id_charge_schedule"
+  m_loan_repayment_schedule ||--o{ m_loan_installment_charge : "FK_loan_schedule_id_charge_schedule"
+  m_loan_repayment_schedule ||--o{ m_loan_interest_recalculation_additional_details : "FK_additional_details_repayment_schedule_id"
+  m_loan_charge ||--o{ m_loan_overdue_installment_charge : "FK_m_loan_overdue_installment_charge_m_loan_charge"
+  m_loan_repayment_schedule ||--o{ m_loan_overdue_installment_charge : "FK_m_loan_overdue_installment_charge_m_loan_repayment_schedule"
+  m_loan ||--o{ m_loan_rate : "FK_M_LOAN_RATE_LOAN"
+  m_rate ||--o{ m_loan_rate : "FK_M_LOAN_RATE_RATE"
+  m_loan ||--o{ m_loan_reschedule_request : "m_loan_reschedule_request_ibfk_1"
+  m_code_value ||--o{ m_loan_reschedule_request : "m_loan_reschedule_request_ibfk_2"
+  m_appuser ||--o{ m_loan_reschedule_request : "m_loan_reschedule_request_ibfk_3"
+  m_appuser ||--o{ m_loan_reschedule_request : "m_loan_reschedule_request_ibfk_4"
+  m_appuser ||--o{ m_loan_reschedule_request : "m_loan_reschedule_request_ibfk_5"
+  m_loan_reschedule_request ||--o{ m_loan_reschedule_request_term_variations_mapping : "FK__m_loan_reschedule_request"
+  m_loan_term_variations ||--o{ m_loan_reschedule_request_term_variations_mapping : "FK__m_loan_term_variations"
+  m_account_transfer_details ||--o{ m_loan_topup : "m_loan_topup_FK_account_transfer_details_id"
+  m_loan ||--o{ m_loan_topup : "m_loan_topup_FK_closure_loan_id"
+  m_loan ||--o{ m_loan_topup : "m_loan_topup_FK_loan_id"
+  m_charge ||--o{ m_loan_tranche_charges : "FK_m_loan_tranche_charges_m_charge"
+  m_loan ||--o{ m_loan_tranche_charges : "FK_m_loan_tranche_charges_m_loan"
+  m_loan_charge ||--o{ m_loan_tranche_disbursement_charge : "FK_m_loan_tranche_disbursement_charge_m_loan_charge"
+  m_loan_disbursement_detail ||--o{ m_loan_tranche_disbursement_charge : "FK_m_loan_tranche_disbursement_charge_m_loan_disbursement_detail"
+  m_loan_repayment_schedule ||--o{ m_loan_transaction_repayment_schedule_mapping : "FK_mappings_m_loan_repayment_schedule"
+  m_loan_transaction ||--o{ m_loan_transaction_repayment_schedule_mapping : "FK_mappings_m_loan_transaction"
+  m_charge ||--o{ m_product_loan_charge : "m_product_loan_charge_ibfk_1"
+  m_product_loan ||--o{ m_product_loan_charge : "m_product_loan_charge_ibfk_2"
+  m_floating_rates ||--o{ m_product_loan_floating_rates : "FK_mappings_m_floating_rates_id"
+  m_product_loan ||--o{ m_product_loan_floating_rates : "FK_mappings_m_product_loan_id"
+  m_product_loan ||--o{ m_product_loan_guarantee_details : "FK_guarantee_details_loan_product"
+  m_product_loan ||--o{ m_product_loan_rate : "FK_M_PRODUCT_LOAN_RATE_LOAN"
+  m_rate ||--o{ m_product_loan_rate : "FK_M_PRODUCT_LOAN_RATE_RATE"
+  m_product_loan ||--o{ m_product_loan_variable_installment_config : "FK_mappings_m_variable_product_loan_id"
+  m_product_loan ||--o{ m_product_loan_variations_borrower_cycle : "borrower_cycle_loan_product_FK"
+  m_product_loan ||--o{ m_product_mix : "FK_m_product_mix_product_id_to_m_product_loan"

@@ -1,0 +1,18 @@
+erDiagram
+  m_external_event {
+    BIGINT id PK
+    VARCHAR type
+    timestamp created_at
+    VARCHAR status
+    date business_date
+    BYTEA data
+    VARCHAR idempotency_key
+    timestamp sent_at
+    VARCHAR schema
+    VARCHAR category
+    BIGINT aggregate_root_id
+  }
+  m_external_event_configuration {
+    VARCHAR type PK
+    boolean enabled
+  }

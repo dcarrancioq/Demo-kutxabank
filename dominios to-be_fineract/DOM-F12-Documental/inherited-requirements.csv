@@ -1,0 +1,127 @@
+requirement_id,role,mapping_type,as_is_application,requirement_type,capability,title,applicability,approval_status
+APP-001-BR-0028,OWNER,RELOCATED,APP-001,BR,Plantillas de documentos,Regla: validation.msg.template.,APPLICABLE,NOT_REQUIRED
+APP-001-DATA-0022,OWNER,RELOCATED,APP-001,DATA,Plantillas de documentos,Tabla m_template (entidad Template),APPLICABLE,NOT_REQUIRED
+APP-001-DATA-0024,OWNER,RELOCATED,APP-001,DATA,Plantillas de documentos,Tabla m_templatemappers (entidad TemplateMapper),APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0152,OWNER,RELOCATED,APP-001,ERR,Plantillas de documentos,Error IllegalArgumentException (Invalid template entity id: ),APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0153,OWNER,RELOCATED,APP-001,ERR,Plantillas de documentos,Error IllegalArgumentException (Invalid template type id: ),APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0154,OWNER,RELOCATED,APP-001,ERR,Plantillas de documentos,Error PartialsNotSupportedException (Partials are not supported in templates: ),APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0155,OWNER,RELOCATED,APP-001,ERR,Plantillas de documentos,Error TemplateNotFoundException (error.msg.template.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0156,OWNER,RELOCATED,APP-001,ERR,Plantillas de documentos,Error TemplateTypeInvalidException (error.msg.template.typeId.invalid),APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0157,OWNER,RELOCATED,APP-001,ERR,Plantillas de documentos,Error TemplateNotFoundException (error.msg.template.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0158,OWNER,RELOCATED,APP-001,ERR,Plantillas de documentos,Error TemplateNotFoundException (error.msg.template.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0159,OWNER,RELOCATED,APP-001,ERR,Plantillas de documentos,Error TemplateForbiddenException (error.msg.template.url.forbidden),APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0186,OWNER,RELOCATED,APP-001,ERR,Plantillas de documentos,Catálogo de error PartialsNotSupportedException,APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0196,OWNER,RELOCATED,APP-001,ERR,Plantillas de documentos,Catálogo de error TemplateForbiddenException,APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0197,OWNER,RELOCATED,APP-001,ERR,Plantillas de documentos,Catálogo de error TemplateNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-001-ERR-0198,OWNER,RELOCATED,APP-001,ERR,Plantillas de documentos,Catálogo de error TemplateTypeInvalidException,APPLICABLE,NOT_REQUIRED
+APP-001-FR-0020,OWNER,RELOCATED,APP-001,FR,Plantillas de documentos,Consultar: Retrieve all UGDs,APPLICABLE,NOT_REQUIRED
+APP-001-FR-0021,OWNER,RELOCATED,APP-001,FR,Plantillas de documentos,Consultar: Retrieve UGD Details Template,APPLICABLE,NOT_REQUIRED
+APP-001-FR-0022,OWNER,RELOCATED,APP-001,FR,Plantillas de documentos,Consultar: Retrieve a UGD,APPLICABLE,NOT_REQUIRED
+APP-001-FR-0023,OWNER,RELOCATED,APP-001,FR,Plantillas de documentos,Consultar: /v1/templates/{templateId}/template,APPLICABLE,NOT_REQUIRED
+APP-001-FR-0040,OWNER,RELOCATED,APP-001,FR,Plantillas de documentos,Procesar TemplateCreateRequest,APPLICABLE,NOT_REQUIRED
+APP-001-FR-0041,OWNER,RELOCATED,APP-001,FR,Plantillas de documentos,Procesar TemplateDeleteRequest,APPLICABLE,NOT_REQUIRED
+APP-001-FR-0042,OWNER,RELOCATED,APP-001,FR,Plantillas de documentos,Procesar TemplateUpdateRequest,APPLICABLE,NOT_REQUIRED
+APP-001-INT-0041,OWNER,RELOCATED,APP-001,INT,Plantillas de documentos,API GET /api/v1/templates,APPLICABLE,NOT_REQUIRED
+APP-001-INT-0042,OWNER,RELOCATED,APP-001,INT,Plantillas de documentos,API POST /api/v1/templates,APPLICABLE,NOT_REQUIRED
+APP-001-INT-0043,OWNER,RELOCATED,APP-001,INT,Plantillas de documentos,API GET /api/v1/templates/template,APPLICABLE,NOT_REQUIRED
+APP-001-INT-0044,OWNER,RELOCATED,APP-001,INT,Plantillas de documentos,API DELETE /api/v1/templates/{templateId},APPLICABLE,NOT_REQUIRED
+APP-001-INT-0045,OWNER,RELOCATED,APP-001,INT,Plantillas de documentos,API GET /api/v1/templates/{templateId},APPLICABLE,NOT_REQUIRED
+APP-001-INT-0046,OWNER,RELOCATED,APP-001,INT,Plantillas de documentos,API POST /api/v1/templates/{templateId},APPLICABLE,NOT_REQUIRED
+APP-001-INT-0047,OWNER,RELOCATED,APP-001,INT,Plantillas de documentos,API PUT /api/v1/templates/{templateId},APPLICABLE,NOT_REQUIRED
+APP-001-INT-0048,OWNER,RELOCATED,APP-001,INT,Plantillas de documentos,API GET /api/v1/templates/{templateId}/template,APPLICABLE,NOT_REQUIRED
+APP-001-TRX-0026,OWNER,RELOCATED,APP-001,TRX,Plantillas de documentos,Límite transaccional de TemplateCreateCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-001-TRX-0027,OWNER,RELOCATED,APP-001,TRX,Plantillas de documentos,Límite transaccional de TemplateDeleteCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-001-TRX-0028,OWNER,RELOCATED,APP-001,TRX,Plantillas de documentos,Límite transaccional de TemplateUpdateCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-001-TRX-0029,OWNER,RELOCATED,APP-001,TRX,Plantillas de documentos,Límite transaccional de TemplateDomainServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-019-BR-0001,OWNER,PRESERVED,APP-019,BR,Gestión documental,Regla: error.msg.content.policy,APPLICABLE,NOT_REQUIRED
+APP-019-BR-0002,OWNER,PRESERVED,APP-019,BR,Gestión documental,Regla: error.msg.document.request.invalid,APPLICABLE,NOT_REQUIRED
+APP-019-BR-0003,OWNER,PRESERVED,APP-019,BR,Gestión documental,Regla: error.msg.document.request.invalid,APPLICABLE,NOT_REQUIRED
+APP-019-CFG-0001,OWNER,CROSS_CUTTING,APP-019,CFG,Configuración de plataforma,Propiedad fineract.content.filesystem.enabled,APPLICABLE,NOT_REQUIRED
+APP-019-CFG-0002,OWNER,CROSS_CUTTING,APP-019,CFG,Configuración de plataforma,Propiedad fineract.content.filesystem.rootFolder,APPLICABLE,NOT_REQUIRED
+APP-019-CFG-0003,OWNER,CROSS_CUTTING,APP-019,CFG,Configuración de plataforma,Propiedad fineract.content.mime-whitelist,APPLICABLE,NOT_REQUIRED
+APP-019-CFG-0004,OWNER,CROSS_CUTTING,APP-019,CFG,Configuración de plataforma,Propiedad fineract.content.mime-whitelist-enabled,APPLICABLE,NOT_REQUIRED
+APP-019-CFG-0005,OWNER,CROSS_CUTTING,APP-019,CFG,Configuración de plataforma,Propiedad fineract.content.regex-whitelist,APPLICABLE,NOT_REQUIRED
+APP-019-CFG-0006,OWNER,CROSS_CUTTING,APP-019,CFG,Configuración de plataforma,Propiedad fineract.content.regex-whitelist-enabled,APPLICABLE,NOT_REQUIRED
+APP-019-CFG-0007,OWNER,CROSS_CUTTING,APP-019,CFG,Configuración de plataforma,Propiedad fineract.content.s3.accessKey,APPLICABLE,NOT_REQUIRED
+APP-019-CFG-0008,OWNER,CROSS_CUTTING,APP-019,CFG,Configuración de plataforma,Propiedad fineract.content.s3.bucketName,APPLICABLE,NOT_REQUIRED
+APP-019-CFG-0009,OWNER,CROSS_CUTTING,APP-019,CFG,Configuración de plataforma,Propiedad fineract.content.s3.enabled,APPLICABLE,NOT_REQUIRED
+APP-019-CFG-0010,OWNER,CROSS_CUTTING,APP-019,CFG,Configuración de plataforma,Propiedad fineract.content.s3.endpoint,APPLICABLE,NOT_REQUIRED
+APP-019-CFG-0011,OWNER,CROSS_CUTTING,APP-019,CFG,Configuración de plataforma,Propiedad fineract.content.s3.path-style-addressing-enabled,APPLICABLE,NOT_REQUIRED
+APP-019-CFG-0012,OWNER,CROSS_CUTTING,APP-019,CFG,Configuración de plataforma,Propiedad fineract.content.s3.region,APPLICABLE,NOT_REQUIRED
+APP-019-CFG-0013,OWNER,CROSS_CUTTING,APP-019,CFG,Configuración de plataforma,Propiedad fineract.content.s3.secretKey,APPLICABLE,NOT_REQUIRED
+APP-019-DATA-0001,OWNER,PRESERVED,APP-019,DATA,Gestión documental e imágenes,Tabla m_document,APPLICABLE,NOT_REQUIRED
+APP-019-DATA-0002,OWNER,PRESERVED,APP-019,DATA,Gestión documental e imágenes,Tabla m_image,APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0001,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Error ContentDetectorException (error.msg.content.detector),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0002,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,"Error ContentDetectorException (Could not run detection, because required arguments were missing.)",APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0003,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Error ContentDetectorException (error.msg.content.detector),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0004,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Error ContentDetectorException (error.msg.content.detector),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0005,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,"Error ContentPolicyException (Detected file type (%s), but mime type (%s) was provided. Mismatch!)",APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0006,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Error ContentPolicyException (Trying to overwrite a sibling file: %s),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0007,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Error ContentPolicyException (File name not allowed: %s),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0008,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Error ContentPolicyException (Could not detect mime type for filename %s!),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0009,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Error ContentPolicyException (Detected mime type %s for filename %s not allowed!),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0010,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Error ContentProcessorException (Wrong image format parameter: %s),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0011,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Error ContentProcessorException (No image reader found for format),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0012,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Error ContentStoreException (error.msg.content.store),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0013,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Error ContentStoreException (error.msg.content.store),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0014,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Error ContentStoreException (error.msg.content.store),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0015,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Error ContentStoreException (error.msg.content.store),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0016,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Error ContentStoreException (error.msg.content.store),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0017,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Error ContentStoreException (error.msg.content.store),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0018,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Error ContentStoreException (error.msg.content.store),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0019,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Error ContentStoreException (No tenant is set for the current request),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0020,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Error ContentStoreException (Tenant identifier cannot be used as an object key prefix),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0021,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Error ContentPolicyException (Invalid content location: %s),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0022,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Error ContentPolicyException (Content location does not belong to the current tenant: %s),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0023,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Error ContentStoreException (error.msg.content.store),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0024,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Error ContentProcessorException (error.msg.content.processor),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0025,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Error IOException (Processing interrupted),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0026,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Error IOException (Processing failed in worker thread),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0027,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Error ContentProcessorException (error.msg.content.processor),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0028,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Error ContentProcessorException (error.msg.content.processor),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0029,OWNER,PRESERVED,APP-019,ERR,Gestión documental,Error DocumentNotFoundException (error.msg.document.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0030,OWNER,PRESERVED,APP-019,ERR,Gestión documental,Error DocumentNotFoundException (error.msg.document.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0031,OWNER,PRESERVED,APP-019,ERR,Gestión documental,Error DocumentNotFoundException (error.msg.document.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0032,OWNER,PRESERVED,APP-019,ERR,Gestión documental,Error DocumentNotFoundException (error.msg.document.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0033,OWNER,PRESERVED,APP-019,ERR,Gestión documental,Error DocumentNotFoundException (error.msg.document.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0034,OWNER,PRESERVED,APP-019,ERR,Gestión documental,Error DocumentNotFoundException (error.msg.document.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0035,OWNER,PRESERVED,APP-019,ERR,Gestión documental,Error DocumentNotFoundException (error.msg.document.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0036,OWNER,PRESERVED,APP-019,ERR,Gestión documental,Error DocumentNotFoundException (error.msg.document.id.invalid),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0037,OWNER,PRESERVED,APP-019,ERR,Gestión documental,Error ContentPolicyException (Detected file type (%s) is not an image!),APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0038,OWNER,PRESERVED,APP-019,ERR,Gestión documental,"Error ContentPolicyException (Detected file type (%s), but mime type (%s) was provided. Mismatch!)",APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0039,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Catálogo de error ContentDetectorException,APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0040,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Catálogo de error ContentPolicyException,APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0041,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Catálogo de error ContentProcessorException,APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0042,OWNER,PRESERVED,APP-019,ERR,Almacenamiento de contenidos,Catálogo de error ContentStoreException,APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0043,OWNER,PRESERVED,APP-019,ERR,Gestión documental,Catálogo de error DocumentInvalidRequestException,APPLICABLE,NOT_REQUIRED
+APP-019-ERR-0044,OWNER,PRESERVED,APP-019,ERR,Gestión documental,Catálogo de error DocumentNotFoundException,APPLICABLE,NOT_REQUIRED
+APP-019-FLD-0001,OWNER,PRESERVED,APP-019,FLD,Gestión documental,Campo «Content-Length» (FileUploadValidator),APPLICABLE,NOT_REQUIRED
+APP-019-FR-0001,OWNER,PRESERVED,APP-019,FR,Gestión documental,Consultar: /v1/{entityType}/{entityId}/images,APPLICABLE,NOT_REQUIRED
+APP-019-FR-0002,OWNER,PRESERVED,APP-019,FR,Gestión documental,Procesar DocumentCreateRequest,APPLICABLE,NOT_REQUIRED
+APP-019-FR-0003,OWNER,PRESERVED,APP-019,FR,Gestión documental,Procesar DocumentDeleteRequest,APPLICABLE,NOT_REQUIRED
+APP-019-FR-0004,OWNER,PRESERVED,APP-019,FR,Gestión documental,Procesar DocumentUpdateRequest,APPLICABLE,NOT_REQUIRED
+APP-019-FR-0005,OWNER,PRESERVED,APP-019,FR,Gestión documental,Procesar ImageCreateRequest,APPLICABLE,NOT_REQUIRED
+APP-019-FR-0006,OWNER,PRESERVED,APP-019,FR,Gestión documental,Procesar ImageDeleteRequest,APPLICABLE,NOT_REQUIRED
+APP-019-INT-0001,OWNER,PRESERVED,APP-019,INT,Gestión documental,API DELETE /api/v1/{entityType}/{entityId}/images,APPLICABLE,NOT_REQUIRED
+APP-019-INT-0002,OWNER,PRESERVED,APP-019,INT,Gestión documental,API GET /api/v1/{entityType}/{entityId}/images,APPLICABLE,NOT_REQUIRED
+APP-019-INT-0003,OWNER,PRESERVED,APP-019,INT,Gestión documental,API POST /api/v1/{entityType}/{entityId}/images,APPLICABLE,NOT_REQUIRED
+APP-019-INT-0004,OWNER,PRESERVED,APP-019,INT,Gestión documental,API POST /api/v1/{entityType}/{entityId}/images,APPLICABLE,NOT_REQUIRED
+APP-019-INT-0005,OWNER,PRESERVED,APP-019,INT,Gestión documental,API PUT /api/v1/{entityType}/{entityId}/images,APPLICABLE,NOT_REQUIRED
+APP-019-INT-0006,OWNER,PRESERVED,APP-019,INT,Gestión documental,API PUT /api/v1/{entityType}/{entityId}/images,APPLICABLE,NOT_REQUIRED
+APP-019-INT-0007,OWNER,CROSS_CUTTING,APP-019,INT,Eventos de negocio,Evento de negocio DocumentCreatedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-019-INT-0008,OWNER,CROSS_CUTTING,APP-019,INT,Eventos de negocio,Evento de negocio DocumentDeletedBusinessEvent,APPLICABLE,NOT_REQUIRED
+APP-019-INT-0009,OWNER,CROSS_CUTTING,APP-019,INT,Integración externa,Integración con LocalStack (emulación S3 en desarrollo),APPLICABLE,NOT_REQUIRED
+APP-019-INT-0010,OWNER,CROSS_CUTTING,APP-019,INT,Integración externa,Integración con Amazon S3 (almacenamiento documental),APPLICABLE,NOT_REQUIRED
+APP-019-NFR-0001,OWNER,CROSS_CUTTING,APP-019,NFR,Configuración de plataforma,Propiedad fineract.content.default-buffer-size,APPLICABLE,NOT_REQUIRED
+APP-019-TRX-0001,OWNER,PRESERVED,APP-019,TRX,Gestión documental,Límite transaccional de DocumentCreateCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-019-TRX-0002,OWNER,PRESERVED,APP-019,TRX,Gestión documental,Límite transaccional de DocumentDeleteCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-019-TRX-0003,OWNER,PRESERVED,APP-019,TRX,Gestión documental,Límite transaccional de DocumentUpdateCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-019-TRX-0004,OWNER,PRESERVED,APP-019,TRX,Gestión documental,Límite transaccional de ImageCreateCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-019-TRX-0005,OWNER,PRESERVED,APP-019,TRX,Gestión documental,Límite transaccional de ImageDeleteCommandHandler,APPLICABLE,NOT_REQUIRED
+APP-019-TRX-0006,OWNER,PRESERVED,APP-019,TRX,Gestión documental,Límite transaccional de DocumentWritePlatformServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-019-TRX-0007,OWNER,PRESERVED,APP-019,TRX,Gestión documental,Límite transaccional de ImageWritePlatformServiceImpl,APPLICABLE,NOT_REQUIRED
+APP-019-UI-0001,OWNER,PRESERVED,APP-019,UI,Interfaz de usuario,Pantallas de usuario,NOT_APPLICABLE,NOT_REQUIRED
+APP-019-VAL-0001,OWNER,PRESERVED,APP-019,VAL,Gestión documental,"Validar «Content-Length»: obligatorio y no vacío, integerGreaterThanNumber(0), obligatorio (no nulo), obligatorio (no nulo), obligatorio (no nulo)",APPLICABLE,NOT_REQUIRED
+APP-019-VAL-0002,OWNER,PRESERVED,APP-019,VAL,Gestión documental,"Validar «Content-Length»: obligatorio y no vacío, integerGreaterThanNumber(0), obligatorio (no nulo), obligatorio (no nulo), obligatorio (no nulo)",APPLICABLE,NOT_REQUIRED
+APP-019-VAL-0003,OWNER,PRESERVED,APP-019,VAL,Gestión documental,"Validar «Content-Length»: obligatorio y no vacío, integerGreaterThanNumber(0), obligatorio (no nulo), obligatorio (no nulo), obligatorio (no nulo)",APPLICABLE,NOT_REQUIRED
+APP-019-VAL-0004,OWNER,PRESERVED,APP-019,VAL,Gestión documental,"Validar «Content-Length»: obligatorio y no vacío, integerGreaterThanNumber(0), obligatorio (no nulo), obligatorio (no nulo), obligatorio (no nulo)",APPLICABLE,NOT_REQUIRED

@@ -1,0 +1,33 @@
+{
+ "asyncapi": "2.6.0",
+ "info": {
+  "title": "DOM-F07 Contabilidad Financiera — eventos (PROPOSED)",
+  "version": "0.1.0-proposed"
+ },
+ "servers": {
+  "kafka": {
+   "url": "kafka:9092",
+   "protocol": "kafka",
+   "description": "Placeholder de entorno; el broker real depende del despliegue"
+  }
+ },
+ "defaultContentType": "application/avro",
+ "channels": {
+  "JournalEntryCreatedBusinessEvent": {
+   "description": "Evento heredado LoanJournalEntryCreatedBusinessEvent (extiende JournalEntryBusinessEvent)",
+   "subscribe": {
+    "message": {
+     "name": "JournalEntryCreatedBusinessEvent",
+     "contentType": "application/avro",
+     "x-as-is": {
+      "file": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/business/domain/journalentry/LoanJournalEntryCreatedBusinessEvent.java",
+      "line": 26,
+      "requirements": [
+       "APP-011-INT-0020"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

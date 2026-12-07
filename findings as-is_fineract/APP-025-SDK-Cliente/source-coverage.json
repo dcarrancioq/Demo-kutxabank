@@ -1,0 +1,41 @@
+{
+ "application_id": "APP-025",
+ "commit": "0c1124ac75b8a143edb24fcbcd1ab6c97e1e8fca",
+ "files_total": 59,
+ "files_by_category": {
+  "resource": 5,
+  "build": 4,
+  "production_code": 29,
+  "test": 20,
+  "documentation": 1
+ },
+ "files_by_language": {
+  "Other": 3,
+  "Gradle (Groovy DSL)": 4,
+  "Java": 48,
+  "Mustache": 2,
+  "Markdown": 1,
+  "Properties": 1
+ },
+ "modules": {
+  "fineract-client-feign": 37,
+  "fineract-client": 22
+ },
+ "files_with_evidence": 19,
+ "files_analyzed": 59,
+ "files_without_requirement_evidence": [
+  "fineract-client-feign/src/main/java/org/apache/fineract/client/feign/FineractErrorDecoder.java",
+  "fineract-client-feign/src/main/java/org/apache/fineract/client/feign/ObjectMapperFactory.java",
+  "fineract-client-feign/src/main/java/org/apache/fineract/client/feign/TenantIdRequestInterceptor.java",
+  "fineract-client-feign/src/main/java/org/apache/fineract/client/feign/services/InternalExternalEventsApi.java",
+  "fineract-client-feign/src/main/java/org/apache/fineract/client/feign/services/InternalWorkingCapitalLoansApi.java",
+  "fineract-client-feign/src/main/java/org/apache/fineract/client/feign/util/CallFailedRuntimeException.java",
+  "fineract-client-feign/src/main/java/org/apache/fineract/client/util/FeignParts.java",
+  "fineract-client/src/main/java/org/apache/fineract/client/services/DocumentsApiFixed.java",
+  "fineract-client/src/main/java/org/apache/fineract/client/services/ImagesApi.java",
+  "fineract-client/src/main/java/org/apache/fineract/client/services/InternalWorkingCapitalLoansApi.java",
+  "fineract-client/src/main/java/org/apache/fineract/client/util/Parts.java",
+  "fineract-client/src/main/java/org/apache/fineract/client/util/adapter/ExternalIdAdapter.java"
+ ],
+ "analysis_method": "Extracción estática determinista (extract.py) sobre la totalidad de ficheros asignados; sin ejecución."
+}

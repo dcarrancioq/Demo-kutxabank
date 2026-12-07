@@ -1,0 +1,73 @@
+erDiagram
+  m_external_event {
+    BIGINT id PK
+    VARCHAR type
+    timestamp created_at
+    VARCHAR status
+    date business_date
+    BYTEA data
+    VARCHAR idempotency_key
+    timestamp sent_at
+    VARCHAR schema
+    VARCHAR category
+    BIGINT aggregate_root_id
+  }
+  m_external_event_configuration {
+    VARCHAR type PK
+    boolean enabled
+  }
+  m_hook {
+    BIGINT id PK
+    SMALLINT template_id
+    boolean is_active
+    VARCHAR name
+    BIGINT createdby_id
+    datetime created_date
+    BIGINT lastmodifiedby_id
+    datetime lastmodified_date
+    BIGINT ugd_template_id
+  }
+  m_hook_configuration {
+    BIGINT id PK
+    BIGINT hook_id
+    VARCHAR field_type
+    VARCHAR field_name
+    VARCHAR field_value
+  }
+  m_hook_registered_events {
+    BIGINT id PK
+    BIGINT hook_id
+    VARCHAR entity_name
+    VARCHAR action_name
+  }
+  m_hook_schema {
+    SMALLINT id PK
+    SMALLINT hook_template_id
+    VARCHAR field_type
+    VARCHAR field_name
+    VARCHAR placeholder
+    boolean optional
+  }
+  m_hook_templates {
+    SMALLINT id PK
+    VARCHAR name
+  }
+  m_import_document {
+    BIGINT id PK
+    INT document_id
+    datetime import_time
+    datetime end_time
+    TINYINT entity_type
+    boolean completed
+    BIGINT total_records
+    BIGINT success_count
+    BIGINT failure_count
+    BIGINT createdby_id
+  }
+  m_hook_templates ||--o{ m_hook : "fk_template_id"
+  m_template ||--o{ m_hook : "fk_ugd_template_id"
+  m_hook ||--o{ m_hook_configuration : "fk_hook_id_cfg"
+  m_hook ||--o{ m_hook_registered_events : "fk_hook_idc"
+  m_hook_templates ||--o{ m_hook_schema : "fk_hook_template_id"
+  m_appuser ||--o{ m_import_document : "FK_m_import_m_appuser"
+  m_document ||--o{ m_import_document : "FK_m_import_m_document"

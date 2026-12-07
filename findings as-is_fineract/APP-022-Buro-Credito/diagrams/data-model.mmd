@@ -1,0 +1,50 @@
+erDiagram
+  m_creditbureau {
+    BIGINT id PK
+    VARCHAR name
+    VARCHAR product
+    VARCHAR country
+    VARCHAR implementationKey
+  }
+  m_creditbureau_loanproduct_mapping {
+    BIGINT id PK
+    BIGINT organisation_creditbureau_id
+    BIGINT loan_product_id
+    boolean is_creditcheck_mandatory
+    boolean skip_creditcheck_in_failure
+    INT stale_period
+    boolean isActive
+  }
+  m_creditbureau_token {
+    INT id PK
+    VARCHAR username
+    MEDIUMTEXT token
+    VARCHAR tokenType
+    VARCHAR expiresIn
+    VARCHAR issued
+    date expiryDate
+  }
+  m_creditreport {
+    INT id PK
+    BIGINT creditBureauId
+    VARCHAR nationalId
+    BLOB creditReports
+  }
+  m_organisation_creditbureau {
+    BIGINT id PK
+    VARCHAR alias
+    BIGINT creditbureau_id
+    boolean isActive
+  }
+  m_creditbureau_configuration {
+    BIGINT id PK
+    VARCHAR configkey
+    LONGTEXT value
+    BIGINT organisation_creditbureau_id
+    VARCHAR description
+  }
+  m_organisation_creditbureau ||--o{ m_creditbureau_loanproduct_mapping : "cblpfk2"
+  m_product_loan ||--o{ m_creditbureau_loanproduct_mapping : "fk_cb_lp2"
+  m_creditbureau ||--o{ m_creditreport : "cbId"
+  m_creditbureau ||--o{ m_organisation_creditbureau : "orgcb_cbfk"
+  m_creditbureau ||--o{ m_creditbureau_configuration : "cbConfigfk1"

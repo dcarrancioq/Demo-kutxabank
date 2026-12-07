@@ -1,0 +1,55 @@
+{
+ "application_id": "APP-024",
+ "commit": "0c1124ac75b8a143edb24fcbcd1ab6c97e1e8fca",
+ "files_total": 68,
+ "files_by_category": {
+  "production_code": 65,
+  "test": 3
+ },
+ "files_by_language": {
+  "Java": 68
+ },
+ "modules": {
+  "fineract-provider": 68
+ },
+ "files_with_evidence": 30,
+ "files_analyzed": 68,
+ "files_without_requirement_evidence": [
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/api/PovertyLineApiConstants.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/api/SurveyApiConstants.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/data/ClientScoresOverview.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/data/LikeliHoodPovertyLineData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/data/LikelihoodData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/data/LikelihoodStatus.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/data/PovertyLineData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/data/PpiPovertyLineData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/data/SurveyData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/data/SurveyDataTableData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/domain/LikelihoodRepository.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/service/PovertyLineService.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/service/ReadLikelihoodService.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/service/ReadSurveyService.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/service/WriteLikelihoodService.java",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/service/WriteSurveyService.java",
+  "fineract-provider/src/main/java/org/apache/fineract/spm/data/ComponentData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/spm/data/LookupTableData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/spm/data/LookupTableEntry.java",
+  "fineract-provider/src/main/java/org/apache/fineract/spm/data/QuestionData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/spm/data/ResponseData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/spm/data/ScorecardData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/spm/data/ScorecardValue.java",
+  "fineract-provider/src/main/java/org/apache/fineract/spm/data/SurveyData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/spm/domain/LookupTableRepository.java",
+  "fineract-provider/src/main/java/org/apache/fineract/spm/domain/ScorecardRepository.java",
+  "fineract-provider/src/main/java/org/apache/fineract/spm/domain/SurveyRepository.java",
+  "fineract-provider/src/main/java/org/apache/fineract/spm/service/LookupTableService.java",
+  "fineract-provider/src/main/java/org/apache/fineract/spm/service/ScorecardReadPlatformService.java",
+  "fineract-provider/src/main/java/org/apache/fineract/spm/service/ScorecardReadPlatformServiceImpl.java",
+  "fineract-provider/src/main/java/org/apache/fineract/spm/service/ScorecardService.java",
+  "fineract-provider/src/main/java/org/apache/fineract/spm/starter/SpmConfiguration.java",
+  "fineract-provider/src/main/java/org/apache/fineract/spm/util/LookupTableMapper.java",
+  "fineract-provider/src/main/java/org/apache/fineract/spm/util/SurveyApiConstants.java",
+  "fineract-provider/src/main/java/org/apache/fineract/spm/util/SurveyMapper.java"
+ ],
+ "analysis_method": "Extracción estática determinista (extract.py) sobre la totalidad de ficheros asignados; sin ejecución."
+}

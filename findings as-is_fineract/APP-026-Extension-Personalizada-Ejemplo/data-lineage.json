@@ -1,0 +1,1 @@
+{"application_id": "APP-026", "lineage": [{"from": "BUSINESS_EVENT AcmeLoanExternalEvent", "to": "APP-015 outbox m_external_event → Kafka/JMS (si está habilitado)", "type": "EVENT_PUBLICATION", "evidence": "custom/acme/event/externalevent/src/main/java/com/acme/fineract/event/externalevent/AcmeLoanExternalEvent.java:26"}]}

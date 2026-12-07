@@ -1,0 +1,43 @@
+{
+ "application_id": "APP-023",
+ "commit": "0c1124ac75b8a143edb24fcbcd1ab6c97e1e8fca",
+ "files_total": 55,
+ "files_by_category": {
+  "production_code": 54,
+  "test": 1
+ },
+ "files_by_language": {
+  "Java": 55
+ },
+ "modules": {
+  "fineract-core": 1,
+  "fineract-provider": 45,
+  "fineract-savings": 9
+ },
+ "files_with_evidence": 33,
+ "files_analyzed": 55,
+ "files_without_requirement_evidence": [
+  "fineract-provider/src/main/java/org/apache/fineract/interoperation/api/InteropWrapperBuilder.java",
+  "fineract-provider/src/main/java/org/apache/fineract/interoperation/data/InteropIdentifierAccountResponseData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/interoperation/data/InteropIdentifiersResponseData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/interoperation/data/InteropKycResponseData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/interoperation/data/InteropRefundData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/interoperation/data/InteropTransactionRequestResponseData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/interoperation/data/InteropTransactionsData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/interoperation/data/InteropTransferResponseData.java",
+  "fineract-provider/src/main/java/org/apache/fineract/interoperation/data/PostalAddress.java",
+  "fineract-provider/src/main/java/org/apache/fineract/interoperation/data/SubjectName.java",
+  "fineract-provider/src/main/java/org/apache/fineract/interoperation/domain/InteropIdentifierRepository.java",
+  "fineract-provider/src/main/java/org/apache/fineract/interoperation/service/InteropService.java",
+  "fineract-provider/src/main/java/org/apache/fineract/interoperation/util/InteropUtil.java",
+  "fineract-savings/src/main/java/org/apache/fineract/interoperation/data/InteropAccountData.java",
+  "fineract-savings/src/main/java/org/apache/fineract/interoperation/data/InteropIdentifierData.java",
+  "fineract-savings/src/main/java/org/apache/fineract/interoperation/domain/InteropActionState.java",
+  "fineract-savings/src/main/java/org/apache/fineract/interoperation/domain/InteropAmountType.java",
+  "fineract-savings/src/main/java/org/apache/fineract/interoperation/domain/InteropInitiatorType.java",
+  "fineract-savings/src/main/java/org/apache/fineract/interoperation/domain/InteropTransactionRole.java",
+  "fineract-savings/src/main/java/org/apache/fineract/interoperation/domain/InteropTransactionScenario.java",
+  "fineract-savings/src/main/java/org/apache/fineract/interoperation/domain/InteropTransferActionType.java"
+ ],
+ "analysis_method": "Extracción estática determinista (extract.py) sobre la totalidad de ficheros asignados; sin ejecución."
+}

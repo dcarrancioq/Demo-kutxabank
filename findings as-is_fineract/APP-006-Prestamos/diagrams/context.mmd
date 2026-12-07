@@ -1,0 +1,39 @@
+flowchart LR
+  APP_006["APP-006 Préstamos (cartera crediticia)"]:::main
+  APP_001["APP-001 Plataforma núcleo, configuración y multi-tenancy"] --> APP_006
+  APP_003["APP-003 Procesamiento de comandos, maker-checker, auditoría y Batch API"] --> APP_006
+  APP_004["APP-004 Organización: oficinas, personal, cajas, festivos y divisas"] --> APP_006
+  APP_005["APP-005 Clientes, grupos, centros y reuniones"] --> APP_006
+  APP_007["APP-007 Originación de préstamos"] --> APP_006
+  APP_008["APP-008 Préstamos de capital circulante (Working Capital Loan)"] --> APP_006
+  APP_009["APP-009 Ahorro y depósitos"] --> APP_006
+  APP_011["APP-011 Contabilidad general, cierres y provisiones"] --> APP_006
+  APP_012["APP-012 Transferencias entre cuentas e instrucciones permanentes"] --> APP_006
+  APP_013["APP-013 Parametrización financiera: cargos, impuestos, tipos, fondos y medios de pago"] --> APP_006
+  APP_014["APP-014 Close-of-Business (COB) y planificación de jobs"] --> APP_006
+  APP_015["APP-015 Eventos de negocio internos y externos"] --> APP_006
+  APP_017["APP-017 Comunicaciones: campañas SMS/email, notificaciones y push"] --> APP_006
+  APP_018["APP-018 Informes, consultas ad-hoc y tablas de datos"] --> APP_006
+  APP_020["APP-020 Carga masiva (bulk import)"] --> APP_006
+  APP_021["APP-021 Propietarios externos de activos (inversores)"] --> APP_006
+  APP_022["APP-022 Integración con buró de crédito"] --> APP_006
+  APP_023["APP-023 Interoperabilidad de pagos"] --> APP_006
+  APP_026["APP-026 Extensiones personalizadas de ejemplo (custom/acme)"] --> APP_006
+  APP_006 --> APP_001["APP-001 Plataforma núcleo, configuración y multi-tenancy"]
+  APP_006 --> APP_002["APP-002 Seguridad, usuarios y control de acceso"]
+  APP_006 --> APP_003["APP-003 Procesamiento de comandos, maker-checker, auditoría y Batch API"]
+  APP_006 --> APP_004["APP-004 Organización: oficinas, personal, cajas, festivos y divisas"]
+  APP_006 --> APP_005["APP-005 Clientes, grupos, centros y reuniones"]
+  APP_006 --> APP_007["APP-007 Originación de préstamos"]
+  APP_006 --> APP_008["APP-008 Préstamos de capital circulante (Working Capital Loan)"]
+  APP_006 --> APP_009["APP-009 Ahorro y depósitos"]
+  APP_006 --> APP_011["APP-011 Contabilidad general, cierres y provisiones"]
+  APP_006 --> APP_012["APP-012 Transferencias entre cuentas e instrucciones permanentes"]
+  APP_006 --> APP_013["APP-013 Parametrización financiera: cargos, impuestos, tipos, fondos y medios de pago"]
+  APP_006 --> APP_014["APP-014 Close-of-Business (COB) y planificación de jobs"]
+  APP_006 --> APP_015["APP-015 Eventos de negocio internos y externos"]
+  APP_006 --> APP_018["APP-018 Informes, consultas ad-hoc y tablas de datos"]
+  APP_006 --> APP_020["APP-020 Carga masiva (bulk import)"]
+  APP_006 --> APP_021["APP-021 Propietarios externos de activos (inversores)"]
+  APP_006 -.-> EXT_RDBMS[("Base de datos relacional del tenant")]
+  classDef main fill:#ffecc8,stroke:#c88228
