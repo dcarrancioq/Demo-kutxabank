@@ -57,10 +57,11 @@ def build():
                       "sevs": ", ".join(f"{k} {fs[k]}" for k in P.SEV_ORDER if fs[k]) or "sin findings", "maxsev": next((k for k in P.SEV_ORDER if fs[k]), None),
                       "nf": len(fnd), "crit": fs["CRITICAL"], "high": fs["HIGH"], "med": fs["MEDIUM"], "obs": any(m["approval_status"] == "PENDING_APPROVAL" for m in own),
                       "xfk": sum(1 for t, o in TP.TAB_OWNER.items() if o == i and TP.TAB_CONS.get(t)), "cin": len(dep_in), "cout": len(dep_out), "ints": len(dep_out) + len(dep_in),
-                      "externals": [], "top": [], "dir": domain_folder(i).replace(" ", "%20")})
+                      "externals": [], "top": [], "dir": domain_folder(i).replace(" ", "%20"),
+                      "kw": " ".join([s for s, _, _ in d[6]] + [f"{x} {APP_BY_ID[x][2]}" for x in d[5]] + [BIAN[s]["parents"][-1] for s, _, _ in d[6]] + [BIAN[s]["parents"][0] for s, _, _ in d[6] if BIAN[s]["parents"]])})
     trace = collections.Counter((m["as_is_application"], m["target_domain"]) for m in TP.MAP)
     exts = [{"id": a[0], "name": a[2], "kind": "AS-IS application", "group": "asis", "status": "ANALYZED (AS-IS)",
-             "apps": sorted({t for (s, t) in trace if s == a[0]}), "evidence": [], "link": f"../findings%20as-is_fineract/{HL.app_folder(a[0]).replace(' ', '%20')}/README.md"} for a in APPS]
+             "apps": sorted({t for (s, t) in trace if s == a[0]}), "evidence": [], "kw": a[5], "link": f"../findings%20as-is_fineract/{HL.app_folder(a[0]).replace(' ', '%20')}/README.md"} for a in APPS]
     ext_ids = sorted({x["target"] for x in TP.DEPS if x["target_kind"] == "EXTERNAL_SYSTEM"})
     exts += [{"id": e, "name": P.EXTS[e]["name"] if e in P.EXTS else e, "kind": "EXTERNAL_SYSTEM", "group": "ext", "status": "REFERENCED",
               "apps": sorted({x["source_domain"] for x in TP.DEPS if x["target"] == e}), "evidence": []} for e in ext_ids]

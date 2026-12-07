@@ -149,7 +149,7 @@ def main():
              "zoom": "zoomAt", "desplazamiento": "pointermove", "reset": "id=\"reset\"", "táctil (pellizco)": "pinch", "teclado": "keydown"}
     missing = [k for k, v in inter.items() if v not in land]
     chk("Documentos", "Interacciones del landscape implementadas", not missing, ", ".join(inter) + (f"; faltan {missing}" if missing else ""))
-    chk("Documentos", "Interacciones verificadas en navegador real", None, "Render headless verificado; validación manual de hover/touch pendiente (ofrecida al usuario)")
+    chk("Documentos", "Interacciones verificadas en navegador real", None, "Verificado en Chromium 1600×1000 con eventos reales de ratón/teclado y táctil/pellizco emulados (filtros, búsqueda, hover, selección, zoom, pan, enlaces); dispositivo táctil físico sin probar")
     # ---- links
     broken = []
     for md in list(ASIS.glob("*.md")) + list(ASIS.glob("APP-*/README.md")):

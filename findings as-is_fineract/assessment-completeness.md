@@ -35,7 +35,7 @@ Fecha: 2026-12-07 · commit `0c1124ac75b8a143edb24fcbcd1ab6c97e1e8fca`
 | Documentos | HTML parseable con datos JSON válidos | PASS | 29/29 |
 | Documentos | HTML autocontenidos (sin recursos remotos) | PASS | 0 recursos externos |
 | Documentos | Interacciones del landscape implementadas | PASS | hover, click/selección, panel lateral, profundidad, filtros, búsqueda, zoom, desplazamiento, reset, táctil (pellizco), teclado |
-| Documentos | Interacciones verificadas en navegador real | LIMITATION | Render headless verificado; validación manual de hover/touch pendiente (ofrecida al usuario) |
+| Documentos | Interacciones verificadas en navegador real | LIMITATION | Verificado en Chromium 1600×1000 con eventos reales de ratón/teclado y táctil/pellizco emulados (filtros, búsqueda, hover, selección, zoom, pan, enlaces); dispositivo táctil físico sin probar |
 | Enlaces | Enlaces relativos resolubles | PASS | 0 rotos |
 | Documentos | Diagramas de contexto (Mermaid + PNG embebido en DOCX) | PASS | 27/27; modelo de datos Mermaid para aplicaciones con tablas |
 | Calidad | Sin placeholders accidentales | LIMITATION | 141 coincidencias (literales TODO/FIXME citados del código fuente, no del documento); p. ej. ['requirements-master.jsonl: …ia)", "type": "ERR", "title": "Error IllegalStateException (TODO Fix me: Only progre…', 'requirements-master.jsonl: …dir la operación lanzando IllegalStateException con código «TODO Fix me: Only progre…'] |
