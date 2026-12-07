@@ -1,16 +1,32 @@
 flowchart LR
   A["APP-008 banca-privada-patrimonios"]
-  n0["crm-comercial-360"]
-  A -->|HTTP| n0
-  n1["api-gateway-config"]
-  n1 -->|HTTP| A
-  n2["mdm-dato-maestro-cliente"]
-  n2 -->|UNKNOWN| A
-  n3["custodia-valores-broker"]
-  A -->|HTTP| n3
-  n4["gestion-activos-pensiones-seguros"]
-  A -->|HTTP| n4
+  n0["banca-online-web"]
+  n0 -->|REST/JSON| A
+  n1["mdm-dato-maestro-cliente"]
+  n1 -->|UNKNOWN| A
+  n2["gestion-activos-pensiones-seguros"]
+  A -->|HTTP| n2
+  n3["crm-comercial-360"]
+  A -->|REST/JSON| n3
+  n4["esb-orquestacion-soa"]
+  A -->|SOAP+MFT| n4
   n5["esb-orquestacion-soa"]
   A -->|SWIFT-MT+SOAP| n5
-  n6["esb-orquestacion-soa"]
-  A -->|SOAP+MFT| n6
+  n6["gestion-activos-pensiones-seguros"]
+  A -->|REST/JSON| n6
+  n7["motor-riesgos-scoring"]
+  A -->|REST/JSON| n7
+  n8["api-gateway-config"]
+  n8 -->|HTTP| A
+  n9["api-gateway-config"]
+  n9 -->|HTTPS| A
+  n10["bff-canales-digitales"]
+  n10 -->|REST/JSON| A
+  n11["custodia-valores-broker"]
+  A -->|HTTP| n11
+  n12["core-bancario-cobol"]
+  A -->|REST via ESB| n12
+  n13["custodia-valores-broker"]
+  A -->|REST/JSON| n13
+  n14["crm-comercial-360"]
+  A -->|HTTP| n14

@@ -338,6 +338,9 @@ def build(a, apps, byname, F_all, U, R, F, I, DEP, E, ENT, JOB, SCR, UNR, trace,
     dead = [i for i in I if i["status"] == "CONFIRMED_DISABLED"]; obs = [r for r in R if r["lifecycle"] != "ACTIVE"]
     deadl = "".join(f"<li><b>{e(i['id'])}</b> {e(i['source'])} → {e(i['target'])} ({e(i['protocol'])}) – deshabilitada en <a href=\"{i['permalink']}\"><code>{e(i['evidence_path'])}:{i['evidence_line']}</code></a>. Referencia histórica, no integración activa.</li>" for i in dead)
     deadl += "".join(f"<li><b>{e(r['id'])}</b> {e(r['title'])} – <code>{e(r['lifecycle'])}</code> (<a href=\"{r['source_refs'][0]['permalink']}\">evidencia</a>)</li>" for r in obs)
+    asym = [i for i in I if i.get("counterpart_declared") is False]
+    asym_html = ("<p>Relaciones declaradas en el descriptor de integración de un extremo pero no en el del otro (registro CMDB y código coinciden; falta la declaración simétrica). Confianza media: la ausencia de declaración no prueba la ausencia de la integración.</p><ul>"
+                 + "".join(f"<li><b>{e(i['source'])} → {e(i['target'])}</b> [{e(i['protocol'])}] declarada solo por <code>{e(i['declared_in'])}</code> (<a href=\"{i['permalink']}\"><code>{e(i['evidence_path'].split('/')[-1])}:{i['evidence_line']}</code></a>)</li>" for i in asym) + "</ul>") if asym else "<p>Todas las relaciones declaradas en descriptores de integración tienen declaración simétrica en el otro extremo, o no aplican.</p>"
     dep = f"""<section id="dependencias"><h2>3. Dependencias y arquitectura</h2>
 <h3>Grafo navegable (integraciones de la aplicación)</h3>
 <div class="filters" id="gfil">{''.join(f'<label><input type="checkbox" data-m="{m}" checked> {m}</label>' for m in modes)}<select id="gsel"></select><button id="greset">Limpiar</button>
@@ -349,6 +352,7 @@ def build(a, apps, byname, F_all, U, R, F, I, DEP, E, ENT, JOB, SCR, UNR, trace,
 {table(['ID', 'Dirección', 'Origen', 'Destino', 'Protocolo', 'Mecanismo', 'Modo', 'Estado', 'Detalle', 'Evidencia'], irow, 'ints')}
 <div class="grid2"><div><h3>Dependencias consolidadas ({len(DEP)})</h3>{table(['Origen', 'Destino', 'Protocolos', 'Integraciones', 'Estado'], drow) if DEP else '<p>Sin dependencias consolidadas.</p>'}</div>
 <div><h3>Referencias a artefactos ausentes</h3>{('<ul>' + ''.join(f"<li><code>{e(u['reference'])}</code> – {e(u['status'])} – <a href=\"{u['permalink']}\"><code>{e(u['path'])}:{u['line']}</code></a>. {e(u['investigation'])}</li>" for u in UNR) + '</ul>') if UNR else '<p>Ninguna referencia sin resolver originada en esta carpeta.</p>'}
+<h3>Coherencia de declaraciones de dependencia</h3>{asym_html}
 <h3>Código muerto o sin efecto</h3>{('<ul>' + deadl + '</ul>') if deadl else '<p>No se han observado rutas deshabilitadas ni elementos obsoletos en esta aplicación.</p>'}</div></div></section>"""
 
     # ---------- 4. Datos

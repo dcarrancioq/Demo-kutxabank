@@ -1,13 +1,13 @@
 [
   {
-    "id": "EVD-000626",
+    "id": "EVD-000892",
     "app_folder": "criptografia-hsm-claves",
     "path": "criptografia-hsm-claves/README.md",
     "line_start": 1,
     "line_end": 1,
     "type": "REPO_REFERENCE",
     "snippet": "# criptografia-hsm-claves",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/criptografia-hsm-claves/README.md#L1",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/criptografia-hsm-claves/README.md#L1",
     "status": "CONFIRMED",
     "refs": [
       "criptografia-hsm-claves"
@@ -15,14 +15,14 @@
     "app_id": "APP-018"
   },
   {
-    "id": "EVD-000627",
+    "id": "EVD-000893",
     "app_folder": "criptografia-hsm-claves",
     "path": "criptografia-hsm-claves/README.md",
     "line_start": 3,
     "line_end": 3,
     "type": "REPO_REFERENCE",
     "snippet": "Consumido por `tarjetas-medios-pago`, `red-cajeros-atm-tpv`, `iam-autenticacion-sca` y `portal-open-banking-psd2`.",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/criptografia-hsm-claves/README.md#L3",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/criptografia-hsm-claves/README.md#L3",
     "status": "CONFIRMED",
     "refs": [
       "iam-autenticacion-sca",
@@ -33,40 +33,40 @@
     "app_id": "APP-018"
   },
   {
-    "id": "EVD-000628",
+    "id": "EVD-000894",
     "app_folder": "criptografia-hsm-claves",
     "path": "criptografia-hsm-claves/src/main/java/es/banco/hsm/HsmKeyService.java",
     "line_start": 1,
     "line_end": 1,
     "type": "CODE_LINE",
     "snippet": "package es.banco.hsm;",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/criptografia-hsm-claves/src/main/java/es/banco/hsm/HsmKeyService.java#L1",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/criptografia-hsm-claves/src/main/java/es/banco/hsm/HsmKeyService.java#L1",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-018"
   },
   {
-    "id": "EVD-000629",
+    "id": "EVD-000895",
     "app_folder": "criptografia-hsm-claves",
     "path": "criptografia-hsm-claves/src/main/java/es/banco/hsm/HsmKeyService.java",
     "line_start": 3,
     "line_end": 3,
     "type": "CODE_LINE",
     "snippet": "public class HsmKeyService {",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/criptografia-hsm-claves/src/main/java/es/banco/hsm/HsmKeyService.java#L3",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/criptografia-hsm-claves/src/main/java/es/banco/hsm/HsmKeyService.java#L3",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-018"
   },
   {
-    "id": "EVD-000630",
+    "id": "EVD-000896",
     "app_folder": "criptografia-hsm-claves",
     "path": "criptografia-hsm-claves/src/main/java/es/banco/hsm/HsmKeyService.java",
     "line_start": 4,
     "line_end": 4,
     "type": "CONFIG|REPO_REFERENCE",
     "snippet": "public static final String CONSUMERS = \"tarjetas-medios-pago,red-cajeros-atm-tpv,iam-autenticacion-sca,portal-open-banking-psd2\";",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/criptografia-hsm-claves/src/main/java/es/banco/hsm/HsmKeyService.java#L4",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/criptografia-hsm-claves/src/main/java/es/banco/hsm/HsmKeyService.java#L4",
     "status": "CONFIRMED",
     "refs": [
       "iam-autenticacion-sca",
@@ -77,59 +77,59 @@
     "app_id": "APP-018"
   },
   {
-    "id": "EVD-000631",
+    "id": "EVD-000897",
     "app_folder": "criptografia-hsm-claves",
     "path": "criptografia-hsm-claves/src/main/java/es/banco/hsm/HsmKeyService.java",
     "line_start": 5,
     "line_end": 5,
     "type": "FUNCTION",
     "snippet": "public String verifyPinBlock(String pinBlock, String keySlot) {",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/criptografia-hsm-claves/src/main/java/es/banco/hsm/HsmKeyService.java#L5",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/criptografia-hsm-claves/src/main/java/es/banco/hsm/HsmKeyService.java#L5",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-018"
   },
   {
-    "id": "EVD-000632",
+    "id": "EVD-000898",
     "app_folder": "criptografia-hsm-claves",
     "path": "criptografia-hsm-claves/src/main/java/es/banco/hsm/HsmKeyService.java",
     "line_start": 6,
     "line_end": 6,
     "type": "CODE_LINE",
     "snippet": "return \"HSM_OK:\" + keySlot;",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/criptografia-hsm-claves/src/main/java/es/banco/hsm/HsmKeyService.java#L6",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/criptografia-hsm-claves/src/main/java/es/banco/hsm/HsmKeyService.java#L6",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-018"
   },
   {
-    "id": "EVD-000633",
+    "id": "EVD-000899",
     "app_folder": "criptografia-hsm-claves",
     "path": "criptografia-hsm-claves/src/main/java/es/banco/hsm/HsmKeyService.java",
     "line_start": 7,
     "line_end": 7,
     "type": "CODE_LINE",
     "snippet": "}",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/criptografia-hsm-claves/src/main/java/es/banco/hsm/HsmKeyService.java#L7",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/criptografia-hsm-claves/src/main/java/es/banco/hsm/HsmKeyService.java#L7",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-018"
   },
   {
-    "id": "EVD-000634",
+    "id": "EVD-000900",
     "app_folder": "criptografia-hsm-claves",
     "path": "criptografia-hsm-claves/src/main/java/es/banco/hsm/HsmKeyService.java",
     "line_start": 8,
     "line_end": 8,
     "type": "CODE_LINE",
     "snippet": "}",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/criptografia-hsm-claves/src/main/java/es/banco/hsm/HsmKeyService.java#L8",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/criptografia-hsm-claves/src/main/java/es/banco/hsm/HsmKeyService.java#L8",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-018"
   },
   {
-    "id": "EVD-001339",
+    "id": "EVD-003551",
     "app_folder": "criptografia-hsm-claves",
     "app_id": "APP-018",
     "path": "docs-arquitectura-funcional/sdd/criptografia-hsm-claves-sdd.html",
@@ -137,7 +137,7 @@
     "line_end": 11,
     "type": "DOCUMENTATION_SDD",
     "snippet": "Identidad única SSO/OIDC y autorización por rol. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla/validación documentada: Toda e",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/criptografia-hsm-claves-sdd.html#L11",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/docs-arquitectura-funcional/sdd/criptografia-hsm-claves-sdd.html#L11",
     "status": "CONFIRMED",
     "refs": []
   }

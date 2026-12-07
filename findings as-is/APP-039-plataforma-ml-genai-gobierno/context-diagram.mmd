@@ -1,12 +1,12 @@
 flowchart LR
   A["APP-039 plataforma-ml-genai-gobierno"]
-  n0["contact-center-ivr-bots"]
-  n0 -->|HTTP| A
-  n1["contact-center-ivr-bots"]
+  n0["plataforma-datos-lakehouse"]
+  n0 -->|UNKNOWN| A
+  n1["antifraude-aml-engine"]
   A -->|UNKNOWN| n1
   n2["crm-comercial-360"]
   A -->|UNKNOWN| n2
-  n3["antifraude-aml-engine"]
+  n3["contact-center-ivr-bots"]
   A -->|UNKNOWN| n3
-  n4["plataforma-datos-lakehouse"]
-  n4 -->|UNKNOWN| A
+  n4["contact-center-ivr-bots"]
+  n4 -->|HTTP| A

@@ -1,20 +1,28 @@
 flowchart LR
   A["APP-043 reporting-regulatorio-batch"]
   n0["motor-riesgos-scoring"]
-  A -->|UNKNOWN| n0
-  n1["plataforma-datos-lakehouse"]
-  A -->|UNKNOWN| n1
-  n2["antifraude-aml-engine"]
-  A -->|Kafka| n2
-  n3["motor-riesgos-scoring"]
-  n3 -->|UNKNOWN| A
+  n0 -->|UNKNOWN| A
+  n1["recobros-morosidad-adjudicados"]
+  n1 -->|UNKNOWN| A
+  n2["motor-riesgos-scoring"]
+  A -->|UNKNOWN| n2
+  n3["antifraude-aml-engine"]
+  A -->|Kafka| n3
   n4["contabilidad-erp-connector"]
-  A -->|UNKNOWN| n4
+  n4 -->|SQL/MFT| A
   n5["external-supervisor-sftp"]
   A -->|SFTP-KEY| n5
-  n6["event-streaming-platform"]
-  n6 -->|Kafka| A
-  n7["recobros-morosidad-adjudicados"]
-  n7 -->|UNKNOWN| A
-  n8["plataforma-datos-lakehouse"]
-  n8 -->|UNKNOWN| A
+  n6["contabilidad-erp-connector"]
+  A -->|UNKNOWN| n6
+  n7["motor-riesgos-scoring"]
+  n7 -->|Batch/SQL| A
+  n8["event-streaming-platform"]
+  n8 -->|Kafka| A
+  n9["plataforma-datos-lakehouse"]
+  n9 -->|UNKNOWN| A
+  n10["plataforma-datos-lakehouse"]
+  A -->|UNKNOWN| n10
+  n11["core-bancario-cobol"]
+  n11 -->|Batch/DB2| A
+  n12["antifraude-aml-engine"]
+  n12 -->|Batch/XML| A

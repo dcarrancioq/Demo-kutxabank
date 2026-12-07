@@ -1,6 +1,6 @@
 [
   {
-    "id": "TIF-0007",
+    "id": "TIF-0008",
     "provider": "DOM-011",
     "consumer": "DOM-001",
     "source_domain": "DOM-001",
@@ -17,7 +17,28 @@
     "note": "Estilo de interacción derivado del AS-IS; la tecnología concreta queda abierta (no especificada por el usuario)."
   },
   {
-    "id": "TIF-0020",
+    "id": "TIF-0016",
+    "provider": "DOM-011",
+    "consumer": "DOM-002",
+    "source_domain": "DOM-002",
+    "target_domain": "DOM-011",
+    "interaction_style": "SYNC_REQUEST",
+    "asis_protocols": [
+      "JDBC/SQL",
+      "SQL/Metadata"
+    ],
+    "asis_integrations": [
+      "IF-0435",
+      "IF-0686",
+      "IF-0436",
+      "IF-0687"
+    ],
+    "asis_dependency_count": 2,
+    "status": "PROPOSED",
+    "note": "Estilo de interacción derivado del AS-IS; la tecnología concreta queda abierta (no especificada por el usuario)."
+  },
+  {
+    "id": "TIF-0024",
     "producer": "DOM-003",
     "consumer": "DOM-011",
     "source_domain": "DOM-003",
@@ -42,13 +63,14 @@
     "note": "Estilo de interacción derivado del AS-IS; la tecnología concreta queda abierta (no especificada por el usuario)."
   },
   {
-    "id": "TIF-0037",
+    "id": "TIF-0046",
     "producer": "DOM-007",
     "consumer": "DOM-011",
     "source_domain": "DOM-007",
     "target_domain": "DOM-011",
     "interaction_style": "BATCH_FILE",
     "asis_protocols": [
+      "Batch/Kafka",
       "MFT",
       "MFT/fichero",
       "UNKNOWN"
@@ -57,31 +79,54 @@
       "IF-0105",
       "IF-0182",
       "IF-0233",
-      "IF-0271"
+      "IF-0271",
+      "IF-0489",
+      "IF-0589"
     ],
     "asis_dependency_count": 3,
     "status": "PROPOSED",
     "note": "Estilo de interacción derivado del AS-IS; la tecnología concreta queda abierta (no especificada por el usuario)."
   },
   {
-    "id": "TIF-0046",
+    "id": "TIF-0055",
     "provider": "DOM-011",
-    "consumer": "DOM-010",
-    "source_domain": "DOM-010",
+    "consumer": "DOM-009",
+    "source_domain": "DOM-009",
     "target_domain": "DOM-011",
     "interaction_style": "SYNC_REQUEST",
     "asis_protocols": [
-      "UNKNOWN"
+      "JDBC/SQL"
     ],
     "asis_integrations": [
-      "IF-0263"
+      "IF-0446",
+      "IF-0602"
     ],
     "asis_dependency_count": 1,
     "status": "PROPOSED",
     "note": "Estilo de interacción derivado del AS-IS; la tecnología concreta queda abierta (no especificada por el usuario)."
   },
   {
-    "id": "TIF-0047",
+    "id": "TIF-0060",
+    "provider": "DOM-011",
+    "consumer": "DOM-010",
+    "source_domain": "DOM-010",
+    "target_domain": "DOM-011",
+    "interaction_style": "SYNC_REQUEST",
+    "asis_protocols": [
+      "JDBC/Batch",
+      "UNKNOWN"
+    ],
+    "asis_integrations": [
+      "IF-0263",
+      "IF-0336",
+      "IF-0652"
+    ],
+    "asis_dependency_count": 2,
+    "status": "PROPOSED",
+    "note": "Estilo de interacción derivado del AS-IS; la tecnología concreta queda abierta (no especificada por el usuario)."
+  },
+  {
+    "id": "TIF-0061",
     "provider": "DOM-001",
     "consumer": "DOM-011",
     "source_domain": "DOM-011",
@@ -98,17 +143,20 @@
     "note": "Estilo de interacción derivado del AS-IS; la tecnología concreta queda abierta (no especificada por el usuario)."
   },
   {
-    "id": "TIF-0048",
+    "id": "TIF-0062",
     "provider": "DOM-002",
     "consumer": "DOM-011",
     "source_domain": "DOM-011",
     "target_domain": "DOM-002",
     "interaction_style": "SYNC_REQUEST",
     "asis_protocols": [
+      "REST/SQL",
       "UNKNOWN"
     ],
     "asis_integrations": [
       "IF-0147",
+      "IF-0444",
+      "IF-0695",
       "IF-0173",
       "IF-0241",
       "IF-0244",
@@ -120,7 +168,7 @@
     "note": "Estilo de interacción derivado del AS-IS; la tecnología concreta queda abierta (no especificada por el usuario)."
   },
   {
-    "id": "TIF-0049",
+    "id": "TIF-0063",
     "producer": "DOM-011",
     "consumer": "DOM-007",
     "source_domain": "DOM-011",
@@ -138,7 +186,7 @@
     "note": "Estilo de interacción derivado del AS-IS; la tecnología concreta queda abierta (no especificada por el usuario)."
   },
   {
-    "id": "TIF-0050",
+    "id": "TIF-0064",
     "provider": "DOM-009",
     "consumer": "DOM-011",
     "source_domain": "DOM-011",
@@ -158,7 +206,7 @@
     "note": "Estilo de interacción derivado del AS-IS; la tecnología concreta queda abierta (no especificada por el usuario)."
   },
   {
-    "id": "TIF-0051",
+    "id": "TIF-0065",
     "provider": "DOM-010",
     "consumer": "DOM-011",
     "source_domain": "DOM-011",
@@ -175,7 +223,7 @@
     "note": "Estilo de interacción derivado del AS-IS; la tecnología concreta queda abierta (no especificada por el usuario)."
   },
   {
-    "id": "TIF-0052",
+    "id": "TIF-0066",
     "producer": "DOM-011",
     "consumer": "DOM-013",
     "source_domain": "DOM-011",
@@ -193,7 +241,7 @@
     "note": "Estilo de interacción derivado del AS-IS; la tecnología concreta queda abierta (no especificada por el usuario)."
   },
   {
-    "id": "TIF-0057",
+    "id": "TIF-0071",
     "provider": "DOM-011",
     "consumer": "DOM-012",
     "source_domain": "DOM-012",
@@ -210,20 +258,23 @@
     "note": "Estilo de interacción derivado del AS-IS; la tecnología concreta queda abierta (no especificada por el usuario)."
   },
   {
-    "id": "TIF-0069",
+    "id": "TIF-0083",
     "producer": "DOM-013",
     "consumer": "DOM-011",
     "source_domain": "DOM-013",
     "target_domain": "DOM-011",
     "interaction_style": "ASYNC_EVENT",
     "asis_protocols": [
-      "Kafka"
+      "Kafka",
+      "Kafka-CDC"
     ],
     "asis_integrations": [
       "IF-0089",
       "IF-0093",
       "IF-0096",
-      "IF-0235"
+      "IF-0235",
+      "IF-0378",
+      "IF-0675"
     ],
     "asis_dependency_count": 1,
     "status": "PROPOSED",

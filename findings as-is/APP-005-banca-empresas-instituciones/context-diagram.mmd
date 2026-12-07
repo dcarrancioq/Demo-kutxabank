@@ -1,18 +1,18 @@
 flowchart LR
   A["APP-005 banca-empresas-instituciones"]
-  n0["recobros-morosidad-adjudicados"]
-  A -->|UNKNOWN| n0
-  n1["motor-riesgos-scoring"]
-  A -->|HTTP| n1
-  n2["esb-orquestacion-soa"]
-  n2 -->|SOAP+REST| A
+  n0["esb-orquestacion-soa"]
+  A -->|MQ+BATCH| n0
+  n1["esb-orquestacion-soa"]
+  n1 -->|SOAP+REST| A
+  n2["recobros-morosidad-adjudicados"]
+  A -->|UNKNOWN| n2
   n3["gestion-documental-ecm"]
   A -->|HTTP| n3
-  n4["esb-orquestacion-soa"]
-  A -->|HTTP| n4
+  n4["api-gateway-config"]
+  n4 -->|HTTP| A
   n5["esb-orquestacion-soa"]
-  A -->|MQ+BATCH| n5
+  A -->|HTTP| n5
   n6["esb-orquestacion-soa"]
   A -->|SWIFT-MT700+SOAP| n6
-  n7["api-gateway-config"]
-  n7 -->|HTTP| A
+  n7["motor-riesgos-scoring"]
+  A -->|HTTP| n7

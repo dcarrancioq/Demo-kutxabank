@@ -7,7 +7,7 @@
     "line_end": 1,
     "type": "REPO_REFERENCE",
     "snippet": "# antifraude-aml-engine",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/antifraude-aml-engine/README.md#L1",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/README.md#L1",
     "status": "CONFIRMED",
     "refs": [
       "antifraude-aml-engine"
@@ -22,7 +22,7 @@
     "line_end": 3,
     "type": "TOPIC|SCHEDULE|REPO_REFERENCE",
     "snippet": "Consume tópicos Kafka de `event-streaming-platform` (`bank.payments.initiated.v1` y `bank.cards.authorizations.v1`), ofrece API síncrona a `hub-pagos-iso20022` y `onboarding-digital-kyc`, y publica alertas en `bank.risk.",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/antifraude-aml-engine/README.md#L3",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/README.md#L3",
     "status": "CONFIRMED",
     "refs": [
       "event-streaming-platform",
@@ -39,7 +39,7 @@
     "line_end": 1,
     "type": "CODE_LINE",
     "snippet": "\"\"\"Consumidor streaming de pagos y tarjetas para detección antifraude y screening PBC-FT.\"\"\"",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/antifraude-aml-engine/src/realtime_fraud_consumer.py#L1",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/src/realtime_fraud_consumer.py#L1",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-004"
@@ -52,7 +52,7 @@
     "line_end": 3,
     "type": "CODE_LINE",
     "snippet": "KAFKA_TOPICS_IN = [",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/antifraude-aml-engine/src/realtime_fraud_consumer.py#L3",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/src/realtime_fraud_consumer.py#L3",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-004"
@@ -65,7 +65,7 @@
     "line_end": 4,
     "type": "TOPIC",
     "snippet": "\"bank.payments.initiated.v1\",",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/antifraude-aml-engine/src/realtime_fraud_consumer.py#L4",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/src/realtime_fraud_consumer.py#L4",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-004"
@@ -78,7 +78,7 @@
     "line_end": 5,
     "type": "TOPIC",
     "snippet": "\"bank.cards.authorizations.v1\",",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/antifraude-aml-engine/src/realtime_fraud_consumer.py#L5",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/src/realtime_fraud_consumer.py#L5",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-004"
@@ -91,7 +91,7 @@
     "line_end": 6,
     "type": "CODE_LINE",
     "snippet": "]",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/antifraude-aml-engine/src/realtime_fraud_consumer.py#L6",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/src/realtime_fraud_consumer.py#L6",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-004"
@@ -104,7 +104,7 @@
     "line_end": 7,
     "type": "TOPIC",
     "snippet": "KAFKA_TOPIC_OUT = \"bank.risk.alerts.aml.v1\"",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/antifraude-aml-engine/src/realtime_fraud_consumer.py#L7",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/src/realtime_fraud_consumer.py#L7",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-004"
@@ -117,7 +117,7 @@
     "line_end": 9,
     "type": "MARKER_SECURITY",
     "snippet": "# IMPERFECCION DE SEGURIDAD: evaluación dinámica insegura con eval() sobre reglas externas",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/antifraude-aml-engine/src/realtime_fraud_consumer.py#L9",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/src/realtime_fraud_consumer.py#L9",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-004"
@@ -130,7 +130,7 @@
     "line_end": 10,
     "type": "FUNCTION",
     "snippet": "def evaluate_dynamic_rule(rule_expr: str, tx: dict) -> bool:",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/antifraude-aml-engine/src/realtime_fraud_consumer.py#L10",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/src/realtime_fraud_consumer.py#L10",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-004"
@@ -143,7 +143,7 @@
     "line_end": 11,
     "type": "CODE_LINE",
     "snippet": "return bool(eval(rule_expr, {\"tx\": tx}))",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/antifraude-aml-engine/src/realtime_fraud_consumer.py#L11",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/src/realtime_fraud_consumer.py#L11",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-004"
@@ -156,7 +156,7 @@
     "line_end": 13,
     "type": "FUNCTION",
     "snippet": "def screen_sanctions(full_name: str, country_code: str) -> dict:",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/antifraude-aml-engine/src/realtime_fraud_consumer.py#L13",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/src/realtime_fraud_consumer.py#L13",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-004"
@@ -169,7 +169,7 @@
     "line_end": 14,
     "type": "CODE_LINE",
     "snippet": "flagged = country_code in {\"XX\", \"YY\"}",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/antifraude-aml-engine/src/realtime_fraud_consumer.py#L14",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/src/realtime_fraud_consumer.py#L14",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-004"
@@ -182,13 +182,401 @@
     "line_end": 15,
     "type": "CODE_LINE",
     "snippet": "return {\"match\": flagged, \"topic_out\": KAFKA_TOPIC_OUT}",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/antifraude-aml-engine/src/realtime_fraud_consumer.py#L15",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/src/realtime_fraud_consumer.py#L15",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-004"
   },
   {
-    "id": "EVD-001325",
+    "id": "EVD-000015",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "// Package banking declares synthetic banking landscape integrations for `antifraude-aml-engine` (`watchman`).",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "antifraude-aml-engine"
+    ],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000016",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 2,
+    "line_end": 2,
+    "type": "CODE_LINE",
+    "snippet": "package banking",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L2",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000017",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 4,
+    "line_end": 4,
+    "type": "CONFIG|REPO_REFERENCE",
+    "snippet": "const SourceApp = \"antifraude-aml-engine\"",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L4",
+    "status": "CONFIRMED",
+    "refs": [
+      "antifraude-aml-engine"
+    ],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000018",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 6,
+    "line_end": 6,
+    "type": "CODE_LINE",
+    "snippet": "type OutboundDependency struct {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L6",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000019",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 7,
+    "line_end": 7,
+    "type": "CODE_LINE",
+    "snippet": "TargetApp string",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L7",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000020",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 8,
+    "line_end": 8,
+    "type": "CODE_LINE",
+    "snippet": "Protocol  string",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L8",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000021",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 9,
+    "line_end": 9,
+    "type": "CODE_LINE",
+    "snippet": "Endpoint  string",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L9",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000022",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 10,
+    "line_end": 10,
+    "type": "CODE_LINE",
+    "snippet": "Purpose   string",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L10",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000023",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L11",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000024",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 13,
+    "line_end": 13,
+    "type": "CODE_LINE",
+    "snippet": "type InboundConsumer struct {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L13",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000025",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 14,
+    "line_end": 14,
+    "type": "CODE_LINE",
+    "snippet": "SourceApp string",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L14",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000026",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 15,
+    "line_end": 15,
+    "type": "CODE_LINE",
+    "snippet": "Protocol  string",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L15",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000027",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 16,
+    "line_end": 16,
+    "type": "CODE_LINE",
+    "snippet": "Contract  string",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L16",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000028",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 17,
+    "line_end": 17,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L17",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000029",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 19,
+    "line_end": 19,
+    "type": "CODE_LINE",
+    "snippet": "var OutboundDependencies = []OutboundDependency{",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L19",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000030",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 20,
+    "line_end": 20,
+    "type": "FILE_ROUTE|REPO_REFERENCE",
+    "snippet": "{TargetApp: \"event-streaming-platform\", Protocol: \"Kafka\", Endpoint: \"kafka://event-streaming-platform.bank.internal:9092/bank.aml.alerts\", Purpose: \"Publicación de alertas AML/fraude y bloqueos preventivos\"},",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L20",
+    "status": "CONFIRMED",
+    "refs": [
+      "event-streaming-platform"
+    ],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000031",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 21,
+    "line_end": 21,
+    "type": "URL|FILE_ROUTE|REPO_REFERENCE",
+    "snippet": "{TargetApp: \"ciberseguridad-siem-soc\", Protocol: \"Syslog/REST\", Endpoint: \"https://ciberseguridad-siem-soc.bank.internal/api/v1/alerts/fraud\", Purpose: \"Correlación de fraude financiero con incidentes SOC\"},",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L21",
+    "status": "CONFIRMED",
+    "refs": [
+      "ciberseguridad-siem-soc"
+    ],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000032",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 22,
+    "line_end": 22,
+    "type": "FILE_ROUTE|REPO_REFERENCE",
+    "snippet": "{TargetApp: \"reporting-regulatorio-batch\", Protocol: \"Batch/XML\", Endpoint: \"sftp://reporting-regulatorio-batch.bank.internal/inbound/sepblac\", Purpose: \"Generación de comunicaciones DMO y reportes SEPBLAC\"},",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L22",
+    "status": "CONFIRMED",
+    "refs": [
+      "reporting-regulatorio-batch"
+    ],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000033",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 23,
+    "line_end": 23,
+    "type": "FILE_ROUTE|REPO_REFERENCE",
+    "snippet": "{TargetApp: \"core-bancario-cobol\", Protocol: \"IBM-MQ\", Endpoint: \"mq://core-bancario-cobol.bank.internal:1414/QM.CORE.HOLD\", Purpose: \"Bloqueo preventivo de cuentas o fondos ante coincidencia sancionada\"},",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L23",
+    "status": "CONFIRMED",
+    "refs": [
+      "core-bancario-cobol"
+    ],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000034",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 24,
+    "line_end": 24,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L24",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000035",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 26,
+    "line_end": 26,
+    "type": "CODE_LINE",
+    "snippet": "var InboundConsumers = []InboundConsumer{",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L26",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000036",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 27,
+    "line_end": 27,
+    "type": "REPO_REFERENCE",
+    "snippet": "{SourceApp: \"hub-pagos-iso20022\", Protocol: \"REST/JSON\", Contract: \"Screening obligatorio de transferencias SEPA/SWIFT\"},",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L27",
+    "status": "CONFIRMED",
+    "refs": [
+      "hub-pagos-iso20022"
+    ],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000037",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 28,
+    "line_end": 28,
+    "type": "REPO_REFERENCE",
+    "snippet": "{SourceApp: \"tarjetas-medios-pago\", Protocol: \"REST/Kafka\", Contract: \"Scoring antifraude en autorizaciones de tarjeta\"},",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L28",
+    "status": "CONFIRMED",
+    "refs": [
+      "tarjetas-medios-pago"
+    ],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000038",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 29,
+    "line_end": 29,
+    "type": "REPO_REFERENCE",
+    "snippet": "{SourceApp: \"onboarding-digital-kyc\", Protocol: \"REST/JSON\", Contract: \"Screening PEP y sanciones en alta de clientes\"},",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L29",
+    "status": "CONFIRMED",
+    "refs": [
+      "onboarding-digital-kyc"
+    ],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000039",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 30,
+    "line_end": 30,
+    "type": "REPO_REFERENCE",
+    "snippet": "{SourceApp: \"banca-online-web\", Protocol: \"REST/JSON\", Contract: \"Validación de riesgo transaccional web\"},",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L30",
+    "status": "CONFIRMED",
+    "refs": [
+      "banca-online-web"
+    ],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000040",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 31,
+    "line_end": 31,
+    "type": "REPO_REFERENCE",
+    "snippet": "{SourceApp: \"banca-movil-app\", Protocol: \"REST/JSON\", Contract: \"Scoring de dispositivo y sesión móvil\"},",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L31",
+    "status": "CONFIRMED",
+    "refs": [
+      "banca-movil-app"
+    ],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000041",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 32,
+    "line_end": 32,
+    "type": "REPO_REFERENCE",
+    "snippet": "{SourceApp: \"event-streaming-platform\", Protocol: \"Kafka\", Contract: \"Consumo continuo de eventos transaccionales para escenarios PBC-FT\"},",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L32",
+    "status": "CONFIRMED",
+    "refs": [
+      "event-streaming-platform"
+    ],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-000042",
+    "app_folder": "antifraude-aml-engine",
+    "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+    "line_start": 33,
+    "line_end": 33,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/antifraude-aml-engine/watchman/pkg/banking/integrations.go#L33",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-004"
+  },
+  {
+    "id": "EVD-003537",
     "app_folder": "antifraude-aml-engine",
     "app_id": "APP-004",
     "path": "docs-arquitectura-funcional/sdd/antifraude-aml-engine-sdd.html",
@@ -196,7 +584,7 @@
     "line_end": 11,
     "type": "DOCUMENTATION_SDD",
     "snippet": "Evaluación en <120 ms de pagos SEPA, Bizum, tarjetas e inicios de sesión combinando reglas deterministas (velocidad, importe, beneficiario nuevo) y modelos ML de comportamiento. Regla/validación documentada: Cualquier tr",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/antifraude-aml-engine-sdd.html#L11",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/docs-arquitectura-funcional/sdd/antifraude-aml-engine-sdd.html#L11",
     "status": "CONFIRMED",
     "refs": []
   }

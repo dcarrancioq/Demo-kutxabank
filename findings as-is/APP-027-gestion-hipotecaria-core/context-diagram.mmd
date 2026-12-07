@@ -1,22 +1,44 @@
 flowchart LR
   A["APP-027 gestion-hipotecaria-core"]
-  n0["bff-canales-digitales"]
-  n0 -->|HTTP| A
-  n1["core-bancario-cobol"]
-  A -->|UNKNOWN| n1
+  n0["motor-riesgos-scoring"]
+  A -->|REST/JSON| n0
+  n1["banca-online-web"]
+  n1 -->|REST/JSON| A
   n2["contabilidad-erp-connector"]
   A -->|UNKNOWN| n2
-  n3["bff-canales-digitales"]
-  n3 -->|UNKNOWN| A
-  n4["esb-orquestacion-soa"]
-  n4 -->|CICS-CTG+REST| A
-  n5["originacion-hipotecas-bpm"]
-  n5 -->|HTTP| A
+  n3["originacion-hipotecas-bpm"]
+  n3 -->|SOAP / REST| A
+  n4["contabilidad-erp-connector"]
+  A -->|REST/MFT| n4
+  n5["esb-orquestacion-soa"]
+  n5 -->|CICS-CTG+REST| A
   n6["originacion-hipotecas-bpm"]
-  n6 -->|SOAP / REST| A
-  n7["originacion-hipotecas-bpm"]
-  n7 -->|UNKNOWN| A
-  n8["esb-orquestacion-soa"]
-  A -->|MQ+BATCH| n8
+  n6 -->|REST/CICS| A
+  n7["bff-canales-digitales"]
+  n7 -->|HTTP| A
+  n8["recobros-morosidad-adjudicados"]
+  A -->|UNKNOWN| n8
   n9["recobros-morosidad-adjudicados"]
-  A -->|UNKNOWN| n9
+  A -->|IBM-MQ| n9
+  n10["event-streaming-platform"]
+  A -->|Kafka| n10
+  n11["core-bancario-cobol"]
+  A -->|CICS-CTG| n11
+  n12["originacion-hipotecas-bpm"]
+  n12 -->|HTTP| A
+  n13["bff-canales-digitales"]
+  n13 -->|UNKNOWN| A
+  n14["gestion-documental-ecm"]
+  A -->|CMIS/REST| n14
+  n15["originacion-hipotecas-bpm"]
+  n15 -->|UNKNOWN| A
+  n16["esb-orquestacion-soa"]
+  A -->|MQ+BATCH| n16
+  n17["esb-orquestacion-soa"]
+  n17 -->|REST/CICS| A
+  n18["core-bancario-cobol"]
+  A -->|UNKNOWN| n18
+  n19["esb-orquestacion-soa"]
+  n19 -->|CICS/REST| A
+  n20["bff-canales-digitales"]
+  n20 -->|REST/JSON| A

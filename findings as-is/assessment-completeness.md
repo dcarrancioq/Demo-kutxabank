@@ -1,13 +1,13 @@
 # Quality gate AS-IS — PASS_WITH_DOCUMENTED_LIMITATIONS
 
-Commit `6c431b05d7c438a0add851e3ea241a9b5b464fd1` · 2026-12-06
+Commit `043a6487905c39eeaedd5131999a723f409b34e1` · 2026-12-07
 
 | Verificación | Resultado | Detalle |
 |---|---|---|
-| IDs de requisito únicos | PASS | 1018 requisitos |
-| IDs de finding únicos | PASS | 130 findings |
+| IDs de requisito únicos | PASS | 1294 requisitos |
+| IDs de finding únicos | PASS | 132 findings |
 | Todos los requisitos con evidencia resoluble | PASS | sin evidencia: 0 |
-| Cobertura fuente→requisito (código propio) | PASS | 127/127 ficheros |
+| Cobertura fuente→requisito (código propio) | PASS | 151/151 ficheros |
 | SDD DOCX e informe HTML por aplicación | PASS | faltan: [] |
 | DOCX válidos (OOXML) | PASS | inválidos: [] |
 | Enlaces relativos HTML resolubles (estáticos) | PASS | rotos: [] |

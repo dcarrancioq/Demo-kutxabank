@@ -1,13 +1,13 @@
 [
   {
-    "id": "EVD-001180",
+    "id": "EVD-003265",
     "app_folder": "plataforma-datos-lakehouse",
     "path": "plataforma-datos-lakehouse/README.md",
     "line_start": 1,
     "line_end": 1,
     "type": "REPO_REFERENCE",
     "snippet": "# plataforma-datos-lakehouse",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-datos-lakehouse/README.md#L1",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/plataforma-datos-lakehouse/README.md#L1",
     "status": "CONFIRMED",
     "refs": [
       "plataforma-datos-lakehouse"
@@ -15,14 +15,14 @@
     "app_id": "APP-038"
   },
   {
-    "id": "EVD-001181",
+    "id": "EVD-003266",
     "app_folder": "plataforma-datos-lakehouse",
     "path": "plataforma-datos-lakehouse/README.md",
     "line_start": 3,
     "line_end": 3,
     "type": "REPO_REFERENCE",
     "snippet": "Ingiere desde `event-streaming-platform` (Kafka CDC) y ficheros batch de `core-bancario-cobol`, `gestion-activos-pensiones-seguros` y `tesoreria-mercados-adapter`; sirve a `crm-comercial-360`, `motor-riesgos-scoring` y `",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-datos-lakehouse/README.md#L3",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/plataforma-datos-lakehouse/README.md#L3",
     "status": "CONFIRMED",
     "refs": [
       "core-bancario-cobol",
@@ -36,40 +36,40 @@
     "app_id": "APP-038"
   },
   {
-    "id": "EVD-001182",
+    "id": "EVD-003267",
     "app_folder": "plataforma-datos-lakehouse",
     "path": "plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py",
     "line_start": 1,
     "line_end": 1,
     "type": "CODE_LINE",
     "snippet": "\"\"\"DAG diario + streaming del Lago de Datos (Bronze -> Silver -> Gold -> DWH + MDM + ML).\"\"\"",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py#L1",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py#L1",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-038"
   },
   {
-    "id": "EVD-001183",
+    "id": "EVD-003268",
     "app_folder": "plataforma-datos-lakehouse",
     "path": "plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py",
     "line_start": 3,
     "line_end": 3,
     "type": "CODE_LINE",
     "snippet": "PIPELINE_TOPOLOGY = {",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py#L3",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py#L3",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-038"
   },
   {
-    "id": "EVD-001184",
+    "id": "EVD-003269",
     "app_folder": "plataforma-datos-lakehouse",
     "path": "plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py",
     "line_start": 4,
     "line_end": 4,
     "type": "TOPIC|REPO_REFERENCE",
     "snippet": "\"ingest_cdc\": [\"event-streaming-platform/bank.core.account-balances.cdc.v1\",",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py#L4",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py#L4",
     "status": "CONFIRMED",
     "refs": [
       "event-streaming-platform"
@@ -77,14 +77,14 @@
     "app_id": "APP-038"
   },
   {
-    "id": "EVD-001185",
+    "id": "EVD-003270",
     "app_folder": "plataforma-datos-lakehouse",
     "path": "plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py",
     "line_start": 5,
     "line_end": 5,
     "type": "TOPIC|REPO_REFERENCE",
     "snippet": "\"event-streaming-platform/bank.payments.initiated.v1\",",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py#L5",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py#L5",
     "status": "CONFIRMED",
     "refs": [
       "event-streaming-platform"
@@ -92,14 +92,14 @@
     "app_id": "APP-038"
   },
   {
-    "id": "EVD-001186",
+    "id": "EVD-003271",
     "app_folder": "plataforma-datos-lakehouse",
     "path": "plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py",
     "line_start": 6,
     "line_end": 6,
     "type": "TOPIC|REPO_REFERENCE",
     "snippet": "\"event-streaming-platform/bank.cards.authorizations.v1\"],",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py#L6",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py#L6",
     "status": "CONFIRMED",
     "refs": [
       "event-streaming-platform"
@@ -107,14 +107,14 @@
     "app_id": "APP-038"
   },
   {
-    "id": "EVD-001187",
+    "id": "EVD-003272",
     "app_folder": "plataforma-datos-lakehouse",
     "path": "plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py",
     "line_start": 7,
     "line_end": 7,
     "type": "FILE_ROUTE|REPO_REFERENCE",
     "snippet": "\"ingest_batch\": [\"core-bancario-cobol:/landing/core\",",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py#L7",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py#L7",
     "status": "CONFIRMED",
     "refs": [
       "core-bancario-cobol"
@@ -122,14 +122,14 @@
     "app_id": "APP-038"
   },
   {
-    "id": "EVD-001188",
+    "id": "EVD-003273",
     "app_folder": "plataforma-datos-lakehouse",
     "path": "plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py",
     "line_start": 8,
     "line_end": 8,
     "type": "FILE_ROUTE|REPO_REFERENCE",
     "snippet": "\"gestion-activos-pensiones-seguros:/landing/wealth\",",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py#L8",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py#L8",
     "status": "CONFIRMED",
     "refs": [
       "gestion-activos-pensiones-seguros"
@@ -137,14 +137,14 @@
     "app_id": "APP-038"
   },
   {
-    "id": "EVD-001189",
+    "id": "EVD-003274",
     "app_folder": "plataforma-datos-lakehouse",
     "path": "plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py",
     "line_start": 9,
     "line_end": 9,
     "type": "FILE_ROUTE|REPO_REFERENCE",
     "snippet": "\"tesoreria-mercados-adapter:/landing/markets\"],",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py#L9",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py#L9",
     "status": "CONFIRMED",
     "refs": [
       "tesoreria-mercados-adapter"
@@ -152,40 +152,40 @@
     "app_id": "APP-038"
   },
   {
-    "id": "EVD-001190",
+    "id": "EVD-003275",
     "app_folder": "plataforma-datos-lakehouse",
     "path": "plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py",
     "line_start": 10,
     "line_end": 10,
     "type": "CODE_LINE",
     "snippet": "\"bronze_to_silver\": \"spark/curate_banking_lakehouse.py\",",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py#L10",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py#L10",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-038"
   },
   {
-    "id": "EVD-001191",
+    "id": "EVD-003276",
     "app_folder": "plataforma-datos-lakehouse",
     "path": "plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py",
     "line_start": 11,
     "line_end": 11,
     "type": "CODE_LINE",
     "snippet": "\"silver_to_dwh_mdm\": \"dbt/models/mdm_golden_record.sql\",",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py#L11",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py#L11",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-038"
   },
   {
-    "id": "EVD-001192",
+    "id": "EVD-003277",
     "app_folder": "plataforma-datos-lakehouse",
     "path": "plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py",
     "line_start": 12,
     "line_end": 12,
     "type": "REPO_REFERENCE",
     "snippet": "\"consumers\": [\"crm-comercial-360\", \"motor-riesgos-scoring\", \"reporting-regulatorio-batch\", \"bi-dashboards\", \"ml-genai-platform\"],",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py#L12",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py#L12",
     "status": "CONFIRMED",
     "refs": [
       "crm-comercial-360",
@@ -195,27 +195,27 @@
     "app_id": "APP-038"
   },
   {
-    "id": "EVD-001193",
+    "id": "EVD-003278",
     "app_folder": "plataforma-datos-lakehouse",
     "path": "plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py",
     "line_start": 13,
     "line_end": 13,
     "type": "CODE_LINE",
     "snippet": "}",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py#L13",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/plataforma-datos-lakehouse/airflow/dag_banking_lakehouse.py#L13",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-038"
   },
   {
-    "id": "EVD-001194",
+    "id": "EVD-003279",
     "app_folder": "plataforma-datos-lakehouse",
     "path": "plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql",
     "line_start": 1,
     "line_end": 1,
     "type": "REPO_REFERENCE",
     "snippet": "-- Modelo MDM / Golden Record de Cliente (consumido por crm-comercial-360 y motor-riesgos-scoring)",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql#L1",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql#L1",
     "status": "CONFIRMED",
     "refs": [
       "crm-comercial-360",
@@ -224,124 +224,124 @@
     "app_id": "APP-038"
   },
   {
-    "id": "EVD-001195",
+    "id": "EVD-003280",
     "app_folder": "plataforma-datos-lakehouse",
     "path": "plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql",
     "line_start": 2,
     "line_end": 2,
     "type": "CODE_LINE",
     "snippet": "SELECT",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql#L2",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql#L2",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-038"
   },
   {
-    "id": "EVD-001196",
+    "id": "EVD-003281",
     "app_folder": "plataforma-datos-lakehouse",
     "path": "plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql",
     "line_start": 3,
     "line_end": 3,
     "type": "CODE_LINE",
     "snippet": "c.cod_cliente,",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql#L3",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql#L3",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-038"
   },
   {
-    "id": "EVD-001197",
+    "id": "EVD-003282",
     "app_folder": "plataforma-datos-lakehouse",
     "path": "plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql",
     "line_start": 4,
     "line_end": 4,
     "type": "CODE_LINE",
     "snippet": "c.nombre_normalizado,",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql#L4",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql#L4",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-038"
   },
   {
-    "id": "EVD-001198",
+    "id": "EVD-003283",
     "app_folder": "plataforma-datos-lakehouse",
     "path": "plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql",
     "line_start": 5,
     "line_end": 5,
     "type": "CODE_LINE",
     "snippet": "c.segmento_comercial,",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql#L5",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql#L5",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-038"
   },
   {
-    "id": "EVD-001199",
+    "id": "EVD-003284",
     "app_folder": "plataforma-datos-lakehouse",
     "path": "plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql",
     "line_start": 6,
     "line_end": 6,
     "type": "CODE_LINE",
     "snippet": "COALESCE(h.saldo_hipotecario, 0) AS exposicion_hipotecaria,",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql#L6",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql#L6",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-038"
   },
   {
-    "id": "EVD-001200",
+    "id": "EVD-003285",
     "app_folder": "plataforma-datos-lakehouse",
     "path": "plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql",
     "line_start": 7,
     "line_end": 7,
     "type": "CODE_LINE",
     "snippet": "COALESCE(w.patrimonio_fondos_pensiones, 0) AS patrimonio_gestionado",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql#L7",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql#L7",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-038"
   },
   {
-    "id": "EVD-001201",
+    "id": "EVD-003286",
     "app_folder": "plataforma-datos-lakehouse",
     "path": "plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql",
     "line_start": 8,
     "line_end": 8,
     "type": "CODE_LINE",
     "snippet": "FROM silver_core_clientes c",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql#L8",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql#L8",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-038"
   },
   {
-    "id": "EVD-001202",
+    "id": "EVD-003287",
     "app_folder": "plataforma-datos-lakehouse",
     "path": "plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql",
     "line_start": 9,
     "line_end": 9,
     "type": "CODE_LINE",
     "snippet": "LEFT JOIN silver_hipotecas_resumen h ON c.cod_cliente = h.cod_cliente",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql#L9",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql#L9",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-038"
   },
   {
-    "id": "EVD-001203",
+    "id": "EVD-003288",
     "app_folder": "plataforma-datos-lakehouse",
     "path": "plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql",
     "line_start": 10,
     "line_end": 10,
     "type": "CODE_LINE",
     "snippet": "LEFT JOIN silver_wealth_posiciones w ON c.cod_cliente = w.cod_cliente;",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql#L10",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/plataforma-datos-lakehouse/dbt/models/mdm_golden_record.sql#L10",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-038"
   },
   {
-    "id": "EVD-001376",
+    "id": "EVD-003588",
     "app_folder": "plataforma-datos-lakehouse",
     "app_id": "APP-038",
     "path": "docs-arquitectura-funcional/sdd/plataforma-datos-lakehouse-sdd.html",
@@ -349,7 +349,7 @@
     "line_end": 11,
     "type": "DOCUMENTATION_SDD",
     "snippet": "Ingesta batch y en tiempo real con calidad y linaje del dato. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla/validación docume",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/plataforma-datos-lakehouse-sdd.html#L11",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/docs-arquitectura-funcional/sdd/plataforma-datos-lakehouse-sdd.html#L11",
     "status": "CONFIRMED",
     "refs": []
   }

@@ -1,54 +1,96 @@
 flowchart LR
   A["APP-016 core-bancario-cobol"]
-  n0["gestion-hipotecaria-core"]
-  n0 -->|UNKNOWN| A
-  n1["esb-orquestacion-soa"]
-  A -->|MQ| n1
-  n2["plataforma-datos-lakehouse"]
-  A -->|UNKNOWN| n2
-  n3["plataforma-datos-lakehouse"]
-  A -->|MFT Batch nocturno| n3
-  n4["tarjetas-medios-pago"]
-  A -->|UNKNOWN| n4
-  n5["gobierno-seguridad-resiliencia"]
-  n5 -->|UNKNOWN| A
-  n6["esb-orquestacion-soa"]
-  A -->|MFT-BATCH| n6
-  n7["contabilidad-erp-connector"]
-  A -->|MFT Batch EOD| n7
-  n8["event-streaming-platform"]
-  A -->|CDC (Debezium DB2)| n8
-  n9["esb-orquestacion-soa"]
-  n9 -->|CICS TG / MQ| A
-  n10["contabilidad-erp-connector"]
-  A -->|MFT| n10
-  n11["mdm-dato-maestro-cliente"]
-  A -->|UNKNOWN| n11
-  n12["hub-pagos-iso20022"]
-  n12 -->|UNKNOWN| A
-  n13["event-streaming-platform"]
-  A -->|Kafka| n13
-  n14["infra-observabilidad-iac"]
-  n14 -->|UNKNOWN| A
-  n15["oficinas-terminal-financiero"]
-  n15 -->|UNKNOWN| A
-  n16["contabilidad-erp-connector"]
-  A -->|UNKNOWN| n16
-  n17["esb-orquestacion-soa"]
-  n17 -->|UNKNOWN| A
-  n18["hub-pagos-iso20022"]
+  n0["tarjetas-medios-pago"]
+  A -->|UNKNOWN| n0
+  n1["plataforma-datos-lakehouse"]
+  A -->|MFT/fichero| n1
+  n2["banca-online-web"]
+  n2 -->|REST via BFF/CICS| A
+  n3["event-streaming-platform"]
+  A -->|Kafka| n3
+  n4["hub-pagos-iso20022"]
+  n4 -->|UNKNOWN| A
+  n5["plataforma-datos-lakehouse"]
+  A -->|MFT| n5
+  n6["tarjetas-medios-pago"]
+  n6 -->|CICS/Batch| A
+  n7["hub-pagos-iso20022"]
+  n7 -->|REST/MQ| A
+  n8["hub-pagos-iso20022"]
+  n8 -->|IBM-MQ| A
+  n9["mdm-dato-maestro-cliente"]
+  A -->|UNKNOWN| n9
+  n10["mdm-dato-maestro-cliente"]
+  n10 -->|DB2-ReadOnly| A
+  n11["esb-orquestacion-soa"]
+  n11 -->|UNKNOWN| A
+  n12["esb-orquestacion-soa"]
+  n12 -->|IBM-MQ| A
+  n13["oficinas-terminal-financiero"]
+  n13 -->|UNKNOWN| A
+  n14["contabilidad-erp-connector"]
+  A -->|MFT| n14
+  n15["tesoreria-mercados-adapter"]
+  n15 -->|IBM-MQ| A
+  n16["portal-open-banking-psd2"]
+  n16 -->|CICS via ESB| A
+  n17["event-streaming-platform"]
+  A -->|Debezium-DB2-CDC| n17
+  n18["plataforma-datos-lakehouse"]
   A -->|UNKNOWN| n18
   n19["esb-orquestacion-soa"]
-  n19 -->|IBM-MQ| A
-  n20["onboarding-digital-kyc"]
-  n20 -->|UNKNOWN| A
-  n21["esb-orquestacion-soa"]
-  n21 -->|MQ| A
-  n22["plataforma-datos-lakehouse"]
-  A -->|MFT/fichero| n22
-  n23["plataforma-datos-lakehouse"]
-  A -->|MFT| n23
-  n24["esb-orquestacion-soa"]
-  n24 -->|CICS-CTG| A
-  n25["tarjetas-medios-pago"]
-  n25 -->|UNKNOWN| A
+  n19 -->|MQ| A
+  n20["esb-orquestacion-soa"]
+  A -->|MFT-BATCH| n20
+  n21["transferencia-ficheros-mft"]
+  A -->|SFTP/MFT| n21
+  n22["contabilidad-erp-connector"]
+  A -->|MFT/MQ| n22
+  n23["esb-orquestacion-soa"]
+  A -->|MQ| n23
+  n24["onboarding-digital-kyc"]
+  n24 -->|UNKNOWN| A
+  n25["gestion-hipotecaria-core"]
+  n25 -->|CICS-CTG| A
+  n26["contabilidad-erp-connector"]
+  A -->|UNKNOWN| n26
+  n27["esb-orquestacion-soa"]
+  n27 -->|CICS TG / MQ| A
+  n28["event-streaming-platform"]
+  A -->|CDC (Debezium DB2)| n28
+  n29["antifraude-aml-engine"]
+  n29 -->|IBM-MQ| A
+  n30["mdm-dato-maestro-cliente"]
+  n30 -->|JDBC-DB2-ReadOnly| A
+  n31["infra-observabilidad-iac"]
+  n31 -->|UNKNOWN| A
+  n32["event-streaming-platform"]
+  A -->|DB2-CDC/Kafka| n32
+  n33["banca-movil-app"]
+  n33 -->|REST via BFF| A
+  n34["reporting-regulatorio-batch"]
+  A -->|Batch/DB2| n34
+  n35["gobierno-seguridad-resiliencia"]
+  n35 -->|UNKNOWN| A
+  n36["gestion-hipotecaria-core"]
+  n36 -->|UNKNOWN| A
+  n37["hub-pagos-iso20022"]
+  A -->|UNKNOWN| n37
+  n38["hub-pagos-iso20022"]
+  A -->|IBM-MQ| n38
+  n39["bff-canales-digitales"]
+  n39 -->|REST via ESB| A
+  n40["tarjetas-medios-pago"]
+  n40 -->|UNKNOWN| A
+  n41["contabilidad-erp-connector"]
+  A -->|MFT Batch EOD| n41
+  n42["esb-orquestacion-soa"]
+  n42 -->|CICS-CTG| A
+  n43["esb-orquestacion-soa"]
+  n43 -->|CICS-CTG/MQ| A
+  n44["plataforma-datos-lakehouse"]
+  A -->|MFT Batch nocturno| n44
+  n45["banca-privada-patrimonios"]
+  n45 -->|REST via ESB| A
+  n46["bff-canales-digitales"]
+  n46 -->|CICS-CTG/REST| A

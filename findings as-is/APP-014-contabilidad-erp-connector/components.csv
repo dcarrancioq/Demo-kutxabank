@@ -1,4 +1,5 @@
 component,type,language,lines,version,analysis_status
 contabilidad-erp-connector/README.md,custom,Markdown,4,,
+contabilidad-erp-connector/bigcapital/src/banking-integrations/accounting-erp-bridge.ts,custom,TypeScript,50,,
 contabilidad-erp-connector/sql/eod_gl_reconciliation.sql,custom,SQL,10,,
 contabilidad-erp-connector/bigcapital,upstream,TypeScript; TypeScript/React; JSON; YAML; SCSS,685333,,PARTIALLY_ANALYZED

@@ -1,5 +1,5 @@
 app_id,check_id,check,status,evidence,observation
-APP-040,TEC-01,Lenguajes de programación y versiones.,CONFIRMED,JavaScript; Markdown,"Lenguajes del código propio: JavaScript, Markdown"
+APP-040,TEC-01,Lenguajes de programación y versiones.,CONFIRMED,Java; JavaScript; Markdown,"Lenguajes del código propio: Java, JavaScript, Markdown"
 APP-040,TEC-02,Frameworks de desarrollo y versiones.,CONFIRMED,portal-open-banking-psd2/xs2a/pom.xml v22.3-SNAPSHOT,Manifiestos: portal-open-banking-psd2/xs2a/pom.xml v22.3-SNAPSHOT
 APP-040,TEC-03,"Runtimes, máquinas virtuales e intérpretes.",CONFIRMED,infra-observabilidad-iac/cmdb/service-catalog.yaml#L10,Runtime declarado en CMDB: openshift-dmz (Tier 1).
 APP-040,TEC-04,Compiladores y sus versiones.,INFERRED,portal-open-banking-psd2/xs2a/pom.xml v22.3-SNAPSHOT,Versiones declaradas en manifiestos; la vigencia de soporte (EOL) no se verifica sin fuente oficial.
@@ -61,7 +61,7 @@ APP-040,ARQ-31,Cumplimiento de los estándares de arquitectura corporativa.,UNKN
 APP-040,ARQ-32,Desviaciones entre la arquitectura documentada y la arquitectura real.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): xs2a.
 APP-040,COD-01,Número de repositorios de código.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): xs2a.
 APP-040,COD-02,Líneas de código totales (LOC).,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): xs2a.
-APP-040,COD-03,Líneas de código por lenguaje y módulo.,CONFIRMED,JavaScript; Markdown,"Lenguajes del código propio: JavaScript, Markdown"
+APP-040,COD-03,Líneas de código por lenguaje y módulo.,CONFIRMED,Java; JavaScript; Markdown,"Lenguajes del código propio: Java, JavaScript, Markdown"
 APP-040,COD-04,Código generado automáticamente.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): xs2a.
 APP-040,COD-05,Código duplicado.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): xs2a.
 APP-040,COD-06,Código muerto o no utilizado.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream. Componente(s) upstream pendiente(s): xs2a.

@@ -1,4 +1,5 @@
 component,type,language,lines,version,analysis_status
 portal-open-banking-psd2/README.md,custom,Markdown,4,,
 portal-open-banking-psd2/src/server.js,custom,JavaScript,22,,
+portal-open-banking-psd2/xs2a/xs2a-impl/src/main/java/de/adorsys/psd2/xs2a/service/banking/BankingLandscapeAdapter.java,custom,Java,36,,
 portal-open-banking-psd2/xs2a,upstream,Java; JSON; YAML; XML; .adoc,445106,22.3-SNAPSHOT,PARTIALLY_ANALYZED

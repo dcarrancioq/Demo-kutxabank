@@ -1,12 +1,12 @@
 {
   "repository": "https://github.com/dcarrancioq/Demo-kutxabank",
   "branch": "main",
-  "commit": "6c431b05d7c438a0add851e3ea241a9b5b464fd1",
-  "generated": "2026-12-06",
+  "commit": "043a6487905c39eeaedd5131999a723f409b34e1",
+  "generated": "2026-12-07",
   "totals": {
-    "files": 160523,
-    "custom_files": 127,
-    "custom_lines": 1643,
+    "files": 160547,
+    "custom_files": 151,
+    "custom_lines": 4002,
     "upstream_files": 160281,
     "upstream_lines": 27365656,
     "documentation_files": 114
@@ -16,7 +16,7 @@
       "root": 1
     },
     "antifraude-aml-engine": {
-      "custom": 2,
+      "custom": 3,
       "upstream": 571
     },
     "api-gateway-config": {
@@ -26,22 +26,22 @@
       "custom": 2
     },
     "banca-movil-app": {
-      "custom": 8,
+      "custom": 9,
       "upstream": 2168
     },
     "banca-online-web": {
-      "custom": 12,
+      "custom": 13,
       "upstream": 4365
     },
     "banca-privada-patrimonios": {
-      "custom": 2,
+      "custom": 3,
       "upstream": 1783
     },
     "bancaseguros-vida-novida": {
       "custom": 2
     },
     "bff-canales-digitales": {
-      "custom": 4,
+      "custom": 5,
       "upstream": 436
     },
     "bi-cuadros-mando-analitica": {
@@ -54,7 +54,7 @@
       "custom": 2
     },
     "contabilidad-erp-connector": {
-      "custom": 2,
+      "custom": 3,
       "upstream": 14624
     },
     "contact-center-ivr-bots": {
@@ -62,7 +62,7 @@
     },
     "core-bancario-cobol": {
       "upstream": 719,
-      "custom": 5
+      "custom": 6
     },
     "corporativo-rrhh-compras-legal": {
       "custom": 2
@@ -71,7 +71,7 @@
       "custom": 2
     },
     "crm-comercial-360": {
-      "custom": 2,
+      "custom": 3,
       "upstream": 10176
     },
     "custodia-valores-broker": {
@@ -87,11 +87,11 @@
       "documentation": 114
     },
     "esb-orquestacion-soa": {
-      "custom": 3,
+      "custom": 4,
       "upstream": 765
     },
     "event-streaming-platform": {
-      "custom": 3,
+      "custom": 4,
       "upstream": 1227
     },
     "financiacion-consumo-pos": {
@@ -101,47 +101,47 @@
       "custom": 2
     },
     "gestion-documental-ecm": {
-      "custom": 2,
+      "custom": 3,
       "upstream": 1623
     },
     "gestion-hipotecaria-core": {
-      "custom": 3,
+      "custom": 4,
       "upstream": 9418
     },
     "gobierno-seguridad-resiliencia": {
       "custom": 2
     },
     "hub-pagos-iso20022": {
-      "custom": 3,
+      "custom": 5,
       "upstream": 37506
     },
     "iam-autenticacion-sca": {
-      "custom": 2,
+      "custom": 3,
       "upstream": 13666
     },
     "infra-observabilidad-iac": {
-      "custom": 3
+      "custom": 4
     },
     "mdm-dato-maestro-cliente": {
       "upstream": 28841,
-      "custom": 2
+      "custom": 3
     },
     "motor-riesgos-scoring": {
-      "custom": 2,
+      "custom": 3,
       "upstream": 3690
     },
     "oficinas-terminal-financiero": {
       "custom": 7
     },
     "onboarding-digital-kyc": {
-      "custom": 2,
+      "custom": 3,
       "upstream": 4987
     },
     "originacion-hipotecas-bpm": {
       "custom": 3
     },
     "orquestacion-bpm-reglas": {
-      "custom": 2,
+      "custom": 3,
       "upstream": 16205
     },
     "planes-pensiones-prevision": {
@@ -154,25 +154,25 @@
       "custom": 2
     },
     "portal-open-banking-psd2": {
-      "custom": 2,
+      "custom": 3,
       "upstream": 4546
     },
     "recobros-morosidad-adjudicados": {
       "custom": 2
     },
     "red-cajeros-atm-tpv": {
-      "custom": 2,
+      "custom": 3,
       "upstream": 1585
     },
     "reporting-regulatorio-batch": {
       "custom": 2
     },
     "tarjetas-medios-pago": {
-      "custom": 3,
+      "custom": 4,
       "upstream": 329
     },
     "tesoreria-mercados-adapter": {
-      "custom": 2,
+      "custom": 3,
       "upstream": 1051
     },
     "transferencia-ficheros-mft": {
@@ -193,6 +193,13 @@
       "language": "Python",
       "lines": 16,
       "bytes": 600
+    },
+    {
+      "path": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+      "top": "antifraude-aml-engine",
+      "language": "Go",
+      "lines": 34,
+      "bytes": 2030
     },
     {
       "path": "api-gateway-config/README.md",
@@ -235,6 +242,13 @@
       "language": "Markdown",
       "lines": 4,
       "bytes": 289
+    },
+    {
+      "path": "banca-movil-app/mifos-mobile/core/network/src/main/kotlin/org/mifos/mobile/core/network/banking/BankingLandscapeApi.kt",
+      "top": "banca-movil-app",
+      "language": "Kotlin",
+      "lines": 31,
+      "bytes": 2293
     },
     {
       "path": "banca-movil-app/package.json",
@@ -370,11 +384,25 @@
       "bytes": 1161
     },
     {
+      "path": "banca-online-web/web-app/src/app/core/banking-integrations/banking-landscape.service.ts",
+      "top": "banca-online-web",
+      "language": "TypeScript",
+      "lines": 55,
+      "bytes": 3928
+    },
+    {
       "path": "banca-privada-patrimonios/README.md",
       "top": "banca-privada-patrimonios",
       "language": "Markdown",
       "lines": 4,
       "bytes": 329
+    },
+    {
+      "path": "banca-privada-patrimonios/ghostfolio/apps/api/src/app/banking-integrations/banking-landscape.service.ts",
+      "top": "banca-privada-patrimonios",
+      "language": "TypeScript",
+      "lines": 49,
+      "bytes": 2641
     },
     {
       "path": "banca-privada-patrimonios/src/WealthAdvisoryApp.tsx",
@@ -403,6 +431,13 @@
       "language": "Markdown",
       "lines": 4,
       "bytes": 315
+    },
+    {
+      "path": "bff-canales-digitales/bank-of-anthos/src/frontend/banking_integrations.py",
+      "top": "bff-canales-digitales",
+      "language": "Python",
+      "lines": 40,
+      "bytes": 3303
     },
     {
       "path": "bff-canales-digitales/pom.xml",
@@ -475,6 +510,13 @@
       "bytes": 362
     },
     {
+      "path": "contabilidad-erp-connector/bigcapital/src/banking-integrations/accounting-erp-bridge.ts",
+      "top": "contabilidad-erp-connector",
+      "language": "TypeScript",
+      "lines": 50,
+      "bytes": 2618
+    },
+    {
       "path": "contabilidad-erp-connector/sql/eod_gl_reconciliation.sql",
       "top": "contabilidad-erp-connector",
       "language": "SQL",
@@ -494,6 +536,13 @@
       "language": "Python",
       "lines": 17,
       "bytes": 733
+    },
+    {
+      "path": "core-bancario-cobol/Bank-of-Z/src/cobol/integrations/ZBNKINTG.cbl",
+      "top": "core-bancario-cobol",
+      "language": "COBOL",
+      "lines": 47,
+      "bytes": 3410
     },
     {
       "path": "core-bancario-cobol/README.md",
@@ -566,6 +615,13 @@
       "bytes": 304
     },
     {
+      "path": "crm-comercial-360/espocrm/custom/Espo/Custom/Services/BankingLandscapeClient.php",
+      "top": "crm-comercial-360",
+      "language": "PHP",
+      "lines": 36,
+      "bytes": 2243
+    },
+    {
       "path": "crm-comercial-360/src/main/java/es/banco/crm/CrmService.java",
       "top": "crm-comercial-360",
       "language": "Java",
@@ -622,6 +678,13 @@
       "bytes": 524
     },
     {
+      "path": "esb-orquestacion-soa/camel-examples/banking-esb-routes/src/main/java/org/apache/camel/example/banking/BankingEsbRouter.java",
+      "top": "esb-orquestacion-soa",
+      "language": "Java",
+      "lines": 44,
+      "bytes": 3005
+    },
+    {
       "path": "esb-orquestacion-soa/routes/esb-routing-table.xml",
       "top": "esb-orquestacion-soa",
       "language": "XML",
@@ -648,6 +711,13 @@
       "language": "JSON",
       "lines": 14,
       "bytes": 486
+    },
+    {
+      "path": "event-streaming-platform/debezium-examples/banking-cdc-topology/banking-connectors.json",
+      "top": "event-streaming-platform",
+      "language": "JSON",
+      "lines": 69,
+      "bytes": 2179
     },
     {
       "path": "event-streaming-platform/topics/topics-registry.yaml",
@@ -692,6 +762,13 @@
       "bytes": 284
     },
     {
+      "path": "gestion-documental-ecm/paperless-ngx/src/documents/banking_integrations.py",
+      "top": "gestion-documental-ecm",
+      "language": "Python",
+      "lines": 35,
+      "bytes": 2094
+    },
+    {
       "path": "gestion-documental-ecm/src/main/java/es/banco/ecm/EcmVaultService.java",
       "top": "gestion-documental-ecm",
       "language": "Java",
@@ -711,6 +788,13 @@
       "language": "COBOL",
       "lines": 13,
       "bytes": 510
+    },
+    {
+      "path": "gestion-hipotecaria-core/fineract/fineract-provider/src/main/java/org/apache/fineract/banking/BankingLandscapeIntegrationService.java",
+      "top": "gestion-hipotecaria-core",
+      "language": "Java",
+      "lines": 40,
+      "bytes": 2741
     },
     {
       "path": "gestion-hipotecaria-core/src/main/java/es/banco/hipotecas/HipotecaService.java",
@@ -741,6 +825,20 @@
       "bytes": 391
     },
     {
+      "path": "hub-pagos-iso20022/hyperswitch/crates/router/src/banking_integrations.rs",
+      "top": "hub-pagos-iso20022",
+      "language": "Rust",
+      "lines": 42,
+      "bytes": 2641
+    },
+    {
+      "path": "hub-pagos-iso20022/prowide-iso20022/iso20022-core/src/main/java/com/prowidesoftware/swift/banking/PaymentHubBankingRouter.java",
+      "top": "hub-pagos-iso20022",
+      "language": "Java",
+      "lines": 40,
+      "bytes": 2573
+    },
+    {
       "path": "hub-pagos-iso20022/src/main/java/es/banco/payments/PaymentHubService.java",
       "top": "hub-pagos-iso20022",
       "language": "Java",
@@ -762,6 +860,13 @@
       "bytes": 286
     },
     {
+      "path": "iam-autenticacion-sca/keycloak/services/src/main/java/org/keycloak/banking/IamScaBankingClientsConfig.java",
+      "top": "iam-autenticacion-sca",
+      "language": "Java",
+      "lines": 39,
+      "bytes": 2173
+    },
+    {
       "path": "iam-autenticacion-sca/src/authServer.js",
       "top": "iam-autenticacion-sca",
       "language": "JavaScript",
@@ -776,6 +881,13 @@
       "bytes": 211
     },
     {
+      "path": "infra-observabilidad-iac/cmdb/banking-integrations-registry.json",
+      "top": "infra-observabilidad-iac",
+      "language": "JSON",
+      "lines": 1391,
+      "bytes": 52855
+    },
+    {
       "path": "infra-observabilidad-iac/cmdb/service-catalog.yaml",
       "top": "infra-observabilidad-iac",
       "language": "YAML",
@@ -788,6 +900,13 @@
       "language": "Terraform HCL",
       "lines": 23,
       "bytes": 702
+    },
+    {
+      "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+      "top": "mdm-dato-maestro-cliente",
+      "language": "Java",
+      "lines": 41,
+      "bytes": 2725
     },
     {
       "path": "mdm-dato-maestro-cliente/README.md",
@@ -809,6 +928,13 @@
       "language": "Markdown",
       "lines": 4,
       "bytes": 316
+    },
+    {
+      "path": "motor-riesgos-scoring/Strata/modules/calc/src/main/java/com/opengamma/strata/banking/RiskEngineBankingClients.java",
+      "top": "motor-riesgos-scoring",
+      "language": "Java",
+      "lines": 38,
+      "bytes": 2258
     },
     {
       "path": "motor-riesgos-scoring/src/scoring_engine.py",
@@ -874,6 +1000,13 @@
       "bytes": 302
     },
     {
+      "path": "onboarding-digital-kyc/ballerine/services/workflows-service/src/banking-integrations/banking-landscape.client.ts",
+      "top": "onboarding-digital-kyc",
+      "language": "TypeScript",
+      "lines": 50,
+      "bytes": 2821
+    },
+    {
       "path": "onboarding-digital-kyc/src/onboardingFlow.ts",
       "top": "onboarding-digital-kyc",
       "language": "TypeScript",
@@ -907,6 +1040,13 @@
       "language": "Markdown",
       "lines": 4,
       "bytes": 308
+    },
+    {
+      "path": "orquestacion-bpm-reglas/flowable-engine/modules/flowable-engine/src/main/java/org/flowable/engine/banking/BankingBpmServiceRegistry.java",
+      "top": "orquestacion-bpm-reglas",
+      "language": "Java",
+      "lines": 36,
+      "bytes": 2135
     },
     {
       "path": "orquestacion-bpm-reglas/rules/politica-credito.drl",
@@ -979,6 +1119,13 @@
       "bytes": 806
     },
     {
+      "path": "portal-open-banking-psd2/xs2a/xs2a-impl/src/main/java/de/adorsys/psd2/xs2a/service/banking/BankingLandscapeAdapter.java",
+      "top": "portal-open-banking-psd2",
+      "language": "Java",
+      "lines": 36,
+      "bytes": 2140
+    },
+    {
       "path": "recobros-morosidad-adjudicados/README.md",
       "top": "recobros-morosidad-adjudicados",
       "language": "Markdown",
@@ -998,6 +1145,13 @@
       "language": "Markdown",
       "lines": 4,
       "bytes": 304
+    },
+    {
+      "path": "red-cajeros-atm-tpv/jPOS/jpos/src/main/java/org/jpos/banking/AtmTpvBankingBridge.java",
+      "top": "red-cajeros-atm-tpv",
+      "language": "Java",
+      "lines": 35,
+      "bytes": 1909
     },
     {
       "path": "red-cajeros-atm-tpv/src/atm_ndc_controller.c",
@@ -1028,6 +1182,13 @@
       "bytes": 350
     },
     {
+      "path": "tarjetas-medios-pago/aws-mainframe-modernization-carddemo/app/cbl/CDINTG01.cbl",
+      "top": "tarjetas-medios-pago",
+      "language": "COBOL",
+      "lines": 45,
+      "bytes": 3199
+    },
+    {
       "path": "tarjetas-medios-pago/src/main/java/es/banco/cards/CardSettlementService.java",
       "top": "tarjetas-medios-pago",
       "language": "Java",
@@ -1047,6 +1208,13 @@
       "language": "Markdown",
       "lines": 4,
       "bytes": 317
+    },
+    {
+      "path": "tesoreria-mercados-adapter/quickfixj/quickfixj-core/src/main/java/quickfix/banking/TreasuryMarketsBankingBridge.java",
+      "top": "tesoreria-mercados-adapter",
+      "language": "Java",
+      "lines": 36,
+      "bytes": 2101
     },
     {
       "path": "tesoreria-mercados-adapter/src/fix_markets_bridge.py",

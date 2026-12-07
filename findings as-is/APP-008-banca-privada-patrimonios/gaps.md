@@ -1,9 +1,9 @@
 # Gaps de conocimiento — APP-008 banca-privada-patrimonios
 
 - **APP-008-FR-000001**: Descripción declarativa del README; su implementación se verifica en requisitos de código.
-- **APP-008-INT-000001**: Endpoint/destino codificado en el fuente; protocolo de seguridad y contrato no observados.
-- **APP-008-INT-000002**: Endpoint/destino codificado en el fuente; protocolo de seguridad y contrato no observados.
-- **APP-008-INT-000003**: Endpoint/destino codificado en el fuente; protocolo de seguridad y contrato no observados.
+- **APP-008-INT-000007**: Endpoint/destino codificado en el fuente; protocolo de seguridad y contrato no observados.
+- **APP-008-INT-000008**: Endpoint/destino codificado en el fuente; protocolo de seguridad y contrato no observados.
+- **APP-008-INT-000009**: Endpoint/destino codificado en el fuente; protocolo de seguridad y contrato no observados.
 - **APP-008-UI-000001**: Solo se declara el nombre; no hay componentes.
 - **APP-008-UI-000002**: Solo se declara el nombre; no hay componentes.
 - **APP-008-UI-000003**: Solo se declara el nombre; no hay componentes.

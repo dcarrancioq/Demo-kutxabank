@@ -1,19 +1,19 @@
 {
-  "generated": "2026-12-06",
-  "asis_requirements": 1018,
-  "coverage_accounted_for": "1018/1018",
+  "generated": "2026-12-07",
+  "asis_requirements": 1294,
+  "coverage_accounted_for": "1294/1294",
   "dispositions": {
     "CONTEXT": 46,
     "TRANSFORM": 37,
-    "PLATFORM_CAPABILITY": 78,
+    "PLATFORM_CAPABILITY": 208,
     "PRESERVE_PENDING_VALIDATION": 615,
-    "PRESERVE": 228,
+    "PRESERVE": 374,
     "RETIRE_CANDIDATE": 14
   },
-  "functional_preservation_coverage": "343/958 requisitos confirmados en código con destino (el resto son documentales pendientes de validación)",
-  "implementation_readiness": "635/1717 requisitos TO-BE READY",
-  "tobe_requirements": 1717,
-  "integrations": 74,
+  "functional_preservation_coverage": "619/1234 requisitos confirmados en código con destino (el resto son documentales pendientes de validación)",
+  "implementation_readiness": "1160/2242 requisitos TO-BE READY",
+  "tobe_requirements": 2242,
+  "integrations": 89,
   "domains": 14,
   "docx_valid": true,
   "unique_ids": true

@@ -1,28 +1,52 @@
 flowchart LR
   A["APP-034 onboarding-digital-kyc"]
-  n0["antifraude-aml-engine"]
-  A -->|UNKNOWN| n0
-  n1["api-gateway-config"]
-  n1 -->|UNKNOWN| A
-  n2["esb-orquestacion-soa"]
-  A -->|HTTP| n2
-  n3["iam-autenticacion-sca"]
+  n0["iam-autenticacion-sca"]
+  A -->|OIDC/REST| n0
+  n1["antifraude-aml-engine"]
+  A -->|HTTP| n1
+  n2["iam-autenticacion-sca"]
+  A -->|UNKNOWN| n2
+  n3["esb-orquestacion-soa"]
   A -->|HTTP| n3
-  n4["core-bancario-cobol"]
-  A -->|UNKNOWN| n4
-  n5["esb-orquestacion-soa"]
+  n4["banca-movil-app"]
+  n4 -->|REST/JSON| A
+  n5["mdm-dato-maestro-cliente"]
   A -->|UNKNOWN| n5
-  n6["iam-autenticacion-sca"]
-  A -->|UNKNOWN| n6
-  n7["esb-orquestacion-soa"]
-  A -->|CMIS+REST| n7
-  n8["event-streaming-platform"]
-  n8 -->|Kafka| A
-  n9["antifraude-aml-engine"]
-  A -->|HTTP| n9
-  n10["api-gateway-config"]
-  n10 -->|HTTP| A
+  n6["api-gateway-config"]
+  n6 -->|UNKNOWN| A
+  n7["api-gateway-config"]
+  n7 -->|HTTPS| A
+  n8["esb-orquestacion-soa"]
+  A -->|IBM-MQ/REST| n8
+  n9["banca-online-web"]
+  n9 -->|REST/JSON| A
+  n10["antifraude-aml-engine"]
+  A -->|UNKNOWN| n10
   n11["esb-orquestacion-soa"]
-  A -->|MQ| n11
-  n12["mdm-dato-maestro-cliente"]
+  A -->|IBM-MQ| n11
+  n12["esb-orquestacion-soa"]
   A -->|UNKNOWN| n12
+  n13["gestion-documental-ecm"]
+  A -->|CMIS/REST| n13
+  n14["mdm-dato-maestro-cliente"]
+  A -->|REST/JSON| n14
+  n15["esb-orquestacion-soa"]
+  A -->|MQ| n15
+  n16["core-bancario-cobol"]
+  A -->|UNKNOWN| n16
+  n17["event-streaming-platform"]
+  n17 -->|Kafka| A
+  n18["antifraude-aml-engine"]
+  A -->|REST/JSON| n18
+  n19["esb-orquestacion-soa"]
+  A -->|CMIS+REST| n19
+  n20["crm-comercial-360"]
+  A -->|REST/JSON| n20
+  n21["iam-autenticacion-sca"]
+  A -->|OIDC/AdminAPI| n21
+  n22["mdm-dato-maestro-cliente"]
+  n22 -->|REST/JSON| A
+  n23["iam-autenticacion-sca"]
+  A -->|HTTP| n23
+  n24["api-gateway-config"]
+  n24 -->|HTTP| A

@@ -1,13 +1,13 @@
 [
   {
-    "id": "EVD-001170",
+    "id": "EVD-003255",
     "app_folder": "planes-pensiones-prevision",
     "path": "planes-pensiones-prevision/README.md",
     "line_start": 1,
     "line_end": 1,
     "type": "REPO_REFERENCE",
     "snippet": "# planes-pensiones-prevision",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/planes-pensiones-prevision/README.md#L1",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/planes-pensiones-prevision/README.md#L1",
     "status": "CONFIRMED",
     "refs": [
       "planes-pensiones-prevision"
@@ -15,14 +15,14 @@
     "app_id": "APP-037"
   },
   {
-    "id": "EVD-001171",
+    "id": "EVD-003256",
     "app_folder": "planes-pensiones-prevision",
     "path": "planes-pensiones-prevision/README.md",
     "line_start": 3,
     "line_end": 3,
     "type": "REPO_REFERENCE",
     "snippet": "Integrado con `bff-canales-digitales`, `esb-orquestacion-soa`, `core-bancario-cobol` y `plataforma-datos-lakehouse`.",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/planes-pensiones-prevision/README.md#L3",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/planes-pensiones-prevision/README.md#L3",
     "status": "CONFIRMED",
     "refs": [
       "bff-canales-digitales",
@@ -33,40 +33,40 @@
     "app_id": "APP-037"
   },
   {
-    "id": "EVD-001172",
+    "id": "EVD-003257",
     "app_folder": "planes-pensiones-prevision",
     "path": "planes-pensiones-prevision/src/prevision_engine.py",
     "line_start": 1,
     "line_end": 1,
     "type": "CODE_LINE",
     "snippet": "\"\"\"Motor de planes de pensiones y previsión social (aportaciones, derechos consolidados y prestaciones).\"\"\"",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/planes-pensiones-prevision/src/prevision_engine.py#L1",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/planes-pensiones-prevision/src/prevision_engine.py#L1",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-037"
   },
   {
-    "id": "EVD-001173",
+    "id": "EVD-003258",
     "app_folder": "planes-pensiones-prevision",
     "path": "planes-pensiones-prevision/src/prevision_engine.py",
     "line_start": 3,
     "line_end": 3,
     "type": "CODE_LINE",
     "snippet": "DOWNSTREAM = {",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/planes-pensiones-prevision/src/prevision_engine.py#L3",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/planes-pensiones-prevision/src/prevision_engine.py#L3",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-037"
   },
   {
-    "id": "EVD-001174",
+    "id": "EVD-003259",
     "app_folder": "planes-pensiones-prevision",
     "path": "planes-pensiones-prevision/src/prevision_engine.py",
     "line_start": 4,
     "line_end": 4,
     "type": "QUEUE|REPO_REFERENCE",
     "snippet": "\"core_booking\": \"esb-orquestacion-soa/MQ.CORE.ACCOUNTS.REQ\",",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/planes-pensiones-prevision/src/prevision_engine.py#L4",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/planes-pensiones-prevision/src/prevision_engine.py#L4",
     "status": "CONFIRMED",
     "refs": [
       "esb-orquestacion-soa"
@@ -74,14 +74,14 @@
     "app_id": "APP-037"
   },
   {
-    "id": "EVD-001175",
+    "id": "EVD-003260",
     "app_folder": "planes-pensiones-prevision",
     "path": "planes-pensiones-prevision/src/prevision_engine.py",
     "line_start": 5,
     "line_end": 5,
     "type": "REPO_REFERENCE",
     "snippet": "\"lakehouse\": \"plataforma-datos-lakehouse/landing/pensiones\",",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/planes-pensiones-prevision/src/prevision_engine.py#L5",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/planes-pensiones-prevision/src/prevision_engine.py#L5",
     "status": "CONFIRMED",
     "refs": [
       "plataforma-datos-lakehouse"
@@ -89,14 +89,14 @@
     "app_id": "APP-037"
   },
   {
-    "id": "EVD-001176",
+    "id": "EVD-003261",
     "app_folder": "planes-pensiones-prevision",
     "path": "planes-pensiones-prevision/src/prevision_engine.py",
     "line_start": 6,
     "line_end": 6,
     "type": "REPO_REFERENCE",
     "snippet": "\"accounting\": \"contabilidad-erp-connector/mft/pensiones-gl\",",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/planes-pensiones-prevision/src/prevision_engine.py#L6",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/planes-pensiones-prevision/src/prevision_engine.py#L6",
     "status": "CONFIRMED",
     "refs": [
       "contabilidad-erp-connector"
@@ -104,46 +104,46 @@
     "app_id": "APP-037"
   },
   {
-    "id": "EVD-001177",
+    "id": "EVD-003262",
     "app_folder": "planes-pensiones-prevision",
     "path": "planes-pensiones-prevision/src/prevision_engine.py",
     "line_start": 7,
     "line_end": 7,
     "type": "CODE_LINE",
     "snippet": "}",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/planes-pensiones-prevision/src/prevision_engine.py#L7",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/planes-pensiones-prevision/src/prevision_engine.py#L7",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-037"
   },
   {
-    "id": "EVD-001178",
+    "id": "EVD-003263",
     "app_folder": "planes-pensiones-prevision",
     "path": "planes-pensiones-prevision/src/prevision_engine.py",
     "line_start": 9,
     "line_end": 9,
     "type": "FUNCTION",
     "snippet": "def compute_vested_rights(contributions: float, yield_pct: float) -> float:",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/planes-pensiones-prevision/src/prevision_engine.py#L9",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/planes-pensiones-prevision/src/prevision_engine.py#L9",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-037"
   },
   {
-    "id": "EVD-001179",
+    "id": "EVD-003264",
     "app_folder": "planes-pensiones-prevision",
     "path": "planes-pensiones-prevision/src/prevision_engine.py",
     "line_start": 10,
     "line_end": 10,
     "type": "BUSINESS_RULE",
     "snippet": "return round(contributions * (1.0 + yield_pct / 100.0), 2)",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/planes-pensiones-prevision/src/prevision_engine.py#L10",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/planes-pensiones-prevision/src/prevision_engine.py#L10",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-037"
   },
   {
-    "id": "EVD-001375",
+    "id": "EVD-003587",
     "app_folder": "planes-pensiones-prevision",
     "app_id": "APP-037",
     "path": "docs-arquitectura-funcional/sdd/planes-pensiones-prevision-sdd.html",
@@ -151,7 +151,7 @@
     "line_end": 11,
     "type": "DOCUMENTATION_SDD",
     "snippet": "Cálculo de condiciones, liquidación de cuotas/intereses y comisiones. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla/validació",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/planes-pensiones-prevision-sdd.html#L11",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/docs-arquitectura-funcional/sdd/planes-pensiones-prevision-sdd.html#L11",
     "status": "CONFIRMED",
     "refs": []
   }

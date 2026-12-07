@@ -1,5 +1,6 @@
 component,type,language,lines,version,analysis_status
 banca-movil-app/README.md,custom,Markdown,4,,
+banca-movil-app/mifos-mobile/core/network/src/main/kotlin/org/mifos/mobile/core/network/banking/BankingLandscapeApi.kt,custom,Kotlin,31,,
 banca-movil-app/package.json,custom,JSON,9,,
 banca-movil-app/src/screens/BiometricLoginScreen.tsx,custom,TypeScript/React,8,,
 banca-movil-app/src/screens/PagosMovilesP2PScreen.tsx,custom,TypeScript/React,8,,

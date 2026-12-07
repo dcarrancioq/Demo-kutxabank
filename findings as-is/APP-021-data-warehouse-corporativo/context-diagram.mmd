@@ -1,6 +1,12 @@
 flowchart LR
   A["APP-021 data-warehouse-corporativo"]
-  n0["bi-cuadros-mando-analitica"]
-  n0 -->|UNKNOWN| A
-  n1["plataforma-datos-lakehouse"]
-  n1 -->|UNKNOWN| A
+  n0["mdm-dato-maestro-cliente"]
+  n0 -->|JDBC/SQL| A
+  n1["contabilidad-erp-connector"]
+  n1 -->|JDBC/Batch| A
+  n2["bi-cuadros-mando-analitica"]
+  n2 -->|UNKNOWN| A
+  n3["motor-riesgos-scoring"]
+  n3 -->|JDBC/SQL| A
+  n4["plataforma-datos-lakehouse"]
+  n4 -->|UNKNOWN| A

@@ -1,18 +1,20 @@
 flowchart LR
   A["APP-025 gestion-activos-pensiones-seguros"]
-  n0["bff-canales-digitales"]
-  n0 -->|UNKNOWN| A
-  n1["plataforma-datos-lakehouse"]
-  n1 -->|MFT/fichero| A
-  n2["esb-orquestacion-soa"]
-  n2 -->|SOAP+MFT| A
+  n0["banca-privada-patrimonios"]
+  n0 -->|HTTP| A
+  n1["contabilidad-erp-connector"]
+  A -->|UNKNOWN| n1
+  n2["bff-canales-digitales"]
+  n2 -->|HTTP| A
   n3["plataforma-datos-lakehouse"]
-  A -->|UNKNOWN| n3
+  n3 -->|MFT/fichero| A
   n4["banca-privada-patrimonios"]
-  n4 -->|HTTP| A
-  n5["bff-canales-digitales"]
-  n5 -->|HTTP| A
-  n6["plataforma-datos-lakehouse"]
-  A -->|MFT| n6
-  n7["contabilidad-erp-connector"]
+  n4 -->|REST/JSON| A
+  n5["plataforma-datos-lakehouse"]
+  A -->|MFT| n5
+  n6["esb-orquestacion-soa"]
+  n6 -->|SOAP+MFT| A
+  n7["plataforma-datos-lakehouse"]
   A -->|UNKNOWN| n7
+  n8["bff-canales-digitales"]
+  n8 -->|UNKNOWN| A

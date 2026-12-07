@@ -1,9 +1,6 @@
 # Gaps de conocimiento — APP-031 mdm-dato-maestro-cliente
 
-- **APP-031-FR-000001**: Descripción declarativa del README; su implementación se verifica en requisitos de código.
-- **APP-031-FR-000003**: Requisito documentado; no se ha localizado implementación equivalente en el código propio (evidencia de código: NOT_FOUND). Puede residir en el componente upstream embebido (pendiente lote U).
-- **APP-031-FR-000004**: Requisito documentado; no se ha localizado implementación equivalente en el código propio (evidencia de código: NOT_FOUND). Puede residir en el componente upstream embebido (pendiente lote U).
-- **APP-031-FR-000005**: Requisito documentado; no se ha localizado implementación equivalente en el código propio (evidencia de código: NOT_FOUND). Puede residir en el componente upstream embebido (pendiente lote U).
+- **APP-031-FR-000004**: Descripción declarativa del README; su implementación se verifica en requisitos de código.
 - **APP-031-FR-000006**: Requisito documentado; no se ha localizado implementación equivalente en el código propio (evidencia de código: NOT_FOUND). Puede residir en el componente upstream embebido (pendiente lote U).
 - **APP-031-FR-000007**: Requisito documentado; no se ha localizado implementación equivalente en el código propio (evidencia de código: NOT_FOUND). Puede residir en el componente upstream embebido (pendiente lote U).
 - **APP-031-FR-000008**: Requisito documentado; no se ha localizado implementación equivalente en el código propio (evidencia de código: NOT_FOUND). Puede residir en el componente upstream embebido (pendiente lote U).
@@ -60,6 +57,9 @@
 - **APP-031-FR-000059**: Requisito documentado; no se ha localizado implementación equivalente en el código propio (evidencia de código: NOT_FOUND). Puede residir en el componente upstream embebido (pendiente lote U).
 - **APP-031-FR-000060**: Requisito documentado; no se ha localizado implementación equivalente en el código propio (evidencia de código: NOT_FOUND). Puede residir en el componente upstream embebido (pendiente lote U).
 - **APP-031-FR-000061**: Requisito documentado; no se ha localizado implementación equivalente en el código propio (evidencia de código: NOT_FOUND). Puede residir en el componente upstream embebido (pendiente lote U).
+- **APP-031-FR-000062**: Requisito documentado; no se ha localizado implementación equivalente en el código propio (evidencia de código: NOT_FOUND). Puede residir en el componente upstream embebido (pendiente lote U).
+- **APP-031-FR-000063**: Requisito documentado; no se ha localizado implementación equivalente en el código propio (evidencia de código: NOT_FOUND). Puede residir en el componente upstream embebido (pendiente lote U).
+- **APP-031-FR-000064**: Requisito documentado; no se ha localizado implementación equivalente en el código propio (evidencia de código: NOT_FOUND). Puede residir en el componente upstream embebido (pendiente lote U).
 
 ## Componentes upstream pendientes
 - `mdm-dato-maestro-cliente/OpenMetadata` (28841 ficheros, 6023797 líneas) — Inventario de manifiesto, versión declarada, licencia, volumen y lenguajes. Análisis funcional línea a línea pendiente (lote U).

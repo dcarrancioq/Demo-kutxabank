@@ -1,36 +1,72 @@
 flowchart LR
   A["APP-029 hub-pagos-iso20022"]
-  n0["event-streaming-platform"]
-  A -->|Kafka| n0
-  n1["gobierno-seguridad-resiliencia"]
-  n1 -->|UNKNOWN| A
+  n0["core-bancario-cobol"]
+  A -->|UNKNOWN| n0
+  n1["core-bancario-cobol"]
+  A -->|REST/MQ| n1
   n2["core-bancario-cobol"]
-  A -->|UNKNOWN| n2
-  n3["antifraude-aml-engine"]
-  A -->|UNKNOWN| n3
-  n4["esb-orquestacion-soa"]
-  n4 -->|ISO20022-MQ| A
+  A -->|IBM-MQ| n2
+  n3["contabilidad-erp-connector"]
+  A -->|MFT/REST| n3
+  n4["antifraude-aml-engine"]
+  A -->|REST/JSON| n4
   n5["esb-orquestacion-soa"]
   A -->|MFT-BATCH| n5
-  n6["event-streaming-platform"]
-  n6 -->|Kafka| A
-  n7["banca-movil-app"]
+  n6["esb-orquestacion-soa"]
+  n6 -->|ISO20022-MQ| A
+  n7["gobierno-seguridad-resiliencia"]
   n7 -->|UNKNOWN| A
-  n8["event-streaming-platform"]
-  A -->|UNKNOWN| n8
-  n9["bff-canales-digitales"]
-  n9 -->|HTTP| A
-  n10["antifraude-aml-engine"]
-  A -->|REST tiempo real| n10
+  n8["comercio-exterior-avales"]
+  n8 -->|HTTP| A
+  n9["banca-movil-app"]
+  n9 -->|REST/ISO20022| A
+  n10["event-streaming-platform"]
+  n10 -->|Kafka| A
   n11["portal-open-banking-psd2"]
-  n11 -->|HTTP| A
-  n12["contabilidad-erp-connector"]
-  A -->|UNKNOWN| n12
-  n13["comercio-exterior-avales"]
-  n13 -->|HTTP| A
-  n14["core-bancario-cobol"]
-  n14 -->|UNKNOWN| A
+  n11 -->|REST/JSON| A
+  n12["comercio-exterior-avales"]
+  n12 -->|REST/SWIFT| A
+  n13["antifraude-aml-engine"]
+  A -->|REST tiempo real| n13
+  n14["esb-orquestacion-soa"]
+  A -->|IBM-MQ/ISO20022| n14
   n15["bff-canales-digitales"]
-  n15 -->|UNKNOWN| A
-  n16["antifraude-aml-engine"]
-  A -->|HTTP| n16
+  n15 -->|HTTP| A
+  n16["bff-canales-digitales"]
+  n16 -->|REST/ISO20022| A
+  n17["banca-online-web"]
+  n17 -->|REST/ISO20022| A
+  n18["contabilidad-erp-connector"]
+  A -->|UNKNOWN| n18
+  n19["tarjetas-medios-pago"]
+  A -->|REST/ISO8583| n19
+  n20["banca-movil-app"]
+  n20 -->|UNKNOWN| A
+  n21["bff-canales-digitales"]
+  n21 -->|UNKNOWN| A
+  n22["antifraude-aml-engine"]
+  A -->|HTTP| n22
+  n23["esb-orquestacion-soa"]
+  n23 -->|ISO20022/MQ| A
+  n24["event-streaming-platform"]
+  A -->|UNKNOWN| n24
+  n25["event-streaming-platform"]
+  A -->|Kafka| n25
+  n26["portal-open-banking-psd2"]
+  n26 -->|HTTP| A
+  n27["antifraude-aml-engine"]
+  A -->|UNKNOWN| n27
+  n28["contabilidad-erp-connector"]
+  A -->|REST/JSON| n28
+  n29["portal-open-banking-psd2"]
+  n29 -->|REST/ISO20022| A
+  n30["esb-orquestacion-soa"]
+  n30 -->|REST/MQ| A
+  n31["core-bancario-cobol"]
+  n31 -->|UNKNOWN| A
+  n32["core-bancario-cobol"]
+  n32 -->|IBM-MQ| A
+  n33["criptografia-hsm-claves"]
+  A -->|PKCS#11| n33
+  n34["bff-canales-digitales"]
+  n34 -->|REST/JSON| A

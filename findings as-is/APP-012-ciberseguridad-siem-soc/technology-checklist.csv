@@ -33,7 +33,7 @@ APP-012,ARQ-03,Patrones de diseño utilizados.,UNKNOWN,,Sin evidencia en el cód
 APP-012,ARQ-04,Número de capas y responsabilidades.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-012,ARQ-05,"Separación entre presentación, negocio y datos.",UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-012,ARQ-06,Nivel de modularización.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
-APP-012,ARQ-07,Grado de acoplamiento entre componentes.,CONFIRMED,IF-0148; IF-0149; IF-0150,Dependencias internas observadas.
+APP-012,ARQ-07,Grado de acoplamiento entre componentes.,CONFIRMED,IF-0148; IF-0149; IF-0150; IF-0282; IF-0426,Dependencias internas observadas.
 APP-012,ARQ-08,Grado de cohesión de los módulos.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-012,ARQ-09,Dependencias circulares.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-012,ARQ-10,Existencia de monolitos fuertemente acoplados.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
@@ -106,9 +106,9 @@ APP-012,DEP-04,Número de dependencias indirectas y transitivas.,UNKNOWN,,Sin ev
 APP-012,DEP-05,Dependencias bidireccionales.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-012,DEP-06,Dependencias circulares entre aplicaciones.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-012,DEP-07,Criticidad de cada aplicación dependiente.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
-APP-012,DEP-08,Acoplamiento funcional entre aplicaciones.,CONFIRMED,IF-0148; IF-0149; IF-0150,Dependencias internas observadas.
-APP-012,DEP-09,Acoplamiento tecnológico entre aplicaciones.,CONFIRMED,IF-0148; IF-0149; IF-0150,Dependencias internas observadas.
-APP-012,DEP-10,Acoplamiento temporal entre aplicaciones.,CONFIRMED,IF-0148; IF-0149; IF-0150,Dependencias internas observadas.
+APP-012,DEP-08,Acoplamiento funcional entre aplicaciones.,CONFIRMED,IF-0148; IF-0149; IF-0150; IF-0282; IF-0426,Dependencias internas observadas.
+APP-012,DEP-09,Acoplamiento tecnológico entre aplicaciones.,CONFIRMED,IF-0148; IF-0149; IF-0150; IF-0282; IF-0426,Dependencias internas observadas.
+APP-012,DEP-10,Acoplamiento temporal entre aplicaciones.,CONFIRMED,IF-0148; IF-0149; IF-0150; IF-0282; IF-0426,Dependencias internas observadas.
 APP-012,DEP-11,Dependencias síncronas y asíncronas.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-012,DEP-12,Dependencias sobre aplicaciones legacy.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-012,DEP-13,Dependencias sobre aplicaciones pendientes de modernización.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
@@ -128,7 +128,7 @@ APP-012,DEP-26,Necesidad de modificar aplicaciones proveedoras.,UNKNOWN,,Sin evi
 APP-012,DEP-27,Compatibilidad entre versiones antiguas y modernas.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-012,DEP-28,Capacidad de coexistencia tecnológica durante la transición.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-012,DEP-29,Impacto en cascada ante la indisponibilidad de una aplicación.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
-APP-012,DEP-30,Existencia de mecanismos de desacoplamiento.,CONFIRMED,IF-0148; IF-0149; IF-0150,Dependencias internas observadas.
+APP-012,DEP-30,Existencia de mecanismos de desacoplamiento.,CONFIRMED,IF-0148; IF-0149; IF-0150; IF-0282; IF-0426,Dependencias internas observadas.
 APP-012,DEP-31,"Dependencias observadas en ejecución, pero no identificadas en el código.",UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-012,DEP-32,Dependencias activadas únicamente en determinados periodos del año.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-012,DEP-33,Necesidad de sincronizar los roadmaps de modernización.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.

@@ -1,5 +1,6 @@
 component,type,language,lines,version,analysis_status
 tarjetas-medios-pago/README.md,custom,Markdown,4,,
+tarjetas-medios-pago/aws-mainframe-modernization-carddemo/app/cbl/CDINTG01.cbl,custom,COBOL,45,,
 tarjetas-medios-pago/src/main/java/es/banco/cards/CardSettlementService.java,custom,Java,11,,
 tarjetas-medios-pago/switch/iso8583_auth.c,custom,C,20,,
 tarjetas-medios-pago/aws-mainframe-modernization-carddemo,upstream,COBOL; COBOL copybook; .bms; .txt; JCL,59452,,PARTIALLY_ANALYZED

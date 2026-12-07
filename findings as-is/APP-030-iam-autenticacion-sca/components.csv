@@ -1,4 +1,5 @@
 component,type,language,lines,version,analysis_status
 iam-autenticacion-sca/README.md,custom,Markdown,4,,
+iam-autenticacion-sca/keycloak/services/src/main/java/org/keycloak/banking/IamScaBankingClientsConfig.java,custom,Java,39,,
 iam-autenticacion-sca/src/authServer.js,custom,JavaScript,31,,
 iam-autenticacion-sca/keycloak,upstream,Java; Properties; TypeScript/React; JSON; .adoc,1901003,999.0.0-SNAPSHOT,PARTIALLY_ANALYZED

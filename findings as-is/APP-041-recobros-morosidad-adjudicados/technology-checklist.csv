@@ -166,7 +166,7 @@ APP-041,INT-03,APIs REST.,CONFIRMED,APP-041-INT-000001; APP-041-INT-000002,Inter
 APP-041,INT-04,Web Services SOAP.,CONFIRMED,APP-041-INT-000001; APP-041-INT-000002,Interfaces/endpoints observados.
 APP-041,INT-05,Servicios gRPC y RPC.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-041,INT-06,"Interfaces CORBA, RMI, COM y DCOM.",UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
-APP-041,INT-07,"Integraciones mediante IBM MQ, Kafka, RabbitMQ u otros brokers.",CONFIRMED,IF-0074,Integraciones MQ observadas.
+APP-041,INT-07,"Integraciones mediante IBM MQ, Kafka, RabbitMQ u otros brokers.",CONFIRMED,IF-0074; IF-0398; IF-0560,Integraciones MQ observadas.
 APP-041,INT-08,Integraciones mediante ESB o plataformas iPaaS.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-041,INT-09,"Integraciones mediante FTP, SFTP y FTPS.",UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-041,INT-10,Integraciones mediante sistemas de ficheros compartidos.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.

@@ -1,6 +1,6 @@
 # Plan de descubrimiento — Demo-kutxabank (AS-IS → TO-BE BIAN)
 
-- Repositorio principal: https://github.com/dcarrancioq/Demo-kutxabank — commit analizado `6c431b05d7c438a0add851e3ea241a9b5b464fd1` (rama `main`).
+- Repositorio principal: https://github.com/dcarrancioq/Demo-kutxabank — commit analizado `043a6487905c39eeaedd5131999a723f409b34e1` (rama `main`). Re-escaneo tras la incorporación de descriptores de integración bancaria (`*banking*integration*`, 23 ficheros dentro de los componentes upstream) y del registro `infra-observabilidad-iac/cmdb/banking-integrations-registry.json`; el análisis anterior se hizo sobre `6c431b05d7c438a0add851e3ea241a9b5b464fd1`.
 - Semillas: `api-gateway-config/`, `esb-orquestacion-soa/`, `infra-observabilidad-iac/`. Documentación de referencia: `docs-arquitectura-funcional/`.
 - Restricción: SOURCE_CODE_MODIFICATION = Not allowed. Solo se escribe en `findings as-is/` y `dominios to-be/`.
 
@@ -10,10 +10,11 @@
 
 ## Estrategia
 1. **Descubrimiento recursivo ejecutado por script** (`_generator/discover.py`): iteración 1 = semillas + docs; iteración 2 = expansión de dependencias (URLs, hostnames `*.internal`, colas `MQ.*`, tópicos `bank.*`, rutas `repo:/path`, nombres de repo en texto) con búsqueda bidireccional; iteración 3 = gap analysis contra la arquitectura bancaria de referencia (búsqueda de sinónimos en todo el código propio y docs); iteraciones 4..N hasta 2 iteraciones consecutivas sin novedades.
-2. **Ingeniería inversa**: código propio analizado al 100 % línea a línea (extracción automática de construcciones con número de línea + curación manual de reglas de negocio). Upstream OSS: inventario por manifiesto/versión/licencia/LOC por lenguaje; análisis funcional profundo = lote pendiente (estado `PARTIALLY_ANALYZED`, no se contabiliza como cubierto).
-3. **Registros estructurados** (JSON/JSONL/CSV) como fuente única; DOCX (python-docx) y HTML autocontenidos se generan desde los registros (`_generator/render_*.py`).
-4. **Checklist Anexo A**: 341 puntos × aplicación (`_generator/checklist-anexo-a.txt`).
-5. **TO-BE**: mapping a nivel de requisito a dominios inspirados en BIAN (provisional: sin acceso a la documentación oficial de BIAN en esta ejecución), SDD funcional/técnico/integración por dominio, contratos propuestos, landscape TO-BE con Sankey.
+2. **Descriptores de integración bancaria**: los ficheros listados en `banking-integrations-registry.json` (campo `integrationFile`) son código bancario propio inyectado en los componentes upstream; se clasifican como código propio y se analizan línea a línea. Sus dependencias se contrastan con el registro CMDB (`registry_vs_code`) y entre extremos (`counterpart_declared`, ver `dependency-declaration-consistency.csv`).
+3. **Ingeniería inversa**: código propio analizado al 100 % línea a línea (extracción automática de construcciones con número de línea + curación manual de reglas de negocio). Upstream OSS: inventario por manifiesto/versión/licencia/LOC por lenguaje; análisis funcional profundo = lote pendiente (estado `PARTIALLY_ANALYZED`, no se contabiliza como cubierto).
+4. **Registros estructurados** (JSON/JSONL/CSV) como fuente única; DOCX (python-docx) y HTML autocontenidos se generan desde los registros (`_generator/render_*.py`).
+5. **Checklist Anexo A**: 341 puntos × aplicación (`_generator/checklist-anexo-a.txt`).
+6. **TO-BE**: mapping a nivel de requisito a dominios inspirados en BIAN (provisional: sin acceso a la documentación oficial de BIAN en esta ejecución), SDD funcional/técnico/integración por dominio, contratos propuestos, landscape TO-BE con Sankey.
 
 ## Identificadores
 APP-NNN, EVD-NNNNNN, {APP}-{TYPE}-NNNNNN, {APP}-FND-{CAT}-NNN, IF-NNNN, ENT-NNNN, JOB-NNN, SCR-NNN, DOM-NNN, {DOM}-FR-NNNNNN, {DOM}-TR-NNNNNN, TIF-NNNN.

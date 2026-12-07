@@ -1,13 +1,52 @@
 [
   {
-    "id": "EVD-001031",
+    "id": "EVD-002982",
     "app_folder": "mdm-dato-maestro-cliente",
-    "path": "mdm-dato-maestro-cliente/README.md",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
     "line_start": 1,
     "line_end": 1,
+    "type": "CODE_LINE",
+    "snippet": "package org.openmetadata.service.banking;",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L1",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-002983",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 3,
+    "line_end": 3,
+    "type": "CODE_LINE",
+    "snippet": "import java.util.List;",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L3",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-002984",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 5,
+    "line_end": 5,
+    "type": "CODE_LINE",
+    "snippet": "/**",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L5",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-002985",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 6,
+    "line_end": 6,
     "type": "REPO_REFERENCE",
-    "snippet": "# mdm-dato-maestro-cliente",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/mdm-dato-maestro-cliente/README.md#L1",
+    "snippet": "* Synthetic Banking Landscape Integration Descriptor for `mdm-dato-maestro-cliente` (`OpenMetadata`).",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L6",
     "status": "CONFIRMED",
     "refs": [
       "mdm-dato-maestro-cliente"
@@ -15,14 +54,430 @@
     "app_id": "APP-031"
   },
   {
-    "id": "EVD-001032",
+    "id": "EVD-002986",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 7,
+    "line_end": 7,
+    "type": "CODE_LINE",
+    "snippet": "* Explicitly documents outbound banking calls and inbound consumers for AS-IS discovery.",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L7",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-002987",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 8,
+    "line_end": 8,
+    "type": "CODE_LINE",
+    "snippet": "*/",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L8",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-002988",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 9,
+    "line_end": 9,
+    "type": "CODE_LINE",
+    "snippet": "public final class MdmBankingCatalogConnector {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L9",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-002989",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 11,
+    "line_end": 11,
+    "type": "CONFIG|REPO_REFERENCE",
+    "snippet": "public static final String SOURCE_APP = \"mdm-dato-maestro-cliente\";",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L11",
+    "status": "CONFIRMED",
+    "refs": [
+      "mdm-dato-maestro-cliente"
+    ],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-002990",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 13,
+    "line_end": 13,
+    "type": "FUNCTION",
+    "snippet": "public record OutboundDependency(String targetApp, String protocol, String endpoint, String purpose) {}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L13",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-002991",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 14,
+    "line_end": 14,
+    "type": "FUNCTION",
+    "snippet": "public record InboundConsumer(String sourceApp, String protocol, String contract) {}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L14",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-002992",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 16,
+    "line_end": 16,
+    "type": "CONFIG",
+    "snippet": "public static final List<OutboundDependency> OUTBOUND_DEPENDENCIES = List.of(",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L16",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-002993",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 17,
+    "line_end": 17,
+    "type": "FILE_ROUTE|REPO_REFERENCE",
+    "snippet": "new OutboundDependency(\"core-bancario-cobol\", \"JDBC-DB2-ReadOnly\", \"jdbc:db2://core-bancario-cobol.bank.internal:50000/COREBANK\", \"Ingesta de metadatos, perfilado y tableDiff (solo lectura)\"),",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L17",
+    "status": "CONFIRMED",
+    "refs": [
+      "core-bancario-cobol"
+    ],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-002994",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 18,
+    "line_end": 18,
+    "type": "URL|FILE_ROUTE|REPO_REFERENCE",
+    "snippet": "new OutboundDependency(\"plataforma-datos-lakehouse\", \"SQL/Metadata\", \"https://plataforma-datos-lakehouse.bank.internal/catalog/v1\", \"Catalogación, linaje y contratos ODCS del Lakehouse\"),",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L18",
+    "status": "CONFIRMED",
+    "refs": [
+      "plataforma-datos-lakehouse"
+    ],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-002995",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 19,
+    "line_end": 19,
+    "type": "FILE_ROUTE|REPO_REFERENCE",
+    "snippet": "new OutboundDependency(\"data-warehouse-corporativo\", \"JDBC/SQL\", \"jdbc:postgresql://data-warehouse-corporativo.bank.internal:5432/dwh\", \"Linaje y calidad de datos regulatorios\"),",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L19",
+    "status": "CONFIRMED",
+    "refs": [
+      "data-warehouse-corporativo"
+    ],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-002996",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 20,
+    "line_end": 20,
+    "type": "URL|FILE_ROUTE|SCHEDULE|REPO_REFERENCE",
+    "snippet": "new OutboundDependency(\"onboarding-digital-kyc\", \"REST/JSON\", \"https://onboarding-digital-kyc.bank.internal/api/v1/golden-record\", \"Sincronización de calidad de dato maestro de cliente\"),",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L20",
+    "status": "CONFIRMED",
+    "refs": [
+      "onboarding-digital-kyc"
+    ],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-002997",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 21,
+    "line_end": 21,
+    "type": "URL|FILE_ROUTE|REPO_REFERENCE",
+    "snippet": "new OutboundDependency(\"iam-autenticacion-sca\", \"OIDC/SCIM\", \"https://iam-autenticacion-sca.bank.internal/realms/bank\", \"Autenticación SSO y aprovisionamiento SCIM\")",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L21",
+    "status": "CONFIRMED",
+    "refs": [
+      "iam-autenticacion-sca"
+    ],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-002998",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 22,
+    "line_end": 22,
+    "type": "CODE_LINE",
+    "snippet": ");",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L22",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-002999",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 24,
+    "line_end": 24,
+    "type": "CONFIG",
+    "snippet": "public static final List<InboundConsumer> INBOUND_CONSUMERS = List.of(",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L24",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-003000",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 25,
+    "line_end": 25,
+    "type": "REPO_REFERENCE",
+    "snippet": "new InboundConsumer(\"crm-comercial-360\", \"REST/JSON\", \"Consulta de Golden Record de cliente\"),",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L25",
+    "status": "CONFIRMED",
+    "refs": [
+      "crm-comercial-360"
+    ],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-003001",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 26,
+    "line_end": 26,
+    "type": "REPO_REFERENCE",
+    "snippet": "new InboundConsumer(\"motor-riesgos-scoring\", \"REST/JSON\", \"Linaje BCBS 239 y grupos de riesgo\"),",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L26",
+    "status": "CONFIRMED",
+    "refs": [
+      "motor-riesgos-scoring"
+    ],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-003002",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 27,
+    "line_end": 27,
+    "type": "REPO_REFERENCE",
+    "snippet": "new InboundConsumer(\"contabilidad-erp-connector\", \"REST/JSON\", \"Certificación de activos financieros\"),",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L27",
+    "status": "CONFIRMED",
+    "refs": [
+      "contabilidad-erp-connector"
+    ],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-003003",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 28,
+    "line_end": 28,
+    "type": "REPO_REFERENCE",
+    "snippet": "new InboundConsumer(\"gestion-documental-ecm\", \"REST/JSON\", \"Gobierno y retención documental\"),",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L28",
+    "status": "CONFIRMED",
+    "refs": [
+      "gestion-documental-ecm"
+    ],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-003004",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 29,
+    "line_end": 29,
+    "type": "REPO_REFERENCE",
+    "snippet": "new InboundConsumer(\"event-streaming-platform\", \"OpenLineage\", \"Ingesta continua de linaje streaming\"),",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L29",
+    "status": "CONFIRMED",
+    "refs": [
+      "event-streaming-platform"
+    ],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-003005",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 30,
+    "line_end": 30,
+    "type": "REPO_REFERENCE",
+    "snippet": "new InboundConsumer(\"bi-cuadros-mando-analitica\", \"REST/SQL\", \"Catálogo certificado y glosario de métricas\")",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L30",
+    "status": "CONFIRMED",
+    "refs": [
+      "bi-cuadros-mando-analitica"
+    ],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-003006",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 31,
+    "line_end": 31,
+    "type": "CODE_LINE",
+    "snippet": ");",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L31",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-003007",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 33,
+    "line_end": 33,
+    "type": "FUNCTION",
+    "snippet": "public static String resolveEndpoint(String targetApp) {",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L33",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-003008",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 34,
+    "line_end": 34,
+    "type": "CODE_LINE",
+    "snippet": "return OUTBOUND_DEPENDENCIES.stream()",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L34",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-003009",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 35,
+    "line_end": 35,
+    "type": "CODE_LINE",
+    "snippet": ".filter(d -> d.targetApp().equals(targetApp))",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L35",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-003010",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 36,
+    "line_end": 36,
+    "type": "CODE_LINE",
+    "snippet": ".findFirst()",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L36",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-003011",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 37,
+    "line_end": 37,
+    "type": "CODE_LINE",
+    "snippet": ".map(OutboundDependency::endpoint)",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L37",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-003012",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 38,
+    "line_end": 38,
+    "type": "CODE_LINE",
+    "snippet": ".orElseThrow(() -> new IllegalArgumentException(\"Unknown banking dependency: \" + targetApp));",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L38",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-003013",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 39,
+    "line_end": 39,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L39",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-003014",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+    "line_start": 40,
+    "line_end": 40,
+    "type": "CODE_LINE",
+    "snippet": "}",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java#L40",
+    "status": "CONFIRMED",
+    "refs": [],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-003015",
+    "app_folder": "mdm-dato-maestro-cliente",
+    "path": "mdm-dato-maestro-cliente/README.md",
+    "line_start": 1,
+    "line_end": 1,
+    "type": "REPO_REFERENCE",
+    "snippet": "# mdm-dato-maestro-cliente",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/README.md#L1",
+    "status": "CONFIRMED",
+    "refs": [
+      "mdm-dato-maestro-cliente"
+    ],
+    "app_id": "APP-031"
+  },
+  {
+    "id": "EVD-003016",
     "app_folder": "mdm-dato-maestro-cliente",
     "path": "mdm-dato-maestro-cliente/README.md",
     "line_start": 3,
     "line_end": 3,
     "type": "REPO_REFERENCE",
     "snippet": "Consolida datos de `core-bancario-cobol`, `onboarding-digital-kyc` y `plataforma-datos-lakehouse`; sirve en tiempo real a `crm-comercial-360` y `motor-riesgos-scoring`.",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/mdm-dato-maestro-cliente/README.md#L3",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/README.md#L3",
     "status": "CONFIRMED",
     "refs": [
       "core-bancario-cobol",
@@ -34,27 +489,27 @@
     "app_id": "APP-031"
   },
   {
-    "id": "EVD-001033",
+    "id": "EVD-003017",
     "app_folder": "mdm-dato-maestro-cliente",
     "path": "mdm-dato-maestro-cliente/src/mdm_match_merge.py",
     "line_start": 1,
     "line_end": 1,
     "type": "CODE_LINE",
     "snippet": "\"\"\"Resolución de identidades y Golden Record de cliente (MDM).\"\"\"",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/mdm-dato-maestro-cliente/src/mdm_match_merge.py#L1",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/src/mdm_match_merge.py#L1",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-031"
   },
   {
-    "id": "EVD-001034",
+    "id": "EVD-003018",
     "app_folder": "mdm-dato-maestro-cliente",
     "path": "mdm-dato-maestro-cliente/src/mdm_match_merge.py",
     "line_start": 3,
     "line_end": 3,
     "type": "REPO_REFERENCE",
     "snippet": "SOURCES = [\"core-bancario-cobol\", \"onboarding-digital-kyc\", \"plataforma-datos-lakehouse\"]",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/mdm-dato-maestro-cliente/src/mdm_match_merge.py#L3",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/src/mdm_match_merge.py#L3",
     "status": "CONFIRMED",
     "refs": [
       "core-bancario-cobol",
@@ -64,14 +519,14 @@
     "app_id": "APP-031"
   },
   {
-    "id": "EVD-001035",
+    "id": "EVD-003019",
     "app_folder": "mdm-dato-maestro-cliente",
     "path": "mdm-dato-maestro-cliente/src/mdm_match_merge.py",
     "line_start": 4,
     "line_end": 4,
     "type": "REPO_REFERENCE",
     "snippet": "CONSUMERS = [\"crm-comercial-360\", \"motor-riesgos-scoring\", \"banca-privada-patrimonios\"]",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/mdm-dato-maestro-cliente/src/mdm_match_merge.py#L4",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/src/mdm_match_merge.py#L4",
     "status": "CONFIRMED",
     "refs": [
       "banca-privada-patrimonios",
@@ -81,33 +536,33 @@
     "app_id": "APP-031"
   },
   {
-    "id": "EVD-001036",
+    "id": "EVD-003020",
     "app_folder": "mdm-dato-maestro-cliente",
     "path": "mdm-dato-maestro-cliente/src/mdm_match_merge.py",
     "line_start": 6,
     "line_end": 6,
     "type": "FUNCTION",
     "snippet": "def merge_golden_record(core_rec: dict, crm_rec: dict) -> dict:",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/mdm-dato-maestro-cliente/src/mdm_match_merge.py#L6",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/src/mdm_match_merge.py#L6",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-031"
   },
   {
-    "id": "EVD-001037",
+    "id": "EVD-003021",
     "app_folder": "mdm-dato-maestro-cliente",
     "path": "mdm-dato-maestro-cliente/src/mdm_match_merge.py",
     "line_start": 7,
     "line_end": 7,
     "type": "CODE_LINE",
     "snippet": "return {**crm_rec, **core_rec, \"golden_status\": \"VERIFIED\"}",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/mdm-dato-maestro-cliente/src/mdm_match_merge.py#L7",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/mdm-dato-maestro-cliente/src/mdm_match_merge.py#L7",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-031"
   },
   {
-    "id": "EVD-001353",
+    "id": "EVD-003565",
     "app_folder": "mdm-dato-maestro-cliente",
     "app_id": "APP-031",
     "path": "docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html",
@@ -115,12 +570,12 @@
     "line_end": 133,
     "type": "DOCUMENTATION_SDD",
     "snippet": "Definición canónica de entidades mediante JSON Schema El sistema debe gobernar todas las entidades de metadatos (409 esquemas en `entity/`), contratos API (293 en `api/`) y tipos reutilizables (142 en `type/`) desde `ope",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L133",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L133",
     "status": "CONFIRMED",
     "refs": []
   },
   {
-    "id": "EVD-001354",
+    "id": "EVD-003566",
     "app_folder": "mdm-dato-maestro-cliente",
     "app_id": "APP-031",
     "path": "docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html",
@@ -128,12 +583,12 @@
     "line_end": 149,
     "type": "DOCUMENTATION_SDD",
     "snippet": "Framework extensible de conectores de ingesta (108+ fuentes) El motor Python `metadata.ingestion` debe ejecutar conectores modulares para 55 bases de datos (Oracle, DB2, Postgres, Snowflake, BigQuery, SQL Server, etc.), ",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L149",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L149",
     "status": "CONFIRMED",
     "refs": []
   },
   {
-    "id": "EVD-001355",
+    "id": "EVD-003567",
     "app_folder": "mdm-dato-maestro-cliente",
     "app_id": "APP-031",
     "path": "docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html",
@@ -141,12 +596,12 @@
     "line_end": 165,
     "type": "DOCUMENTATION_SDD",
     "snippet": "Perfilado estadístico a nivel de tabla y columna El profiler debe calcular métricas periódicas de tabla (número de filas, columnas, tamaño, particiones) y columna (nulos, distintos, únicos, min, max, media, mediana, desv",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L165",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L165",
     "status": "CONFIRMED",
     "refs": []
   },
   {
-    "id": "EVD-001356",
+    "id": "EVD-003568",
     "app_folder": "mdm-dato-maestro-cliente",
     "app_id": "APP-031",
     "path": "docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html",
@@ -154,12 +609,12 @@
     "line_end": 181,
     "type": "DOCUMENTATION_SDD",
     "snippet": "Catálogo de 25 definiciones de pruebas de calidad integradas El sistema debe ofrecer de serie 25 `TestDefinition` a nivel tabla y columna (nulos, unicidad, rangos, regex, pertenencia a conjuntos, conteo de filas, `tableD",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L181",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L181",
     "status": "CONFIRMED",
     "refs": []
   },
   {
-    "id": "EVD-001357",
+    "id": "EVD-003569",
     "app_folder": "mdm-dato-maestro-cliente",
     "app_id": "APP-031",
     "path": "docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html",
@@ -167,12 +622,12 @@
     "line_end": 197,
     "type": "DOCUMENTATION_SDD",
     "snippet": "Grafo de linaje a nivel entidad y columna El sistema debe construir, almacenar y consultar linaje ascendente (upstream) y descendente (downstream) a nivel de tabla, columna, vista, tópico, pipeline, dashboard y modelo ML",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L197",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L197",
     "status": "CONFIRMED",
     "refs": []
   },
   {
-    "id": "EVD-001358",
+    "id": "EVD-003570",
     "app_folder": "mdm-dato-maestro-cliente",
     "app_id": "APP-031",
     "path": "docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html",
@@ -180,12 +635,12 @@
     "line_end": 213,
     "type": "DOCUMENTATION_SDD",
     "snippet": "Gestión jerárquica de Dominios de Datos (Data Mesh) El sistema debe administrar dominios y subdominios (`/v1/domains`) con propietarios, expertos de negocio, activos asignados y aislamiento de gobierno.",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L213",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L213",
     "status": "CONFIRMED",
     "refs": []
   },
   {
-    "id": "EVD-001359",
+    "id": "EVD-003571",
     "app_folder": "mdm-dato-maestro-cliente",
     "app_id": "APP-031",
     "path": "docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html",
@@ -193,12 +648,12 @@
     "line_end": 229,
     "type": "DOCUMENTATION_SDD",
     "snippet": "Motor de Definiciones de Workflows de Gobierno El sistema debe permitir definir flujos de gobierno versionados (`/v1/governance/workflowDefinitions`) con disparadores por evento, etapas, condiciones de entrada y propieta",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L229",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L229",
     "status": "CONFIRMED",
     "refs": []
   },
   {
-    "id": "EVD-001360",
+    "id": "EVD-003572",
     "app_folder": "mdm-dato-maestro-cliente",
     "app_id": "APP-031",
     "path": "docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html",
@@ -206,12 +661,12 @@
     "line_end": 245,
     "type": "DOCUMENTATION_SDD",
     "snippet": "Gestión de Conceptos, Propiedades y Axiomas Ontológicos El sistema debe administrar ontologías de negocio mediante `/v1/ontologyConcepts`, `/v1/ontologyProperties` y `/v1/ontologyAxioms` con validación formal (`OntologyV",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L245",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L245",
     "status": "CONFIRMED",
     "refs": []
   },
   {
-    "id": "EVD-001361",
+    "id": "EVD-003573",
     "app_folder": "mdm-dato-maestro-cliente",
     "app_id": "APP-031",
     "path": "docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html",
@@ -219,12 +674,12 @@
     "line_end": 261,
     "type": "DOCUMENTATION_SDD",
     "snippet": "Inventario de Aplicaciones IA, Modelos LLM y Prompt Templates El sistema debe catalogar aplicaciones IA (`/v1/aiApplications`), modelos LLM (`/v1/llmModels`), plantillas de prompts (`/v1/promptTemplates`) y servicios LLM",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L261",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L261",
     "status": "CONFIRMED",
     "refs": []
   },
   {
-    "id": "EVD-001362",
+    "id": "EVD-003574",
     "app_folder": "mdm-dato-maestro-cliente",
     "app_id": "APP-031",
     "path": "docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html",
@@ -232,12 +687,12 @@
     "line_end": 277,
     "type": "DOCUMENTATION_SDD",
     "snippet": "Búsqueda full-text multifaceta en Elasticsearch/OpenSearch El recurso `/v1/search/query` debe ofrecer búsqueda instantánea con autocompletado, resaltado, agregaciones por servicio/dominio/etiqueta/propietario y ranking p",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L277",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L277",
     "status": "CONFIRMED",
     "refs": []
   },
   {
-    "id": "EVD-001363",
+    "id": "EVD-003575",
     "app_folder": "mdm-dato-maestro-cliente",
     "app_id": "APP-031",
     "path": "docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html",
@@ -245,12 +700,12 @@
     "line_end": 293,
     "type": "DOCUMENTATION_SDD",
     "snippet": "Autenticación federada SSO (OIDC, SAML, Azure AD, Okta, Google, Auth0, JWT) El sistema debe autenticar usuarios humanos y bots mediante múltiples proveedores SSO configurables (`security/client/*`), refresco seguro de to",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L293",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L293",
     "status": "CONFIRMED",
     "refs": []
   },
   {
-    "id": "EVD-001364",
+    "id": "EVD-003576",
     "app_folder": "mdm-dato-maestro-cliente",
     "app_id": "APP-031",
     "path": "docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html",
@@ -258,12 +713,12 @@
     "line_end": 309,
     "type": "DOCUMENTATION_SDD",
     "snippet": "Suscripciones a eventos y alertas en tiempo real El sistema debe permitir suscribirse a eventos de cambio de entidades, calidad, contratos y gobierno (`/v1/events/subscriptions`) con filtros por entidad, evento y dominio",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L309",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L309",
     "status": "CONFIRMED",
     "refs": []
   },
   {
-    "id": "EVD-001365",
+    "id": "EVD-003577",
     "app_folder": "mdm-dato-maestro-cliente",
     "app_id": "APP-031",
     "path": "docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html",
@@ -271,12 +726,12 @@
     "line_end": 314,
     "type": "DOCUMENTATION_SDD",
     "snippet": "Schema-First obligatorio Regla/validación documentada: Ninguna entidad ni endpoint REST puede apartarse de su JSON Schema en `openmetadata-spec`; toda validación de entrada y generación de POJOs/modelos Python/TS deriva ",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L314",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L314",
     "status": "CONFIRMED",
     "refs": []
   },
   {
-    "id": "EVD-001366",
+    "id": "EVD-003578",
     "app_folder": "mdm-dato-maestro-cliente",
     "app_id": "APP-031",
     "path": "docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html",
@@ -284,12 +739,12 @@
     "line_end": 317,
     "type": "DOCUMENTATION_SDD",
     "snippet": "Versionado semántico inmutable Regla/validación documentada: Cambios en metadatos descriptivos incrementan versión menor (+0.1); cambios estructurales en columnas/esquema o borrado incrementan versión mayor (+1.0). El hi",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L317",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L317",
     "status": "CONFIRMED",
     "refs": []
   },
   {
-    "id": "EVD-001367",
+    "id": "EVD-003579",
     "app_folder": "mdm-dato-maestro-cliente",
     "app_id": "APP-031",
     "path": "docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html",
@@ -297,12 +752,12 @@
     "line_end": 397,
     "type": "DOCUMENTATION_SDD",
     "snippet": "Soportar > 500.000 activos de datos, > 10 M de columnas y millones de aristas de linaje mediante particionado de índices Elasticsearch/OpenSearch y paginación por cursor.",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L397",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L397",
     "status": "CONFIRMED",
     "refs": []
   },
   {
-    "id": "EVD-001368",
+    "id": "EVD-003580",
     "app_folder": "mdm-dato-maestro-cliente",
     "app_id": "APP-031",
     "path": "docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html",
@@ -310,12 +765,12 @@
     "line_end": 400,
     "type": "DOCUMENTATION_SDD",
     "snippet": "Percentil p95 < 250 ms en búsquedas full-text multifaceta y < 150 ms en lecturas de fichas de entidad por UUID/FQN bajo caché caliente.",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L400",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/docs-arquitectura-funcional/sdd/SDD-mdm-dato-maestro-cliente-OpenMetadata.html#L400",
     "status": "CONFIRMED",
     "refs": []
   },
   {
-    "id": "EVD-001369",
+    "id": "EVD-003581",
     "app_folder": "mdm-dato-maestro-cliente",
     "app_id": "APP-031",
     "path": "docs-arquitectura-funcional/sdd/mdm-dato-maestro-cliente-sdd.html",
@@ -323,7 +778,7 @@
     "line_end": 11,
     "type": "DOCUMENTATION_SDD",
     "snippet": "Ingesta batch y en tiempo real con calidad y linaje del dato. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla/validación docume",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/mdm-dato-maestro-cliente-sdd.html#L11",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/docs-arquitectura-funcional/sdd/mdm-dato-maestro-cliente-sdd.html#L11",
     "status": "CONFIRMED",
     "refs": []
   }

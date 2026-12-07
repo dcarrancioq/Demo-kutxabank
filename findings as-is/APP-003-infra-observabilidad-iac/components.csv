@@ -1,4 +1,5 @@
 component,type,language,lines
 infra-observabilidad-iac/README.md,custom,Markdown,3
+infra-observabilidad-iac/cmdb/banking-integrations-registry.json,custom,JSON,1391
 infra-observabilidad-iac/cmdb/service-catalog.yaml,custom,YAML,67
 infra-observabilidad-iac/terraform/main.tf,custom,Terraform HCL,23

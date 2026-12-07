@@ -1,5 +1,6 @@
 component,type,language,lines,version,analysis_status
 gestion-hipotecaria-core/README.md,custom,Markdown,5,,
 gestion-hipotecaria-core/cobol/HIPOTEC01.cbl,custom,COBOL,13,,
+gestion-hipotecaria-core/fineract/fineract-provider/src/main/java/org/apache/fineract/banking/BankingLandscapeIntegrationService.java,custom,Java,40,,
 gestion-hipotecaria-core/src/main/java/es/banco/hipotecas/HipotecaService.java,custom,Java,18,,
 gestion-hipotecaria-core/fineract,upstream,Java; .feature; XML; .htm; .adoc,1589131,0.0.0-SNAPSHOT,PARTIALLY_ANALYZED

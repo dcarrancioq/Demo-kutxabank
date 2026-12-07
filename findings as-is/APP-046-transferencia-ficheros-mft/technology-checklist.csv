@@ -33,7 +33,7 @@ APP-046,ARQ-03,Patrones de diseño utilizados.,UNKNOWN,,Sin evidencia en el cód
 APP-046,ARQ-04,Número de capas y responsabilidades.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-046,ARQ-05,"Separación entre presentación, negocio y datos.",UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-046,ARQ-06,Nivel de modularización.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
-APP-046,ARQ-07,Grado de acoplamiento entre componentes.,CONFIRMED,IF-0081,Dependencias internas observadas.
+APP-046,ARQ-07,Grado de acoplamiento entre componentes.,CONFIRMED,IF-0081; IF-0343; IF-0346; IF-0369; IF-0542,Dependencias internas observadas.
 APP-046,ARQ-08,Grado de cohesión de los módulos.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-046,ARQ-09,Dependencias circulares.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-046,ARQ-10,Existencia de monolitos fuertemente acoplados.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
@@ -43,7 +43,7 @@ APP-046,ARQ-13,Componentes escalables de forma independiente.,CONFIRMED,APP-046-
 APP-046,ARQ-14,Gestión de estado: stateful vs. stateless.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-046,ARQ-15,Uso de variables globales y memoria compartida.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-046,ARQ-16,Gestión de sesiones de usuario.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
-APP-046,ARQ-17,Dependencias de sistemas de ficheros locales.,CONFIRMED,IF-0081,Transferencias de ficheros observadas.
+APP-046,ARQ-17,Dependencias de sistemas de ficheros locales.,CONFIRMED,IF-0081; IF-0343; IF-0346; IF-0369; IF-0542,Transferencias de ficheros observadas.
 APP-046,ARQ-18,Dependencias de almacenamiento compartido.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-046,ARQ-19,Gestión de la concurrencia.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-046,ARQ-20,Gestión de transacciones locales y distribuidas.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
@@ -106,9 +106,9 @@ APP-046,DEP-04,Número de dependencias indirectas y transitivas.,UNKNOWN,,Sin ev
 APP-046,DEP-05,Dependencias bidireccionales.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-046,DEP-06,Dependencias circulares entre aplicaciones.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-046,DEP-07,Criticidad de cada aplicación dependiente.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
-APP-046,DEP-08,Acoplamiento funcional entre aplicaciones.,CONFIRMED,IF-0081,Dependencias internas observadas.
-APP-046,DEP-09,Acoplamiento tecnológico entre aplicaciones.,CONFIRMED,IF-0081,Dependencias internas observadas.
-APP-046,DEP-10,Acoplamiento temporal entre aplicaciones.,CONFIRMED,IF-0081,Dependencias internas observadas.
+APP-046,DEP-08,Acoplamiento funcional entre aplicaciones.,CONFIRMED,IF-0081; IF-0343; IF-0346; IF-0369; IF-0542,Dependencias internas observadas.
+APP-046,DEP-09,Acoplamiento tecnológico entre aplicaciones.,CONFIRMED,IF-0081; IF-0343; IF-0346; IF-0369; IF-0542,Dependencias internas observadas.
+APP-046,DEP-10,Acoplamiento temporal entre aplicaciones.,CONFIRMED,IF-0081; IF-0343; IF-0346; IF-0369; IF-0542,Dependencias internas observadas.
 APP-046,DEP-11,Dependencias síncronas y asíncronas.,CONFIRMED,MFT-CORE-TO-GL; MFT-CORE-TO-LAKEHOUSE; MFT-WEALTH-TO-LAKEHOUSE; MFT-REG-TO-SUPERVISOR,Jobs/transferencias planificadas observadas.
 APP-046,DEP-12,Dependencias sobre aplicaciones legacy.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-046,DEP-13,Dependencias sobre aplicaciones pendientes de modernización.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
@@ -128,7 +128,7 @@ APP-046,DEP-26,Necesidad de modificar aplicaciones proveedoras.,CONFIRMED,extern
 APP-046,DEP-27,Compatibilidad entre versiones antiguas y modernas.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-046,DEP-28,Capacidad de coexistencia tecnológica durante la transición.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-046,DEP-29,Impacto en cascada ante la indisponibilidad de una aplicación.,CONFIRMED,APP-046-FND-SEC-001,Hallazgos de seguridad relacionados.
-APP-046,DEP-30,Existencia de mecanismos de desacoplamiento.,CONFIRMED,IF-0081,Dependencias internas observadas.
+APP-046,DEP-30,Existencia de mecanismos de desacoplamiento.,CONFIRMED,IF-0081; IF-0343; IF-0346; IF-0369; IF-0542,Dependencias internas observadas.
 APP-046,DEP-31,"Dependencias observadas en ejecución, pero no identificadas en el código.",UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-046,DEP-32,Dependencias activadas únicamente en determinados periodos del año.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-046,DEP-33,Necesidad de sincronizar los roadmaps de modernización.,CONFIRMED,MFT-CORE-TO-GL; MFT-CORE-TO-LAKEHOUSE; MFT-WEALTH-TO-LAKEHOUSE; MFT-REG-TO-SUPERVISOR,Jobs/transferencias planificadas observadas.
@@ -168,8 +168,8 @@ APP-046,INT-05,Servicios gRPC y RPC.,UNKNOWN,,Sin evidencia en el código propio
 APP-046,INT-06,"Interfaces CORBA, RMI, COM y DCOM.",UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-046,INT-07,"Integraciones mediante IBM MQ, Kafka, RabbitMQ u otros brokers.",UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-046,INT-08,Integraciones mediante ESB o plataformas iPaaS.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
-APP-046,INT-09,"Integraciones mediante FTP, SFTP y FTPS.",CONFIRMED,IF-0081,Transferencias de ficheros observadas.
-APP-046,INT-10,Integraciones mediante sistemas de ficheros compartidos.,CONFIRMED,IF-0081,Transferencias de ficheros observadas.
+APP-046,INT-09,"Integraciones mediante FTP, SFTP y FTPS.",CONFIRMED,IF-0081; IF-0343; IF-0346; IF-0369; IF-0542,Transferencias de ficheros observadas.
+APP-046,INT-10,Integraciones mediante sistemas de ficheros compartidos.,CONFIRMED,IF-0081; IF-0343; IF-0346; IF-0369; IF-0542,Transferencias de ficheros observadas.
 APP-046,INT-11,Integraciones mediante acceso directo a bases de datos.,CONFIRMED,APP-046-FND-SEC-001,Hallazgos de seguridad relacionados.
 APP-046,INT-12,"Integraciones mediante ETL, ELT y CDC.",UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-046,INT-13,Integraciones mediante sockets TCP/IP.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
@@ -257,7 +257,7 @@ APP-046,DAT-40,Linaje de datos (Data Lineage).,UNKNOWN,,Sin evidencia en el cód
 APP-046,DAT-41,Dependencias de procesos analíticos y de reporting.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-046,DAT-42,Uso de caches y gestión de su invalidación.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-046,DAT-43,Dependencias sobre almacenamiento de objetos.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
-APP-046,DAT-44,"Ficheros planos, secuenciales y de acceso indexado.",CONFIRMED,IF-0081,Transferencias de ficheros observadas.
+APP-046,DAT-44,"Ficheros planos, secuenciales y de acceso indexado.",CONFIRMED,IF-0081; IF-0343; IF-0346; IF-0369; IF-0542,Transferencias de ficheros observadas.
 APP-046,DAT-45,Codificación de caracteres.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-046,DAT-46,Precisión y representación de datos numéricos.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-046,DAT-47,"Tratamiento de fechas, calendarios y zonas horarias.",UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
@@ -275,7 +275,7 @@ APP-046,BAT-04,Dependencias entre jobs.,CONFIRMED,MFT-CORE-TO-GL; MFT-CORE-TO-LA
 APP-046,BAT-05,Dependencias entre cadenas batch de distintas aplicaciones.,CONFIRMED,MFT-CORE-TO-GL; MFT-CORE-TO-LAKEHOUSE; MFT-WEALTH-TO-LAKEHOUSE; MFT-REG-TO-SUPERVISOR,Jobs/transferencias planificadas observadas.
 APP-046,BAT-06,Procesos batch síncronos y asíncronos.,CONFIRMED,MFT-CORE-TO-GL; MFT-CORE-TO-LAKEHOUSE; MFT-WEALTH-TO-LAKEHOUSE; MFT-REG-TO-SUPERVISOR,Jobs/transferencias planificadas observadas.
 APP-046,BAT-07,Procesos activados por eventos.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
-APP-046,BAT-08,Procesos activados por llegada de ficheros.,CONFIRMED,IF-0081,Transferencias de ficheros observadas.
+APP-046,BAT-08,Procesos activados por llegada de ficheros.,CONFIRMED,IF-0081; IF-0343; IF-0346; IF-0369; IF-0542,Transferencias de ficheros observadas.
 APP-046,BAT-09,Procesos activados manualmente.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-046,BAT-10,Ventanas de ejecución batch.,CONFIRMED,MFT-CORE-TO-GL; MFT-CORE-TO-LAKEHOUSE; MFT-WEALTH-TO-LAKEHOUSE; MFT-REG-TO-SUPERVISOR,Jobs/transferencias planificadas observadas.
 APP-046,BAT-11,Duración media y máxima de cada proceso.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
@@ -299,7 +299,7 @@ APP-046,BAT-28,Intervenciones manuales necesarias.,UNKNOWN,,Sin evidencia en el 
 APP-046,BAT-29,Dependencias sobre operadores especializados.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-046,BAT-30,SLA de finalización de cadenas batch.,CONFIRMED,MFT-CORE-TO-GL; MFT-CORE-TO-LAKEHOUSE; MFT-WEALTH-TO-LAKEHOUSE; MFT-REG-TO-SUPERVISOR,Jobs/transferencias planificadas observadas.
 APP-046,BAT-31,Procesos con incumplimientos recurrentes de sus ventanas.,CONFIRMED,MFT-CORE-TO-GL; MFT-CORE-TO-LAKEHOUSE; MFT-WEALTH-TO-LAKEHOUSE; MFT-REG-TO-SUPERVISOR,Jobs/transferencias planificadas observadas.
-APP-046,BAT-32,Dependencias sobre ficheros temporales e intermedios.,CONFIRMED,IF-0081,Transferencias de ficheros observadas.
+APP-046,BAT-32,Dependencias sobre ficheros temporales e intermedios.,CONFIRMED,IF-0081; IF-0343; IF-0346; IF-0369; IF-0542,Transferencias de ficheros observadas.
 APP-046,BAT-33,Transferencia de datos a sistemas externos tras el batch.,CONFIRMED,MFT-CORE-TO-GL; MFT-CORE-TO-LAKEHOUSE; MFT-WEALTH-TO-LAKEHOUSE; MFT-REG-TO-SUPERVISOR,Jobs/transferencias planificadas observadas.
 APP-046,BAT-34,Mecanismos de recuperación ante fallos parciales.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-046,INF-01,"Modelo de hosting: on-premise, cloud, híbrido, mainframe, etc.",CONFIRMED,infra-observabilidad-iac/cmdb/service-catalog.yaml#L24,Runtime declarado en CMDB: onprem-mft (Tier 1).

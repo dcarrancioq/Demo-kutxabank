@@ -1,5 +1,5 @@
 app_id,check_id,check,status,evidence,observation
-APP-003,TEC-01,Lenguajes de programación y versiones.,CONFIRMED,Markdown; Terraform HCL; YAML,"Lenguajes del código propio: Markdown, Terraform HCL, YAML"
+APP-003,TEC-01,Lenguajes de programación y versiones.,CONFIRMED,JSON; Markdown; Terraform HCL; YAML,"Lenguajes del código propio: JSON, Markdown, Terraform HCL, YAML"
 APP-003,TEC-02,Frameworks de desarrollo y versiones.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,TEC-03,"Runtimes, máquinas virtuales e intérpretes.",CONFIRMED,infra-observabilidad-iac/cmdb/service-catalog.yaml#L65,Runtime declarado en CMDB: hybrid-platform (Tier 0).
 APP-003,TEC-04,Compiladores y sus versiones.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
@@ -50,7 +50,7 @@ APP-003,ARQ-20,Gestión de transacciones locales y distribuidas.,UNKNOWN,,Sin ev
 APP-003,ARQ-21,Límites transaccionales entre componentes.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,ARQ-22,Gestión centralizada o distribuida de errores.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,ARQ-23,Externalización de la configuración.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
-APP-003,ARQ-24,Uso de parámetros hardcodeados.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
+APP-003,ARQ-24,Uso de parámetros hardcodeados.,CONFIRMED,APP-003-FND-ARQ-001,Configuración codificada en fuente.
 APP-003,ARQ-25,Existencia de puntos únicos de fallo (SPOF).,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,ARQ-26,Dependencias de servicios corporativos comunes.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,ARQ-27,Existencia de límites de dominio de negocio identificables.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
@@ -61,7 +61,7 @@ APP-003,ARQ-31,Cumplimiento de los estándares de arquitectura corporativa.,UNKN
 APP-003,ARQ-32,Desviaciones entre la arquitectura documentada y la arquitectura real.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,COD-01,Número de repositorios de código.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,COD-02,Líneas de código totales (LOC).,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
-APP-003,COD-03,Líneas de código por lenguaje y módulo.,CONFIRMED,Markdown; Terraform HCL; YAML,"Lenguajes del código propio: Markdown, Terraform HCL, YAML"
+APP-003,COD-03,Líneas de código por lenguaje y módulo.,CONFIRMED,JSON; Markdown; Terraform HCL; YAML,"Lenguajes del código propio: JSON, Markdown, Terraform HCL, YAML"
 APP-003,COD-04,Código generado automáticamente.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,COD-05,Código duplicado.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,COD-06,Código muerto o no utilizado.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
@@ -79,7 +79,7 @@ APP-003,COD-17,Uso inadecuado de excepciones.,UNKNOWN,,Sin evidencia en el códi
 APP-003,COD-18,Gestión incorrecta de recursos.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,COD-19,Fugas de memoria.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,COD-20,Condiciones de carrera y problemas de concurrencia.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
-APP-003,COD-21,Dependencias hardcodeadas.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
+APP-003,COD-21,Dependencias hardcodeadas.,CONFIRMED,APP-003-FND-ARQ-001,Configuración codificada en fuente.
 APP-003,COD-22,Uso de APIs y funciones deprecadas.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,COD-23,Dependencias sobre código nativo o ensamblador.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,COD-24,Dependencias sobre componentes binarios.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
@@ -147,7 +147,7 @@ APP-003,EXT-10,SLA comprometidos por terceros.,UNKNOWN,,Sin evidencia en el cód
 APP-003,EXT-11,Ventanas de disponibilidad de servicios externos.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,EXT-12,Restricciones de conectividad y direccionamiento IP.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,EXT-13,"Dependencias sobre VPN, MPLS o conexiones dedicadas.",UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
-APP-003,EXT-14,Dependencias sobre certificados emitidos por terceros.,CONFIRMED,APP-003-FND-SEC-002,Hallazgos de cifrado/TLS.
+APP-003,EXT-14,Dependencias sobre certificados emitidos por terceros.,CONFIRMED,APP-003-FND-SEC-002; APP-003-FND-ARQ-001,Hallazgos de cifrado/TLS.
 APP-003,EXT-15,"Restricciones de consumo, cuotas y rate limits.",UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,EXT-16,Costes asociados a transacciones externas.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,EXT-17,Versionado y políticas de deprecación de APIs externas.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
@@ -206,7 +206,7 @@ APP-003,INT-43,Existencia de API Gateway.,UNKNOWN,,Sin evidencia en el código p
 APP-003,INT-44,Existencia de un catálogo corporativo de APIs.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,INT-45,Mecanismos de autenticación por interfaz.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,INT-46,Mecanismos de autorización por interfaz.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
-APP-003,INT-47,Cifrado de las comunicaciones.,CONFIRMED,APP-003-FND-SEC-002,Hallazgos de cifrado/TLS.
+APP-003,INT-47,Cifrado de las comunicaciones.,CONFIRMED,APP-003-FND-SEC-002; APP-003-FND-ARQ-001,Hallazgos de cifrado/TLS.
 APP-003,INT-48,Dependencias sobre transformaciones realizadas en middleware.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,INT-49,Reglas de negocio implementadas en la capa de integración.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,INT-50,Impacto de cambios de contrato sobre los consumidores.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
@@ -317,7 +317,7 @@ APP-003,INF-12,Dependencias sobre impresoras y sistemas de impresión.,UNKNOWN,,
 APP-003,INF-13,Dependencias sobre unidades de cinta.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,INF-14,Dependencias sobre aceleradores hardware.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,INF-15,Dependencias sobre drivers específicos.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
-APP-003,INF-16,Configuraciones específicas del sistema operativo.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
+APP-003,INF-16,Configuraciones específicas del sistema operativo.,CONFIRMED,APP-003-FND-ARQ-001,Configuración codificada en fuente.
 APP-003,INF-17,Dependencias sobre balanceadores de carga.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,INF-18,Dependencias sobre servidores proxy.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,INF-19,Dependencias sobre DNS.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
@@ -327,11 +327,11 @@ APP-003,INF-22,Dependencias sobre servicios de red corporativos.,UNKNOWN,,Sin ev
 APP-003,INF-23,Topología de red y segmentación.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,INF-24,Puertos y protocolos utilizados.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,INF-25,Dependencias sobre datacenters concretos.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
-APP-003,INF-26,Configuración de alta disponibilidad.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
+APP-003,INF-26,Configuración de alta disponibilidad.,CONFIRMED,APP-003-FND-ARQ-001,Configuración codificada en fuente.
 APP-003,INF-27,Capacidad de escalado vertical y horizontal.,CONFIRMED,APP-003-FND-SEC-001; APP-003-FND-SEC-002,Hallazgos de seguridad relacionados.
 APP-003,INF-28,Aprovisionamiento manual de infraestructura.,CONFIRMED,infra-observabilidad-iac/cmdb/service-catalog.yaml#L65,Runtime declarado en CMDB: hybrid-platform (Tier 0).
 APP-003,INF-29,Existencia de Infrastructure as Code (IaC).,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
-APP-003,INF-30,Configuraciones divergentes entre entornos.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
+APP-003,INF-30,Configuraciones divergentes entre entornos.,CONFIRMED,APP-003-FND-ARQ-001,Configuración codificada en fuente.
 APP-003,INF-31,Capacidad de contenerización.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.
 APP-003,INF-32,Compatibilidad con Kubernetes u otros orquestadores.,CONFIRMED,infra-observabilidad-iac/cmdb/service-catalog.yaml#L65,Runtime declarado en CMDB: hybrid-platform (Tier 0).
 APP-003,INF-33,Posibilidad de utilización de servicios gestionados.,UNKNOWN,,Sin evidencia en el código propio ni en la configuración analizada; requiere análisis de entorno o del componente upstream.

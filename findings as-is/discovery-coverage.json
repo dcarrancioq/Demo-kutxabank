@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-06",
-  "commit": "6c431b05d7c438a0add851e3ea241a9b5b464fd1",
+  "generated": "2026-12-07",
+  "commit": "043a6487905c39eeaedd5131999a723f409b34e1",
   "applications": {
     "total": 46,
     "accessible": 46,
@@ -9,20 +9,20 @@
     "not_accessible_references": 5
   },
   "sources": {
-    "custom_files": 127,
-    "custom_files_with_requirements": 127,
+    "custom_files": 151,
+    "custom_files_with_requirements": 151,
     "documentation_files": 114,
     "upstream_files_inventoried": 160281,
     "upstream_files_functionally_analyzed": 0
   },
   "requirements": {
-    "total": 1018,
+    "total": 1294,
     "by_type": {
-      "FR": 505,
+      "FR": 539,
       "SEC": 37,
-      "CFG": 78,
-      "BR": 217,
-      "INT": 99,
+      "CFG": 201,
+      "BR": 219,
+      "INT": 216,
       "UI": 35,
       "FLD": 13,
       "DATA": 11,
@@ -31,15 +31,15 @@
     },
     "by_source": {
       "DOCUMENTATION_README": 46,
-      "CODE": 357,
+      "CODE": 633,
       "DOCUMENTATION_SDD": 615
     },
     "obsolete_candidates": 14
   },
   "findings": {
-    "total": 130,
+    "total": 132,
     "by_severity": {
-      "MEDIUM": 63,
+      "MEDIUM": 65,
       "HIGH": 21,
       "LOW": 15,
       "INFO": 23,
@@ -49,25 +49,25 @@
       "INT": 4,
       "SEC": 29,
       "COD": 81,
-      "ARQ": 15,
+      "ARQ": 17,
       "DEP": 1
     }
   },
   "integrations": {
-    "total": 280,
+    "total": 704,
     "by_status": {
-      "CONFIRMED": 172,
+      "CONFIRMED": 596,
       "CONFIRMED_DISABLED": 2,
       "INFERRED": 106
     }
   },
-  "dependencies": 172,
+  "dependencies": 234,
   "checklist": {
     "points_per_app": 341,
     "total_evaluations": 15686,
     "by_status": {
-      "CONFIRMED": 1972,
-      "UNKNOWN": 13474,
+      "CONFIRMED": 2150,
+      "UNKNOWN": 13296,
       "INFERRED": 240
     }
   },

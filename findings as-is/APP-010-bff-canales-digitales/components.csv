@@ -1,5 +1,6 @@
 component,type,language,lines,version,analysis_status
 bff-canales-digitales/README.md,custom,Markdown,4,,
+bff-canales-digitales/bank-of-anthos/src/frontend/banking_integrations.py,custom,Python,40,,
 bff-canales-digitales/pom.xml,custom,XML,18,,
 bff-canales-digitales/src/main/java/es/banco/bff/PosicionGlobalController.java,custom,Java,58,,
 bff-canales-digitales/src/main/resources/application.yml,custom,YAML,23,,

@@ -1,13 +1,13 @@
 [
   {
-    "id": "EVD-000838",
+    "id": "EVD-001239",
     "app_folder": "financiacion-consumo-pos",
     "path": "financiacion-consumo-pos/README.md",
     "line_start": 1,
     "line_end": 1,
     "type": "REPO_REFERENCE",
     "snippet": "# financiacion-consumo-pos",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/financiacion-consumo-pos/README.md#L1",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/financiacion-consumo-pos/README.md#L1",
     "status": "CONFIRMED",
     "refs": [
       "financiacion-consumo-pos"
@@ -15,14 +15,14 @@
     "app_id": "APP-024"
   },
   {
-    "id": "EVD-000839",
+    "id": "EVD-001240",
     "app_folder": "financiacion-consumo-pos",
     "path": "financiacion-consumo-pos/README.md",
     "line_start": 3,
     "line_end": 3,
     "type": "REPO_REFERENCE",
     "snippet": "Expuesto vía `api-gateway-config` (`/api/v1/pos-financing`), consulta dictamen online en `motor-riesgos-scoring` y liquida disposiciones contra `core-bancario-cobol`.",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/financiacion-consumo-pos/README.md#L3",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/financiacion-consumo-pos/README.md#L3",
     "status": "CONFIRMED",
     "refs": [
       "api-gateway-config",
@@ -32,40 +32,40 @@
     "app_id": "APP-024"
   },
   {
-    "id": "EVD-000840",
+    "id": "EVD-001241",
     "app_folder": "financiacion-consumo-pos",
     "path": "financiacion-consumo-pos/src/main/java/es/banco/consumo/ConsumoPosController.java",
     "line_start": 1,
     "line_end": 1,
     "type": "CODE_LINE",
     "snippet": "package es.banco.consumo;",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/financiacion-consumo-pos/src/main/java/es/banco/consumo/ConsumoPosController.java#L1",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/financiacion-consumo-pos/src/main/java/es/banco/consumo/ConsumoPosController.java#L1",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-024"
   },
   {
-    "id": "EVD-000841",
+    "id": "EVD-001242",
     "app_folder": "financiacion-consumo-pos",
     "path": "financiacion-consumo-pos/src/main/java/es/banco/consumo/ConsumoPosController.java",
     "line_start": 3,
     "line_end": 3,
     "type": "CODE_LINE",
     "snippet": "public class ConsumoPosController {",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/financiacion-consumo-pos/src/main/java/es/banco/consumo/ConsumoPosController.java#L3",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/financiacion-consumo-pos/src/main/java/es/banco/consumo/ConsumoPosController.java#L3",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-024"
   },
   {
-    "id": "EVD-000842",
+    "id": "EVD-001243",
     "app_folder": "financiacion-consumo-pos",
     "path": "financiacion-consumo-pos/src/main/java/es/banco/consumo/ConsumoPosController.java",
     "line_start": 4,
     "line_end": 4,
     "type": "URL|FILE_ROUTE|BUSINESS_RULE|CONFIG|REPO_REFERENCE",
     "snippet": "public static final String SCORING_ENDPOINT = \"http://motor-riesgos-scoring.internal:8400/api/score/instant\";",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/financiacion-consumo-pos/src/main/java/es/banco/consumo/ConsumoPosController.java#L4",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/financiacion-consumo-pos/src/main/java/es/banco/consumo/ConsumoPosController.java#L4",
     "status": "CONFIRMED",
     "refs": [
       "motor-riesgos-scoring"
@@ -73,14 +73,14 @@
     "app_id": "APP-024"
   },
   {
-    "id": "EVD-000843",
+    "id": "EVD-001244",
     "app_folder": "financiacion-consumo-pos",
     "path": "financiacion-consumo-pos/src/main/java/es/banco/consumo/ConsumoPosController.java",
     "line_start": 5,
     "line_end": 5,
     "type": "URL|FILE_ROUTE|CONFIG|REPO_REFERENCE",
     "snippet": "public static final String ESB_CORE_ENDPOINT = \"http://esb-orquestacion-soa.internal:8100/soap\";",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/financiacion-consumo-pos/src/main/java/es/banco/consumo/ConsumoPosController.java#L5",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/financiacion-consumo-pos/src/main/java/es/banco/consumo/ConsumoPosController.java#L5",
     "status": "CONFIRMED",
     "refs": [
       "esb-orquestacion-soa"
@@ -88,59 +88,59 @@
     "app_id": "APP-024"
   },
   {
-    "id": "EVD-000844",
+    "id": "EVD-001245",
     "app_folder": "financiacion-consumo-pos",
     "path": "financiacion-consumo-pos/src/main/java/es/banco/consumo/ConsumoPosController.java",
     "line_start": 7,
     "line_end": 7,
     "type": "FUNCTION",
     "snippet": "public String simulatePosLoan(String merchantId, double amount, int months) {",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/financiacion-consumo-pos/src/main/java/es/banco/consumo/ConsumoPosController.java#L7",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/financiacion-consumo-pos/src/main/java/es/banco/consumo/ConsumoPosController.java#L7",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-024"
   },
   {
-    "id": "EVD-000845",
+    "id": "EVD-001246",
     "app_folder": "financiacion-consumo-pos",
     "path": "financiacion-consumo-pos/src/main/java/es/banco/consumo/ConsumoPosController.java",
     "line_start": 8,
     "line_end": 8,
     "type": "CODE_LINE",
     "snippet": "return \"POS_SIM:\" + merchantId + \":\" + amount + \"x\" + months;",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/financiacion-consumo-pos/src/main/java/es/banco/consumo/ConsumoPosController.java#L8",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/financiacion-consumo-pos/src/main/java/es/banco/consumo/ConsumoPosController.java#L8",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-024"
   },
   {
-    "id": "EVD-000846",
+    "id": "EVD-001247",
     "app_folder": "financiacion-consumo-pos",
     "path": "financiacion-consumo-pos/src/main/java/es/banco/consumo/ConsumoPosController.java",
     "line_start": 9,
     "line_end": 9,
     "type": "CODE_LINE",
     "snippet": "}",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/financiacion-consumo-pos/src/main/java/es/banco/consumo/ConsumoPosController.java#L9",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/financiacion-consumo-pos/src/main/java/es/banco/consumo/ConsumoPosController.java#L9",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-024"
   },
   {
-    "id": "EVD-000847",
+    "id": "EVD-001248",
     "app_folder": "financiacion-consumo-pos",
     "path": "financiacion-consumo-pos/src/main/java/es/banco/consumo/ConsumoPosController.java",
     "line_start": 10,
     "line_end": 10,
     "type": "CODE_LINE",
     "snippet": "}",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/financiacion-consumo-pos/src/main/java/es/banco/consumo/ConsumoPosController.java#L10",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/financiacion-consumo-pos/src/main/java/es/banco/consumo/ConsumoPosController.java#L10",
     "status": "CONFIRMED",
     "refs": [],
     "app_id": "APP-024"
   },
   {
-    "id": "EVD-001346",
+    "id": "EVD-003558",
     "app_folder": "financiacion-consumo-pos",
     "app_id": "APP-024",
     "path": "docs-arquitectura-funcional/sdd/financiacion-consumo-pos-sdd.html",
@@ -148,7 +148,7 @@
     "line_end": 11,
     "type": "DOCUMENTATION_SDD",
     "snippet": "Cálculo de condiciones, liquidación de cuotas/intereses y comisiones. Incluye captura estructurada de datos de negocio, validación sintáctica y semántica en entrada y confirmación transaccional auditable. Regla/validació",
-    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/6c431b05d7c438a0add851e3ea241a9b5b464fd1/docs-arquitectura-funcional/sdd/financiacion-consumo-pos-sdd.html#L11",
+    "permalink": "https://github.com/dcarrancioq/Demo-kutxabank/blob/043a6487905c39eeaedd5131999a723f409b34e1/docs-arquitectura-funcional/sdd/financiacion-consumo-pos-sdd.html#L11",
     "status": "CONFIRMED",
     "refs": []
   }

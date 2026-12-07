@@ -2,3 +2,9 @@ flowchart LR
   A["APP-046 transferencia-ficheros-mft"]
   n0["esb-orquestacion-soa"]
   n0 -->|MFT-BATCH| A
+  n1["core-bancario-cobol"]
+  n1 -->|SFTP/MFT| A
+  n2["contabilidad-erp-connector"]
+  A -->|SFTP/Batch| n2
+  n3["esb-orquestacion-soa"]
+  n3 -->|SFTP/MFT| A
