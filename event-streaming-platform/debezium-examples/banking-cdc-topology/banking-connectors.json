@@ -1,0 +1,68 @@
+{
+  "sourceApp": "event-streaming-platform",
+  "upstreamRepo": "debezium-examples",
+  "outboundDependencies": [
+    {
+      "targetApp": "antifraude-aml-engine",
+      "protocol": "Kafka",
+      "endpoint": "kafka://antifraude-aml-engine.bank.internal:9092/bank.tx.stream",
+      "purpose": "Streaming transaccional en tiempo real para fraude/AML"
+    },
+    {
+      "targetApp": "plataforma-datos-lakehouse",
+      "protocol": "Kafka-CDC",
+      "endpoint": "kafka://plataforma-datos-lakehouse.bank.internal:9092/bank.core.cdc",
+      "purpose": "Ingesta CDC del Core y productos hacia Lakehouse"
+    },
+    {
+      "targetApp": "banca-movil-app",
+      "protocol": "Kafka -> Push",
+      "endpoint": "https://banca-movil-app.bank.internal/push/v1/notify",
+      "purpose": "Notificaciones push instantáneas al cliente"
+    },
+    {
+      "targetApp": "banca-online-web",
+      "protocol": "SSE/WebSocket",
+      "endpoint": "https://banca-online-web.bank.internal/sse/events",
+      "purpose": "Alertas web en tiempo real"
+    },
+    {
+      "targetApp": "mdm-dato-maestro-cliente",
+      "protocol": "Kafka/OpenLineage",
+      "endpoint": "https://mdm-dato-maestro-cliente.bank.internal/api/v1/openlineage",
+      "purpose": "Publicación de eventos de linaje y esquema"
+    }
+  ],
+  "inboundConsumers": [
+    {
+      "sourceApp": "core-bancario-cobol",
+      "protocol": "Debezium-DB2-CDC",
+      "contract": "Captura de cambios DB2 (cuentas, saldos, movimientos)"
+    },
+    {
+      "sourceApp": "tarjetas-medios-pago",
+      "protocol": "Kafka",
+      "contract": "Eventos de autorización y liquidación de tarjetas"
+    },
+    {
+      "sourceApp": "hub-pagos-iso20022",
+      "protocol": "Kafka",
+      "contract": "Eventos de pagos ISO 20022"
+    },
+    {
+      "sourceApp": "gestion-hipotecaria-core",
+      "protocol": "Kafka",
+      "contract": "Eventos de originación y cuotas"
+    },
+    {
+      "sourceApp": "bff-canales-digitales",
+      "protocol": "Kafka",
+      "contract": "Eventos de actividad de canales"
+    },
+    {
+      "sourceApp": "antifraude-aml-engine",
+      "protocol": "Kafka",
+      "contract": "Eventos de alertas y bloqueos AML"
+    }
+  ]
+}

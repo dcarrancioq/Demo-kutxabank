@@ -1,0 +1,1391 @@
+{
+  "description": "Authoritative AS-IS Banking Landscape Integration Registry linking all 23 imported upstream repositories",
+  "applications": [
+    {
+      "app": "banca-online-web",
+      "upstreamRepo": "web-app",
+      "integrationFile": "banca-online-web/web-app/src/app/core/banking-integrations/banking-landscape.service.ts",
+      "outbound": [
+        {
+          "target": "api-gateway-config",
+          "protocol": "HTTPS/OAuth2",
+          "endpoint": "https://api-gateway-config.bank.internal/v1",
+          "purpose": "Enrutamiento norte-sur y rate limiting"
+        },
+        {
+          "target": "iam-autenticacion-sca",
+          "protocol": "OIDC/SCA",
+          "endpoint": "https://iam-autenticacion-sca.bank.internal/realms/bank/protocol/openid-connect",
+          "purpose": "Autenticación federada y firma fuerte PSD2 SCA"
+        },
+        {
+          "target": "bff-canales-digitales",
+          "protocol": "REST/JSON",
+          "endpoint": "https://bff-canales-digitales.bank.internal/api/v1/web",
+          "purpose": "Agregación de posición global y sesiones web"
+        },
+        {
+          "target": "core-bancario-cobol",
+          "protocol": "REST via BFF/CICS",
+          "endpoint": "https://core-bancario-cobol.bank.internal/api/v1/accounts",
+          "purpose": "Consulta de cuentas, saldos, movimientos y extractos"
+        },
+        {
+          "target": "gestion-hipotecaria-core",
+          "protocol": "REST/JSON",
+          "endpoint": "https://gestion-hipotecaria-core.bank.internal/fineract-provider/api/v1/loans",
+          "purpose": "Consulta de hipotecas, cuadros de amortización y simulaciones"
+        },
+        {
+          "target": "tarjetas-medios-pago",
+          "protocol": "REST/JSON",
+          "endpoint": "https://tarjetas-medios-pago.bank.internal/api/v1/cards",
+          "purpose": "Gestión de tarjetas, límites, PIN, bloqueo y 3-D Secure"
+        },
+        {
+          "target": "hub-pagos-iso20022",
+          "protocol": "REST/ISO20022",
+          "endpoint": "https://hub-pagos-iso20022.bank.internal/api/v1/payments/sepa",
+          "purpose": "Iniciación de transferencias SEPA, Instant y órdenes permanentes"
+        },
+        {
+          "target": "banca-privada-patrimonios",
+          "protocol": "REST/JSON",
+          "endpoint": "https://banca-privada-patrimonios.bank.internal/api/v1/portfolio",
+          "purpose": "Posición de carteras, fondos y valores"
+        },
+        {
+          "target": "onboarding-digital-kyc",
+          "protocol": "REST/JSON",
+          "endpoint": "https://onboarding-digital-kyc.bank.internal/api/v1/kyc",
+          "purpose": "Actualización documental KYC y alta digital"
+        },
+        {
+          "target": "gestion-documental-ecm",
+          "protocol": "REST/CMIS",
+          "endpoint": "https://gestion-documental-ecm.bank.internal/api/documents",
+          "purpose": "Buzón documental, contratos firmados y recibos PDF"
+        },
+        {
+          "target": "crm-comercial-360",
+          "protocol": "REST/JSON",
+          "endpoint": "https://crm-comercial-360.bank.internal/api/v1/offers",
+          "purpose": "Gestor asignado, citas y ofertas personalizadas"
+        },
+        {
+          "target": "antifraude-aml-engine",
+          "protocol": "REST/JSON",
+          "endpoint": "https://antifraude-aml-engine.bank.internal/v1/risk/score",
+          "purpose": "Validación antifraude previa a transferencias de alto importe"
+        }
+      ],
+      "inbound": [
+        {
+          "source": "api-gateway-config",
+          "protocol": "HTTPS",
+          "contract": "SPA Frontend served behind Kong/WAF"
+        },
+        {
+          "source": "event-streaming-platform",
+          "protocol": "SSE/WebSocket",
+          "contract": "Notificaciones en tiempo real de movimientos y alertas"
+        }
+      ]
+    },
+    {
+      "app": "banca-movil-app",
+      "upstreamRepo": "mifos-mobile",
+      "integrationFile": "banca-movil-app/mifos-mobile/core/network/src/main/kotlin/org/mifos/mobile/core/network/banking/BankingLandscapeApi.kt",
+      "outbound": [
+        {
+          "target": "api-gateway-config",
+          "protocol": "HTTPS/OAuth2",
+          "endpoint": "https://api-gateway-config.bank.internal/mobile/v1",
+          "purpose": "Gateway móvil y certificate pinning"
+        },
+        {
+          "target": "iam-autenticacion-sca",
+          "protocol": "OIDC/Biometría",
+          "endpoint": "https://iam-autenticacion-sca.bank.internal/realms/bank/sca/push",
+          "purpose": "Autenticación biométrica y firma push PSD2 SCA"
+        },
+        {
+          "target": "bff-canales-digitales",
+          "protocol": "REST/JSON",
+          "endpoint": "https://bff-canales-digitales.bank.internal/api/v1/mobile",
+          "purpose": "BFF móvil de posición global y operativa rápida"
+        },
+        {
+          "target": "core-bancario-cobol",
+          "protocol": "REST via BFF",
+          "endpoint": "https://core-bancario-cobol.bank.internal/api/v1/accounts",
+          "purpose": "Saldos y últimos movimientos de cuentas"
+        },
+        {
+          "target": "tarjetas-medios-pago",
+          "protocol": "REST/JSON",
+          "endpoint": "https://tarjetas-medios-pago.bank.internal/api/v1/wallets",
+          "purpose": "Tokenización Apple/Google Pay, apagado/encendido y CVV dinámico"
+        },
+        {
+          "target": "hub-pagos-iso20022",
+          "protocol": "REST/ISO20022",
+          "endpoint": "https://hub-pagos-iso20022.bank.internal/api/v1/payments/instant",
+          "purpose": "Pagos inmediatos Bizum/SEPA Instant"
+        },
+        {
+          "target": "onboarding-digital-kyc",
+          "protocol": "REST/JSON",
+          "endpoint": "https://onboarding-digital-kyc.bank.internal/api/v1/liveness",
+          "purpose": "Captura OCR DNI/Pasaporte y prueba de vida"
+        },
+        {
+          "target": "antifraude-aml-engine",
+          "protocol": "REST/JSON",
+          "endpoint": "https://antifraude-aml-engine.bank.internal/v1/device-risk",
+          "purpose": "Huella de dispositivo y scoring de sesión móvil"
+        }
+      ],
+      "inbound": [
+        {
+          "source": "event-streaming-platform",
+          "protocol": "Kafka -> Push",
+          "contract": "Alertas push de compras con tarjeta, transferencias y SCA"
+        }
+      ]
+    },
+    {
+      "app": "bff-canales-digitales",
+      "upstreamRepo": "bank-of-anthos",
+      "integrationFile": "bff-canales-digitales/bank-of-anthos/src/frontend/banking_integrations.py",
+      "outbound": [
+        {
+          "target": "esb-orquestacion-soa",
+          "protocol": "SOAP/MQ",
+          "endpoint": "http://esb-orquestacion-soa.bank.internal:8080/camel/banking",
+          "purpose": "Orquestación legacy hacia Core COBOL y productos"
+        },
+        {
+          "target": "core-bancario-cobol",
+          "protocol": "CICS-CTG/REST",
+          "endpoint": "https://core-bancario-cobol.bank.internal/api/v1/accounts",
+          "purpose": "Agregación de cuentas, saldos y depósitos"
+        },
+        {
+          "target": "hub-pagos-iso20022",
+          "protocol": "REST/ISO20022",
+          "endpoint": "https://hub-pagos-iso20022.bank.internal/api/v1/payments",
+          "purpose": "Iniciación y estado de transferencias SEPA/SWIFT"
+        },
+        {
+          "target": "tarjetas-medios-pago",
+          "protocol": "REST/JSON",
+          "endpoint": "https://tarjetas-medios-pago.bank.internal/api/v1/cards",
+          "purpose": "Consulta y operativa de tarjetas"
+        },
+        {
+          "target": "gestion-hipotecaria-core",
+          "protocol": "REST/JSON",
+          "endpoint": "https://gestion-hipotecaria-core.bank.internal/fineract-provider/api/v1/loans",
+          "purpose": "Consulta de préstamos e hipotecas"
+        },
+        {
+          "target": "banca-privada-patrimonios",
+          "protocol": "REST/JSON",
+          "endpoint": "https://banca-privada-patrimonios.bank.internal/api/v1/portfolio",
+          "purpose": "Consolidación de patrimonio e inversiones"
+        },
+        {
+          "target": "crm-comercial-360",
+          "protocol": "REST/JSON",
+          "endpoint": "https://crm-comercial-360.bank.internal/api/v1/customer360",
+          "purpose": "Perfil comercial y campañas activas"
+        },
+        {
+          "target": "iam-autenticacion-sca",
+          "protocol": "OIDC",
+          "endpoint": "https://iam-autenticacion-sca.bank.internal/realms/bank/protocol/openid-connect/token/introspect",
+          "purpose": "Validación de tokens JWT y scopes"
+        },
+        {
+          "target": "event-streaming-platform",
+          "protocol": "Kafka",
+          "endpoint": "kafka://event-streaming-platform.bank.internal:9092/bank.channel.events",
+          "purpose": "Publicación de eventos de auditoría y actividad digital"
+        }
+      ],
+      "inbound": [
+        {
+          "source": "api-gateway-config",
+          "protocol": "HTTPS",
+          "contract": "Tráfico enrutado desde canales digitales"
+        },
+        {
+          "source": "banca-online-web",
+          "protocol": "REST/JSON",
+          "contract": "Consumo de agregación web"
+        },
+        {
+          "source": "banca-movil-app",
+          "protocol": "REST/JSON",
+          "contract": "Consumo de agregación móvil"
+        },
+        {
+          "source": "contact-center-ivr-bots",
+          "protocol": "REST/JSON",
+          "contract": "Consultas rápidas de posición desde IVR/agentes"
+        }
+      ]
+    },
+    {
+      "app": "portal-open-banking-psd2",
+      "upstreamRepo": "xs2a",
+      "integrationFile": "portal-open-banking-psd2/xs2a/xs2a-impl/src/main/java/de/adorsys/psd2/xs2a/service/banking/BankingLandscapeAdapter.java",
+      "outbound": [
+        {
+          "target": "iam-autenticacion-sca",
+          "protocol": "OIDC/FAPI",
+          "endpoint": "https://iam-autenticacion-sca.bank.internal/realms/psd2/fapi",
+          "purpose": "Consentimientos OAuth2 FAPI y SCA para TPPs"
+        },
+        {
+          "target": "esb-orquestacion-soa",
+          "protocol": "SOAP/XML",
+          "endpoint": "http://esb-orquestacion-soa.bank.internal:8080/services/ais",
+          "purpose": "Consulta AIS de cuentas y movimientos en Core"
+        },
+        {
+          "target": "core-bancario-cobol",
+          "protocol": "CICS via ESB",
+          "endpoint": "https://core-bancario-cobol.bank.internal/api/v1/ais/balances",
+          "purpose": "Confirmación de fondos PIIS y saldos"
+        },
+        {
+          "target": "hub-pagos-iso20022",
+          "protocol": "REST/ISO20022",
+          "endpoint": "https://hub-pagos-iso20022.bank.internal/api/v1/pis/sepa",
+          "purpose": "Iniciación de pagos PIS desde terceros regulados"
+        },
+        {
+          "target": "antifraude-aml-engine",
+          "protocol": "REST/JSON",
+          "endpoint": "https://antifraude-aml-engine.bank.internal/v1/psd2/tx-monitoring",
+          "purpose": "Análisis de fraude TRA (Transaction Risk Analysis)"
+        }
+      ],
+      "inbound": [
+        {
+          "source": "api-gateway-config",
+          "protocol": "HTTPS/mTLS",
+          "contract": "Validación de certificados eIDAS QWAC/QSEAL de TPPs"
+        }
+      ]
+    },
+    {
+      "app": "red-cajeros-atm-tpv",
+      "upstreamRepo": "jPOS",
+      "integrationFile": "red-cajeros-atm-tpv/jPOS/jpos/src/main/java/org/jpos/banking/AtmTpvBankingBridge.java",
+      "outbound": [
+        {
+          "target": "tarjetas-medios-pago",
+          "protocol": "ISO8583/TCP",
+          "endpoint": "tcp://tarjetas-medios-pago.bank.internal:8583",
+          "purpose": "Autorización 0100/0200 de retiradas ATM y compras TPV"
+        },
+        {
+          "target": "criptografia-hsm-claves",
+          "protocol": "PKCS#11/HSM",
+          "endpoint": "hsm://criptografia-hsm-claves.bank.internal:1500",
+          "purpose": "Verificación de PIN Block, ARQC y llaves de terminal"
+        },
+        {
+          "target": "esb-orquestacion-soa",
+          "protocol": "CICS-CTG",
+          "endpoint": "tcp://esb-orquestacion-soa.bank.internal:2006",
+          "purpose": "Consultas de saldo e ingresos en efectivo en cajeros"
+        },
+        {
+          "target": "antifraude-aml-engine",
+          "protocol": "REST/JSON",
+          "endpoint": "https://antifraude-aml-engine.bank.internal/v1/atm-velocity",
+          "purpose": "Control de velocidad y anomalías en cajeros"
+        }
+      ],
+      "inbound": [
+        {
+          "source": "tarjetas-medios-pago",
+          "protocol": "ISO8583/TCP",
+          "contract": "Respuestas de autorización 0110/0210 y reversos 0420"
+        }
+      ]
+    },
+    {
+      "app": "core-bancario-cobol",
+      "upstreamRepo": "Bank-of-Z",
+      "integrationFile": "core-bancario-cobol/Bank-of-Z/src/cobol/integrations/ZBNKINTG.cbl",
+      "outbound": [
+        {
+          "target": "event-streaming-platform",
+          "protocol": "DB2-CDC/Kafka",
+          "endpoint": "kafka://event-streaming-platform.bank.internal:9092/bank.core.cdc",
+          "purpose": "Publicación CDC de cuentas, saldos y asientos"
+        },
+        {
+          "target": "contabilidad-erp-connector",
+          "protocol": "MFT/MQ",
+          "endpoint": "mq://contabilidad-erp-connector.bank.internal:1414/QM.GL.POSTINGS",
+          "purpose": "Envío de apuntes diarios EOD y cuadre subledger"
+        },
+        {
+          "target": "transferencia-ficheros-mft",
+          "protocol": "SFTP/MFT",
+          "endpoint": "sftp://transferencia-ficheros-mft.bank.internal/outbound/core-eod",
+          "purpose": "Intercambio batch de cuadernos SEPA y cierres"
+        },
+        {
+          "target": "reporting-regulatorio-batch",
+          "protocol": "Batch/DB2",
+          "endpoint": "sftp://reporting-regulatorio-batch.bank.internal/inbound/cirbe-finrep",
+          "purpose": "Extracción diaria para CIRBE, FINREP y COREP"
+        },
+        {
+          "target": "hub-pagos-iso20022",
+          "protocol": "IBM-MQ",
+          "endpoint": "mq://hub-pagos-iso20022.bank.internal:1414/QM.PAY.OUT",
+          "purpose": "Liquidación de órdenes de pago y cargos en cuenta"
+        }
+      ],
+      "inbound": [
+        {
+          "source": "esb-orquestacion-soa",
+          "protocol": "CICS-CTG/MQ",
+          "contract": "Transacciones CICS INQACC, CREACC, DBCRTR"
+        },
+        {
+          "source": "gestion-hipotecaria-core",
+          "protocol": "CICS-CTG",
+          "contract": "Cargo de cuotas hipotecarias y desembolsos"
+        },
+        {
+          "source": "tarjetas-medios-pago",
+          "protocol": "CICS/Batch",
+          "contract": "Liquidación de compras y recarga de tarjetas"
+        },
+        {
+          "source": "bff-canales-digitales",
+          "protocol": "REST via ESB",
+          "contract": "Consultas de posición y extractos"
+        },
+        {
+          "source": "mdm-dato-maestro-cliente",
+          "protocol": "DB2-ReadOnly",
+          "contract": "Extracción de metadatos y perfilado de tablas DB2"
+        }
+      ]
+    },
+    {
+      "app": "tarjetas-medios-pago",
+      "upstreamRepo": "aws-mainframe-modernization-carddemo",
+      "integrationFile": "tarjetas-medios-pago/aws-mainframe-modernization-carddemo/app/cbl/CDINTG01.cbl",
+      "outbound": [
+        {
+          "target": "core-bancario-cobol",
+          "protocol": "CICS/Batch",
+          "endpoint": "cics://core-bancario-cobol.bank.internal:1435/CDPOST",
+          "purpose": "Adeudo en cuenta asociada y liquidación diaria de tarjetas"
+        },
+        {
+          "target": "criptografia-hsm-claves",
+          "protocol": "PKCS#11/HSM",
+          "endpoint": "hsm://criptografia-hsm-claves.bank.internal:1500",
+          "purpose": "Validación CVV/CVC, ARQC/ARPC y PIN"
+        },
+        {
+          "target": "antifraude-aml-engine",
+          "protocol": "REST/Kafka",
+          "endpoint": "https://antifraude-aml-engine.bank.internal/v1/cards/score",
+          "purpose": "Scoring antifraude en tiempo real (<50ms) por autorización"
+        },
+        {
+          "target": "event-streaming-platform",
+          "protocol": "Kafka",
+          "endpoint": "kafka://event-streaming-platform.bank.internal:9092/bank.cards.auth",
+          "purpose": "Streaming de autorizaciones, liquidación y alertas push"
+        },
+        {
+          "target": "contabilidad-erp-connector",
+          "protocol": "MFT/Batch",
+          "endpoint": "sftp://contabilidad-erp-connector.bank.internal/inbound/cards-clearing",
+          "purpose": "Contabilización de clearing Visa/Mastercard e interchange"
+        }
+      ],
+      "inbound": [
+        {
+          "source": "red-cajeros-atm-tpv",
+          "protocol": "ISO8583/TCP",
+          "contract": "Tramas de autorización ATM y TPV"
+        },
+        {
+          "source": "bff-canales-digitales",
+          "protocol": "REST/JSON",
+          "contract": "Operativa de tarjetas desde web y móvil"
+        },
+        {
+          "source": "esb-orquestacion-soa",
+          "protocol": "ISO8583/MQ",
+          "contract": "Puente SOA para gestión de contratos y límites"
+        }
+      ]
+    },
+    {
+      "app": "gestion-hipotecaria-core",
+      "upstreamRepo": "fineract",
+      "integrationFile": "gestion-hipotecaria-core/fineract/fineract-provider/src/main/java/org/apache/fineract/banking/BankingLandscapeIntegrationService.java",
+      "outbound": [
+        {
+          "target": "core-bancario-cobol",
+          "protocol": "CICS-CTG",
+          "endpoint": "cics://core-bancario-cobol.bank.internal:1435/LOANPOST",
+          "purpose": "Desembolso de capital y adeudo de cuotas en cuenta vista"
+        },
+        {
+          "target": "motor-riesgos-scoring",
+          "protocol": "REST/JSON",
+          "endpoint": "https://motor-riesgos-scoring.bank.internal/api/v1/credit/pd-lgd",
+          "purpose": "Cálculo de rating, PD/LGD y provisiones IFRS 9"
+        },
+        {
+          "target": "recobros-morosidad-adjudicados",
+          "protocol": "IBM-MQ",
+          "endpoint": "mq://recobros-morosidad-adjudicados.bank.internal:1414/QM.ARREARS",
+          "purpose": "Traspaso de expedientes >90 días de mora"
+        },
+        {
+          "target": "contabilidad-erp-connector",
+          "protocol": "REST/MFT",
+          "endpoint": "https://contabilidad-erp-connector.bank.internal/api/v1/journal-entries",
+          "purpose": "Asientos de devengo de intereses, comisiones y deterioro"
+        },
+        {
+          "target": "gestion-documental-ecm",
+          "protocol": "CMIS/REST",
+          "endpoint": "https://gestion-documental-ecm.bank.internal/api/documents/mortgages",
+          "purpose": "Custodia de FEIN, FIAE, escrituras y tasaciones LCCI"
+        },
+        {
+          "target": "event-streaming-platform",
+          "protocol": "Kafka",
+          "endpoint": "kafka://event-streaming-platform.bank.internal:9092/bank.lending.events",
+          "purpose": "Publicación de eventos de originación y amortización"
+        }
+      ],
+      "inbound": [
+        {
+          "source": "banca-online-web",
+          "protocol": "REST/JSON",
+          "contract": "Consulta de préstamos y simulaciones"
+        },
+        {
+          "source": "bff-canales-digitales",
+          "protocol": "REST/JSON",
+          "contract": "Posición de préstamos para canales digitales"
+        },
+        {
+          "source": "originacion-hipotecas-bpm",
+          "protocol": "REST/CICS",
+          "contract": "Alta formalizada de expedientes hipotecarios"
+        },
+        {
+          "source": "esb-orquestacion-soa",
+          "protocol": "CICS/REST",
+          "contract": "Consultas desde oficinas y procesos corporativos"
+        }
+      ]
+    },
+    {
+      "app": "hub-pagos-iso20022",
+      "upstreamRepo": "prowide-iso20022",
+      "integrationFile": "hub-pagos-iso20022/prowide-iso20022/iso20022-core/src/main/java/com/prowidesoftware/swift/banking/PaymentHubBankingRouter.java",
+      "outbound": [
+        {
+          "target": "antifraude-aml-engine",
+          "protocol": "REST/JSON",
+          "endpoint": "https://antifraude-aml-engine.bank.internal/v1/sanctions/screen",
+          "purpose": "Screening AML/OFAC/UE obligatorio previo a liquidación"
+        },
+        {
+          "target": "core-bancario-cobol",
+          "protocol": "IBM-MQ",
+          "endpoint": "mq://core-bancario-cobol.bank.internal:1414/QM.CORE.PAYMENTS",
+          "purpose": "Cargo/abono en cuentas del Core Bancario"
+        },
+        {
+          "target": "esb-orquestacion-soa",
+          "protocol": "IBM-MQ/ISO20022",
+          "endpoint": "mq://esb-orquestacion-soa.bank.internal:1414/QM.ESB.SEPA",
+          "purpose": "Orquestación de pagos multicanal y retornos"
+        },
+        {
+          "target": "event-streaming-platform",
+          "protocol": "Kafka",
+          "endpoint": "kafka://event-streaming-platform.bank.internal:9092/bank.payments.iso20022",
+          "purpose": "Eventos pacs.008, pacs.002 y camt.053"
+        },
+        {
+          "target": "contabilidad-erp-connector",
+          "protocol": "MFT/REST",
+          "endpoint": "https://contabilidad-erp-connector.bank.internal/api/v1/clearing/sepa",
+          "purpose": "Conciliación de cámaras Iberpay, TARGET2 y SWIFT"
+        }
+      ],
+      "inbound": [
+        {
+          "source": "banca-online-web",
+          "protocol": "REST/ISO20022",
+          "contract": "Transferencias SEPA y periódicas desde web"
+        },
+        {
+          "source": "banca-movil-app",
+          "protocol": "REST/ISO20022",
+          "contract": "Pagos inmediatos desde móvil"
+        },
+        {
+          "source": "portal-open-banking-psd2",
+          "protocol": "REST/ISO20022",
+          "contract": "Órdenes PIS iniciadas por TPPs"
+        },
+        {
+          "source": "bff-canales-digitales",
+          "protocol": "REST/JSON",
+          "contract": "Estado de pagos y Verification of Payee"
+        },
+        {
+          "source": "comercio-exterior-avales",
+          "protocol": "REST/SWIFT",
+          "contract": "Pagos internacionales CBPR+"
+        }
+      ]
+    },
+    {
+      "app": "hub-pagos-iso20022",
+      "upstreamRepo": "hyperswitch",
+      "integrationFile": "hub-pagos-iso20022/hyperswitch/crates/router/src/banking_integrations.rs",
+      "outbound": [
+        {
+          "target": "antifraude-aml-engine",
+          "protocol": "REST/JSON",
+          "endpoint": "https://antifraude-aml-engine.bank.internal/v1/payments/fraud-check",
+          "purpose": "Validación antifraude y sanciones antes de enrutar pago"
+        },
+        {
+          "target": "core-bancario-cobol",
+          "protocol": "REST/MQ",
+          "endpoint": "https://core-bancario-cobol.bank.internal/api/v1/settlement",
+          "purpose": "Liquidación contra cuentas de liquidación del Core"
+        },
+        {
+          "target": "tarjetas-medios-pago",
+          "protocol": "REST/ISO8583",
+          "endpoint": "https://tarjetas-medios-pago.bank.internal/api/v1/acquiring",
+          "purpose": "Enrutamiento de pagos con tarjeta y tokenización"
+        },
+        {
+          "target": "criptografia-hsm-claves",
+          "protocol": "PKCS#11",
+          "endpoint": "hsm://criptografia-hsm-claves.bank.internal:1500",
+          "purpose": "Tokenización PCI-DSS y firma de mensajes"
+        },
+        {
+          "target": "event-streaming-platform",
+          "protocol": "Kafka",
+          "endpoint": "kafka://event-streaming-platform.bank.internal:9092/bank.payments.switch",
+          "purpose": "Streaming de eventos de autorización, captura y disputas"
+        },
+        {
+          "target": "contabilidad-erp-connector",
+          "protocol": "REST/JSON",
+          "endpoint": "https://contabilidad-erp-connector.bank.internal/api/v1/reconciliation",
+          "purpose": "Conciliación de liquidaciones multi-adquirente"
+        }
+      ],
+      "inbound": [
+        {
+          "source": "bff-canales-digitales",
+          "protocol": "REST/JSON",
+          "contract": "Checkout y pagos digitales de comercios"
+        },
+        {
+          "source": "portal-open-banking-psd2",
+          "protocol": "REST/JSON",
+          "contract": "Iniciación de pagos A2A"
+        },
+        {
+          "source": "esb-orquestacion-soa",
+          "protocol": "REST/MQ",
+          "contract": "Enrutamiento de cobros y reembolsos"
+        }
+      ]
+    },
+    {
+      "app": "tesoreria-mercados-adapter",
+      "upstreamRepo": "quickfixj",
+      "integrationFile": "tesoreria-mercados-adapter/quickfixj/quickfixj-core/src/main/java/quickfix/banking/TreasuryMarketsBankingBridge.java",
+      "outbound": [
+        {
+          "target": "motor-riesgos-scoring",
+          "protocol": "REST/JSON",
+          "endpoint": "https://motor-riesgos-scoring.bank.internal/api/v1/market-risk/var",
+          "purpose": "Cálculo de VaR, límites de contrapartida y sensibilidades"
+        },
+        {
+          "target": "contabilidad-erp-connector",
+          "protocol": "MFT/Batch",
+          "endpoint": "sftp://contabilidad-erp-connector.bank.internal/inbound/treasury-mtm",
+          "purpose": "Contabilización diaria Mark-to-Market y derivados"
+        },
+        {
+          "target": "plataforma-datos-lakehouse",
+          "protocol": "Batch/Kafka",
+          "endpoint": "kafka://event-streaming-platform.bank.internal:9092/bank.markets.trades",
+          "purpose": "Ingesta de ejecuciones FIX y curvas de mercado"
+        },
+        {
+          "target": "core-bancario-cobol",
+          "protocol": "IBM-MQ",
+          "endpoint": "mq://core-bancario-cobol.bank.internal:1414/QM.TREASURY.SETTLE",
+          "purpose": "Liquidación de tesorería y divisas FX"
+        }
+      ],
+      "inbound": [
+        {
+          "source": "esb-orquestacion-soa",
+          "protocol": "FIX/SOAP",
+          "contract": "Órdenes de tesorería y cobertura FX"
+        },
+        {
+          "source": "custodia-valores-broker",
+          "protocol": "REST/FIX",
+          "contract": "Ejecución de órdenes en mercados financieros"
+        }
+      ]
+    },
+    {
+      "app": "banca-privada-patrimonios",
+      "upstreamRepo": "ghostfolio",
+      "integrationFile": "banca-privada-patrimonios/ghostfolio/apps/api/src/app/banking-integrations/banking-landscape.service.ts",
+      "outbound": [
+        {
+          "target": "custodia-valores-broker",
+          "protocol": "REST/JSON",
+          "endpoint": "https://custodia-valores-broker.bank.internal/api/v1/positions",
+          "purpose": "Posiciones custodiadas, dividendos y eventos corporativos"
+        },
+        {
+          "target": "gestion-activos-pensiones-seguros",
+          "protocol": "REST/JSON",
+          "endpoint": "https://gestion-activos-pensiones-seguros.bank.internal/api/v1/funds",
+          "purpose": "Valor liquidativo NAV de fondos y planes"
+        },
+        {
+          "target": "crm-comercial-360",
+          "protocol": "REST/JSON",
+          "endpoint": "https://crm-comercial-360.bank.internal/api/v1/private-banking",
+          "purpose": "Perfil MiFID II, idoneidad y visitas de banquero privado"
+        },
+        {
+          "target": "core-bancario-cobol",
+          "protocol": "REST via ESB",
+          "endpoint": "https://core-bancario-cobol.bank.internal/api/v1/cash-accounts",
+          "purpose": "Liquidez en cuenta corriente asociada a cartera"
+        },
+        {
+          "target": "motor-riesgos-scoring",
+          "protocol": "REST/JSON",
+          "endpoint": "https://motor-riesgos-scoring.bank.internal/api/v1/portfolio-risk",
+          "purpose": "Volatilidad, VaR de cartera y límites MiFID"
+        }
+      ],
+      "inbound": [
+        {
+          "source": "api-gateway-config",
+          "protocol": "HTTPS",
+          "contract": "Acceso de banqueros privados y clientes VIP"
+        },
+        {
+          "source": "banca-online-web",
+          "protocol": "REST/JSON",
+          "contract": "Visualización integrada de carteras"
+        },
+        {
+          "source": "bff-canales-digitales",
+          "protocol": "REST/JSON",
+          "contract": "Resumen patrimonial en posición global"
+        }
+      ]
+    },
+    {
+      "app": "motor-riesgos-scoring",
+      "upstreamRepo": "Strata",
+      "integrationFile": "motor-riesgos-scoring/Strata/modules/calc/src/main/java/com/opengamma/strata/banking/RiskEngineBankingClients.java",
+      "outbound": [
+        {
+          "target": "mdm-dato-maestro-cliente",
+          "protocol": "REST/JSON",
+          "endpoint": "https://mdm-dato-maestro-cliente.bank.internal/api/v1/tables",
+          "purpose": "Consumo de dato maestro de cliente, grupos de riesgo y linaje BCBS 239"
+        },
+        {
+          "target": "data-warehouse-corporativo",
+          "protocol": "JDBC/SQL",
+          "endpoint": "jdbc:postgresql://data-warehouse-corporativo.bank.internal:5432/risk_mart",
+          "purpose": "Histórico de impagos, curvas y escenarios de estrés"
+        },
+        {
+          "target": "reporting-regulatorio-batch",
+          "protocol": "Batch/SQL",
+          "endpoint": "sftp://reporting-regulatorio-batch.bank.internal/inbound/basel-ifrs9",
+          "purpose": "Resultados de capital COREP, RWA y provisiones IFRS 9"
+        }
+      ],
+      "inbound": [
+        {
+          "source": "gestion-hipotecaria-core",
+          "protocol": "REST/JSON",
+          "contract": "Scoring hipotecario y PD/LGD"
+        },
+        {
+          "source": "orquestacion-bpm-reglas",
+          "protocol": "REST/JSON",
+          "contract": "Decisión automática de riesgo en expedientes BPM"
+        },
+        {
+          "source": "tesoreria-mercados-adapter",
+          "protocol": "REST/JSON",
+          "contract": "Valoración cuantitativa y VaR de mercado"
+        },
+        {
+          "source": "banca-privada-patrimonios",
+          "protocol": "REST/JSON",
+          "contract": "Riesgo y estrés de carteras"
+        },
+        {
+          "source": "originacion-hipotecas-bpm",
+          "protocol": "REST/JSON",
+          "contract": "Pre-scoring crediticio"
+        }
+      ]
+    },
+    {
+      "app": "onboarding-digital-kyc",
+      "upstreamRepo": "ballerine",
+      "integrationFile": "onboarding-digital-kyc/ballerine/services/workflows-service/src/banking-integrations/banking-landscape.client.ts",
+      "outbound": [
+        {
+          "target": "antifraude-aml-engine",
+          "protocol": "REST/JSON",
+          "endpoint": "https://antifraude-aml-engine.bank.internal/v1/kyc/screen",
+          "purpose": "Comprobación obligatoria PEP, sanciones y listas PBC-FT"
+        },
+        {
+          "target": "iam-autenticacion-sca",
+          "protocol": "OIDC/REST",
+          "endpoint": "https://iam-autenticacion-sca.bank.internal/admin/realms/bank/users",
+          "purpose": "Alta de credenciales digitales y enrolamiento SCA"
+        },
+        {
+          "target": "esb-orquestacion-soa",
+          "protocol": "IBM-MQ/REST",
+          "endpoint": "http://esb-orquestacion-soa.bank.internal:8080/camel/onboarding",
+          "purpose": "Alta de persona y cuenta inicial en Core Bancario"
+        },
+        {
+          "target": "gestion-documental-ecm",
+          "protocol": "CMIS/REST",
+          "endpoint": "https://gestion-documental-ecm.bank.internal/api/documents/kyc",
+          "purpose": "Custodia de DNI/Pasaporte, vídeo-identificación y contrato eIDAS"
+        },
+        {
+          "target": "mdm-dato-maestro-cliente",
+          "protocol": "REST/JSON",
+          "endpoint": "https://mdm-dato-maestro-cliente.bank.internal/api/v1/customers/golden",
+          "purpose": "Registro de golden record de cliente"
+        },
+        {
+          "target": "crm-comercial-360",
+          "protocol": "REST/JSON",
+          "endpoint": "https://crm-comercial-360.bank.internal/api/v1/leads/convert",
+          "purpose": "Creación de ficha comercial del nuevo cliente"
+        }
+      ],
+      "inbound": [
+        {
+          "source": "api-gateway-config",
+          "protocol": "HTTPS",
+          "contract": "Flujo público de alta digital de nuevos clientes"
+        },
+        {
+          "source": "banca-online-web",
+          "protocol": "REST/JSON",
+          "contract": "Renovación documental KYC"
+        },
+        {
+          "source": "banca-movil-app",
+          "protocol": "REST/JSON",
+          "contract": "Alta móvil con OCR y prueba de vida"
+        }
+      ]
+    },
+    {
+      "app": "crm-comercial-360",
+      "upstreamRepo": "espocrm",
+      "integrationFile": "crm-comercial-360/espocrm/custom/Espo/Custom/Services/BankingLandscapeClient.php",
+      "outbound": [
+        {
+          "target": "mdm-dato-maestro-cliente",
+          "protocol": "REST/JSON",
+          "endpoint": "https://mdm-dato-maestro-cliente.bank.internal/api/v1/customers",
+          "purpose": "Sincronización de dato único de cliente (Golden Record)"
+        },
+        {
+          "target": "esb-orquestacion-soa",
+          "protocol": "SOAP/REST",
+          "endpoint": "http://esb-orquestacion-soa.bank.internal:8080/services/customer-positions",
+          "purpose": "Posición consolidada de productos del cliente"
+        },
+        {
+          "target": "orquestacion-bpm-reglas",
+          "protocol": "REST/JSON",
+          "endpoint": "https://orquestacion-bpm-reglas.bank.internal/flowable-rest/service/runtime/process-instances",
+          "purpose": "Lanzamiento de expedientes comerciales y reclamaciones"
+        },
+        {
+          "target": "gestion-documental-ecm",
+          "protocol": "REST/CMIS",
+          "endpoint": "https://gestion-documental-ecm.bank.internal/api/documents/crm",
+          "purpose": "Consulta de contratos y ofertas entregadas"
+        }
+      ],
+      "inbound": [
+        {
+          "source": "banca-online-web",
+          "protocol": "REST/JSON",
+          "contract": "Ofertas comerciales y datos de gestor"
+        },
+        {
+          "source": "bff-canales-digitales",
+          "protocol": "REST/JSON",
+          "contract": "Perfil comercial en canales digitales"
+        },
+        {
+          "source": "banca-privada-patrimonios",
+          "protocol": "REST/JSON",
+          "contract": "Seguimiento de clientes VIP"
+        },
+        {
+          "source": "oficinas-terminal-financiero",
+          "protocol": "REST/JSON",
+          "contract": "Gestión comercial de red de sucursales"
+        },
+        {
+          "source": "contact-center-ivr-bots",
+          "protocol": "REST/JSON",
+          "contract": "Identificación y registro de interacciones telefónicas"
+        }
+      ]
+    },
+    {
+      "app": "orquestacion-bpm-reglas",
+      "upstreamRepo": "flowable-engine",
+      "integrationFile": "orquestacion-bpm-reglas/flowable-engine/modules/flowable-engine/src/main/java/org/flowable/engine/banking/BankingBpmServiceRegistry.java",
+      "outbound": [
+        {
+          "target": "motor-riesgos-scoring",
+          "protocol": "REST/JSON",
+          "endpoint": "https://motor-riesgos-scoring.bank.internal/api/v1/decision/evaluate",
+          "purpose": "Evaluación automática de riesgo en compuertas DMN"
+        },
+        {
+          "target": "gestion-documental-ecm",
+          "protocol": "CMIS/REST",
+          "endpoint": "https://gestion-documental-ecm.bank.internal/api/documents/workflows",
+          "purpose": "Archivado de expedientes, aprobaciones y actas"
+        },
+        {
+          "target": "esb-orquestacion-soa",
+          "protocol": "SOAP/REST",
+          "endpoint": "http://esb-orquestacion-soa.bank.internal:8080/camel/bpm-callbacks",
+          "purpose": "Ejecución de altas y modificaciones en sistemas producto"
+        },
+        {
+          "target": "antifraude-aml-engine",
+          "protocol": "REST/JSON",
+          "endpoint": "https://antifraude-aml-engine.bank.internal/v1/cases/escalate",
+          "purpose": "Escalado de expedientes con alertas de cumplimiento"
+        }
+      ],
+      "inbound": [
+        {
+          "source": "crm-comercial-360",
+          "protocol": "REST/JSON",
+          "contract": "Inicio de procesos de reclamación y contratación"
+        },
+        {
+          "source": "originacion-hipotecas-bpm",
+          "protocol": "DMN/REST",
+          "contract": "Evaluación de reglas de elegibilidad y comité hipotecario"
+        }
+      ]
+    },
+    {
+      "app": "gestion-documental-ecm",
+      "upstreamRepo": "paperless-ngx",
+      "integrationFile": "gestion-documental-ecm/paperless-ngx/src/documents/banking_integrations.py",
+      "outbound": [
+        {
+          "target": "criptografia-hsm-claves",
+          "protocol": "PKCS#11/TSA",
+          "endpoint": "hsm://criptografia-hsm-claves.bank.internal:1500/timestamp",
+          "purpose": "Sellado de tiempo cualificado eIDAS y custodia íntegra"
+        },
+        {
+          "target": "mdm-dato-maestro-cliente",
+          "protocol": "REST/JSON",
+          "endpoint": "https://mdm-dato-maestro-cliente.bank.internal/api/v1/drives/files",
+          "purpose": "Catalogación y políticas de retención documental"
+        }
+      ],
+      "inbound": [
+        {
+          "source": "banca-online-web",
+          "protocol": "REST/CMIS",
+          "contract": "Buzón documental de cliente"
+        },
+        {
+          "source": "onboarding-digital-kyc",
+          "protocol": "CMIS/REST",
+          "contract": "Expedientes de identificación KYC"
+        },
+        {
+          "source": "gestion-hipotecaria-core",
+          "protocol": "CMIS/REST",
+          "contract": "Escrituras y tasaciones hipotecarias"
+        },
+        {
+          "source": "orquestacion-bpm-reglas",
+          "protocol": "CMIS/REST",
+          "contract": "Documentos de expedientes BPM"
+        },
+        {
+          "source": "crm-comercial-360",
+          "protocol": "REST/CMIS",
+          "contract": "Contratos y anexos comerciales"
+        },
+        {
+          "source": "esb-orquestacion-soa",
+          "protocol": "CMIS/REST",
+          "contract": "Archivo corporativo multicanal"
+        }
+      ]
+    },
+    {
+      "app": "antifraude-aml-engine",
+      "upstreamRepo": "watchman",
+      "integrationFile": "antifraude-aml-engine/watchman/pkg/banking/integrations.go",
+      "outbound": [
+        {
+          "target": "event-streaming-platform",
+          "protocol": "Kafka",
+          "endpoint": "kafka://event-streaming-platform.bank.internal:9092/bank.aml.alerts",
+          "purpose": "Publicación de alertas AML/fraude y bloqueos preventivos"
+        },
+        {
+          "target": "ciberseguridad-siem-soc",
+          "protocol": "Syslog/REST",
+          "endpoint": "https://ciberseguridad-siem-soc.bank.internal/api/v1/alerts/fraud",
+          "purpose": "Correlación de fraude financiero con incidentes SOC"
+        },
+        {
+          "target": "reporting-regulatorio-batch",
+          "protocol": "Batch/XML",
+          "endpoint": "sftp://reporting-regulatorio-batch.bank.internal/inbound/sepblac",
+          "purpose": "Generación de comunicaciones DMO y reportes SEPBLAC"
+        },
+        {
+          "target": "core-bancario-cobol",
+          "protocol": "IBM-MQ",
+          "endpoint": "mq://core-bancario-cobol.bank.internal:1414/QM.CORE.HOLD",
+          "purpose": "Bloqueo preventivo de cuentas o fondos ante coincidencia sancionada"
+        }
+      ],
+      "inbound": [
+        {
+          "source": "hub-pagos-iso20022",
+          "protocol": "REST/JSON",
+          "contract": "Screening obligatorio de transferencias SEPA/SWIFT"
+        },
+        {
+          "source": "tarjetas-medios-pago",
+          "protocol": "REST/Kafka",
+          "contract": "Scoring antifraude en autorizaciones de tarjeta"
+        },
+        {
+          "source": "onboarding-digital-kyc",
+          "protocol": "REST/JSON",
+          "contract": "Screening PEP y sanciones en alta de clientes"
+        },
+        {
+          "source": "banca-online-web",
+          "protocol": "REST/JSON",
+          "contract": "Validación de riesgo transaccional web"
+        },
+        {
+          "source": "banca-movil-app",
+          "protocol": "REST/JSON",
+          "contract": "Scoring de dispositivo y sesión móvil"
+        },
+        {
+          "source": "event-streaming-platform",
+          "protocol": "Kafka",
+          "contract": "Consumo continuo de eventos transaccionales para escenarios PBC-FT"
+        }
+      ]
+    },
+    {
+      "app": "contabilidad-erp-connector",
+      "upstreamRepo": "bigcapital",
+      "integrationFile": "contabilidad-erp-connector/bigcapital/src/banking-integrations/accounting-erp-bridge.ts",
+      "outbound": [
+        {
+          "target": "reporting-regulatorio-batch",
+          "protocol": "SQL/MFT",
+          "endpoint": "sftp://reporting-regulatorio-batch.bank.internal/inbound/gl-balances",
+          "purpose": "Balances y estados financieros para FINREP/COREP/BdE"
+        },
+        {
+          "target": "data-warehouse-corporativo",
+          "protocol": "JDBC/Batch",
+          "endpoint": "jdbc:postgresql://data-warehouse-corporativo.bank.internal:5432/finance_gl",
+          "purpose": "Carga diaria del Libro Mayor y analítica P&L"
+        },
+        {
+          "target": "mdm-dato-maestro-cliente",
+          "protocol": "REST/JSON",
+          "endpoint": "https://mdm-dato-maestro-cliente.bank.internal/api/v1/lineage",
+          "purpose": "Linaje financiero y certificación BCBS 239"
+        }
+      ],
+      "inbound": [
+        {
+          "source": "core-bancario-cobol",
+          "protocol": "MFT/MQ",
+          "contract": "Asientos EOD de cuentas, intereses y comisiones"
+        },
+        {
+          "source": "gestion-hipotecaria-core",
+          "protocol": "REST/MFT",
+          "contract": "Asientos de préstamos, devengos y provisiones"
+        },
+        {
+          "source": "tarjetas-medios-pago",
+          "protocol": "MFT/Batch",
+          "contract": "Liquidación y clearing de tarjetas"
+        },
+        {
+          "source": "hub-pagos-iso20022",
+          "protocol": "MFT/REST",
+          "contract": "Conciliación de cámaras de pagos"
+        },
+        {
+          "source": "tesoreria-mercados-adapter",
+          "protocol": "MFT/Batch",
+          "contract": "Mark-to-Market de tesorería y derivados"
+        },
+        {
+          "source": "transferencia-ficheros-mft",
+          "protocol": "SFTP/Batch",
+          "contract": "Ingesta consolidada de ficheros contables"
+        }
+      ]
+    },
+    {
+      "app": "esb-orquestacion-soa",
+      "upstreamRepo": "camel-examples",
+      "integrationFile": "esb-orquestacion-soa/camel-examples/banking-esb-routes/src/main/java/org/apache/camel/example/banking/BankingEsbRouter.java",
+      "outbound": [
+        {
+          "target": "core-bancario-cobol",
+          "protocol": "CICS-CTG/MQ",
+          "endpoint": "cics://core-bancario-cobol.bank.internal:1435",
+          "purpose": "Puente principal hacia Core COBOL/CICS"
+        },
+        {
+          "target": "gestion-hipotecaria-core",
+          "protocol": "REST/CICS",
+          "endpoint": "https://gestion-hipotecaria-core.bank.internal/fineract-provider/api/v1",
+          "purpose": "Orquestación de consultas y altas hipotecarias"
+        },
+        {
+          "target": "tarjetas-medios-pago",
+          "protocol": "ISO8583/MQ",
+          "endpoint": "mq://tarjetas-medios-pago.bank.internal:1414/QM.CARDS",
+          "purpose": "Integración con procesador de tarjetas"
+        },
+        {
+          "target": "hub-pagos-iso20022",
+          "protocol": "ISO20022/MQ",
+          "endpoint": "mq://hub-pagos-iso20022.bank.internal:1414/QM.PAYMENTS",
+          "purpose": "Enrutamiento de pagos SEPA y SWIFT"
+        },
+        {
+          "target": "tesoreria-mercados-adapter",
+          "protocol": "FIX/SOAP",
+          "endpoint": "http://tesoreria-mercados-adapter.bank.internal:8080/fix",
+          "purpose": "Integración de tesorería y divisas"
+        },
+        {
+          "target": "gestion-documental-ecm",
+          "protocol": "CMIS/REST",
+          "endpoint": "https://gestion-documental-ecm.bank.internal/api/documents",
+          "purpose": "Archivo documental corporativo"
+        },
+        {
+          "target": "transferencia-ficheros-mft",
+          "protocol": "SFTP/MFT",
+          "endpoint": "sftp://transferencia-ficheros-mft.bank.internal/esb-batch",
+          "purpose": "Orquestación de transferencias batch"
+        }
+      ],
+      "inbound": [
+        {
+          "source": "bff-canales-digitales",
+          "protocol": "SOAP/REST",
+          "contract": "Orquestación desde canales digitales"
+        },
+        {
+          "source": "portal-open-banking-psd2",
+          "protocol": "SOAP/XML",
+          "contract": "Consultas AIS desde Open Banking"
+        },
+        {
+          "source": "red-cajeros-atm-tpv",
+          "protocol": "CICS-CTG",
+          "contract": "Consultas de cajeros"
+        },
+        {
+          "source": "crm-comercial-360",
+          "protocol": "SOAP/REST",
+          "contract": "Posición comercial de cliente"
+        },
+        {
+          "source": "onboarding-digital-kyc",
+          "protocol": "IBM-MQ",
+          "contract": "Alta de cliente y cuenta en Core"
+        },
+        {
+          "source": "orquestacion-bpm-reglas",
+          "protocol": "SOAP/REST",
+          "contract": "Callbacks de expedientes BPM"
+        },
+        {
+          "source": "oficinas-terminal-financiero",
+          "protocol": "SOAP/MQ",
+          "contract": "Operativa de sucursales"
+        }
+      ]
+    },
+    {
+      "app": "event-streaming-platform",
+      "upstreamRepo": "debezium-examples",
+      "integrationFile": "event-streaming-platform/debezium-examples/banking-cdc-topology/banking-connectors.json",
+      "outbound": [
+        {
+          "target": "antifraude-aml-engine",
+          "protocol": "Kafka",
+          "endpoint": "kafka://antifraude-aml-engine.bank.internal:9092/bank.tx.stream",
+          "purpose": "Streaming transaccional en tiempo real para fraude/AML"
+        },
+        {
+          "target": "plataforma-datos-lakehouse",
+          "protocol": "Kafka-CDC",
+          "endpoint": "kafka://plataforma-datos-lakehouse.bank.internal:9092/bank.core.cdc",
+          "purpose": "Ingesta CDC del Core y productos hacia Lakehouse"
+        },
+        {
+          "target": "banca-movil-app",
+          "protocol": "Kafka -> Push",
+          "endpoint": "https://banca-movil-app.bank.internal/push/v1/notify",
+          "purpose": "Notificaciones push instantáneas al cliente"
+        },
+        {
+          "target": "banca-online-web",
+          "protocol": "SSE/WebSocket",
+          "endpoint": "https://banca-online-web.bank.internal/sse/events",
+          "purpose": "Alertas web en tiempo real"
+        },
+        {
+          "target": "mdm-dato-maestro-cliente",
+          "protocol": "Kafka/OpenLineage",
+          "endpoint": "https://mdm-dato-maestro-cliente.bank.internal/api/v1/openlineage",
+          "purpose": "Publicación de eventos de linaje y esquema"
+        }
+      ],
+      "inbound": [
+        {
+          "source": "core-bancario-cobol",
+          "protocol": "Debezium-DB2-CDC",
+          "contract": "Captura de cambios DB2 (cuentas, saldos, movimientos)"
+        },
+        {
+          "source": "tarjetas-medios-pago",
+          "protocol": "Kafka",
+          "contract": "Eventos de autorización y liquidación de tarjetas"
+        },
+        {
+          "source": "hub-pagos-iso20022",
+          "protocol": "Kafka",
+          "contract": "Eventos de pagos ISO 20022"
+        },
+        {
+          "source": "gestion-hipotecaria-core",
+          "protocol": "Kafka",
+          "contract": "Eventos de originación y cuotas"
+        },
+        {
+          "source": "bff-canales-digitales",
+          "protocol": "Kafka",
+          "contract": "Eventos de actividad de canales"
+        },
+        {
+          "source": "antifraude-aml-engine",
+          "protocol": "Kafka",
+          "contract": "Eventos de alertas y bloqueos AML"
+        }
+      ]
+    },
+    {
+      "app": "mdm-dato-maestro-cliente",
+      "upstreamRepo": "OpenMetadata",
+      "integrationFile": "mdm-dato-maestro-cliente/OpenMetadata/openmetadata-service/src/main/java/org/openmetadata/service/banking/MdmBankingCatalogConnector.java",
+      "outbound": [
+        {
+          "target": "core-bancario-cobol",
+          "protocol": "JDBC-DB2-ReadOnly",
+          "endpoint": "jdbc:db2://core-bancario-cobol.bank.internal:50000/COREBANK",
+          "purpose": "Ingesta de metadatos, perfilado y tableDiff (solo lectura)"
+        },
+        {
+          "target": "plataforma-datos-lakehouse",
+          "protocol": "SQL/Metadata",
+          "endpoint": "https://plataforma-datos-lakehouse.bank.internal/catalog/v1",
+          "purpose": "Catalogación, linaje y contratos ODCS del Lakehouse"
+        },
+        {
+          "target": "data-warehouse-corporativo",
+          "protocol": "JDBC/SQL",
+          "endpoint": "jdbc:postgresql://data-warehouse-corporativo.bank.internal:5432/dwh",
+          "purpose": "Linaje y calidad de datos regulatorios"
+        },
+        {
+          "target": "onboarding-digital-kyc",
+          "protocol": "REST/JSON",
+          "endpoint": "https://onboarding-digital-kyc.bank.internal/api/v1/golden-record",
+          "purpose": "Sincronización de calidad de dato maestro de cliente"
+        },
+        {
+          "target": "iam-autenticacion-sca",
+          "protocol": "OIDC/SCIM",
+          "endpoint": "https://iam-autenticacion-sca.bank.internal/realms/bank",
+          "purpose": "Autenticación SSO y aprovisionamiento SCIM"
+        }
+      ],
+      "inbound": [
+        {
+          "source": "crm-comercial-360",
+          "protocol": "REST/JSON",
+          "contract": "Consulta de Golden Record de cliente"
+        },
+        {
+          "source": "motor-riesgos-scoring",
+          "protocol": "REST/JSON",
+          "contract": "Linaje BCBS 239 y grupos de riesgo"
+        },
+        {
+          "source": "contabilidad-erp-connector",
+          "protocol": "REST/JSON",
+          "contract": "Certificación de activos financieros"
+        },
+        {
+          "source": "gestion-documental-ecm",
+          "protocol": "REST/JSON",
+          "contract": "Gobierno y retención documental"
+        },
+        {
+          "source": "event-streaming-platform",
+          "protocol": "OpenLineage",
+          "contract": "Ingesta continua de linaje streaming"
+        },
+        {
+          "source": "bi-cuadros-mando-analitica",
+          "protocol": "REST/SQL",
+          "contract": "Catálogo certificado y glosario de métricas"
+        }
+      ]
+    },
+    {
+      "app": "iam-autenticacion-sca",
+      "upstreamRepo": "keycloak",
+      "integrationFile": "iam-autenticacion-sca/keycloak/services/src/main/java/org/keycloak/banking/IamScaBankingClientsConfig.java",
+      "outbound": [
+        {
+          "target": "criptografia-hsm-claves",
+          "protocol": "PKCS#11/HSM",
+          "endpoint": "hsm://criptografia-hsm-claves.bank.internal:1500",
+          "purpose": "Firma de tokens JWT/JWK y gestión de claves privadas en HSM"
+        },
+        {
+          "target": "ciberseguridad-siem-soc",
+          "protocol": "Syslog/CEF",
+          "endpoint": "https://ciberseguridad-siem-soc.bank.internal/api/v1/iam-events",
+          "purpose": "Envío de eventos de login, fallos MFA y cambios de rol"
+        }
+      ],
+      "inbound": [
+        {
+          "source": "api-gateway-config",
+          "protocol": "OIDC-Introspect",
+          "contract": "Validación de tokens en perímetro"
+        },
+        {
+          "source": "banca-online-web",
+          "protocol": "OIDC/SCA",
+          "contract": "Login y firma fuerte PSD2 web"
+        },
+        {
+          "source": "banca-movil-app",
+          "protocol": "OIDC/Biometría",
+          "contract": "Login biométrico y SCA push"
+        },
+        {
+          "source": "portal-open-banking-psd2",
+          "protocol": "OIDC/FAPI",
+          "contract": "Consentimientos OAuth2 FAPI"
+        },
+        {
+          "source": "bff-canales-digitales",
+          "protocol": "OIDC",
+          "contract": "Introspección de sesiones"
+        },
+        {
+          "source": "onboarding-digital-kyc",
+          "protocol": "OIDC/AdminAPI",
+          "contract": "Alta de identidades digitales"
+        },
+        {
+          "source": "mdm-dato-maestro-cliente",
+          "protocol": "OIDC/SCIM",
+          "contract": "SSO corporativo y SCIM"
+        }
+      ]
+    }
+  ]
+}
