@@ -2,6 +2,7 @@
  * Adaptadores transversales: identidad (DOM-T01 usuarios, roles, permisos), orquestación (DOM-T03 jobs y pasos COB),
  * plataforma (DOM-T04 configuración global, modelo de datos) e integración (DOM-T02 outbox de eventos).
  */
+import { randomBytes } from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import { CONFIGURATIONS, JOBS, PERMISSIONS } from '@f04/shared';
 import { prisma } from '../db';
@@ -170,7 +171,10 @@ export function registerPlatform(app: FastifyInstance) {
     const u = await prisma.extAppUser.create({
       data: {
         username: str(b, 'username')!,
-        password_hash: hashPassword(String(b.password)),
+        // Sin contraseña (sendPasswordToEmail) se genera una aleatoria, como el AS-IS; el envío es de DOM-F11.
+        password_hash: hashPassword(
+          b.password == null ? randomBytes(24).toString('base64url') : String(b.password),
+        ),
         firstname: str(b, 'firstname')!,
         lastname: str(b, 'lastname')!,
         email: str(b, 'email'),
