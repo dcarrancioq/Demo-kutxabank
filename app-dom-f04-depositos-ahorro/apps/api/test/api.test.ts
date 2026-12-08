@@ -1,6 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { FastifyInstance } from 'fastify';
 import { buildApp } from '../src/app';
+import { prisma } from '../src/db';
+import { fdProductBody } from '../../../functional-tests/src/fixtures';
 
 let app: FastifyInstance;
 const AUTH = { authorization: `Basic ${Buffer.from('mifos:password').toString('base64')}` };
@@ -212,5 +214,91 @@ describe('autorización', () => {
       authorization: `Basic ${Buffer.from('lector:Fx7#kQ2!mP9@zL').toString('base64')}`,
     });
     expect(r.status).toBe(403);
+  });
+});
+
+describe('correcciones de revisión', () => {
+  it('el depósito de apertura cubre la comisión de activación', async () => {
+    const chargeId = (
+      await call('POST', '/v1/charges', {
+        name: 'Apertura test',
+        currencyCode: 'EUR',
+        chargeAppliesTo: 2,
+        chargeTimeType: 3,
+        chargeCalculationType: 1,
+        chargePaymentMode: 0,
+        amount: 5,
+        active: true,
+        penalty: false,
+        locale: 'en',
+      })
+    ).json.resourceId;
+    const id = (
+      await call('POST', '/v1/savingsaccounts', {
+        clientId,
+        productId,
+        submittedOnDate: T(-10),
+        minRequiredOpeningBalance: 100,
+        charges: [{ chargeId, amount: 5 }],
+        ...DF,
+      })
+    ).json.savingsId as number;
+    await call('POST', `/v1/savingsaccounts/${id}?command=approve`, { approvedOnDate: T(-10), ...DF });
+    const r = await call('POST', `/v1/savingsaccounts/${id}?command=activate`, {
+      activatedOnDate: T(-10),
+      ...DF,
+    });
+    expect(r.status).toBe(200);
+    expect((await call('GET', `/v1/savingsaccounts/${id}`)).json.summary.accountBalance).toBe(95);
+  });
+
+  it('un plazo fijo vencido se liquida al cerrar y no es accesible por las rutas de ahorro', async () => {
+    const fdProduct = (await call('POST', '/v1/fixeddepositproducts', fdProductBody('rv1'))).json.resourceId;
+    const id = (
+      await call('POST', '/v1/fixeddepositaccounts', {
+        clientId,
+        productId: fdProduct,
+        submittedOnDate: T(-60),
+        depositAmount: 1000,
+        depositPeriod: 12,
+        depositPeriodFrequencyId: 2,
+        externalId: 'fd-ext-rv1',
+        ...DF,
+      })
+    ).json.savingsId as number;
+    await call('POST', `/v1/fixeddepositaccounts/${id}?command=approve`, { approvedOnDate: T(-60), ...DF });
+    await call('POST', `/v1/fixeddepositaccounts/${id}?command=activate`, { activatedOnDate: T(-60), ...DF });
+    expect((await call('GET', '/v1/savingsaccounts/external-id/fd-ext-rv1')).status).toBe(404);
+    // Vencimiento simulado: el job de vencimientos marca la cuenta como vencida (800) en su fecha de vencimiento.
+    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    await prisma.depositAccountTermAndPreclosure.updateMany({
+      where: { savings_account_id: id },
+      data: { maturity_date: yesterday },
+    });
+    await prisma.savingsAccount.update({ where: { id }, data: { status_enum: 800 } });
+    const r = await call('POST', `/v1/fixeddepositaccounts/${id}?command=close`, {
+      closedOnDate: T(0),
+      onAccountClosureId: 100,
+      ...DF,
+    });
+    expect(r.status).toBe(200);
+    expect((await prisma.savingsAccount.findUnique({ where: { id } }))!.account_balance_derived).toBe(0);
+  });
+
+  it('un usuario dado de alta sin contraseña (envío por correo) no entra con una contraseña predecible', async () => {
+    const r = await call('POST', '/v1/users', {
+      username: 'correo',
+      firstname: 'C',
+      lastname: 'T',
+      email: 'c@example.test',
+      officeId: 1,
+      roles: [1],
+      sendPasswordToEmail: true,
+    });
+    expect(r.status).toBe(200);
+    const login = await call('GET', '/v1/savingsaccounts', undefined, {
+      authorization: `Basic ${Buffer.from('correo:undefined').toString('base64')}`,
+    });
+    expect(login.status).toBe(401);
   });
 });
