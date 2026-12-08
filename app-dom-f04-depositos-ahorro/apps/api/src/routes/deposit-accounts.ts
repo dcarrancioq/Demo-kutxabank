@@ -222,7 +222,7 @@ async function settle(
         db,
         cur,
         { date: d, amount: balance, userId: uid, paymentDetailId: pd },
-        { applyFees: false, event: false },
+        { applyFees: false, event: false, allowMatured: action === 'close' },
       );
       await deposit(db, to, { date: d, amount: balance, userId: uid });
     }
@@ -234,7 +234,7 @@ async function settle(
         db,
         cur,
         { date: d, amount: balance, userId: uid, paymentDetailId: pd },
-        { applyFees: false, event: false },
+        { applyFees: false, event: false, allowMatured: action === 'close' },
       );
     const re = await submitAccount(
       db,
@@ -268,7 +268,7 @@ async function settle(
       db,
       cur,
       { date: d, amount: balance, userId: uid, paymentDetailId: pd },
-      { applyFees: false, event: false },
+      { applyFees: false, event: false, allowMatured: action === 'close' },
     );
   if (t)
     await db.depositAccountTermAndPreclosure.update({

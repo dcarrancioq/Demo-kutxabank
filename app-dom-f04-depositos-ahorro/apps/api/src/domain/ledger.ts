@@ -175,8 +175,13 @@ const insufficient = (amount: number, balance: number) =>
     'Errors contain reason for domain rule violation.',
   );
 
-export function assertCanTransact(a: SavingsAccount, date: string, direction: 'credit' | 'debit') {
-  if (a.status_enum !== AccountStatus.ACTIVE)
+export function assertCanTransact(
+  a: SavingsAccount,
+  date: string,
+  direction: 'credit' | 'debit',
+  allowMatured = false,
+) {
+  if (a.status_enum !== AccountStatus.ACTIVE && !(allowMatured && a.status_enum === AccountStatus.MATURED))
     throw businessValidation(
       `validation.msg.${TX}.account.is.not.active`,
       'Transaction is not allowed. Account is not active.',
@@ -214,6 +219,14 @@ export function assertCanTransact(a: SavingsAccount, date: string, direction: 'c
 }
 
 /** Saldo tras el movimiento: no puede quedar negativo (sin descubierto), por debajo del mínimo exigido ni invadir importes retenidos. */
+/** Comprueba sin escribir si el cargo cabe en el saldo disponible (mismas reglas que assertBalance). */
+export function hasFunds(a: SavingsAccount, amount: number) {
+  const floor = a.allow_overdraft ? -(a.overdraft_limit ?? 0) : 0;
+  const after = (a.account_balance_derived ?? 0) - amount;
+  if (a.enforce_min_required_balance && after < (a.min_required_balance ?? 0) - 1e-9) return false;
+  return after - (a.total_savings_amount_on_hold ?? 0) - (a.on_hold_funds_derived ?? 0) >= floor - 1e-9;
+}
+
 export async function assertBalance(db: Tx, accountId: number, amount: number) {
   const { balance, minBalance } = await recompute(db, accountId);
   const a = (await db.savingsAccount.findUnique({ where: { id: accountId } }))!;
@@ -239,9 +252,9 @@ export async function withdraw(
   db: Tx,
   a: SavingsAccount,
   t: Omit<NewTx, 'type'>,
-  opts: { applyFees?: boolean; event?: boolean; forceLimit?: number | null } = {},
+  opts: { applyFees?: boolean; event?: boolean; forceLimit?: number | null; allowMatured?: boolean } = {},
 ) {
-  assertCanTransact(a, t.date, 'debit');
+  assertCanTransact(a, t.date, 'debit', opts.allowMatured);
   const row = await insertTx(db, a, { ...t, type: TxType.WITHDRAWAL });
   if (opts.applyFees !== false) {
     const fees = await db.savingsAccountCharge.findMany({

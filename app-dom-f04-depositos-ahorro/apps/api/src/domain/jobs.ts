@@ -2,7 +2,7 @@
 import { AccountStatus, ChargeTime, today } from '@f04/shared';
 import { prisma, type Tx } from '../db';
 import { addDays } from '@f04/shared';
-import { allocateRecurringDeposits, payCharge, postInterest } from './ledger';
+import { allocateRecurringDeposits, hasFunds, payCharge, postInterest } from './ledger';
 
 type Step = (db: Tx) => Promise<string>;
 
@@ -25,19 +25,12 @@ async function payDue(db: Tx, times: number[]) {
       },
     });
     for (const ch of due) {
-      try {
-        await payCharge(
-          db,
-          (await db.savingsAccount.findUnique({ where: { id: a.id } }))!,
-          ch,
-          ch.amount_outstanding_derived ?? ch.amount ?? 0,
-          ch.charge_due_date ?? today(),
-          null,
-        );
-        n++;
-      } catch {
-        /* saldo insuficiente: el cargo queda pendiente, como en el AS-IS */
-      }
+      const acc = (await db.savingsAccount.findUnique({ where: { id: a.id } }))!;
+      const amount = ch.amount_outstanding_derived ?? ch.amount ?? 0;
+      // Saldo insuficiente: el cargo queda pendiente, como en el AS-IS.
+      if (!hasFunds(acc, amount)) continue;
+      await payCharge(db, acc, ch, amount, ch.charge_due_date ?? today(), null);
+      n++;
     }
   }
   return `${n} cargos cobrados`;
