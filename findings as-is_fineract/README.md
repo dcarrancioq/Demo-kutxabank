@@ -72,6 +72,7 @@ Descubrimiento de aplicaciones lógicas, requisitos, evidencias y assessment tec
 cd '_generator'
 python3 extract.py && python3 requirements.py && python3 discover.py && python3 scan.py
 python3 assess.py && python3 publish_asis.py && python3 html_app.py && python3 html_landscape.py && python3 root_docs.py && python3 validate_asis.py
+python3 sdd_asis_premium.py   # SDD AS-IS con formato profesional: portada, índice paginado, gráficos y diagramas
 ```
 
-Requiere Python 3, `python-docx`, `lxml` y `Pillow`, y un checkout de Fineract en `~/repos/fineract` en el commit indicado. `osv.json` y `bian_matrix.json` (consultas a OSV.dev y al portal BIAN) se guardan en el directorio de trabajo.
+Requiere Python 3, `python-docx`, `lxml` y `Pillow`; el formato profesional requiere además Graphviz, matplotlib, PyMuPDF y LibreOffice Writer (para paginar el índice), y un checkout de Fineract en `~/repos/fineract` en el commit indicado. `osv.json` y `bian_matrix.json` (consultas a OSV.dev y al portal BIAN) se guardan en el directorio de trabajo.

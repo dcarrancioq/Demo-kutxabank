@@ -71,8 +71,12 @@ def fr_section(doc, frs, group_key="capability", extra=None, intro=None):
         doc.h2(f"{g} ({len(lst)} requisitos)")
         doc.table(["ID", "Requisito"], [[f["requirement_id"], f["statement"]] for f in lst], widths=[3.4, 13.6], font=8.5)
         for f in lst:
-            doc.h3(f"{f['requirement_id']} — {F.ucfirst(f['operation'])}")
             rows = detail_rows(f) + (extra(f) if extra else [])
+            if hasattr(doc, "card"):
+                doc.h3(F.ucfirst(f["operation"]), rid=f["requirement_id"])
+                doc.card(rows, tags=[("TIPO", "Consulta" if f["kind"] in ("query", "report") else "Operación"), ("ACTOR", f["actor"]), ("CAPACIDAD", f["capability"])])
+                continue
+            doc.h3(f"{f['requirement_id']} — {F.ucfirst(f['operation'])}")
             doc.table(["Aspecto", "Especificación"], rows, widths=W2, font=8)
 
 

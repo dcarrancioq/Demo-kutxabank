@@ -70,7 +70,7 @@ def tobe_rows(m):
     return rows
 
 
-def functional(d):
+def functional(d, factory=None, hooks=None, out_path=None):
     rs = owned(d)
     own_ids = {m["requirement_id"] for m in rs}
     mrow = {m["requirement_id"]: m for m in rs}
@@ -88,7 +88,13 @@ def functional(d):
     idx = FD.rule_index(frs)
     covered = set(idx) | {f["requirement_id"] for f in frs}
     dn = DOM[d][2]
-    doc = Doc(f"SDD Funcional TO-BE — {d}", f"{dn} — Especificación funcional", meta(d, "SDD funcional"))
+    doc = (factory or Doc)(f"SDD Funcional TO-BE — {d}", f"{dn} — Especificación funcional", meta(d, "SDD funcional"))
+    ctx = dict(d=d, rs=rs, frs=frs, reqs=reqs, tc=tc, mt=mt, apps=apps, mrow=mrow, covered=covered, own_ids=own_ids)
+
+    def hk(k):
+        if hooks and k in hooks:
+            hooks[k](doc, ctx)
+    hk("front")
     doc.h1("Control documental y versiones")
     doc.table(["Versión", "Fecha", "Cambio", "Estado"], [["0.1", TODAY, "Versión inicial generada desde el corpus AS-IS y el mapping atómico", "PROPOSED"],
                                                          ["0.2", TODAY, "Reestructuración funcional (patrón SPEC-001): requisitos heredados detallados con datos, reglas, resultado y criterios Given/When/Then; IDs AS-IS conservados", "PROPOSED"]])
@@ -97,6 +103,7 @@ def functional(d):
     doc.kv([("ID", d), ("Nombre", dn), ("Tipo", DOM[d][3]), ("Descripción", DOM[d][4]), ("Aplicaciones AS-IS principales", ", ".join(DOM[d][5])),
             ("Requisitos AS-IS como propietario", len(rs)), ("Requisitos de soporte (otros propietarios)", len(TP.DOM_REQS[d]) - len(rs)),
             ("Referencia BIAN", f"{BIAN_VERSION} ({BIAN_URL})")])
+    hk("identity_after")
     doc.h1("Descripción funcional")
     doc.p(DOM[d][4])
     for a, n in apps.most_common():
@@ -117,6 +124,7 @@ def functional(d):
     doc.h1("Alineación BIAN")
     doc.p(f"Fuente: {BIAN_URL} ({BIAN_VERSION}). Los Service Domains son una referencia funcional, no microservicios ni despliegues.")
     doc.table(["Service Domain", "Business Domain", "Business Area", "Alineamiento", "Justificación"], [[s, BIAN[s]["parents"][0], BIAN[s]["parents"][-1], al, n] for s, al, n in DOM[d][6]])
+    hk("bian_after")
     doc.h1("Justificación de límites")
     js = collections.Counter(m["justification"] for m in rs)
     doc.table(["Justificación", "Requisitos"], js.most_common(40))
@@ -129,9 +137,11 @@ def functional(d):
     doc.table(["Capacidad", "Origen", "FR", "BR", "VAL+FLD", "AUTH", "ERR", "Otros"],
               [[c, a, v["FR"], v["BR"], v["VAL"] + v["FLD"], v["AUTH"], v["ERR"], sum(v.values()) - sum(v[t] for t in ("FR", "BR", "VAL", "FLD", "AUTH", "ERR"))]
                for (c, a), v in sorted(capt.items(), key=lambda x: -sum(x[1].values()))])
+    hk("part2")
     doc.h1("Catálogo de funcionalidades")
     doc.table(["ID", "Funcionalidad", "Tipo", "Actor", "Mapping"], [[f["requirement_id"], F.ucfirst(f["operation"]), "Consulta" if f["kind"] in ("query", "report") else "Operación",
                                                                        f["actor"], mrow[f["requirement_id"]]["mapping_type"]] for f in sorted(frs, key=lambda x: x["requirement_id"])], widths=[3, 6.5, 1.8, 3, 2.7], font=7.5)
+    hk("catalog_after")
     doc.h1("Actores")
     acts = collections.OrderedDict()
     for a, _ in apps.most_common():
@@ -140,8 +150,13 @@ def functional(d):
     doc.table(["Actor", "Necesidad", "Origen"], [[k, v[0], v[1]] for k, v in acts.items()], widths=[4.5, 10, 2.5])
     doc.h1("Roles")
     perms = sorted({TP.REQ_BY_ID[m["requirement_id"]].get("permission") for m in rs if TP.REQ_BY_ID[m["requirement_id"]].get("permission")})
-    doc.p(f"Los actores se materializan como roles con permisos ACCIÓN_ENTIDAD (DOM-T01). Permisos del dominio ({len(perms)}): " + ", ".join(perms))
+    if hasattr(doc, "perm_table"):
+        doc.p(f"Los actores se materializan como roles con permisos ACCIÓN_ENTIDAD (DOM-T01). El dominio usa {len(perms)} permisos, agrupados por entidad:")
+        doc.perm_table(perms)
+    else:
+        doc.p(f"Los actores se materializan como roles con permisos ACCIÓN_ENTIDAD (DOM-T01). Permisos del dominio ({len(perms)}): " + ", ".join(perms))
     doc.h1("Procesos")
+    hk("processes")
     n = 0
     for a in apps:
         for name, steps in FM.processes(a, app_frs(a)):
@@ -149,9 +164,13 @@ def functional(d):
             if st:
                 n += 1
                 doc.h2(f"{name} ({a})")
-                doc.table(["Paso", "Actividad", "Requisito"], [[i, s, rid] for i, (s, rid) in enumerate(st, 1)], widths=[1.4, 10, 5.6])
+                if hooks and "process" in hooks:
+                    hooks["process"](doc, ctx, name, st)
+                else:
+                    doc.table(["Paso", "Actividad", "Requisito"], [[i, s, rid] for i, (s, rid) in enumerate(st, 1)], widths=[1.4, 10, 5.6])
     if not n:
         doc.p("Sin procesos de varios pasos: las operaciones del dominio son de mantenimiento independiente.")
+    hk("processes_after")
     doc.h1("Casos de uso")
     uc = collections.defaultdict(list)
     for f in frs:
@@ -159,6 +178,7 @@ def functional(d):
     doc.table(["ID", "Caso de uso", "Actores", "Acciones", "Requisitos"],
               [[f"UC-{d[-3:]}-{i:02d}", g, ", ".join(sorted({f["actor"] for f in lst})), "; ".join(F.ucfirst(f["operation"]) for f in lst)[:900], ", ".join(f["requirement_id"] for f in lst)]
                for i, (g, lst) in enumerate(sorted(uc.items()), 1)], widths=[1.6, 3, 3, 6.4, 3], font=7.5)
+    hk("usecases_after")
     doc.h1("Requerimientos funcionales")
     FD.fr_section(doc, frs, group_key="group", extra=lambda f: tobe_rows(mrow[f["requirement_id"]]),
                   intro="Requisitos heredados del AS-IS con su ID persistente, especificados en lenguaje de negocio y con su adaptación al dominio TO-BE. "
@@ -178,22 +198,27 @@ def functional(d):
     if d == "DOM-F03":
         doc.table(["Desde", "Evento", "Hacia", "Línea"], [[", ".join(F.G.status_es(x) for x in t["from"]) or "(calculado)", t["event"], F.G.status_es(t["to"]) if t.get("to") else "(calculado)", t["line"]]
                                                        for t in P.X["loan_state_machine"]])
+    hk("states_after")
     doc.h1("Datos gestionados")
+    hk("data_after")
     doc.table(["Requisito", "Información", "Descripción funcional"], [[r["requirement_id"], *FM.data_text(r)] for r in reqs if r["type"] == "DATA"], widths=[3, 4, 10], font=7.5)
     tabs = sorted(t for t, o in TP.TAB_OWNER.items() if o == d)
     doc.table(["Tabla propia", "Columnas", "Dominios consumidores"], [[t, len(TP.TABLES[t]["columns"]) if t in TP.TABLES else "", ", ".join(sorted(TP.TAB_CONS.get(t, ())))] for t in tabs])
     doc.h1("Eventos de negocio")
     doc.table(["Evento", "Significado", "Origen"], [[e["class"], F.G.event_es(e["class"]), e["file"].split("/")[-1]] for e in TP.EVT[d]], font=7.5)
+    hk("events_after")
     doc.h1("Operaciones")
     doc.table(["Método", "Ruta", "Funcionalidad", "Permisos"], [[e["method"], e["path"], F.ucfirst(FM.G.method_phrase(e["java_method"], e["class"])[0]), ", ".join(e.get("permissions") or [])] for e in TP.EP[d]], font=7)
     doc.h1("Integraciones funcionales")
     out = [x for x in TP.DEPS if x["source_domain"] == d]
     doc.table(["Destino", "Motivo (base AS-IS)", "Estilo propuesto"], [[x["target"], ", ".join(f"{k} {v}" for k, v in x["as_is_basis"].items()), ", ".join(x["proposed_styles"])] for x in out])
     doc.table(["ID", "Interfaz heredada", "Descripción"], [[r["requirement_id"], r["title"], r["functional_description"]] for r in reqs if r["type"] == "INT"], font=7)
+    hk("integrations_after")
     doc.h1("Excepciones")
     doc.table(["ID", "Estado", "Comportamiento", "Respuesta", "Evidencia"], FD.RESPONSE_STATES, widths=[1.3, 3, 6.2, 2.8, 3.7], font=7.5)
     tech = [r for r in reqs if r["type"] in ("BR", "ERR") and not FM.rule_text(r)]
     doc.table(["ID", "Error técnico heredado", "Contexto"], [[r["requirement_id"], r["title"], r.get("component")] for r in tech], font=7)
+    hk("part3")
     doc.h1("Criterios de aceptación")
     doc.p("Criterios Given/When/Then heredados del AS-IS; el dominio TO-BE debe satisfacerlos todos (regresión funcional). No son pruebas ejecutadas.", italic=True)
     FD.ac_section(doc, frs, group_key="group")
@@ -207,6 +232,7 @@ def functional(d):
               [[t, n_, sum(1 for r in reqs if r["type"] == t and r["requirement_id"] in covered), sum(1 for r in reqs if r["type"] == t and r["evidence_ids"])] for t, n_ in tc.most_common()])
     doc.table(["Tipo de mapping", "Requisitos"], mt.most_common())
     doc.p("Trazabilidad completa en inherited-requirements.csv, traceability.csv y ../as-is-to-to-be-traceability.csv.")
+    hk("trace_after")
     doc.h1("Decisiones y propuestas")
     doc.table(["ADR", "Decisión", "Estado"], [[x[0], x[1], x[4]] for x in TP.ADRS if d in x[3] or "*" in x[3]])
     pend = [m for m in rs if m["approval_status"] == "PENDING_APPROVAL"]
@@ -222,10 +248,13 @@ def functional(d):
                                        ("Retirados", 0)])
     doc.h1("Requisitos de soporte (otros propietarios)")
     req_table(doc, [m for m in TP.DOM_REQS[d] if m["role"] != "OWNER"], limit=800)
+    hk("annex")
     doc.landscape()
     doc.h1("Anexo — Requisitos heredados como propietario")
     req_table(doc, rs)
-    doc.save(TOBE / domain_folder(d) / f"SDD-FUNCIONAL-{d}.docx")
+    hk("end")
+    doc.save(out_path or TOBE / domain_folder(d) / f"SDD-FUNCIONAL-{d}.docx")
+    return doc
 
 
 def technical(d):

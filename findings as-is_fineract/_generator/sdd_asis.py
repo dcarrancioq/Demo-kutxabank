@@ -42,7 +42,7 @@ def ev_s(ids, n=3):
     return ", ".join(ids[:n]) + (f" (+{len(ids) - n})" if len(ids) > n else "")
 
 
-def build(a):
+def build(a, factory=None, hooks=None, out_path=None):
     app = APP_BY_ID[a]
     c = P.CTX[a]
     rs = P.REQ[a]
@@ -56,11 +56,19 @@ def build(a):
     cmds = [f for f in frs if f["kind"] in ("command", "typed")]
     qrys = [f for f in frs if f["kind"] in ("query", "report")]
     brs = [r for r in rs if r["type"] in ("BR", "ERR") and FM.rule_text(r)]
-    doc = Doc(f"SDD AS-IS — {a}", f"{app[2]} — Especificación funcional", [
+    doc = (factory or Doc)(f"SDD AS-IS — {a}", f"{app[2]} — Especificación funcional", [
         ("Application ID", a), ("Aplicación", app[2]), ("Capa bancaria", app[3]), ("Tipo", app[4]),
         ("Repositorio analizado", MAIN_REPO_URL), ("Repositorio lógico", LOGICAL_REPO), ("Commit", COMMIT), ("Rama", BRANCH),
         ("Fecha del commit", COMMIT_DATE), ("Fecha del documento", TODAY), ("Versión", "2.0"), ("Estado", "Borrador para revisión funcional"),
         ("Método", "Análisis estático determinista; sin compilación, ejecución ni despliegue")])
+    ctx = dict(a=a, rs=rs, frs=frs, tc=tcount, covered=covered, cmds=cmds, qrys=qrys, brs=brs)
+
+    def hk(k, *args):
+        if hooks and k in hooks:
+            hooks[k](doc, ctx, *args)
+            return True
+        return False
+    hk("front")
     # 1 control documental
     doc.h1("Control documental y versiones")
     doc.table(["Versión", "Fecha", "Autor", "Descripción"], [
@@ -83,6 +91,7 @@ def build(a):
                                                  ("Validaciones de datos (VAL + FLD)", tcount["VAL"] + tcount["FLD"]), ("Permisos (AUTH)", tcount["AUTH"]),
                                                  ("Procesos batch (BAT)", tcount["BAT"]), ("Configuraciones con impacto (CFG)", tcount["CFG"]),
                                                  ("Findings técnicos (ver anexos)", len(fnd))])
+    hk("summary_after")
     # 4 descripción funcional
     doc.h1("Descripción funcional — propósito y narrativa de negocio")
     doc.p(nar.get("narrative") or app[5])
@@ -95,11 +104,16 @@ def build(a):
     doc.p(f"Capa del landscape bancario: {app[3]}. Se relaciona funcionalmente con: {', '.join(f'{x} ({APP_BY_ID[x][2]})' for x in c['out'][:12]) or 'ninguna'}. "
           f"Sistemas externos: {', '.join(c['externals']) or 'ninguno'}.")
     doc.table(["ID", "Capacidad bancaria de referencia", "Capa", "Estado"], bc)
+    hk("context_after")
     # 6 actores
     doc.h1("Actores y roles")
     doc.table(["Actor", "Necesidad"], nar.get("actors") or [("Usuario back-office", "Operar la aplicación mediante la API REST.")], widths=[5, 12])
     perms = sorted({r.get("permission") for r in rs if r.get("permission")})
-    doc.p(f"Los actores se materializan como usuarios con roles; cada rol agrupa permisos ACCIÓN_ENTIDAD. Permisos de la aplicación ({len(perms)}): " + ", ".join(perms[:250]))
+    if hasattr(doc, "perm_table") and perms:
+        doc.p(f"Los actores se materializan como usuarios con roles; cada rol agrupa permisos ACCIÓN_ENTIDAD. La aplicación usa {len(perms)} permisos, agrupados por entidad:")
+        doc.perm_table(perms)
+    else:
+        doc.p(f"Los actores se materializan como usuarios con roles; cada rol agrupa permisos ACCIÓN_ENTIDAD. Permisos de la aplicación ({len(perms)}): " + ", ".join(perms[:250]))
     # 7 alcance
     doc.h1("Alcance")
     doc.h2("Dentro de alcance")
@@ -118,6 +132,7 @@ def build(a):
               widths=[3.2, 5.8, 5.5, 2.5], font=7.5)
     tl = P.TABLES[a]
     doc.p(f"Persistencia: {len(tl)} tablas (detalle en «Diccionario de datos»).", italic=True)
+    hk("data_after")
     # 10 capacidades
     doc.h1("Mapa de capacidades")
     capt = collections.defaultdict(collections.Counter)
@@ -126,6 +141,8 @@ def build(a):
     doc.table(["Capacidad", "FR", "BR", "VAL", "FLD", "AUTH", "ERR", "Otros"],
               [[k, v["FR"], v["BR"], v["VAL"], v["FLD"], v["AUTH"], v["ERR"], sum(v.values()) - sum(v[t] for t in ("FR", "BR", "VAL", "FLD", "AUTH", "ERR"))]
                for k, v in sorted(capt.items(), key=lambda x: -sum(x[1].values()))])
+    hk("caps_after", capt)
+    hk("part2")
     # 11 catálogo de funcionalidades
     doc.h1("Catálogo de funcionalidades")
     doc.table(["ID", "Funcionalidad", "Tipo", "Actor", "Capacidad"], [[f["requirement_id"], F.ucfirst(f["operation"]), "Consulta" if f["kind"] in ("query", "report") else "Operación",
@@ -134,8 +151,11 @@ def build(a):
     doc.h1("Procesos de negocio")
     pr = FM.processes(a, frs)
     if pr:
+        hk("processes")
         for name, steps in pr:
             doc.h2(name)
+            if hk("process", name, steps):
+                continue
             doc.table(["Paso", "Actividad", "Requisito"], [[i, s, rid] for i, (s, rid) in enumerate(steps, 1)], widths=[1.4, 10, 5.6])
     else:
         doc.p("La aplicación no tiene un ciclo de vida de negocio de varios pasos; sus operaciones son de mantenimiento independiente (ver catálogo).")
@@ -149,6 +169,7 @@ def build(a):
         rows.append([f"UC-{i:02d}", cap, ", ".join(sorted({f["actor"] for f in lst})), "; ".join(F.ucfirst(f["operation"]) for f in lst)[:900],
                      ", ".join(f["requirement_id"] for f in lst)])
     doc.table(["ID", "Caso de uso", "Actores", "Acciones", "Requisitos"], rows, widths=[1.4, 3, 3, 6.6, 3], font=7.5)
+    hk("usecases_after")
     # 14 flujos
     doc.h1("Flujos funcionales")
     doc.bullets(["Flujo principal: el usuario solicita la operación → el sistema verifica identidad, institución y permiso → registra la petición → valida los datos → aplica las reglas → guarda los cambios de forma atómica → devuelve el resultado y publica eventos.",
@@ -198,6 +219,7 @@ def build(a):
         doc.table(["Desde", "Evento", "Hacia", "Requisito que lo provoca", "Línea"],
                   [[", ".join(F.G.status_es(x) for x in t["from"]) or "(calculado)", t["event"], F.G.status_es(t["to"]) if t.get("to") else "(calculado)",
                     ", ".join(evfr.get(t["event"], [])) or "Proceso interno", t["line"]] for t in P.X["loan_state_machine"]], widths=[4, 4, 3.5, 3.5, 2])
+    hk("states_after")
     # 21 criterios de aceptación
     doc.h1("Criterios de aceptación")
     doc.p("Criterios Given/When/Then derivados del comportamiento observado (no son pruebas ejecutadas). ID = requisito + número de criterio.", italic=True)
@@ -211,6 +233,7 @@ def build(a):
     doc.p("NOT_APPLICABLE: Fineract es un backend sólo API sin pantallas; la UI (openMF/web-app) y el self-service son repositorios externos NOT_ACCESSIBLE (SECURITY.md §3). "
           "En su lugar se especifican los estados funcionales de respuesta que cualquier canal debe representar:")
     doc.table(["ID", "Estado", "Comportamiento", "Respuesta", "Evidencia (exception mapper)"], FD.RESPONSE_STATES, widths=[1.3, 3, 6.2, 2.8, 3.7], font=7.5)
+    hk("part3")
     # 24 authn/authz
     doc.h1("Autenticación y autorización")
     doc.table(["ID", "Regla de autorización", "Evidencias"], [[r["requirement_id"], FM.auth_text(r), ev_s(r["evidence_ids"])] for r in rq(a, "AUTH")], widths=[3, 11.5, 2.5], font=7.5)
@@ -236,6 +259,7 @@ def build(a):
     doc.table(["Sistema externo", "Tipo", "Evidencias"], [[f"{x} {P.EXTS[x]['name']}", P.EXTS[x]["kind"], ev_s(P.EXTS[x]["evidence"])] for x in c["externals"] if x in P.EXTS])
     doc.table(["ID", "Interfaz", "Descripción", "Requisito funcional"], [[r["requirement_id"], r["title"], r["functional_description"], ", ".join(idx.get(r["requirement_id"], []))] for r in rq(a, "INT")], font=7)
     doc.table(["Evento de negocio", "Significado", "Fuente"], [[e["class"], F.G.event_es(e["class"]), f"{e['file'].split('/')[-1]}:{e['line']}"] for e in P.EVENTS[a]], font=7.5)
+    hk("events_after")
     # 30 configuración
     doc.h1("Configuraciones con impacto funcional")
     doc.table(["ID", "Parámetro", "Efecto funcional"], [[r["requirement_id"], r["title"], r["functional_description"]] for r in rq(a, "CFG") + rq(a, "OPS")], widths=[3, 5, 9], font=7.5)
@@ -255,6 +279,7 @@ def build(a):
                for t in tl for x in t["columns"]], limit=120, font=7)
     # 34 CRUD
     doc.h1("Matrices CRUD")
+    hk("crud_after")
     doc.table(["Entidad", "Tabla", "C", "R", "U", "D", "Confianza"], [[x["entity"], x["table"], x["C"], x["R"], x["U"], x["D"], x["confidence"]] for x in P.crud(a)])
     # 35 linaje
     doc.h1("Linaje de datos")
@@ -265,7 +290,9 @@ def build(a):
     doc.p(f"Depende de: {', '.join(c['out']) or 'ninguna'}. Usada por: {', '.join(c['in']) or 'ninguna'}. Alcance transitivo: {len(c['transitive'])} aplicaciones."
           + (f" Participa en un ciclo de dependencias con {len(c['cycle'])} aplicaciones." if c["cycle"] else ""))
     png = ASIS / app_folder(a) / "diagrams" / "context.png"
-    if png.exists():
+    if hk("arch"):
+        pass
+    elif png.exists():
         doc.image(png, 16, "Figura 1. Diagrama de contexto (fuente: diagrams/context.mmd).")
     deps = [d for d in P.DEPS if d["source"] == a or d["target"] == a]
     doc.table(["ID", "Origen", "Destino", "Tipo", "Nº", "Evidencias"], [[d["dependency_id"], d["source"], d["target"], d["type"], d["count"], ev_s(d["evidence_ids"])] for d in deps])
@@ -282,6 +309,7 @@ def build(a):
     doc.table(["Categoría de fuente", "Ficheros"], cats.most_common())
     doc.table(["Módulo / directorio", "Ficheros"], sorted(c["modules"].items(), key=lambda x: -x[1]))
     doc.p(f"Documentación: SECURITY.md, AGENTS.md, fineract-doc. Evidencias registradas: {len(P.evidence_subset(a))} (evidence.json, con permalink al commit).")
+    hk("part4")
     # 39 limitaciones
     doc.h1("Limitaciones")
     doc.bullets(["Análisis estático: no se ejecutaron build, pruebas, COB, migraciones ni despliegues.",
@@ -299,6 +327,7 @@ def build(a):
                 ", ".join(k for k, v in f["linked"].items() if v == "permiso"), ", ".join(k for k, v in f["linked"].items() if v == "atomicidad"),
                 ", ".join(f["contract_ids"])] for f in frs], font=6.5)
     doc.p("Matriz completa requisito → componente → código → evidencia: traceability-matrix.csv y functional-requirements.json.")
+    hk("trace_after")
     # 41 gaps
     doc.h1("Knowledge gaps")
     g, gchk, gcaps = P.gaps(a)
@@ -313,6 +342,7 @@ def build(a):
                                        ("Requisitos con evidencia", sum(1 for r in rs if r["evidence_ids"])), ("Findings", len(fnd)),
                                        ("Checklist evaluada", f"{len(chk)} / 341")] + [(f"Checklist {k}", v) for k, v in st.most_common()])
     doc.p("Todos los requisitos AS-IS aparecen en una sección funcional de este documento (fichas, reglas, campos, autorización, transacciones, batch, integración, configuración o datos) y en el catálogo completo del anexo.")
+    hk("annex")
     # 43 anexos
     doc.h1("Anexos técnicos")
     doc.h2("Findings")
@@ -328,5 +358,6 @@ def build(a):
     folder = ASIS / app_folder(a)
     with open(folder / "functional-requirements.json", "w", encoding="utf-8") as fh:
         json.dump(frs, fh, ensure_ascii=False, indent=1)
-    doc.save(folder / f"SDD-AS-IS-{a}.docx")
-    return a
+    hk("end")
+    doc.save(out_path or folder / f"SDD-AS-IS-{a}.docx")
+    return doc if hooks else a
