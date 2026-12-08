@@ -38,13 +38,15 @@ export async function authenticate(req: FastifyRequest): Promise<Principal> {
   return { id: user.id, username: user.username, permissions };
 }
 
+export const hasPermission = (p: Principal, code: string) =>
+  p.permissions.has('ALL_FUNCTIONS') ||
+  (code.startsWith('READ_') && p.permissions.has('ALL_FUNCTIONS_READ')) ||
+  p.permissions.has(code);
+
 export function authorize(req: FastifyRequest, doc: RouteDoc) {
   const p = req.principal!;
   const code = typeof doc.permission === 'function' ? doc.permission(req) : doc.permission;
-  if (!code) return;
-  if (p.permissions.has('ALL_FUNCTIONS')) return;
-  if (code.startsWith('READ_') && p.permissions.has('ALL_FUNCTIONS_READ')) return;
-  if (p.permissions.has(code)) return;
+  if (!code || hasPermission(p, code)) return;
   throw new ApiFailure(403, 'error.msg.not.authorized', `User has no authority to: ${code}`, [
     {
       parameterName: 'id',
