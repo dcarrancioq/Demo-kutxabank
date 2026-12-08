@@ -1,0 +1,62 @@
+@import '@fontsource/barlow/300.css';
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/500.css';
+@import '@fontsource/barlow/600.css';
+@import '@fontsource/barlow/700.css';
+@import 'tailwindcss';
+
+/* Paleta inspirada en Kutxabank Particulares (rojo corporativo, blanco y negro; tipografía Barlow). */
+@theme {
+  --font-sans: 'Barlow', 'Barlow-Reg', system-ui, sans-serif;
+  --color-kb-700: #8e0d0b;
+  --color-kb-600: #bb120f;
+  --color-kb-500: #d11e17;
+  --color-kb-400: #ed2f24;
+  --color-kb-100: #fde8e7;
+  --color-kb-50: #fff5f4;
+  --color-ink: #1d1d1b;
+  --color-mute: #6b6b6b;
+  --color-line: #e7e3e1;
+  --color-paper: #f6f4f2;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  @apply bg-paper text-ink antialiased;
+}
+.kb-hero {
+  background:
+    radial-gradient(1200px 400px at 85% -20%, rgba(237, 47, 36, 0.55), transparent 60%),
+    linear-gradient(120deg, #8e0d0b 0%, #bb120f 45%, #d11e17 100%);
+}
+@utility kb-card {
+  @apply rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)];
+}
+@utility kb-input {
+  @apply w-full rounded-xl border border-line bg-white px-3 py-2 text-sm outline-none transition focus:border-kb-500 focus:ring-4 focus:ring-kb-100;
+}
+@utility kb-label {
+  @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-mute;
+}
+@utility kb-btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility kb-btn-primary {
+  @apply kb-btn bg-kb-600 text-white shadow-sm hover:bg-kb-700;
+}
+@utility kb-btn-ghost {
+  @apply kb-btn border border-line bg-white text-ink hover:border-kb-500 hover:text-kb-600;
+}
+.kb-table th {
+  @apply bg-paper px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-wider text-mute;
+}
+.kb-table td {
+  @apply border-t border-line px-3 py-2.5 text-sm;
+}
+.kb-table tbody tr {
+  @apply transition hover:bg-kb-50;
+}

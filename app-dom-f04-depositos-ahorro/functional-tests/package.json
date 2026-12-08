@@ -1,0 +1,17 @@
+{
+  "name": "@f04/functional-tests",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "run": "tsx src/run.ts",
+    "report": "tsx src/report.ts"
+  },
+  "dependencies": {
+    "@f04/shared": "*",
+    "undici": "^7.16.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.0"
+  }
+}

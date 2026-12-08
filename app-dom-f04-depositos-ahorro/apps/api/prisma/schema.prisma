@@ -1,0 +1,627 @@
+// Generado por scripts/gen-prisma.py — no editar a mano.
+// Tablas del dominio DOM-F04: mismas tablas y columnas que el modelo observado en Fineract (data-model.json).
+// Fechas de negocio (DATE) como texto ISO yyyy-mm-dd; importes DECIMAL(19,6) como Float redondeado en la capa de dominio.
+// Las restricciones NOT NULL y las claves foráneas se aplican en la capa de dominio (Zod y servicios).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// gsim_accounts — tabla DOM-F04 (8 columnas)
+model GsimAccounts {
+  id Int @id @default(autoincrement())
+  group_id Int?
+  account_number String?
+  parent_deposit Float?
+  child_accounts_count Int?
+  accepting_child Boolean?
+  savings_status_id Int?
+  application_id Float?
+  @@map("gsim_accounts")
+}
+
+/// m_deposit_account_on_hold_transaction — tabla DOM-F04 (11 columnas)
+model DepositAccountOnHoldTransaction {
+  created_by Int?
+  last_modified_by Int?
+  created_on_utc DateTime?
+  last_modified_on_utc DateTime?
+  id Int @id @default(autoincrement())
+  savings_account_id Int?
+  amount Float?
+  transaction_type_enum Int?
+  transaction_date String?
+  is_reversed Boolean?
+  created_date DateTime?
+  @@map("m_deposit_account_on_hold_transaction")
+}
+
+/// m_deposit_account_recurring_detail — tabla DOM-F04 (9 columnas)
+model DepositAccountRecurringDetail {
+  id Int @id @default(autoincrement())
+  savings_account_id Int?
+  mandatory_recommended_deposit_amount Float?
+  is_mandatory Boolean?
+  allow_withdrawal Boolean?
+  adjust_advance_towards_future_payments Boolean?
+  is_calendar_inherited Boolean?
+  total_overdue_amount Float?
+  no_of_overdue_installments Int?
+  @@map("m_deposit_account_recurring_detail")
+}
+
+/// m_deposit_account_term_and_preclosure — tabla DOM-F04 (21 columnas)
+model DepositAccountTermAndPreclosure {
+  id Int @id @default(autoincrement())
+  savings_account_id Int?
+  min_deposit_term Int?
+  max_deposit_term Int?
+  min_deposit_term_type_enum Int?
+  max_deposit_term_type_enum Int?
+  in_multiples_of_deposit_term Int?
+  in_multiples_of_deposit_term_type_enum Int?
+  pre_closure_penal_applicable Boolean?
+  pre_closure_penal_interest Float?
+  pre_closure_penal_interest_on_enum Int?
+  deposit_period Int?
+  deposit_period_frequency_enum Int?
+  deposit_amount Float?
+  maturity_amount Float?
+  maturity_date String?
+  on_account_closure_enum Int?
+  expected_firstdepositon_date String?
+  transfer_interest_to_linked_account Boolean?
+  transfer_to_savings_account_id Int?
+  is_rate_chart_overridden Boolean?
+  @@map("m_deposit_account_term_and_preclosure")
+}
+
+/// m_deposit_product_interest_rate_chart — tabla DOM-F04 (2 columnas)
+model DepositProductInterestRateChart {
+  deposit_product_id Int
+  interest_rate_chart_id Int
+  @@id([deposit_product_id, interest_rate_chart_id])
+  @@map("m_deposit_product_interest_rate_chart")
+}
+
+/// m_deposit_product_recurring_detail — tabla DOM-F04 (5 columnas)
+model DepositProductRecurringDetail {
+  id Int @id @default(autoincrement())
+  savings_product_id Int?
+  is_mandatory Boolean?
+  allow_withdrawal Boolean?
+  adjust_advance_towards_future_payments Boolean?
+  @@map("m_deposit_product_recurring_detail")
+}
+
+/// m_deposit_product_term_and_preclosure — tabla DOM-F04 (14 columnas)
+model DepositProductTermAndPreclosure {
+  id Int @id @default(autoincrement())
+  savings_product_id Int?
+  min_deposit_term Int?
+  max_deposit_term Int?
+  min_deposit_term_type_enum Int?
+  max_deposit_term_type_enum Int?
+  in_multiples_of_deposit_term Int?
+  in_multiples_of_deposit_term_type_enum Int?
+  pre_closure_penal_applicable Boolean?
+  pre_closure_penal_interest Float?
+  pre_closure_penal_interest_on_enum Int?
+  min_deposit_amount Float?
+  max_deposit_amount Float?
+  deposit_amount Float?
+  @@map("m_deposit_product_term_and_preclosure")
+}
+
+/// m_mandatory_savings_schedule — tabla DOM-F04 (17 columnas)
+model MandatorySavingsSchedule {
+  created_on_utc DateTime?
+  last_modified_on_utc DateTime?
+  id Int @id @default(autoincrement())
+  savings_account_id Int?
+  fromdate String?
+  duedate String?
+  installment Int?
+  deposit_amount Float?
+  deposit_amount_completed_derived Float?
+  total_paid_in_advance_derived Float?
+  total_paid_late_derived Float?
+  completed_derived Boolean?
+  obligations_met_on_date String?
+  createdby_id Int?
+  created_date DateTime?
+  lastmodified_date DateTime?
+  lastmodifiedby_id Int?
+  @@map("m_mandatory_savings_schedule")
+}
+
+/// m_savings_account — tabla DOM-F04 (72 columnas)
+model SavingsAccount {
+  reason_for_block String?
+  max_allowed_lien_limit Float?
+  is_lien_allowed Boolean?
+  created_by Int?
+  last_modified_by Int?
+  created_on_utc DateTime?
+  last_modified_on_utc DateTime?
+  id Int @id @default(autoincrement())
+  account_no String?
+  external_id String?
+  client_id Int?
+  group_id Int?
+  gsim_id Int?
+  product_id Int?
+  field_officer_id Int?
+  status_enum Int?
+  sub_status_enum Int?
+  account_type_enum Int?
+  deposit_type_enum Int?
+  submittedon_date String?
+  submittedon_userid Int?
+  approvedon_date String?
+  approvedon_userid Int?
+  rejectedon_date String?
+  rejectedon_userid Int?
+  withdrawnon_date String?
+  withdrawnon_userid Int?
+  activatedon_date String?
+  activatedon_userid Int?
+  closedon_date String?
+  closedon_userid Int?
+  currency_code String?
+  currency_digits Int?
+  currency_multiplesof Int?
+  nominal_annual_interest_rate Float?
+  interest_compounding_period_enum Int?
+  interest_posting_period_enum Int?
+  interest_calculation_type_enum Int?
+  interest_calculation_days_in_year_type_enum Int?
+  min_required_opening_balance Float?
+  lockin_period_frequency Float?
+  lockin_period_frequency_enum Int?
+  withdrawal_fee_for_transfer Boolean?
+  allow_overdraft Boolean?
+  overdraft_limit Float?
+  nominal_annual_interest_rate_overdraft Float?
+  min_overdraft_for_interest_calculation Float?
+  lockedin_until_date_derived String?
+  total_deposits_derived Float?
+  total_withdrawals_derived Float?
+  total_withdrawal_fees_derived Float?
+  total_fees_charge_derived Float?
+  total_penalty_charge_derived Float?
+  total_annual_fees_derived Float?
+  total_interest_earned_derived Float?
+  total_interest_posted_derived Float?
+  total_overdraft_interest_derived Float?
+  total_withhold_tax_derived Float?
+  account_balance_derived Float?
+  min_required_balance Float?
+  enforce_min_required_balance Boolean?
+  min_balance_for_interest_calculation Float?
+  start_interest_calculation_date String?
+  on_hold_funds_derived Float?
+  version Int?
+  withhold_tax Boolean?
+  tax_group_id Int?
+  last_interest_calculation_date String?
+  total_savings_amount_on_hold Float?
+  interest_posted_till_date String?
+  accrued_till_date String?
+  last_closed_business_date String?
+  @@map("m_savings_account")
+}
+
+/// m_savings_account_charge — tabla DOM-F04 (27 columnas)
+model SavingsAccountCharge {
+  created_by Int?
+  last_modified_by Int?
+  created_on_utc DateTime?
+  last_modified_on_utc DateTime?
+  id Int @id @default(autoincrement())
+  savings_account_id Int?
+  charge_id Int?
+  is_penalty Boolean?
+  charge_time_enum Int?
+  charge_due_date String?
+  fee_on_month Int?
+  fee_on_day Int?
+  fee_interval Int?
+  free_withdrawal_count Int?
+  charge_reset_date String?
+  charge_calculation_enum Int?
+  calculation_percentage Float?
+  calculation_on_amount Float?
+  amount Float?
+  amount_paid_derived Float?
+  amount_waived_derived Float?
+  amount_writtenoff_derived Float?
+  amount_outstanding_derived Float?
+  is_paid_derived Boolean?
+  waived Boolean?
+  is_active Boolean?
+  inactivated_on_date String?
+  @@map("m_savings_account_charge")
+}
+
+/// m_savings_account_charge_paid_by — tabla DOM-F04 (4 columnas)
+model SavingsAccountChargePaidBy {
+  id Int @id @default(autoincrement())
+  savings_account_transaction_id Int?
+  savings_account_charge_id Int?
+  amount Float?
+  @@map("m_savings_account_charge_paid_by")
+}
+
+/// m_savings_account_interest_rate_chart — tabla DOM-F04 (7 columnas)
+model SavingsAccountInterestRateChart {
+  id Int @id @default(autoincrement())
+  savings_account_id Int?
+  name String?
+  description String?
+  from_date String?
+  end_date String?
+  is_primary_grouping_by_amount Boolean?
+  @@map("m_savings_account_interest_rate_chart")
+}
+
+/// m_savings_account_interest_rate_slab — tabla DOM-F04 (10 columnas)
+model SavingsAccountInterestRateSlab {
+  id Int @id @default(autoincrement())
+  savings_account_interest_rate_chart_id Int?
+  description String?
+  period_type_enum Int?
+  from_period Int?
+  to_period Int?
+  amount_range_from Float?
+  amount_range_to Float?
+  annual_interest_rate Float?
+  currency_code String?
+  @@map("m_savings_account_interest_rate_slab")
+}
+
+/// m_savings_account_locks — tabla DOM-F04 (7 columnas)
+model SavingsAccountLocks {
+  savings_id Int @id
+  lock_owner String?
+  lock_placed_on_cob_business_date String?
+  error String?
+  stacktrace String?
+  version Int?
+  lock_placed_on DateTime?
+  @@map("m_savings_account_locks")
+}
+
+/// m_savings_account_transaction — tabla DOM-F04 (31 columnas)
+model SavingsAccountTransaction {
+  original_transaction_id Int?
+  is_reversal Boolean?
+  reason_for_block String?
+  is_lien_transaction Boolean?
+  submitted_on_date String?
+  last_modified_by Int?
+  created_on_utc DateTime?
+  last_modified_on_utc DateTime?
+  transaction_time DateTime?
+  transaction_time_offset Int?
+  is_force_transaction Boolean?
+  id Int @id @default(autoincrement())
+  savings_account_id Int?
+  office_id Int?
+  payment_detail_id Int?
+  transaction_type_enum Int?
+  is_reversed Boolean?
+  transaction_date String?
+  amount Float?
+  overdraft_amount_derived Float?
+  balance_end_date_derived String?
+  balance_number_of_days_derived Int?
+  running_balance_derived Float?
+  cumulative_balance_derived Float?
+  created_date DateTime?
+  appuser_id Int?
+  is_manual Boolean?
+  release_id_of_hold_amount Int?
+  is_loan_disbursement Boolean?
+  ref_no String?
+  external_id String?
+  @@map("m_savings_account_transaction")
+}
+
+/// m_savings_account_transaction_tax_details — tabla DOM-F04 (4 columnas)
+model SavingsAccountTransactionTaxDetails {
+  id Int @id @default(autoincrement())
+  savings_transaction_id Int?
+  tax_component_id Int?
+  amount Float?
+  @@map("m_savings_account_transaction_tax_details")
+}
+
+/// m_savings_interest_incentives — tabla DOM-F04 (8 columnas)
+model SavingsInterestIncentives {
+  id Int @id @default(autoincrement())
+  deposit_account_interest_rate_slab_id Int?
+  entiry_type Int?
+  attribute_name Int?
+  condition_type Int?
+  attribute_value String?
+  incentive_type Int?
+  amount Float?
+  @@map("m_savings_interest_incentives")
+}
+
+/// m_savings_officer_assignment_history — tabla DOM-F04 (11 columnas)
+model SavingsOfficerAssignmentHistory {
+  created_on_utc DateTime?
+  last_modified_on_utc DateTime?
+  id Int @id @default(autoincrement())
+  account_id Int?
+  savings_officer_id Int?
+  start_date String?
+  end_date String?
+  createdby_id Int?
+  created_date DateTime?
+  lastmodified_date DateTime?
+  lastmodifiedby_id Int?
+  @@map("m_savings_officer_assignment_history")
+}
+
+/// m_savings_product — tabla DOM-F04 (37 columnas)
+model SavingsProduct {
+  max_allowed_lien_limit Float?
+  is_lien_allowed Boolean?
+  start_date String?
+  close_date String?
+  id Int @id @default(autoincrement())
+  name String?
+  short_name String?
+  description String?
+  deposit_type_enum Int?
+  currency_code String?
+  currency_digits Int?
+  currency_multiplesof Int?
+  nominal_annual_interest_rate Float?
+  interest_compounding_period_enum Int?
+  interest_posting_period_enum Int?
+  interest_calculation_type_enum Int?
+  interest_calculation_days_in_year_type_enum Int?
+  min_required_opening_balance Float?
+  lockin_period_frequency Float?
+  lockin_period_frequency_enum Int?
+  accounting_type Int?
+  withdrawal_fee_amount Float?
+  withdrawal_fee_type_enum Int?
+  withdrawal_fee_for_transfer Boolean?
+  allow_overdraft Boolean?
+  overdraft_limit Float?
+  nominal_annual_interest_rate_overdraft Float?
+  min_overdraft_for_interest_calculation Float?
+  min_required_balance Float?
+  enforce_min_required_balance Boolean?
+  min_balance_for_interest_calculation Float?
+  withhold_tax Boolean?
+  tax_group_id Int?
+  is_dormancy_tracking_active Boolean?
+  days_to_inactive Int?
+  days_to_dormancy Int?
+  days_to_escheat Int?
+  @@map("m_savings_product")
+}
+
+/// m_savings_product_charge — tabla DOM-F04 (2 columnas)
+model SavingsProductCharge {
+  savings_product_id Int
+  charge_id Int
+  @@id([savings_product_id, charge_id])
+  @@map("m_savings_product_charge")
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Adaptadores de contrato (prefijo ext_): datos de referencia propiedad de otros dominios que DOM-F04 consume.
+// No forman parte del modelo propietario DOM-F04; en la convivencia se alimentan por eventos/API del dominio dueño.
+// ---------------------------------------------------------------------------------------------------------------
+
+/// DOM-F10 Organización
+model ExtOffice {
+  id   Int    @id @default(autoincrement())
+  name String
+  @@map("ext_office")
+}
+
+/// DOM-F01 Parte y cliente
+model ExtClient {
+  id                Int     @id @default(autoincrement())
+  office_id         Int
+  firstname         String?
+  lastname          String?
+  display_name      String
+  status_enum       Int
+  activation_date   String?
+  submitted_on_date String?
+  legal_form_enum   Int?
+  @@map("ext_client")
+}
+
+/// DOM-F01 Parte y cliente (grupos y miembros)
+model ExtGroup {
+  id              Int     @id @default(autoincrement())
+  office_id       Int
+  name            String
+  status_enum     Int
+  activation_date String?
+  members         String  @default("[]")
+  @@map("ext_group")
+}
+
+/// DOM-F10 Organización (empleados / gestores)
+model ExtStaff {
+  id           Int     @id @default(autoincrement())
+  office_id    Int
+  firstname    String
+  lastname     String
+  display_name String
+  is_active    Boolean @default(true)
+  joining_date String?
+  @@map("ext_staff")
+}
+
+/// DOM-F06 Pagos (tipos de pago y detalle de pago)
+model ExtPaymentType {
+  id      Int     @id @default(autoincrement())
+  name    String
+  is_cash Boolean @default(false)
+  @@map("ext_payment_type")
+}
+
+model ExtPaymentDetail {
+  id              Int     @id @default(autoincrement())
+  payment_type_id Int?
+  account_number  String?
+  check_number    String?
+  receipt_number  String?
+  bank_number     String?
+  routing_code    String?
+  @@map("ext_payment_detail")
+}
+
+/// DOM-F08 Catálogo de productos y precios (cargos)
+model ExtCharge {
+  id                      Int     @id @default(autoincrement())
+  name                    String  @unique
+  currency_code           String
+  charge_applies_to_enum  Int
+  charge_time_enum        Int
+  charge_calculation_enum Int
+  charge_payment_mode     Int     @default(0)
+  amount                  Float
+  fee_on_month            Int?
+  fee_on_day              Int?
+  fee_interval            Int?
+  is_penalty              Boolean @default(false)
+  is_active               Boolean @default(true)
+  @@map("ext_charge")
+}
+
+/// DOM-F08 Catálogo de productos y precios (tablas de tipos de interés de producto)
+model ExtInterestRateChart {
+  id                            Int     @id @default(autoincrement())
+  name                          String?
+  description                   String?
+  from_date                     String
+  end_date                      String?
+  is_primary_grouping_by_amount Boolean @default(false)
+  @@map("ext_interest_rate_chart")
+}
+
+model ExtInterestRateSlab {
+  id                    Int     @id @default(autoincrement())
+  interest_rate_chart_id Int
+  description           String?
+  period_type_enum      Int?
+  from_period           Int?
+  to_period             Int?
+  amount_range_from     Float?
+  amount_range_to       Float?
+  annual_interest_rate  Float
+  currency_code         String
+  @@map("ext_interest_rate_slab")
+}
+
+/// DOM-T01 Identidad y acceso
+model ExtAppUser {
+  id                     Int     @id @default(autoincrement())
+  username               String  @unique
+  password_hash          String
+  firstname              String
+  lastname               String
+  email                  String?
+  office_id              Int     @default(1)
+  roles                  String  @default("[]")
+  password_never_expires Boolean @default(false)
+  @@map("ext_appuser")
+}
+
+model ExtRole {
+  id          Int    @id @default(autoincrement())
+  name        String @unique
+  description String
+  permissions String @default("[]")
+  @@map("ext_role")
+}
+
+/// DOM-T04 Plataforma (configuración global)
+model ExtConfiguration {
+  id          Int     @id @default(autoincrement())
+  name        String  @unique
+  enabled     Boolean
+  value       Int?
+  description String?
+  trap_door   Boolean @default(false)
+  @@map("ext_configuration")
+}
+
+/// DOM-T03 Orquestación y COB (jobs y ejecuciones de los jobs de ahorro)
+model ExtJob {
+  id           Int     @id @default(autoincrement())
+  name         String  @unique
+  short_name   String
+  display_name String
+  cron         String
+  active       Boolean
+  @@map("ext_job")
+}
+
+model ExtJobRun {
+  id         Int       @id @default(autoincrement())
+  job_id     Int
+  start_time DateTime
+  end_time   DateTime?
+  status     String
+  error_log  String?
+  @@map("ext_job_run")
+}
+
+/// DOM-T02 Integración y eventos (outbox de eventos de negocio)
+model ExtExternalEvent {
+  id                Int      @id @default(autoincrement())
+  type              String
+  category          String
+  aggregate_root_id Int
+  business_date     String
+  created_at        DateTime @default(now())
+  data              String
+  @@map("ext_external_event")
+}
+
+/// DOM-T04 Plataforma (notas y carga masiva)
+model ExtNote {
+  id                 Int      @id @default(autoincrement())
+  savings_account_id Int
+  note               String
+  created_at         DateTime @default(now())
+  @@map("ext_note")
+}
+
+model ExtImportDocument {
+  id         Int      @id @default(autoincrement())
+  entity     String
+  file_name  String
+  rows       Int
+  created_at DateTime @default(now())
+  @@map("ext_import_document")
+}
+
+/// DOM-T04 Plataforma (calendario de cuotas del depósito recurrente; en el AS-IS m_calendar + m_calendar_instance)
+model ExtCalendar {
+  id                 Int    @id @default(autoincrement())
+  savings_account_id Int    @unique
+  start_date         String
+  frequency_type     Int
+  repeat_every       Int
+  @@map("ext_calendar")
+}

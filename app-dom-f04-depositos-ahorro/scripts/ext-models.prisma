@@ -1,0 +1,204 @@
+// ---------------------------------------------------------------------------------------------------------------
+// Adaptadores de contrato (prefijo ext_): datos de referencia propiedad de otros dominios que DOM-F04 consume.
+// No forman parte del modelo propietario DOM-F04; en la convivencia se alimentan por eventos/API del dominio dueño.
+// ---------------------------------------------------------------------------------------------------------------
+
+/// DOM-F10 Organización
+model ExtOffice {
+  id   Int    @id @default(autoincrement())
+  name String
+  @@map("ext_office")
+}
+
+/// DOM-F01 Parte y cliente
+model ExtClient {
+  id                Int     @id @default(autoincrement())
+  office_id         Int
+  firstname         String?
+  lastname          String?
+  display_name      String
+  status_enum       Int
+  activation_date   String?
+  submitted_on_date String?
+  legal_form_enum   Int?
+  @@map("ext_client")
+}
+
+/// DOM-F01 Parte y cliente (grupos y miembros)
+model ExtGroup {
+  id              Int     @id @default(autoincrement())
+  office_id       Int
+  name            String
+  status_enum     Int
+  activation_date String?
+  members         String  @default("[]")
+  @@map("ext_group")
+}
+
+/// DOM-F10 Organización (empleados / gestores)
+model ExtStaff {
+  id           Int     @id @default(autoincrement())
+  office_id    Int
+  firstname    String
+  lastname     String
+  display_name String
+  is_active    Boolean @default(true)
+  joining_date String?
+  @@map("ext_staff")
+}
+
+/// DOM-F06 Pagos (tipos de pago y detalle de pago)
+model ExtPaymentType {
+  id      Int     @id @default(autoincrement())
+  name    String
+  is_cash Boolean @default(false)
+  @@map("ext_payment_type")
+}
+
+model ExtPaymentDetail {
+  id              Int     @id @default(autoincrement())
+  payment_type_id Int?
+  account_number  String?
+  check_number    String?
+  receipt_number  String?
+  bank_number     String?
+  routing_code    String?
+  @@map("ext_payment_detail")
+}
+
+/// DOM-F08 Catálogo de productos y precios (cargos)
+model ExtCharge {
+  id                      Int     @id @default(autoincrement())
+  name                    String  @unique
+  currency_code           String
+  charge_applies_to_enum  Int
+  charge_time_enum        Int
+  charge_calculation_enum Int
+  charge_payment_mode     Int     @default(0)
+  amount                  Float
+  fee_on_month            Int?
+  fee_on_day              Int?
+  fee_interval            Int?
+  is_penalty              Boolean @default(false)
+  is_active               Boolean @default(true)
+  @@map("ext_charge")
+}
+
+/// DOM-F08 Catálogo de productos y precios (tablas de tipos de interés de producto)
+model ExtInterestRateChart {
+  id                            Int     @id @default(autoincrement())
+  name                          String?
+  description                   String?
+  from_date                     String
+  end_date                      String?
+  is_primary_grouping_by_amount Boolean @default(false)
+  @@map("ext_interest_rate_chart")
+}
+
+model ExtInterestRateSlab {
+  id                    Int     @id @default(autoincrement())
+  interest_rate_chart_id Int
+  description           String?
+  period_type_enum      Int?
+  from_period           Int?
+  to_period             Int?
+  amount_range_from     Float?
+  amount_range_to       Float?
+  annual_interest_rate  Float
+  currency_code         String
+  @@map("ext_interest_rate_slab")
+}
+
+/// DOM-T01 Identidad y acceso
+model ExtAppUser {
+  id                     Int     @id @default(autoincrement())
+  username               String  @unique
+  password_hash          String
+  firstname              String
+  lastname               String
+  email                  String?
+  office_id              Int     @default(1)
+  roles                  String  @default("[]")
+  password_never_expires Boolean @default(false)
+  @@map("ext_appuser")
+}
+
+model ExtRole {
+  id          Int    @id @default(autoincrement())
+  name        String @unique
+  description String
+  permissions String @default("[]")
+  @@map("ext_role")
+}
+
+/// DOM-T04 Plataforma (configuración global)
+model ExtConfiguration {
+  id          Int     @id @default(autoincrement())
+  name        String  @unique
+  enabled     Boolean
+  value       Int?
+  description String?
+  trap_door   Boolean @default(false)
+  @@map("ext_configuration")
+}
+
+/// DOM-T03 Orquestación y COB (jobs y ejecuciones de los jobs de ahorro)
+model ExtJob {
+  id           Int     @id @default(autoincrement())
+  name         String  @unique
+  short_name   String
+  display_name String
+  cron         String
+  active       Boolean
+  @@map("ext_job")
+}
+
+model ExtJobRun {
+  id         Int       @id @default(autoincrement())
+  job_id     Int
+  start_time DateTime
+  end_time   DateTime?
+  status     String
+  error_log  String?
+  @@map("ext_job_run")
+}
+
+/// DOM-T02 Integración y eventos (outbox de eventos de negocio)
+model ExtExternalEvent {
+  id                Int      @id @default(autoincrement())
+  type              String
+  category          String
+  aggregate_root_id Int
+  business_date     String
+  created_at        DateTime @default(now())
+  data              String
+  @@map("ext_external_event")
+}
+
+/// DOM-T04 Plataforma (notas y carga masiva)
+model ExtNote {
+  id                 Int      @id @default(autoincrement())
+  savings_account_id Int
+  note               String
+  created_at         DateTime @default(now())
+  @@map("ext_note")
+}
+
+model ExtImportDocument {
+  id         Int      @id @default(autoincrement())
+  entity     String
+  file_name  String
+  rows       Int
+  created_at DateTime @default(now())
+  @@map("ext_import_document")
+}
+
+/// DOM-T04 Plataforma (calendario de cuotas del depósito recurrente; en el AS-IS m_calendar + m_calendar_instance)
+model ExtCalendar {
+  id                 Int    @id @default(autoincrement())
+  savings_account_id Int    @unique
+  start_date         String
+  frequency_type     Int
+  repeat_every       Int
+  @@map("ext_calendar")
+}
