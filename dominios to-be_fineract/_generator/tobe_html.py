@@ -12,7 +12,7 @@ else{const o=(OUT[id]||[]).map(e=>`<a href="#" data-go="${e.t}">${esc(e.t)}</a> 
 h=`<h3>${esc(n.id)} ${esc(n.name)}</h3><p class="muted">${esc(n.desc)}</p><dl><dt>Tipo</dt><dd>${esc(n.techkey)}</dd><dt>BIAN Business Area</dt><dd>${esc(n.layer)}</dd><dt>Service Domains BIAN</dt><dd>${n.sds.map(s=>`${esc(s[0])} <span class="pill">${esc(s[1])}</span>`).join('<br>')}</dd>
 <dt>Estado</dt><dd>PROPOSED</dd><dt>Requisitos heredados</dt><dd>${n.reqs} propietario · ${n.support} soporte</dd><dt>Tipos de mapping</dt><dd>${esc(n.mtypes)}</dd><dt>Pendientes de aprobación</dt><dd>${n.pending}</dd>
 <dt>FR / TR</dt><dd>${n.fr} / ${n.tr}</dd><dt>APIs / eventos / tablas</dt><dd>${n.endpoints} / ${n.events} / ${n.tables}</dd><dt>Aplicaciones AS-IS</dt><dd>${n.asis.map(a=>`<a href="#" data-go="${a}">${a}</a>`).join(', ')}</dd>
-<dt>Findings heredados</dt><dd>${esc(n.sevs)}</dd><dt>Salientes</dt><dd>${o||'—'}</dd><dt>Entrantes</dt><dd>${i||'—'}</dd>
+<dt>Salientes</dt><dd>${o||'—'}</dd><dt>Entrantes</dt><dd>${i||'—'}</dd>
 <dt>Artefactos</dt><dd><a href="${n.dir}/README.md">README</a> · <a href="${n.dir}/SDD-FUNCIONAL-${n.id}.docx">SDD funcional</a> · <a href="${n.dir}/SDD-TECNICO-${n.id}.docx">SDD técnico</a> · <a href="${n.dir}/ESPEC-INTEGRACION-${n.id}.docx">Integración</a> · <a href="${n.dir}/contracts/openapi.json">OpenAPI</a> · <a href="${n.dir}/inherited-requirements.csv">Heredados</a></dd></dl>`}
 dbody.innerHTML=h;detailEl.classList.add('on')}
 """
@@ -44,9 +44,8 @@ def build():
         .replace("<label>Capa bancaria</label>", "<label>BIAN Business Area</label>").replace("<label>Aplicación</label>", "<label>Dominio</label>") \
         .replace("<label>Tecnología</label>", "<label>Tipo de dominio</label>").replace("<label>Tipo de integración (aristas)</label>", "<label>Tipo de relación (aristas)</label>") \
         .replace("<label>Estado de descubrimiento / evidencia</label>", "<label>Mapping predominante</label>") \
-        .replace("<label>Severidad mínima de findings</label>", "<label>Severidad mínima de findings heredados</label>") \
         .replace("<label>Obsolescencia / dependencias vulnerables</label>", "<label>Aprobaciones pendientes</label>") \
-        .replace('<option value="1">Con findings TEC/SEC de dependencias</option>', '<option value="1">Con requisitos pendientes de aprobación</option>') \
+        .replace('<option value="1">Con dependencias obsoletas o vulnerables</option>', '<option value="1">Con requisitos pendientes de aprobación</option>') \
         .replace("<label>Base de datos compartida (FKs cruzadas)</label>", "<label>Datos referenciados por otros dominios</label>") \
         .replace('<option value="1">Con FKs a otras aplicaciones</option><option value="0">Sin FKs cruzadas</option>', '<option value="1">Sí</option><option value="0">No</option>')
     body = body.replace("</style>", TOBE_CSS + "</style>", 1)
@@ -56,8 +55,6 @@ def build():
         rs = TP.DOM_REQS[i]
         own = [m for m in rs if m["role"] == "OWNER"]
         mt = collections.Counter(m["mapping_type"] for m in own)
-        fnd = [f for a in d[5] for f in P.FND[a]]
-        fs = collections.Counter(f["severity"] for f in fnd)
         sd0 = d[6][0][0]
         area = BIAN[sd0]["parents"][-1] if d[3] == "BUSINESS" else "Transversal (" + BIAN[sd0]["parents"][-1] + ")"
         dep_out = [x for x in TP.DEPS if x["source_domain"] == i]
@@ -67,10 +64,9 @@ def build():
                       "mtypes": ", ".join(f"{k} {v}" for k, v in mt.most_common()), "pending": sum(1 for m in own if m["approval_status"] == "PENDING_APPROVAL"),
                       "fr": len(TP.fr_rows(i)), "tr": len(TP.tr_rows(i)), "endpoints": len(TP.EP[i]), "events": len(TP.EVT[i]),
                       "tables": sum(1 for o in TP.TAB_OWNER.values() if o == i), "asis": d[5], "sds": [[s, al] for s, al, _ in d[6]],
-                      "sevs": ", ".join(f"{k} {fs[k]}" for k in P.SEV_ORDER if fs[k]) or "sin findings", "maxsev": next((k for k in P.SEV_ORDER if fs[k]), None),
-                      "nf": len(fnd), "crit": fs["CRITICAL"], "high": fs["HIGH"], "med": fs["MEDIUM"], "obs": any(m["approval_status"] == "PENDING_APPROVAL" for m in own),
+                      "obs": any(m["approval_status"] == "PENDING_APPROVAL" for m in own),
                       "xfk": sum(1 for t, o in TP.TAB_OWNER.items() if o == i and TP.TAB_CONS.get(t)), "cin": len(dep_in), "cout": len(dep_out), "ints": len(dep_out) + len(dep_in),
-                      "externals": [], "top": [], "dir": domain_folder(i).replace(" ", "%20"),
+                      "externals": [], "dir": domain_folder(i).replace(" ", "%20"),
                       "kw": " ".join([s for s, _, _ in d[6]] + [f"{x} {APP_BY_ID[x][2]}" for x in d[5]] + [BIAN[s]["parents"][-1] for s, _, _ in d[6]] + [BIAN[s]["parents"][0] for s, _, _ in d[6] if BIAN[s]["parents"]])})
     trace = collections.Counter((m["as_is_application"], m["target_domain"]) for m in TP.MAP)
     exts = [{"id": a[0], "name": a[2], "kind": "AS-IS application", "group": "asis", "status": "ANALYZED (AS-IS)",

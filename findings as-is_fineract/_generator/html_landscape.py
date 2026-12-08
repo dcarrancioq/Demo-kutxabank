@@ -80,8 +80,7 @@ BODY = """<style>""" + LCSS + """</style>
 <label>Tecnología</label><select id="f_tech"><option value="">Todas</option></select>
 <label>Tipo de integración (aristas)</label><select id="f_int"><option value="">Todos</option></select>
 <label>Estado de descubrimiento / evidencia</label><select id="f_status"><option value="">Todos</option></select>
-<label>Severidad mínima de findings</label><select id="f_sev"><option value="">Cualquiera</option><option>CRITICAL</option><option>HIGH</option><option>MEDIUM</option><option>LOW</option><option>INFORMATIONAL</option></select>
-<label>Obsolescencia / dependencias vulnerables</label><select id="f_obs"><option value="">Todas</option><option value="1">Con findings TEC/SEC de dependencias</option></select>
+<label>Obsolescencia / dependencias vulnerables</label><select id="f_obs"><option value="">Todas</option><option value="1">Con dependencias obsoletas o vulnerables</option></select>
 <label>Base de datos compartida (FKs cruzadas)</label><select id="f_db"><option value="">Todas</option><option value="1">Con FKs a otras aplicaciones</option><option value="0">Sin FKs cruzadas</option></select>
 <label>Acoplamiento (entrantes + salientes ≥)</label><input type="number" id="f_cpl" min="0" value="0"></div>
 <button class="btn" id="reset">Restablecer</button>
@@ -96,7 +95,7 @@ BODY = """<style>""" + LCSS + """</style>
 <footer id="foot"></footer>"""
 
 SCRIPT = r"""
-const SEVR={CRITICAL:5,HIGH:4,MEDIUM:3,LOW:2,INFORMATIONAL:1};
+
 const apps=DATA.apps,exts=DATA.exts,edges=DATA.edges;const N={};apps.forEach(a=>N[a.id]=a);exts.forEach(e=>N[e.id]=e);
 const PAL=['#4f46e5','#0891b2','#7c3aed','#db2777','#ea580c','#16a34a','#2563eb','#ca8a04','#0d9488','#9333ea','#dc2626','#475569','#0284c7'];
 document.getElementById('stats').innerHTML=DATA.stats.map((s,i)=>`<div class="stat${String(s[1]).length>11?' long':''}" style="--k:${PAL[i%PAL.length]}"><b>${esc(s[1])}</b><span>${esc(s[0])}</span></div>`).join('');
@@ -118,9 +117,8 @@ function clip(t,txt,w){t.textContent=txt;if(t.getComputedTextLength()<=w)return;
 function center(n){return n.w?[n.x+n.w/2,n.y+n.h/2]:[n.x+CW/2,n.y+CH/2]}
 edges.forEach(e=>{const a=N[e.s],b=N[e.t];if(!a||!b)return;const [x1,y1]=center(a),[x2,y2]=center(b);const mx=(x1+x2)/2+(y1===y2?0:40);
 e.el=el('path',{d:`M${x1},${y1} Q${mx},${(y1+y2)/2-30} ${x2},${y2}`,class:'edge '+e.type},edgesG);const tt=el('title',{},e.el);tt.textContent=`${e.s} → ${e.t} (${e.type}, ${e.n})`});
-const SEVC={CRITICAL:'#7f1d1d',HIGH:'#dc2626',MEDIUM:'#d97706',LOW:'#2563eb',INFORMATIONAL:'#64748b'};
-function cardLines(a){return [[a.name,'t2'],[a.tech,'t3'],[a.layer+' · '+a.status,'t3'],[`Req ${a.reqs} · Integr ${a.ints} · Find ${a.nf}`,'t3m'],[`Críticos ${a.crit} · High ${a.high} · Med ${a.med}`,'t3m']]}
-function cardChip(a){return a.maxsev?[a.maxsev,SEVC[a.maxsev]]:['SIN FINDINGS','#16a34a']}
+function cardLines(a){return [[a.name,'t2'],[a.tech,'t3'],[a.layer+' · '+a.status,'t3'],[`Req ${a.reqs} · Integr ${a.ints} · APIs ${a.endpoints}`,'t3m'],[`Tablas ${a.tables} · Jobs ${a.jobs} · COB ${a.cob} · Eventos ${a.events}`,'t3m']]}
+function cardChip(a){return ['APLICACIÓN AS-IS','rgba(15,23,42,.38)']}
 const HD=`M0,12 a12,12 0 0 1 12,-12 h${CW-24} a12,12 0 0 1 12,12 v16 h-${CW} z`;
 apps.forEach(a=>{const g=el('g',{class:'card'+(DATA.view==='tobe'?' dom '+a.type:''),transform:`translate(${a.x},${a.y})`,tabindex:0,role:'button','aria-label':a.id+' '+a.name},nodesG);a.el=g;
 el('rect',{class:'bg',width:CW,height:CH,rx:12,style:DATA.view==='tobe'?`stroke:${a.color}`:''},g);el('path',{class:'hd',d:HD,fill:a.color},g);el('path',{class:'hd2',d:HD,fill:'url(#gloss)'},g);
@@ -144,11 +142,10 @@ if(sel&&N[sel])N[sel].el.classList.add('sel');if(!id)return;const r=reach(id,+de
 edges.forEach(e=>{if(!e.el)return;if(r.es.has(e)){e.el.classList.add('hl');if(r.nodes.has(e.t)&&e.t===id)e.el.classList.add('in')}else e.el.classList.add('dim')})}
 function detail(id){const n=N[id];if(!n)return;let h;if(n.w){h=`<h3>${esc(n.id)}</h3><p>${esc(n.name)}</p><dl><dt>Tipo</dt><dd>${esc(n.kind)}</dd><dt>Estado</dt><dd>${esc(n.status)}</dd><dt>Aplicaciones</dt><dd>${(n.apps||[]).map(a=>`<a href="#" data-go="${a}">${a}</a>`).join(', ')}</dd><dt>Evidencias</dt><dd>${esc((n.evidence||[]).join(', '))}</dd></dl>`}
 else{const o=(OUT[id]||[]).map(e=>`<a href="#" data-go="${e.t}">${esc(e.t)}</a> <span class="pill">${esc(e.type)} ×${e.n}</span>`).join('<br>'),i=(IN[id]||[]).map(e=>`<a href="#" data-go="${e.s}">${esc(e.s)}</a> <span class="pill">${esc(e.type)} ×${e.n}</span>`).join('<br>');
-h=`<h3>${esc(n.id)} ${esc(n.name)}</h3><p class="muted">${esc(n.desc)}</p><dl><dt>Capa</dt><dd>${esc(n.layer)}</dd><dt>Tipo</dt><dd>${esc(n.type)}</dd><dt>Tecnología</dt><dd>${esc(n.tech)}</dd><dt>Descubrimiento</dt><dd>${esc(n.status)} (iteración ${n.iter})</dd>
-<dt>Evidencia</dt><dd>${esc(n.evstatus)}</dd><dt>Requisitos</dt><dd>${n.reqs} (${esc(n.reqtypes)})</dd><dt>Findings</dt><dd>${n.nf} · ${esc(n.sevs)}</dd><dt>Ficheros / LOC</dt><dd>${n.files} / ${n.loc}</dd><dt>Endpoints</dt><dd>${n.endpoints}</dd><dt>Tablas</dt><dd>${n.tables} (FKs cruzadas ${n.xfk})</dd>
+h=`<h3>${esc(n.id)} ${esc(n.name)}</h3><p class="muted">${esc(n.desc)}</p><dl><dt>Capa</dt><dd>${esc(n.layer)}</dd><dt>Tipo</dt><dd>${esc(n.type)}</dd><dt>Tecnología</dt><dd>${esc(n.tech)}</dd><dt>Descubrimiento</dt><dd>${esc(n.status)}</dd>
+<dt>Evidencia</dt><dd>${esc(n.evstatus)}</dd><dt>Requisitos</dt><dd>${n.reqs} (${esc(n.reqtypes)})</dd><dt>Ficheros / LOC</dt><dd>${n.files} / ${n.loc}</dd><dt>Endpoints</dt><dd>${n.endpoints}</dd><dt>Tablas</dt><dd>${n.tables} (FKs cruzadas ${n.xfk})</dd>
 <dt>Jobs / COB</dt><dd>${n.jobs} / ${n.cob}</dd><dt>Eventos</dt><dd>${n.events}</dd><dt>Externos</dt><dd>${(n.externals||[]).map(x=>`<a href="#" data-go="${x}">${esc(x)}</a>`).join(', ')||'—'}</dd><dt>Salientes</dt><dd>${o||'—'}</dd><dt>Entrantes</dt><dd>${i||'—'}</dd>
-<dt>Top findings</dt><dd>${n.top.map(f=>`<span class="sev ${f[1]}">${f[1]}</span> ${esc(f[0])} ${esc(f[2])}`).join('<br>')||'—'}</dd>
-<dt>Artefactos</dt><dd><a href="${n.dir}/README.md">README</a> · <a href="${n.dir}/SDD-AS-IS-${n.id}.docx">SDD DOCX</a> · <a href="${n.dir}/findings-${n.id}.html">Findings HTML</a> · <a href="${n.dir}/requirements.csv">Requisitos</a> · <a href="${n.dir}/assessment-checklist.csv">Checklist</a> · <a href="${n.dir}/requirements.jsonl">Requisitos JSONL</a> · <a href="${n.dir}/evidence.json">Evidencias JSON</a> · <a href="${n.dir}/data-dictionary.json">Diccionario JSON</a> · <a href="${n.dir}/integration-catalogue.json">Integraciones JSON</a></dd></dl>`}
+<dt>Artefactos</dt><dd><a href="${n.dir}/README.md">README</a> · <a href="${n.dir}/SDD-AS-IS-${n.id}.docx">SDD DOCX</a> · <a href="${n.dir}/requirements.csv">Requisitos</a> · <a href="${n.dir}/assessment-checklist.csv">Checklist</a> · <a href="${n.dir}/requirements.jsonl">Requisitos JSONL</a> · <a href="${n.dir}/evidence.json">Evidencias JSON</a> · <a href="${n.dir}/data-dictionary.json">Diccionario JSON</a> · <a href="${n.dir}/integration-catalogue.json">Integraciones JSON</a></dd></dl>`}
 dbody.innerHTML=h;detailEl.classList.add('on')}
 const detailEl=document.getElementById('detail');dclose.onclick=()=>{detailEl.classList.remove('on');sel=null;paint()};
 dbody.onclick=e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();sel=a.dataset.go;paint();detail(sel)}};
@@ -157,17 +154,17 @@ n.el.addEventListener('click',e=>{e.stopPropagation();sel=n.id;hov=null;paint();
 // filters
 function fill(id,vals){const s=document.getElementById(id);vals.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;s.appendChild(o)})}
 fill('f_layer',layers);fill('f_app',apps.map(a=>a.id+' '+a.name));fill('f_tech',[...new Set(apps.map(a=>a.techkey))]);fill('f_int',[...new Set(edges.map(e=>e.type))]);fill('f_status',[...new Set(apps.map(a=>a.status+' / '+a.evstatus))]);
-function apply(){const q=document.getElementById('q').value.toLowerCase();const L=f_layer.value,AP=f_app.value.split(' ')[0],T=f_tech.value,I=f_int.value,ST=f_status.value,SV=f_sev.value,OB=f_obs.value,DB=f_db.value,CP=+f_cpl.value||0;
-apps.forEach(a=>{const ok=(!L||a.layer===L)&&(!AP||a.id===AP)&&(!T||a.techkey===T)&&(!ST||(a.status+' / '+a.evstatus)===ST)&&(!SV||(a.maxsev&&SEVR[a.maxsev]>=SEVR[SV]))&&(!OB||a.obs)&&(!DB||(DB==='1'?a.xfk>0:a.xfk===0))&&(a.cin+a.cout>=CP);
+function apply(){const q=document.getElementById('q').value.toLowerCase();const L=f_layer.value,AP=f_app.value.split(' ')[0],T=f_tech.value,I=f_int.value,ST=f_status.value,OB=f_obs.value,DB=f_db.value,CP=+f_cpl.value||0;
+apps.forEach(a=>{const ok=(!L||a.layer===L)&&(!AP||a.id===AP)&&(!T||a.techkey===T)&&(!ST||(a.status+' / '+a.evstatus)===ST)&&(!OB||a.obs)&&(!DB||(DB==='1'?a.xfk>0:a.xfk===0))&&(a.cin+a.cout>=CP);
 a.el.classList.toggle('hide',!ok);a.el.classList.toggle('match',!!q&&ok&&(a.id+' '+a.name+' '+a.tech+' '+a.layer+' '+(a.kw||'')).toLowerCase().includes(q))});
 exts.forEach(e=>{e.el.classList.toggle('match',!!q&&(e.id+' '+e.name+' '+(e.kw||'')).toLowerCase().includes(q));e.el.style.outline=''});
 const appHidden=id=>!N[id].w&&N[id].el.classList.contains('hide');
 edges.forEach(e=>{if(!e.el)return;e.el.classList.toggle('hide',!!(I&&e.type!==I)||appHidden(e.s)||appHidden(e.t))});
-const nof=!L&&!AP&&!T&&!ST&&!SV&&!OB&&!DB&&!CP&&!I;exts.forEach(e=>{const vis=nof||[...(IN[e.id]||[]),...(OUT[e.id]||[])].some(x=>x.el&&!x.el.classList.contains('hide'));e.el.classList.toggle('hide',!vis)});
+const nof=!L&&!AP&&!T&&!ST&&!OB&&!DB&&!CP&&!I;exts.forEach(e=>{const vis=nof||[...(IN[e.id]||[]),...(OUT[e.id]||[])].some(x=>x.el&&!x.el.classList.contains('hide'));e.el.classList.toggle('hide',!vis)});
 edges.forEach(e=>{if(e.el&&!e.el.classList.contains('hide')&&(N[e.s].el.classList.contains('hide')||N[e.t].el.classList.contains('hide')))e.el.classList.add('hide')});
 exts.forEach(e=>{if(e.el.classList.contains('hide'))e.el.classList.remove('match');if(e.el.classList.contains('match'))e.el.querySelector('rect').setAttribute('stroke-width','3');else e.el.querySelector('rect').removeAttribute('stroke-width')});
 const nm=[...apps,...exts].filter(n=>n.el.classList.contains('match')).length,qi=document.getElementById('qinfo');qi.className=q&&!nm?'none':'';qi.textContent=q?(nm?nm+' coincidencia'+(nm>1?'s':'')+' resaltada'+(nm>1?'s':''):'Sin resultados para «'+document.getElementById('q').value+'»'):'';paint();syncLg()}
-['q','f_layer','f_app','f_tech','f_int','f_status','f_sev','f_obs','f_db','f_cpl'].forEach(i=>document.getElementById(i).addEventListener('input',apply));depth.oninput=paint;dir.oninput=paint;
+['q','f_layer','f_app','f_tech','f_int','f_status','f_obs','f_db','f_cpl'].forEach(i=>document.getElementById(i).addEventListener('input',apply));depth.oninput=paint;dir.oninput=paint;
 // zoom & pan (mouse, wheel, touch pinch)
 const svg=document.getElementById('svg'),vp=document.getElementById('vp');let s=1,tx=0,ty=0;function setT(){vp.setAttribute('transform',`translate(${tx},${ty}) scale(${s})`);if(typeof miniUpd==='function')miniUpd()}
 function sizeStage(){const st=document.getElementById('stage'),top=st.getBoundingClientRect().top+window.scrollY;st.style.height=Math.max(420,window.innerHeight-top-12)+'px';document.getElementById('side').style.maxHeight=st.style.height}
@@ -189,7 +186,7 @@ const mini=document.getElementById('mini');mini.setAttribute('viewBox',`0 0 ${W}
 function miniUpd(){const r=svg.getBoundingClientRect();mv.setAttribute('x',-tx/s);mv.setAttribute('y',-ty/s);mv.setAttribute('width',r.width/s);mv.setAttribute('height',r.height/s)}
 function miniGo(e){const p=mini.getBoundingClientRect(),k=Math.min(p.width/W,p.height/H),ox=(p.width-W*k)/2,oy=(p.height-H*k)/2;const wx=(e.clientX-p.left-ox)/k,wy=(e.clientY-p.top-oy)/k;const r=svg.getBoundingClientRect();tx=r.width/2-wx*s;ty=r.height/2-wy*s;setT()}
 let miniDrag=false;mini.addEventListener('pointerdown',e=>{e.stopPropagation();miniDrag=true;mini.setPointerCapture(e.pointerId);miniGo(e)});mini.addEventListener('pointermove',e=>{if(miniDrag)miniGo(e)});mini.addEventListener('pointerup',()=>{miniDrag=false});
-reset.onclick=()=>{['q','f_layer','f_app','f_tech','f_int','f_status','f_sev','f_obs','f_db'].forEach(i=>document.getElementById(i).value='');f_cpl.value=0;depth.value='1';dir.value='both';sel=null;hov=null;detailEl.classList.remove('on');apply();fit()};
+reset.onclick=()=>{['q','f_layer','f_app','f_tech','f_int','f_status','f_obs','f_db'].forEach(i=>document.getElementById(i).value='');f_cpl.value=0;depth.value='1';dir.value='both';sel=null;hov=null;detailEl.classList.remove('on');apply();fit()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){sel=null;paint();detailEl.classList.remove('on')}});
 document.getElementById('foot').innerHTML=esc(DATA.footer);window.addEventListener('resize',()=>{sizeStage();fit()});sizeStage();apply();fit();
 """
@@ -204,18 +201,13 @@ def build():
     for a in APPS:
         aid = a[0]
         c = P.CTX[aid]
-        fs = collections.Counter(f["severity"] for f in P.FND[aid])
-        maxsev = next((s for s in P.SEV_ORDER if fs[s]), None)
         rq = collections.Counter(r["type"] for r in P.REQ[aid])
         nev = sum(1 for r in P.REQ[aid] if r["evidence_ids"])
         obs = any(f["category"] in ("TEC",) or "vulnerabilidad" in f["title"] for f in P.FND[aid])
         apps.append({"id": aid, "name": a[2], "layer": a[3], "type": a[4], "desc": a[5], "tech": P.main_tech(aid), "techkey": P.main_tech(aid).split(" · ")[0],
-                     "status": "ANALYZED", "iter": P.D["applications"][aid]["iteration"],
+                     "status": "ANALYZED",
                      "evstatus": "CONFIRMED" if nev == len(P.REQ[aid]) else f"PARCIAL ({nev}/{len(P.REQ[aid])})",
                      "reqs": len(P.REQ[aid]), "reqtypes": ", ".join(f"{k} {v}" for k, v in rq.most_common()), "ints": c["endpoints"] + len(c["externals"]) + c["events"],
-                     "nf": len(P.FND[aid]), "crit": fs["CRITICAL"], "high": fs["HIGH"], "med": fs["MEDIUM"], "maxsev": maxsev,
-                     "sevs": ", ".join(f"{k} {fs[k]}" for k in P.SEV_ORDER if fs[k]) or "sin findings",
-                     "top": [[f["finding_id"], f["severity"], f["title"]] for f in sorted(P.FND[aid], key=lambda f: P.SEV_ORDER.index(f["severity"]))[:5]],
                      "files": c["files"], "loc": c["loc_prod"], "endpoints": c["endpoints"], "tables": c["tables"], "xfk": len(c["cross_fk"]), "jobs": c["jobs"],
                      "cob": c["cob_steps"], "events": c["events"], "externals": c["externals"], "cin": len(c["in"]), "cout": len(c["out"]), "obs": obs,
                      "kw": a[5] + " " + " ".join(c["externals"]) + " " + " ".join(c["modules"]),
@@ -233,11 +225,10 @@ def build():
             if (ap, e["id"], "EXTERNAL_INTEGRATION") not in agg and not any(k[0] == ap and k[1] == e["id"] for k in agg):
                 agg[(ap, e["id"], "EXTERNAL_INTEGRATION")] += 1
     edges = [{"s": s, "t": t, "type": ty, "n": n} for (s, t, ty), n in agg.items() if s != t]
-    sev = collections.Counter(f["severity"] for f in P.A["findings"])
     data = {"apps": apps, "exts": exts, "edges": edges, "view": "asis", "legend": LEGEND,
             "stats": [["Aplicaciones lógicas", len(apps)], ["Sistemas externos / plataforma", len(exts)], ["Dependencias materiales / total", f"{sum(1 for d in P.DEPS if d['material'])} / {len(P.DEPS)}"],
-                      ["Requisitos AS-IS", len(P.R)], ["Findings", len(P.A["findings"])], ["Críticos", sev["CRITICAL"]], ["High", sev["HIGH"]], ["Medium", sev["MEDIUM"]],
-                      ["Iteraciones", len(P.D["iterations"])], ["Convergencia", "sí" if P.D["converged"] else "no"]],
+                      ["Requisitos AS-IS", len(P.R)], ["Endpoints API", sum(x["endpoints"] for x in apps)],
+                      ["Jobs / pasos COB", f'{sum(x["jobs"] for x in apps)} / {sum(x["cob"] for x in apps)}'], ["Eventos", sum(x["events"] for x in apps)]],
             "footer": f"apache/fineract@{COMMIT[:12]} · generado {TODAY} · análisis estático. Sistemas externos NOT_ACCESSIBLE no se han analizado internamente."}
     html = page("Landscape AS-IS — Apache Fineract", "Aplicaciones lógicas por capa bancaria, dependencias, bases de datos, middleware y sistemas externos", BODY, data, SCRIPT)
     (ASIS / "as-is-landscape.html").write_text(html, encoding="utf-8")
