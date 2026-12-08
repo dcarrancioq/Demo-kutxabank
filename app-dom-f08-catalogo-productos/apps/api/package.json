@@ -7,7 +7,7 @@
     "dev": "tsx watch src/server.ts",
     "build": "prisma generate && tsup",
     "start": "node dist/server.js",
-    "db:setup": "prisma migrate deploy && tsx src/seed.ts",
+    "db:setup": "DATABASE_URL=${DATABASE_URL:-file:./dev.db} prisma migrate deploy && tsx src/seed.ts",
     "openapi": "tsx src/export-openapi.ts",
     "e2e:server": "rm -f prisma/e2e.db && prisma migrate deploy && tsx src/seed.ts && node dist/server.js"
   },
