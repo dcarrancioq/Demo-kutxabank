@@ -1,0 +1,48 @@
+{
+  "name": "dom-f04-depositos-ahorro",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DOM-F04 Depósitos y Ahorro (TO-BE, PROPOSED) — implementación de referencia derivada de la especificación TO-BE de Apache Fineract",
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "apps/api",
+    "apps/web",
+    "functional-tests"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "spec:sync": "node scripts/sync-spec.mjs",
+    "db:setup": "npm run db:setup -w apps/api",
+    "build": "npm run build -w apps/web && npm run build -w apps/api",
+    "start": "npm run start -w apps/api",
+    "dev:api": "npm run dev -w apps/api",
+    "dev:web": "npm run dev -w apps/web",
+    "openapi": "npm run openapi -w apps/api",
+    "typecheck": "tsc -p packages/shared && tsc -p apps/api && tsc -p apps/web && tsc -p functional-tests",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "verify": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run build && npm run test:e2e",
+    "test:functional": "npm run run -w functional-tests",
+    "quality-gates": "node scripts/quality-gates.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.35.0",
+    "@playwright/test": "^1.55.0",
+    "@types/node": "^22.18.0",
+    "eslint": "^9.35.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^16.4.0",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.43.0",
+    "vitest": "^3.2.4"
+  }
+}

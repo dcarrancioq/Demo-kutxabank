@@ -1,0 +1,3685 @@
+{
+  "target": {
+    "key": "as-is",
+    "label": "Apache Fineract AS-IS (APP-009 + consumidores)",
+    "baseUrl": "https://localhost:8443/fineract-provider/api"
+  },
+  "health": "{\"groups\":[\"liveness\",\"readiness\"],\"status\":\"UP\"}",
+  "started": "2026-12-08T17:25:59.297Z",
+  "finished": "2026-12-08T17:26:49.072Z",
+  "world": {
+    "run": "Amxez0ern",
+    "clientId": 15,
+    "inactiveClientId": 16,
+    "groupId": 8,
+    "staffId": 8,
+    "paymentTypeId": 1,
+    "charges": {
+      "due": 38,
+      "withdrawalFee": 39,
+      "annualFee": 40,
+      "activation": 41,
+      "monthly": 42
+    },
+    "savingsProductId": 136,
+    "fdProductId": 137,
+    "rdProductId": 138
+  },
+  "summary": {
+    "PASS": 526,
+    "NOT_EXECUTABLE": 10,
+    "FAIL": 79,
+    "NOT_ACCESSIBLE": 1
+  },
+  "results": {
+    "TC-APP-009-VAL-0130": {
+      "verdict": "PASS",
+      "observed": "«clientId» valor 0: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.clientId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 23
+    },
+    "TC-APP-009-VAL-0131": {
+      "verdict": "PASS",
+      "observed": "«groupId» valor 0: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.groupId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 17
+    },
+    "TC-APP-009-VAL-0132": {
+      "verdict": "PASS",
+      "observed": "«clientId» ausente: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.clientId.cannot.be.blank] · «clientId» valor 0: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.clientId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 55
+    },
+    "TC-APP-009-VAL-0133": {
+      "verdict": "PASS",
+      "observed": "«productId» ausente: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.productId.cannot.be.blank] · «productId» valor 0: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.productId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 60
+    },
+    "TC-APP-009-VAL-0134": {
+      "verdict": "PASS",
+      "observed": "«fieldOfficerId» valor 0: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.fieldOfficerId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-VAL-0135": {
+      "verdict": "PASS",
+      "observed": "«submittedOnDate» ausente: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.submittedOnDate.cannot.be.blank]",
+      "evidence": [],
+      "ms": 40
+    },
+    "TC-APP-009-VAL-0136": {
+      "verdict": "PASS",
+      "observed": "«accountNo» vacío: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.accountNo.cannot.be.blank] · «accountNo» longitud 21: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.accountNo.exceeds.max.length]",
+      "evidence": [],
+      "ms": 73
+    },
+    "TC-APP-009-VAL-0137": {
+      "verdict": "PASS",
+      "observed": "«externalId» longitud 101: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.externalId.exceeds.max.length]",
+      "evidence": [],
+      "ms": 33
+    },
+    "TC-APP-009-VAL-0138": {
+      "verdict": "PASS",
+      "observed": "«nominalAnnualInterestRate» ausente: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.nominalAnnualInterestRate.cannot.be.blank] · «nominalAnnualInterestRate» valor -1: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.nominalAnnualInterestRate.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 70
+    },
+    "TC-APP-009-VAL-0139": {
+      "verdict": "PASS",
+      "observed": "«interestCompoundingPeriodType» ausente: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.interestCompoundingPeriodType.cannot.be.blank, validation.msg.fixeddepositaccount.interestCompoundingPeriodType.is.not.one.of.expected.enumerations] · «interestCompoundingPeriodType» valor 9999 fuera de enumeración: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.interestCompoundingPeriodType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 57
+    },
+    "TC-APP-009-VAL-0140": {
+      "verdict": "PASS",
+      "observed": "«interestPostingPeriodType» ausente: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.interestPostingPeriodType.cannot.be.blank, validation.msg.fixeddepositaccount.interestPostingPeriodType.is.not.one.of.expected.enumerations] · «interestPostingPeriodType» valor 9999 fuera de enumeración: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.interestPostingPeriodType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 58
+    },
+    "TC-APP-009-VAL-0141": {
+      "verdict": "PASS",
+      "observed": "«interestCalculationType» ausente: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.interestCalculationType.cannot.be.blank, validation.msg.fixeddepositaccount.interestCalculationType.is.not.one.of.expected.enumerations] · «interestCalculationType» valor 9999 fuera de enumeración: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.interestCalculationType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 56
+    },
+    "TC-APP-009-VAL-0142": {
+      "verdict": "PASS",
+      "observed": "«interestCalculationDaysInYearType» ausente: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.interestCalculationDaysInYearType.cannot.be.blank, validation.msg.fixeddepositaccount.interestCalculationDaysInYearType.is.not.one.of.expected.enumerations] · «interestCalculationDaysInYearType» valor 9999 fuera de enumeración: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.interestCalculationDaysInYearType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 58
+    },
+    "TC-APP-009-VAL-0143": {
+      "verdict": "NOT_EXECUTABLE",
+      "observed": "El parámetro no es admitido por la operación de referencia («minRequiredOpeningBalance» valor -1: POST /v1/fixeddepositaccounts → HTTP 400 [error.msg.parameter.unsupported]); la validación pertenece a otro flujo.",
+      "ms": 34
+    },
+    "TC-APP-009-VAL-0145": {
+      "verdict": "PASS",
+      "observed": "«lockinPeriodFrequencyType» valor 4: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.lockinPeriodFrequencyType.is.not.within.expected.range]",
+      "evidence": [],
+      "ms": 46
+    },
+    "TC-APP-009-VAL-0146": {
+      "verdict": "PASS",
+      "observed": "«lockinPeriodFrequencyType» valor 4: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.lockinPeriodFrequencyType.is.not.within.expected.range]",
+      "evidence": [],
+      "ms": 31
+    },
+    "TC-APP-009-VAL-0147": {
+      "verdict": "FAIL",
+      "observed": "«lockinPeriodFrequency» valor -1: POST /v1/fixeddepositaccounts → HTTP 200",
+      "evidence": [],
+      "ms": 55
+    },
+    "TC-APP-009-VAL-0148": {
+      "verdict": "FAIL",
+      "observed": "«linkAccountId» ausente: POST /v1/fixeddepositaccounts → HTTP 200 · «linkAccountId» valor 0: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.linkAccountId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 70
+    },
+    "TC-APP-009-VAL-0149": {
+      "verdict": "PASS",
+      "observed": "«linkAccountId» valor 0: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.linkAccountId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-VAL-0150": {
+      "verdict": "FAIL",
+      "observed": "«maturityInstructionId» ausente: POST /v1/fixeddepositaccounts → HTTP 500 · «maturityInstructionId» valor 9999 fuera de enumeración: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.maturityInstructionId.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 64
+    },
+    "TC-APP-009-VAL-0151": {
+      "verdict": "FAIL",
+      "observed": "«transferToSavingsId» ausente: POST /v1/fixeddepositaccounts → HTTP 200 · «transferToSavingsId» valor 0: POST /v1/fixeddepositaccounts → HTTP 403 [error.msg.savingsaccount.unknown.data.integrity.issue, error.msg.savingsaccount.unknown.data.integrity.issue]",
+      "evidence": [],
+      "ms": 80
+    },
+    "TC-APP-009-VAL-0152": {
+      "verdict": "PASS",
+      "observed": "«clientId» valor 0: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.clientId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 101
+    },
+    "TC-APP-009-VAL-0153": {
+      "verdict": "PASS",
+      "observed": "«groupId» valor 0: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.groupId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 31
+    },
+    "TC-APP-009-VAL-0154": {
+      "verdict": "PASS",
+      "observed": "«clientId» ausente: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.clientId.cannot.be.blank] · «clientId» valor 0: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.clientId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 58
+    },
+    "TC-APP-009-VAL-0155": {
+      "verdict": "PASS",
+      "observed": "«groupId» valor 0: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.groupId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 27
+    },
+    "TC-APP-009-VAL-0156": {
+      "verdict": "PASS",
+      "observed": "«clientId» valor 0: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.clientId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-VAL-0157": {
+      "verdict": "PASS",
+      "observed": "«clientId» ausente: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.clientId.cannot.be.blank] · «clientId» valor 0: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.clientId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 66
+    },
+    "TC-APP-009-VAL-0158": {
+      "verdict": "PASS",
+      "observed": "«productId» ausente: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.productId.cannot.be.blank] · «productId» valor 0: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.productId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 59
+    },
+    "TC-APP-009-VAL-0159": {
+      "verdict": "PASS",
+      "observed": "«fieldOfficerId» valor 0: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.fieldOfficerId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 32
+    },
+    "TC-APP-009-VAL-0160": {
+      "verdict": "PASS",
+      "observed": "«submittedOnDate» ausente: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.submittedOnDate.cannot.be.blank]",
+      "evidence": [],
+      "ms": 25
+    },
+    "TC-APP-009-VAL-0161": {
+      "verdict": "PASS",
+      "observed": "«accountNo» vacío: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.accountNo.cannot.be.blank] · «accountNo» longitud 21: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.accountNo.exceeds.max.length]",
+      "evidence": [],
+      "ms": 56
+    },
+    "TC-APP-009-VAL-0162": {
+      "verdict": "PASS",
+      "observed": "«externalId» longitud 101: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.externalId.exceeds.max.length]",
+      "evidence": [],
+      "ms": 45
+    },
+    "TC-APP-009-VAL-0163": {
+      "verdict": "PASS",
+      "observed": "«nominalAnnualInterestRate» ausente: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.nominalAnnualInterestRate.cannot.be.blank] · «nominalAnnualInterestRate» valor -1: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.nominalAnnualInterestRate.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 55
+    },
+    "TC-APP-009-VAL-0164": {
+      "verdict": "PASS",
+      "observed": "«interestCompoundingPeriodType» ausente: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.interestCompoundingPeriodType.cannot.be.blank, validation.msg.fixeddepositaccount.interestCompoundingPeriodType.is.not.one.of.expected.enumerations] · «interestCompoundingPeriodType» valor 9999 fuera de enumeración: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.interestCompoundingPeriodType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 59
+    },
+    "TC-APP-009-VAL-0165": {
+      "verdict": "PASS",
+      "observed": "«interestPostingPeriodType» ausente: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.interestPostingPeriodType.cannot.be.blank, validation.msg.fixeddepositaccount.interestPostingPeriodType.is.not.one.of.expected.enumerations] · «interestPostingPeriodType» valor 9999 fuera de enumeración: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.interestPostingPeriodType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 56
+    },
+    "TC-APP-009-VAL-0166": {
+      "verdict": "PASS",
+      "observed": "«interestCalculationType» ausente: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.interestCalculationType.cannot.be.blank, validation.msg.fixeddepositaccount.interestCalculationType.is.not.one.of.expected.enumerations] · «interestCalculationType» valor 9999 fuera de enumeración: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.interestCalculationType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 55
+    },
+    "TC-APP-009-VAL-0167": {
+      "verdict": "PASS",
+      "observed": "«interestCalculationDaysInYearType» ausente: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.interestCalculationDaysInYearType.cannot.be.blank, validation.msg.fixeddepositaccount.interestCalculationDaysInYearType.is.not.one.of.expected.enumerations] · «interestCalculationDaysInYearType» valor 9999 fuera de enumeración: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.interestCalculationDaysInYearType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 56
+    },
+    "TC-APP-009-VAL-0168": {
+      "verdict": "NOT_EXECUTABLE",
+      "observed": "El parámetro no es admitido por la operación de referencia («minRequiredOpeningBalance» valor -1: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [error.msg.parameter.unsupported]); la validación pertenece a otro flujo.",
+      "ms": 33
+    },
+    "TC-APP-009-VAL-0169": {
+      "verdict": "PASS",
+      "observed": "«lockinPeriodFrequency» valor -1: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.lockinPeriodFrequency.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 24
+    },
+    "TC-APP-009-VAL-0170": {
+      "verdict": "PASS",
+      "observed": "«lockinPeriodFrequencyType» valor 4: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.lockinPeriodFrequencyType.is.not.within.expected.range]",
+      "evidence": [],
+      "ms": 37
+    },
+    "TC-APP-009-VAL-0171": {
+      "verdict": "FAIL",
+      "observed": "«linkAccountId» ausente: PUT /v1/fixeddepositaccounts/291 → HTTP 200 · «linkAccountId» valor 0: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.linkAccountId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 62
+    },
+    "TC-APP-009-VAL-0172": {
+      "verdict": "PASS",
+      "observed": "«linkAccountId» valor 0: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.linkAccountId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 31
+    },
+    "TC-APP-009-VAL-0173": {
+      "verdict": "FAIL",
+      "observed": "«maturityInstructionId» ausente: PUT /v1/fixeddepositaccounts/291 → HTTP 500 · «maturityInstructionId» valor 9999 fuera de enumeración: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.maturityInstructionId.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 58
+    },
+    "TC-APP-009-VAL-0174": {
+      "verdict": "FAIL",
+      "observed": "«transferToSavingsId» ausente: PUT /v1/fixeddepositaccounts/291 → HTTP 200 · «transferToSavingsId» valor 0: PUT /v1/fixeddepositaccounts/291 → HTTP 403 [error.msg.savingsaccount.unknown.data.integrity.issue, error.msg.savingsaccount.unknown.data.integrity.issue]",
+      "evidence": [],
+      "ms": 64
+    },
+    "TC-APP-009-VAL-0175": {
+      "verdict": "FAIL",
+      "observed": "«preClosurePenalInterest» valor -1: POST /v1/fixeddepositaccounts → HTTP 200",
+      "evidence": [],
+      "ms": 73
+    },
+    "TC-APP-009-VAL-0176": {
+      "verdict": "FAIL",
+      "observed": "«preClosurePenalInterestOnTypeId» valor 9999 fuera de enumeración: POST /v1/fixeddepositaccounts → HTTP 200",
+      "evidence": [],
+      "ms": 37
+    },
+    "TC-APP-009-VAL-0177": {
+      "verdict": "PASS",
+      "observed": "«minDepositTerm» valor 0: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.minDepositTerm.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-VAL-0178": {
+      "verdict": "PASS",
+      "observed": "«maxDepositTerm» valor 0: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.maxDepositTerm.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 32
+    },
+    "TC-APP-009-VAL-0179": {
+      "verdict": "PASS",
+      "observed": "«minDepositTermTypeId» valor 9999 fuera de enumeración: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.minDepositTermTypeId.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 34
+    },
+    "TC-APP-009-VAL-0180": {
+      "verdict": "PASS",
+      "observed": "«maxDepositTermTypeId» valor 9999 fuera de enumeración: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.maxDepositTermTypeId.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-VAL-0181": {
+      "verdict": "PASS",
+      "observed": "«inMultiplesOfDepositTerm» valor 0: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.inMultiplesOfDepositTerm.not.greater.than.zero, validation.msg.fixeddepositaccount.inMultiplesOfDepositTermTypeId.must.be.provided.when.inMultiplesOfDepositTerm.is.0, validation.msg.fixeddepositaccount.inMultiplesOfDepositTermTypeId.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 31
+    },
+    "TC-APP-009-VAL-0182": {
+      "verdict": "FAIL",
+      "observed": "«inMultiplesOfDepositTermTypeId» valor 9999 fuera de enumeración: POST /v1/fixeddepositaccounts → HTTP 200",
+      "evidence": [],
+      "ms": 38
+    },
+    "TC-APP-009-VAL-0183": {
+      "verdict": "PASS",
+      "observed": "«depositAmount» ausente: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.depositAmount.cannot.be.blank] · «depositAmount» valor 0: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.depositAmount.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 57
+    },
+    "TC-APP-009-VAL-0184": {
+      "verdict": "PASS",
+      "observed": "«depositPeriod» ausente: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.depositPeriod.cannot.be.blank] · «depositPeriod» valor 0: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.depositPeriod.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 57
+    },
+    "TC-APP-009-VAL-0185": {
+      "verdict": "PASS",
+      "observed": "«depositPeriodFrequencyId» valor 9999 fuera de enumeración: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.depositPeriodFrequencyId.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-VAL-0186": {
+      "verdict": "PASS",
+      "observed": "«depositAmount» ausente: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.depositAmount.cannot.be.blank] · «depositAmount» valor 0: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.depositAmount.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 54
+    },
+    "TC-APP-009-VAL-0187": {
+      "verdict": "PASS",
+      "observed": "«depositPeriod» ausente: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.depositPeriod.cannot.be.blank] · «depositPeriod» valor 0: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.depositPeriod.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 54
+    },
+    "TC-APP-009-VAL-0188": {
+      "verdict": "PASS",
+      "observed": "«depositPeriod» ausente: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.depositPeriod.cannot.be.blank] · «depositPeriod» valor 0: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.depositPeriod.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 69
+    },
+    "TC-APP-009-VAL-0189": {
+      "verdict": "PASS",
+      "observed": "«depositPeriodFrequencyId» valor 9999 fuera de enumeración: PUT /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.fixeddepositaccount.depositPeriodFrequencyId.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 39
+    },
+    "TC-APP-009-VAL-0190": {
+      "verdict": "PASS",
+      "observed": "«isRateChartOverridden» ausente: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.isRateChartOverridden.cannot.be.blank]",
+      "evidence": [],
+      "ms": 33
+    },
+    "TC-APP-009-VAL-0191": {
+      "verdict": "FAIL",
+      "observed": "«nominalAnnualInterestRate» ausente: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.nominalAnnualInterestRate.cannot.be.blank] · «nominalAnnualInterestRate» valor 0: POST /v1/fixeddepositaccounts → HTTP 200",
+      "evidence": [],
+      "ms": 66
+    },
+    "TC-APP-009-VAL-0192": {
+      "verdict": "PASS",
+      "observed": "«principalAmount» ausente: GET /v1/fixeddepositaccounts/calculate-fd-interest → HTTP 400 [validation.msg.fixeddepositaccount.principalAmount.cannot.be.blank] · «principalAmount» valor 0: GET /v1/fixeddepositaccounts/calculate-fd-interest → HTTP 400 [validation.msg.fixeddepositaccount.principalAmount.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 32
+    },
+    "TC-APP-009-VAL-0193": {
+      "verdict": "PASS",
+      "observed": "«annualInterestRate» ausente: GET /v1/fixeddepositaccounts/calculate-fd-interest → HTTP 400 [validation.msg.fixeddepositaccount.annualInterestRate.cannot.be.blank]",
+      "evidence": [],
+      "ms": 15
+    },
+    "TC-APP-009-VAL-0194": {
+      "verdict": "PASS",
+      "observed": "«tenureInMonths» ausente: GET /v1/fixeddepositaccounts/calculate-fd-interest → HTTP 400 [validation.msg.fixeddepositaccount.tenureInMonths.cannot.be.blank] · «tenureInMonths» valor 0: GET /v1/fixeddepositaccounts/calculate-fd-interest → HTTP 400 [validation.msg.fixeddepositaccount.tenureInMonths.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 29
+    },
+    "TC-APP-009-VAL-0195": {
+      "verdict": "PASS",
+      "observed": "«interestPostingPeriodInMonths» ausente: GET /v1/fixeddepositaccounts/calculate-fd-interest → HTTP 400 [validation.msg.fixeddepositaccount.interestPostingPeriodInMonths.cannot.be.blank] · «interestPostingPeriodInMonths» valor 0: GET /v1/fixeddepositaccounts/calculate-fd-interest → HTTP 400 [validation.msg.fixeddepositaccount.interestPostingPeriodInMonths.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 31
+    },
+    "TC-APP-009-VAL-0196": {
+      "verdict": "PASS",
+      "observed": "«interestCompoundingPeriodInMonths» ausente: GET /v1/fixeddepositaccounts/calculate-fd-interest → HTTP 400 [validation.msg.fixeddepositaccount.interestCompoundingPeriodInMonths.cannot.be.blank]",
+      "evidence": [],
+      "ms": 16
+    },
+    "TC-APP-009-VAL-0201": {
+      "verdict": "PASS",
+      "observed": "«mandatoryRecommendedDepositAmount» ausente: POST /v1/recurringdepositaccounts → HTTP 400 [validation.msg.recurringdepositaccount.mandatoryRecommendedDepositAmount.cannot.be.blank] · «mandatoryRecommendedDepositAmount» valor 0: POST /v1/recurringdepositaccounts → HTTP 400 [validation.msg.recurringdepositaccount.mandatoryRecommendedDepositAmount.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 84
+    },
+    "TC-APP-009-VAL-0202": {
+      "verdict": "FAIL",
+      "observed": "«isMandatoryDeposit» valor no booleano: POST /v1/recurringdepositaccounts → HTTP 200",
+      "evidence": [],
+      "ms": 44
+    },
+    "TC-APP-009-VAL-0203": {
+      "verdict": "FAIL",
+      "observed": "«allowWithdrawal» valor no booleano: POST /v1/recurringdepositaccounts → HTTP 200",
+      "evidence": [],
+      "ms": 40
+    },
+    "TC-APP-009-VAL-0204": {
+      "verdict": "FAIL",
+      "observed": "«adjustAdvanceTowardsFuturePayments» valor no booleano: POST /v1/recurringdepositaccounts → HTTP 200",
+      "evidence": [],
+      "ms": 47
+    },
+    "TC-APP-009-VAL-0205": {
+      "verdict": "PASS",
+      "observed": "«isCalendarInherited» vacío: POST /v1/recurringdepositaccounts → HTTP 400 [validation.msg.recurringdepositaccount.isCalendarInherited.cannot.be.blank]",
+      "evidence": [],
+      "ms": 31
+    },
+    "TC-APP-009-VAL-0206": {
+      "verdict": "FAIL",
+      "observed": "«isCalendarInherited» ausente: POST /v1/recurringdepositaccounts → HTTP 400 [validation.msg.recurringdepositaccount.isCalendarInherited.cannot.be.blank] · «isCalendarInherited» valor no booleano: POST /v1/recurringdepositaccounts → HTTP 200",
+      "evidence": [],
+      "ms": 64
+    },
+    "TC-APP-009-VAL-0207": {
+      "verdict": "PASS",
+      "observed": "«recurringFrequencyType» vacío: POST /v1/recurringdepositaccounts → HTTP 400 [validation.msg.recurringdepositaccount.recurringFrequencyType.cannot.be.blank, validation.msg.recurringdepositaccount.recurringFrequencyType.is.not.one.of.expected.enumerations] · «recurringFrequencyType» valor 9999 fuera de enumeración: POST /v1/recurringdepositaccounts → HTTP 400 [validation.msg.recurringdepositaccount.recurringFrequencyType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 55
+    },
+    "TC-APP-009-VAL-0208": {
+      "verdict": "PASS",
+      "observed": "«recurringFrequency» ausente: POST /v1/recurringdepositaccounts → HTTP 400 [validation.msg.recurringdepositaccount.recurringFrequency.cannot.be.blank] · «recurringFrequency» valor 0: POST /v1/recurringdepositaccounts → HTTP 400 [validation.msg.recurringdepositaccount.recurringFrequency.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 63
+    },
+    "TC-APP-009-VAL-0209": {
+      "verdict": "FAIL",
+      "observed": "«isMandatoryDeposit» valor no booleano: PUT /v1/recurringdepositaccounts/300 → HTTP 200",
+      "evidence": [],
+      "ms": 84
+    },
+    "TC-APP-009-VAL-0210": {
+      "verdict": "FAIL",
+      "observed": "«allowWithdrawal» valor no booleano: PUT /v1/recurringdepositaccounts/300 → HTTP 200",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-VAL-0211": {
+      "verdict": "FAIL",
+      "observed": "«adjustAdvanceTowardsFuturePayments» valor no booleano: PUT /v1/recurringdepositaccounts/300 → HTTP 200",
+      "evidence": [],
+      "ms": 42
+    },
+    "TC-APP-009-VAL-0212": {
+      "verdict": "FAIL",
+      "observed": "«isCalendarInherited» ausente: PUT /v1/recurringdepositaccounts/300 → HTTP 400 [validation.msg.recurringdepositaccount.isCalendarInherited.cannot.be.blank] · «isCalendarInherited» valor no booleano: PUT /v1/recurringdepositaccounts/300 → HTTP 200",
+      "evidence": [],
+      "ms": 65
+    },
+    "TC-APP-009-VAL-0213": {
+      "verdict": "PASS",
+      "observed": "«recurringFrequencyType» vacío: PUT /v1/recurringdepositaccounts/300 → HTTP 400 [validation.msg.recurringdepositaccount.recurringFrequencyType.cannot.be.blank, validation.msg.recurringdepositaccount.recurringFrequencyType.is.not.one.of.expected.enumerations] · «recurringFrequencyType» valor 9999 fuera de enumeración: PUT /v1/recurringdepositaccounts/300 → HTTP 400 [validation.msg.recurringdepositaccount.recurringFrequencyType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 59
+    },
+    "TC-APP-009-VAL-0214": {
+      "verdict": "PASS",
+      "observed": "«recurringFrequency» ausente: PUT /v1/recurringdepositaccounts/300 → HTTP 400 [validation.msg.recurringdepositaccount.recurringFrequency.cannot.be.blank] · «recurringFrequency» valor 0: PUT /v1/recurringdepositaccounts/300 → HTTP 400 [validation.msg.recurringdepositaccount.recurringFrequency.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 61
+    },
+    "TC-APP-009-VAL-0215": {
+      "verdict": "FAIL",
+      "observed": "«chargeId» valor 0: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.missing.monthDayFormat.parameter]",
+      "evidence": [],
+      "ms": 27
+    },
+    "TC-APP-009-VAL-0216": {
+      "verdict": "FAIL",
+      "observed": "«amount» ausente: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.missing.monthDayFormat.parameter] · «amount» valor 0: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.missing.monthDayFormat.parameter]",
+      "evidence": [],
+      "ms": 61
+    },
+    "TC-APP-009-VAL-0217": {
+      "verdict": "PASS",
+      "observed": "«feeOnMonthDay» ausente: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.feeOnMonthDay.cannot.be.blank]",
+      "evidence": [],
+      "ms": 29
+    },
+    "TC-APP-009-VAL-0218": {
+      "verdict": "FAIL",
+      "observed": "«feeInterval» ausente: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.missing.monthDayFormat.parameter] · «feeInterval» valor 13: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.missing.monthDayFormat.parameter]",
+      "evidence": [],
+      "ms": 65
+    },
+    "TC-APP-009-VAL-0219": {
+      "verdict": "PASS",
+      "observed": "«withHoldTax» valor no booleano: POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.withHoldTax.value.should.true.or.false]",
+      "evidence": [],
+      "ms": 27
+    },
+    "TC-APP-009-VAL-0220": {
+      "verdict": "PASS",
+      "observed": "«transactionDate» ausente: POST /v1/recurringdepositaccounts/301/transactions → HTTP 400 [validation.msg.recurringdepositaccount.transactionDate.cannot.be.blank]",
+      "evidence": [],
+      "ms": 115
+    },
+    "TC-APP-009-VAL-0221": {
+      "verdict": "PASS",
+      "observed": "«transactionAmount» ausente: POST /v1/recurringdepositaccounts/301/transactions → HTTP 400 [validation.msg.recurringdepositaccount.transactionAmount.cannot.be.blank] · «transactionAmount» valor 0: POST /v1/recurringdepositaccounts/301/transactions → HTTP 400 [validation.msg.recurringdepositaccount.transactionAmount.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 57
+    },
+    "TC-APP-009-VAL-0222": {
+      "verdict": "PASS",
+      "observed": "«paymentTypeId» valor 0: POST /v1/recurringdepositaccounts/301/transactions → HTTP 400 [validation.msg.recurringdepositaccount.paymentTypeId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-VAL-0223": {
+      "verdict": "NOT_EXECUTABLE",
+      "observed": "El parámetro no es admitido por la operación de referencia («paymentDetailParameterName» longitud 51: POST /v1/recurringdepositaccounts/301/transactions → HTTP 400 [error.msg.parameter.unsupported]); la validación pertenece a otro flujo.",
+      "ms": 28
+    },
+    "TC-APP-009-VAL-0226": {
+      "verdict": "PASS",
+      "observed": "«activatedOnDate» ausente: POST /v1/fixeddepositaccounts/291 → HTTP 400 [validation.msg.savingsaccount.activatedOnDate.cannot.be.blank]",
+      "evidence": [],
+      "ms": 31
+    },
+    "TC-APP-009-VAL-0227": {
+      "verdict": "PASS",
+      "observed": "«closedOnDate» ausente: POST /v1/fixeddepositaccounts/302 → HTTP 400 [validation.msg.fixeddepositaccount.closedOnDate.cannot.be.blank]",
+      "evidence": [],
+      "ms": 112
+    },
+    "TC-APP-009-VAL-0228": {
+      "verdict": "PASS",
+      "observed": "«closedOnDate» ausente: POST /v1/fixeddepositaccounts/302 → HTTP 400 [validation.msg.fixeddepositaccount.closedOnDate.cannot.be.blank]",
+      "evidence": [],
+      "ms": 34
+    },
+    "TC-APP-009-VAL-0229": {
+      "verdict": "PASS",
+      "observed": "«onAccountClosureId» vacío: POST /v1/fixeddepositaccounts/302 → HTTP 400 [validation.msg.fixeddepositaccount.onAccountClosureId.cannot.be.blank, validation.msg.fixeddepositaccount.onAccountClosureId.is.not.one.of.expected.enumerations] · «onAccountClosureId» valor 9999 fuera de enumeración: POST /v1/fixeddepositaccounts/302 → HTTP 400 [validation.msg.fixeddepositaccount.onAccountClosureId.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 56
+    },
+    "TC-APP-009-VAL-0233": {
+      "verdict": "PASS",
+      "observed": "«paymentTypeId» valor 0: POST /v1/fixeddepositaccounts/302 → HTTP 400 [validation.msg.fixeddepositaccount.paymentTypeId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 31
+    },
+    "TC-APP-009-VAL-0234": {
+      "verdict": "NOT_EXECUTABLE",
+      "observed": "El parámetro no es admitido por la operación de referencia («paymentDetailParameterName» longitud 51: POST /v1/fixeddepositaccounts/302 → HTTP 400 [error.msg.parameter.unsupported]); la validación pertenece a otro flujo.",
+      "ms": 30
+    },
+    "TC-APP-009-VAL-0239": {
+      "verdict": "PASS",
+      "observed": "«name» vacío: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.name.cannot.be.blank] · «name» longitud 101: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.name.exceeds.max.length]",
+      "evidence": [],
+      "ms": 58
+    },
+    "TC-APP-009-VAL-0240": {
+      "verdict": "PASS",
+      "observed": "«shortName» vacío: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.shortName.cannot.be.blank] · «shortName» longitud 9: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.shortName.exceeds.max.length]",
+      "evidence": [],
+      "ms": 58
+    },
+    "TC-APP-009-VAL-0241": {
+      "verdict": "PASS",
+      "observed": "«description» vacío: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.description.cannot.be.blank] · «description» longitud 501: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.description.exceeds.max.length]",
+      "evidence": [],
+      "ms": 57
+    },
+    "TC-APP-009-VAL-0242": {
+      "verdict": "PASS",
+      "observed": "«currencyCode» vacío: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.currencyCode.cannot.be.blank]",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-VAL-0243": {
+      "verdict": "PASS",
+      "observed": "«digitsAfterDecimal» ausente: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.digitsAfterDecimal.cannot.be.blank] · «digitsAfterDecimal» valor 7: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.digitsAfterDecimal.is.not.within.expected.range]",
+      "evidence": [],
+      "ms": 59
+    },
+    "TC-APP-009-VAL-0244": {
+      "verdict": "PASS",
+      "observed": "«inMultiplesOf» valor -1: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.inMultiplesOf.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 25
+    },
+    "TC-APP-009-VAL-0245": {
+      "verdict": "PASS",
+      "observed": "«nominalAnnualInterestRate» ausente: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.nominalAnnualInterestRate.cannot.be.blank] · «nominalAnnualInterestRate» valor -1: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.nominalAnnualInterestRate.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 59
+    },
+    "TC-APP-009-VAL-0246": {
+      "verdict": "PASS",
+      "observed": "«interestCompoundingPeriodType» ausente: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.interestCompoundingPeriodType.cannot.be.blank, validation.msg.fixeddepositproduct.interestCompoundingPeriodType.is.not.one.of.expected.enumerations] · «interestCompoundingPeriodType» valor 9999 fuera de enumeración: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.interestCompoundingPeriodType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 57
+    },
+    "TC-APP-009-VAL-0247": {
+      "verdict": "PASS",
+      "observed": "«interestPostingPeriodType» ausente: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.interestPostingPeriodType.cannot.be.blank, validation.msg.fixeddepositproduct.interestPostingPeriodType.is.not.one.of.expected.enumerations] · «interestPostingPeriodType» valor 9999 fuera de enumeración: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.interestPostingPeriodType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 53
+    },
+    "TC-APP-009-VAL-0248": {
+      "verdict": "PASS",
+      "observed": "«interestCalculationType» ausente: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.interestCalculationType.cannot.be.blank, validation.msg.fixeddepositproduct.interestCalculationType.is.not.one.of.expected.enumerations] · «interestCalculationType» valor 9999 fuera de enumeración: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.interestCalculationType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 59
+    },
+    "TC-APP-009-VAL-0249": {
+      "verdict": "PASS",
+      "observed": "«interestCalculationDaysInYearType» ausente: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.interestCalculationDaysInYearType.cannot.be.blank, validation.msg.fixeddepositproduct.interestCalculationDaysInYearType.is.not.one.of.expected.enumerations] · «interestCalculationDaysInYearType» valor 9999 fuera de enumeración: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.interestCalculationDaysInYearType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 54
+    },
+    "TC-APP-009-VAL-0250": {
+      "verdict": "PASS",
+      "observed": "«lockinPeriodFrequency» valor -1: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.lockinPeriodFrequency.not.zero.or.greater, validation.msg.fixeddepositproduct.lockinPeriodFrequencyType.cannot.be.blank]",
+      "evidence": [],
+      "ms": 27
+    },
+    "TC-APP-009-VAL-0251": {
+      "verdict": "FAIL",
+      "observed": "«lockinPeriodFrequencyType» ausente: POST /v1/fixeddepositproducts → HTTP 200 · «lockinPeriodFrequencyType» valor 4: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.lockinPeriodFrequencyType.is.not.within.expected.range, validation.msg.fixeddepositproduct.lockinPeriodFrequency.cannot.be.blank]",
+      "evidence": [],
+      "ms": 53
+    },
+    "TC-APP-009-VAL-0252": {
+      "verdict": "PASS",
+      "observed": "«lockinPeriodFrequencyType» valor 4: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.lockinPeriodFrequencyType.is.not.within.expected.range, validation.msg.fixeddepositproduct.lockinPeriodFrequency.cannot.be.blank]",
+      "evidence": [],
+      "ms": 29
+    },
+    "TC-APP-009-VAL-0253": {
+      "verdict": "FAIL",
+      "observed": "«lockinPeriodFrequency» ausente: POST /v1/fixeddepositproducts → HTTP 200 · «lockinPeriodFrequency» valor -1: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.lockinPeriodFrequency.not.zero.or.greater, validation.msg.fixeddepositproduct.lockinPeriodFrequencyType.cannot.be.blank]",
+      "evidence": [],
+      "ms": 54
+    },
+    "TC-APP-009-VAL-0254": {
+      "verdict": "NOT_EXECUTABLE",
+      "observed": "El parámetro no es admitido por la operación de referencia («minBalanceForInterestCalculation» valor -1: POST /v1/fixeddepositproducts → HTTP 400 [error.msg.parameter.unsupported]); la validación pertenece a otro flujo.",
+      "ms": 29
+    },
+    "TC-APP-009-VAL-0255": {
+      "verdict": "PASS",
+      "observed": "«accountingRule» ausente: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.accountingRule.cannot.be.blank] · «accountingRule» valor 4: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.accountingRule.is.not.within.expected.range]",
+      "evidence": [],
+      "ms": 53
+    },
+    "TC-APP-009-VAL-0256": {
+      "verdict": "FAIL",
+      "observed": "«preClosurePenalInterest» valor -1: POST /v1/fixeddepositproducts → HTTP 200",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-VAL-0257": {
+      "verdict": "FAIL",
+      "observed": "«preClosurePenalInterestOnTypeId» valor 9999 fuera de enumeración: POST /v1/fixeddepositproducts → HTTP 200",
+      "evidence": [],
+      "ms": 23
+    },
+    "TC-APP-009-VAL-0258": {
+      "verdict": "PASS",
+      "observed": "«minDepositTerm» ausente: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.minDepositTerm.cannot.be.blank] · «minDepositTerm» valor 0: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.minDepositTerm.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 97
+    },
+    "TC-APP-009-VAL-0259": {
+      "verdict": "PASS",
+      "observed": "«maxDepositTerm» valor 0: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.maxDepositTerm.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 37
+    },
+    "TC-APP-009-VAL-0260": {
+      "verdict": "PASS",
+      "observed": "«minDepositTermTypeId» valor 9999 fuera de enumeración: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.minDepositTermTypeId.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-VAL-0261": {
+      "verdict": "PASS",
+      "observed": "«maxDepositTermTypeId» valor 9999 fuera de enumeración: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.maxDepositTermTypeId.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 35
+    },
+    "TC-APP-009-VAL-0262": {
+      "verdict": "PASS",
+      "observed": "«inMultiplesOfDepositTerm» valor 0: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.inMultiplesOfDepositTerm.not.greater.than.zero, validation.msg.fixeddepositproduct.inMultiplesOfDepositTermTypeId.must.be.provided.when.inMultiplesOfDepositTerm.is.0, validation.msg.fixeddepositproduct.inMultiplesOfDepositTermTypeId.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 34
+    },
+    "TC-APP-009-VAL-0263": {
+      "verdict": "FAIL",
+      "observed": "«inMultiplesOfDepositTermTypeId» valor 9999 fuera de enumeración: POST /v1/fixeddepositproducts → HTTP 200",
+      "evidence": [],
+      "ms": 24
+    },
+    "TC-APP-009-VAL-0264": {
+      "verdict": "FAIL",
+      "observed": "«charts» ausente: POST /v1/fixeddepositproducts → HTTP 500",
+      "evidence": [],
+      "ms": 34
+    },
+    "TC-APP-009-VAL-0265": {
+      "verdict": "PASS",
+      "observed": "«name» vacío: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.name.cannot.be.blank] · «name» longitud 101: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.name.exceeds.max.length]",
+      "evidence": [],
+      "ms": 62
+    },
+    "TC-APP-009-VAL-0266": {
+      "verdict": "PASS",
+      "observed": "«shortName» vacío: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.shortName.cannot.be.blank] · «shortName» longitud 9: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.shortName.exceeds.max.length]",
+      "evidence": [],
+      "ms": 51
+    },
+    "TC-APP-009-VAL-0267": {
+      "verdict": "PASS",
+      "observed": "«description» vacío: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.description.cannot.be.blank] · «description» longitud 501: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.description.exceeds.max.length]",
+      "evidence": [],
+      "ms": 51
+    },
+    "TC-APP-009-VAL-0268": {
+      "verdict": "PASS",
+      "observed": "«currencyCode» vacío: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.currencyCode.cannot.be.blank]",
+      "evidence": [],
+      "ms": 25
+    },
+    "TC-APP-009-VAL-0269": {
+      "verdict": "PASS",
+      "observed": "«digitsAfterDecimal» ausente: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.digitsAfterDecimal.cannot.be.blank] · «digitsAfterDecimal» valor 7: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.digitsAfterDecimal.is.not.within.expected.range]",
+      "evidence": [],
+      "ms": 53
+    },
+    "TC-APP-009-VAL-0270": {
+      "verdict": "PASS",
+      "observed": "«inMultiplesOf» valor -1: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.inMultiplesOf.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-VAL-0271": {
+      "verdict": "PASS",
+      "observed": "«nominalAnnualInterestRate» ausente: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.nominalAnnualInterestRate.cannot.be.blank] · «nominalAnnualInterestRate» valor -1: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.nominalAnnualInterestRate.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 57
+    },
+    "TC-APP-009-VAL-0272": {
+      "verdict": "PASS",
+      "observed": "«interestCompoundingPeriodType» ausente: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.interestCompoundingPeriodType.cannot.be.blank, validation.msg.fixeddepositproduct.interestCompoundingPeriodType.is.not.one.of.expected.enumerations] · «interestCompoundingPeriodType» valor 9999 fuera de enumeración: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.interestCompoundingPeriodType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 59
+    },
+    "TC-APP-009-VAL-0273": {
+      "verdict": "PASS",
+      "observed": "«interestCalculationType» ausente: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.interestCalculationType.cannot.be.blank] · «interestCalculationType» valor 3: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.interestCalculationType.is.not.within.expected.range]",
+      "evidence": [],
+      "ms": 61
+    },
+    "TC-APP-009-VAL-0274": {
+      "verdict": "PASS",
+      "observed": "«interestCalculationDaysInYearType» ausente: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.interestCalculationDaysInYearType.cannot.be.blank, validation.msg.fixeddepositproduct.interestCalculationDaysInYearType.is.not.one.of.expected.enumerations] · «interestCalculationDaysInYearType» valor 9999 fuera de enumeración: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.interestCalculationDaysInYearType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 57
+    },
+    "TC-APP-009-VAL-0275": {
+      "verdict": "NOT_EXECUTABLE",
+      "observed": "El parámetro no es admitido por la operación de referencia («minRequiredOpeningBalance» valor -1: PUT /v1/fixeddepositproducts/137 → HTTP 400 [error.msg.parameter.unsupported]); la validación pertenece a otro flujo.",
+      "ms": 31
+    },
+    "TC-APP-009-VAL-0276": {
+      "verdict": "PASS",
+      "observed": "«lockinPeriodFrequency» valor -1: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.lockinPeriodFrequency.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 27
+    },
+    "TC-APP-009-VAL-0277": {
+      "verdict": "PASS",
+      "observed": "«lockinPeriodFrequencyType» valor 4: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.lockinPeriodFrequencyType.is.not.within.expected.range]",
+      "evidence": [],
+      "ms": 33
+    },
+    "TC-APP-009-VAL-0278": {
+      "verdict": "NOT_EXECUTABLE",
+      "observed": "El parámetro no es admitido por la operación de referencia («withdrawalFeeForTransfers» valor no booleano: PUT /v1/fixeddepositproducts/137 → HTTP 400 [error.msg.parameter.unsupported]); la validación pertenece a otro flujo.",
+      "ms": 34
+    },
+    "TC-APP-009-VAL-0279": {
+      "verdict": "NOT_EXECUTABLE",
+      "observed": "El parámetro no es admitido por la operación de referencia («feeAmount» valor -1: PUT /v1/fixeddepositproducts/137 → HTTP 400 [error.msg.parameter.unsupported]); la validación pertenece a otro flujo.",
+      "ms": 30
+    },
+    "TC-APP-009-VAL-0281": {
+      "verdict": "NOT_EXECUTABLE",
+      "observed": "El parámetro no es admitido por la operación de referencia («minBalanceForInterestCalculation» valor -1: PUT /v1/fixeddepositproducts/137 → HTTP 400 [error.msg.parameter.unsupported]); la validación pertenece a otro flujo.",
+      "ms": 32
+    },
+    "TC-APP-009-VAL-0288": {
+      "verdict": "PASS",
+      "observed": "«preClosurePenalApplicable» ausente: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.preClosurePenalApplicable.cannot.be.blank]",
+      "evidence": [],
+      "ms": 27
+    },
+    "TC-APP-009-VAL-0289": {
+      "verdict": "PASS",
+      "observed": "«preClosurePenalInterest» ausente: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.preClosurePenalInterest.cannot.be.blank] · «preClosurePenalInterest» valor -1: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.preClosurePenalInterest.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 63
+    },
+    "TC-APP-009-VAL-0290": {
+      "verdict": "PASS",
+      "observed": "«preClosurePenalInterestOnTypeId» ausente: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.preClosurePenalInterestOnTypeId.cannot.be.blank, validation.msg.fixeddepositproduct.preClosurePenalInterestOnTypeId.is.not.one.of.expected.enumerations] · «preClosurePenalInterestOnTypeId» valor 9999 fuera de enumeración: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.preClosurePenalInterestOnTypeId.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 60
+    },
+    "TC-APP-009-VAL-0291": {
+      "verdict": "PASS",
+      "observed": "«minDepositTerm» valor 0: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.minDepositTerm.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 27
+    },
+    "TC-APP-009-VAL-0292": {
+      "verdict": "PASS",
+      "observed": "«maxDepositTerm» valor 0: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.maxDepositTerm.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-VAL-0293": {
+      "verdict": "PASS",
+      "observed": "«minDepositTermTypeId» valor 9999 fuera de enumeración: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.minDepositTermTypeId.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-VAL-0294": {
+      "verdict": "PASS",
+      "observed": "«maxDepositTermTypeId» valor 9999 fuera de enumeración: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.maxDepositTermTypeId.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-VAL-0295": {
+      "verdict": "PASS",
+      "observed": "«inMultiplesOfDepositTerm» valor 0: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.inMultiplesOfDepositTerm.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 31
+    },
+    "TC-APP-009-VAL-0296": {
+      "verdict": "PASS",
+      "observed": "«inMultiplesOfDepositTermTypeId» valor 9999 fuera de enumeración: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.inMultiplesOfDepositTermTypeId.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-VAL-0297": {
+      "verdict": "FAIL",
+      "observed": "«isMandatoryDeposit» valor no booleano: POST /v1/recurringdepositproducts → HTTP 200",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-VAL-0298": {
+      "verdict": "FAIL",
+      "observed": "«allowWithdrawal» valor no booleano: POST /v1/recurringdepositproducts → HTTP 200",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-VAL-0299": {
+      "verdict": "FAIL",
+      "observed": "«adjustAdvanceTowardsFuturePayments» valor no booleano: POST /v1/recurringdepositproducts → HTTP 200",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-VAL-0300": {
+      "verdict": "FAIL",
+      "observed": "«isMandatoryDeposit» valor no booleano: PUT /v1/recurringdepositproducts/138 → HTTP 200",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-VAL-0301": {
+      "verdict": "FAIL",
+      "observed": "«allowWithdrawal» valor no booleano: PUT /v1/recurringdepositproducts/138 → HTTP 200",
+      "evidence": [],
+      "ms": 23
+    },
+    "TC-APP-009-VAL-0302": {
+      "verdict": "FAIL",
+      "observed": "«adjustAdvanceTowardsFuturePayments» valor no booleano: PUT /v1/recurringdepositproducts/138 → HTTP 200",
+      "evidence": [],
+      "ms": 23
+    },
+    "TC-APP-009-VAL-0303": {
+      "verdict": "PASS",
+      "observed": "«depositAmount» ausente: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.depositAmount.cannot.be.blank] · «depositAmount» valor 0: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.depositAmount.not.greater.than.zero, validation.msg.fixeddepositproduct.depositAmount.amount.is.not.within.min.max.range]",
+      "evidence": [],
+      "ms": 60
+    },
+    "TC-APP-009-VAL-0304": {
+      "verdict": "PASS",
+      "observed": "«minDepositAmount» ausente: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.minDepositAmount.cannot.be.blank] · «minDepositAmount» valor 0: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.minDepositAmount.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 56
+    },
+    "TC-APP-009-VAL-0305": {
+      "verdict": "PASS",
+      "observed": "«maxDepositAmount» ausente: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.maxDepositAmount.cannot.be.blank] · «maxDepositAmount» valor 0: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.maxDepositAmount.not.greater.than.zero, validation.msg.fixeddepositproduct.maxDepositAmount.is.less.than.min]",
+      "evidence": [],
+      "ms": 63
+    },
+    "TC-APP-009-VAL-0310": {
+      "verdict": "PASS",
+      "observed": "«depositAmount» ausente: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.depositAmount.cannot.be.blank] · «depositAmount» valor 0: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.depositAmount.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 55
+    },
+    "TC-APP-009-VAL-0311": {
+      "verdict": "PASS",
+      "observed": "«minDepositAmount» ausente: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.minDepositAmount.cannot.be.blank] · «minDepositAmount» valor 0: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.minDepositAmount.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 53
+    },
+    "TC-APP-009-VAL-0312": {
+      "verdict": "PASS",
+      "observed": "«maxDepositAmount» ausente: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.maxDepositAmount.cannot.be.blank] · «maxDepositAmount» valor 0: PUT /v1/fixeddepositproducts/137 → HTTP 400 [validation.msg.fixeddepositproduct.maxDepositAmount.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 57
+    },
+    "TC-APP-009-VAL-0317": {
+      "verdict": "PASS",
+      "observed": "«withHoldTax» valor no booleano: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.withHoldTax.value.should.true.or.false]",
+      "evidence": [],
+      "ms": 29
+    },
+    "TC-APP-009-VAL-0318": {
+      "verdict": "PASS",
+      "observed": "«taxGroupId» valor 0: POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.taxGroupId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 31
+    },
+    "TC-APP-009-VAL-0319": {
+      "verdict": "FAIL",
+      "observed": "«taxGroupId» vacío: POST /v1/fixeddepositproducts → HTTP 200",
+      "evidence": [],
+      "ms": 24
+    },
+    "TC-APP-009-VAL-0320": {
+      "verdict": "FAIL",
+      "observed": "«taxGroupId» vacío: POST /v1/fixeddepositproducts → HTTP 200",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-VAL-0321": {
+      "verdict": "PASS",
+      "observed": "«amount» ausente: PUT /v1/savingsaccounts/303/charges/38 → HTTP 400 [validation.msg.savingsaccountcharge.amount.cannot.be.blank] · «amount» valor 0: PUT /v1/savingsaccounts/303/charges/38 → HTTP 400 [validation.msg.savingsaccountcharge.amount.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 229
+    },
+    "TC-APP-009-VAL-0322": {
+      "verdict": "PASS",
+      "observed": "«dueDate» ausente: PUT /v1/savingsaccounts/303/charges/38 → HTTP 400 [validation.msg.savingsaccountcharge.amount.cannot.be.blank, validation.msg.savingsaccountcharge.dueDate.cannot.be.blank]",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-VAL-0323": {
+      "verdict": "PASS",
+      "observed": "«feeOnMonthDay» ausente: PUT /v1/savingsaccounts/303/charges/38 → HTTP 400 [validation.msg.savingsaccountcharge.amount.cannot.be.blank, validation.msg.savingsaccountcharge.feeOnMonthDay.cannot.be.blank]",
+      "evidence": [],
+      "ms": 27
+    },
+    "TC-APP-009-VAL-0324": {
+      "verdict": "PASS",
+      "observed": "«feeInterval» ausente: PUT /v1/savingsaccounts/303/charges/38 → HTTP 400 [validation.msg.savingsaccountcharge.amount.cannot.be.blank, validation.msg.savingsaccountcharge.feeInterval.cannot.be.blank] · «feeInterval» valor 13: PUT /v1/savingsaccounts/303/charges/38 → HTTP 400 [validation.msg.savingsaccountcharge.amount.cannot.be.blank, validation.msg.savingsaccountcharge.feeInterval.is.not.within.expected.range]",
+      "evidence": [],
+      "ms": 54
+    },
+    "TC-APP-009-VAL-0325": {
+      "verdict": "PASS",
+      "observed": "«amount» ausente: POST /v1/savingsaccounts/303/charges/38 → HTTP 400 [validation.msg.savingsaccountcharge.amount.cannot.be.blank] · «amount» valor 0: POST /v1/savingsaccounts/303/charges/38 → HTTP 400 [validation.msg.savingsaccountcharge.amount.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 53
+    },
+    "TC-APP-009-VAL-0326": {
+      "verdict": "PASS",
+      "observed": "«dueDate» ausente: POST /v1/savingsaccounts/303/charges/38 → HTTP 400 [validation.msg.savingsaccountcharge.dueDate.cannot.be.blank]",
+      "evidence": [],
+      "ms": 32
+    },
+    "TC-APP-009-VAL-0327": {
+      "verdict": "PASS",
+      "observed": "«chargeId» ausente: POST /v1/savingsaccounts/303/charges → HTTP 400 [validation.msg.savingsaccountcharge.chargeId.cannot.be.blank] · «chargeId» valor 0: POST /v1/savingsaccounts/303/charges → HTTP 400 [validation.msg.savingsaccountcharge.chargeId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 61
+    },
+    "TC-APP-009-VAL-0328": {
+      "verdict": "PASS",
+      "observed": "«amount» ausente: POST /v1/savingsaccounts/303/charges → HTTP 400 [validation.msg.savingsaccountcharge.amount.cannot.be.blank] · «amount» valor 0: POST /v1/savingsaccounts/303/charges → HTTP 400 [validation.msg.savingsaccountcharge.amount.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 58
+    },
+    "TC-APP-009-VAL-0329": {
+      "verdict": "PASS",
+      "observed": "«dueDate» ausente: POST /v1/savingsaccounts/303/charges → HTTP 400 [validation.msg.savingsaccountcharge.dueDate.cannot.be.blank]",
+      "evidence": [],
+      "ms": 27
+    },
+    "TC-APP-009-VAL-0330": {
+      "verdict": "PASS",
+      "observed": "«feeOnMonthDay» ausente: POST /v1/savingsaccounts/303/charges → HTTP 400 [validation.msg.savingsaccountcharge.feeOnMonthDay.cannot.be.blank]",
+      "evidence": [],
+      "ms": 27
+    },
+    "TC-APP-009-VAL-0331": {
+      "verdict": "PASS",
+      "observed": "«clientId» valor 0: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.clientId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 25
+    },
+    "TC-APP-009-VAL-0332": {
+      "verdict": "PASS",
+      "observed": "«groupId» valor 0: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.groupId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 25
+    },
+    "TC-APP-009-VAL-0333": {
+      "verdict": "PASS",
+      "observed": "«clientId» ausente: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.clientId.cannot.be.blank] · «clientId» valor 0: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.clientId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 52
+    },
+    "TC-APP-009-VAL-0334": {
+      "verdict": "PASS",
+      "observed": "«productId» ausente: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.productId.cannot.be.blank] · «productId» valor 0: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.productId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 53
+    },
+    "TC-APP-009-VAL-0335": {
+      "verdict": "PASS",
+      "observed": "«fieldOfficerId» valor 0: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.fieldOfficerId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 29
+    },
+    "TC-APP-009-VAL-0336": {
+      "verdict": "PASS",
+      "observed": "«submittedOnDate» ausente: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.submittedOnDate.cannot.be.blank]",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-VAL-0337": {
+      "verdict": "PASS",
+      "observed": "«accountNo» vacío: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.accountNo.cannot.be.blank] · «accountNo» longitud 21: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.accountNo.exceeds.max.length]",
+      "evidence": [],
+      "ms": 63
+    },
+    "TC-APP-009-VAL-0338": {
+      "verdict": "PASS",
+      "observed": "«externalId» longitud 101: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.externalId.exceeds.max.length]",
+      "evidence": [],
+      "ms": 36
+    },
+    "TC-APP-009-VAL-0339": {
+      "verdict": "PASS",
+      "observed": "«nominalAnnualInterestRate» ausente: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.nominalAnnualInterestRate.cannot.be.blank] · «nominalAnnualInterestRate» valor -1: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.nominalAnnualInterestRate.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 58
+    },
+    "TC-APP-009-VAL-0340": {
+      "verdict": "PASS",
+      "observed": "«interestCompoundingPeriodType» ausente: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.interestCompoundingPeriodType.cannot.be.blank, validation.msg.savingsaccount.interestCompoundingPeriodType.is.not.one.of.expected.enumerations] · «interestCompoundingPeriodType» valor 9999 fuera de enumeración: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.interestCompoundingPeriodType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 65
+    },
+    "TC-APP-009-VAL-0341": {
+      "verdict": "PASS",
+      "observed": "«interestPostingPeriodType» ausente: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.interestPostingPeriodType.cannot.be.blank, validation.msg.savingsaccount.interestPostingPeriodType.is.not.one.of.expected.enumerations] · «interestPostingPeriodType» valor 9999 fuera de enumeración: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.interestPostingPeriodType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 59
+    },
+    "TC-APP-009-VAL-0342": {
+      "verdict": "PASS",
+      "observed": "«interestCalculationType» ausente: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.interestCalculationType.cannot.be.blank, validation.msg.savingsaccount.interestCalculationType.is.not.one.of.expected.enumerations] · «interestCalculationType» valor 9999 fuera de enumeración: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.interestCalculationType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 53
+    },
+    "TC-APP-009-VAL-0343": {
+      "verdict": "PASS",
+      "observed": "«interestCalculationDaysInYearType» ausente: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.interestCalculationDaysInYearType.cannot.be.blank, validation.msg.savingsaccount.interestCalculationDaysInYearType.is.not.one.of.expected.enumerations] · «interestCalculationDaysInYearType» valor 9999 fuera de enumeración: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.interestCalculationDaysInYearType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 53
+    },
+    "TC-APP-009-VAL-0344": {
+      "verdict": "PASS",
+      "observed": "«minRequiredOpeningBalance» valor -1: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.minRequiredOpeningBalance.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-VAL-0345": {
+      "verdict": "PASS",
+      "observed": "«lockinPeriodFrequency» valor -1: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.lockinPeriodFrequency.not.zero.or.greater, validation.msg.savingsaccount.lockinPeriodFrequency.is.not.within.expected.range]",
+      "evidence": [],
+      "ms": 25
+    },
+    "TC-APP-009-VAL-0346": {
+      "verdict": "FAIL",
+      "observed": "«lockinPeriodFrequency» ausente: POST /v1/savingsaccounts → HTTP 200 · «lockinPeriodFrequency» valor 4: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.lockinPeriodFrequency.is.not.within.expected.range]",
+      "evidence": [],
+      "ms": 60
+    },
+    "TC-APP-009-VAL-0347": {
+      "verdict": "PASS",
+      "observed": "«lockinPeriodFrequencyType» valor 4: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.lockinPeriodFrequencyType.is.not.within.expected.range, validation.msg.savingsaccount.lockinPeriodFrequency.cannot.be.blank]",
+      "evidence": [],
+      "ms": 27
+    },
+    "TC-APP-009-VAL-0348": {
+      "verdict": "FAIL",
+      "observed": "«lockinPeriodFrequency» ausente: POST /v1/savingsaccounts → HTTP 200 · «lockinPeriodFrequency» valor -1: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.lockinPeriodFrequency.not.zero.or.greater, validation.msg.savingsaccount.lockinPeriodFrequency.is.not.within.expected.range]",
+      "evidence": [],
+      "ms": 61
+    },
+    "TC-APP-009-VAL-0349": {
+      "verdict": "FAIL",
+      "observed": "«withdrawalFeeForTransfers» valor no booleano: POST /v1/savingsaccounts → HTTP 200",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-VAL-0350": {
+      "verdict": "PASS",
+      "observed": "«withHoldTax» valor no booleano: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.withHoldTax.value.should.true.or.false]",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-VAL-0351": {
+      "verdict": "FAIL",
+      "observed": "«datatables» ausente: POST /v1/savingsaccounts → HTTP 500",
+      "evidence": [],
+      "ms": 32
+    },
+    "TC-APP-009-VAL-0352": {
+      "verdict": "FAIL",
+      "observed": "«chargeId» valor 0: POST /v1/savingsaccounts → HTTP 400 [validation.msg.missing.monthDayFormat.parameter]",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-VAL-0353": {
+      "verdict": "FAIL",
+      "observed": "«amount» ausente: POST /v1/savingsaccounts → HTTP 400 [validation.msg.missing.monthDayFormat.parameter] · «amount» valor 0: POST /v1/savingsaccounts → HTTP 400 [validation.msg.missing.monthDayFormat.parameter]",
+      "evidence": [],
+      "ms": 53
+    },
+    "TC-APP-009-VAL-0354": {
+      "verdict": "PASS",
+      "observed": "«feeOnMonthDay» ausente: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.feeOnMonthDay.cannot.be.blank]",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-VAL-0355": {
+      "verdict": "FAIL",
+      "observed": "«feeInterval» ausente: POST /v1/savingsaccounts → HTTP 400 [validation.msg.missing.monthDayFormat.parameter] · «feeInterval» valor 13: POST /v1/savingsaccounts → HTTP 400 [validation.msg.missing.monthDayFormat.parameter]",
+      "evidence": [],
+      "ms": 57
+    },
+    "TC-APP-009-VAL-0356": {
+      "verdict": "PASS",
+      "observed": "«clientId» valor 0: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.clientId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 64
+    },
+    "TC-APP-009-VAL-0357": {
+      "verdict": "PASS",
+      "observed": "«groupId» valor 0: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.groupId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-VAL-0358": {
+      "verdict": "PASS",
+      "observed": "«clientId» ausente: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.clientId.cannot.be.blank] · «clientId» valor 0: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.clientId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 48
+    },
+    "TC-APP-009-VAL-0359": {
+      "verdict": "PASS",
+      "observed": "«groupId» valor 0: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.groupId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-VAL-0360": {
+      "verdict": "PASS",
+      "observed": "«clientId» valor 0: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.clientId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 29
+    },
+    "TC-APP-009-VAL-0361": {
+      "verdict": "PASS",
+      "observed": "«clientId» ausente: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.clientId.cannot.be.blank] · «clientId» valor 0: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.clientId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 50
+    },
+    "TC-APP-009-VAL-0362": {
+      "verdict": "PASS",
+      "observed": "«productId» ausente: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.productId.cannot.be.blank] · «productId» valor 0: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.productId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 59
+    },
+    "TC-APP-009-VAL-0363": {
+      "verdict": "PASS",
+      "observed": "«fieldOfficerId» valor 0: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.fieldOfficerId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 29
+    },
+    "TC-APP-009-VAL-0364": {
+      "verdict": "PASS",
+      "observed": "«submittedOnDate» ausente: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.submittedOnDate.cannot.be.blank]",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-VAL-0365": {
+      "verdict": "PASS",
+      "observed": "«accountNo» vacío: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.accountNo.cannot.be.blank] · «accountNo» longitud 21: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.accountNo.exceeds.max.length]",
+      "evidence": [],
+      "ms": 60
+    },
+    "TC-APP-009-VAL-0366": {
+      "verdict": "PASS",
+      "observed": "«externalId» longitud 101: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.externalId.exceeds.max.length]",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-VAL-0367": {
+      "verdict": "PASS",
+      "observed": "«nominalAnnualInterestRate» ausente: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.nominalAnnualInterestRate.cannot.be.blank] · «nominalAnnualInterestRate» valor -1: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.nominalAnnualInterestRate.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 54
+    },
+    "TC-APP-009-VAL-0368": {
+      "verdict": "PASS",
+      "observed": "«interestCompoundingPeriodType» ausente: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.interestCompoundingPeriodType.cannot.be.blank, validation.msg.savingsaccount.interestCompoundingPeriodType.is.not.one.of.expected.enumerations] · «interestCompoundingPeriodType» valor 9999 fuera de enumeración: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.interestCompoundingPeriodType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 59
+    },
+    "TC-APP-009-VAL-0369": {
+      "verdict": "PASS",
+      "observed": "«interestPostingPeriodType» ausente: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.interestPostingPeriodType.cannot.be.blank, validation.msg.savingsaccount.interestPostingPeriodType.is.not.one.of.expected.enumerations] · «interestPostingPeriodType» valor 9999 fuera de enumeración: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.interestPostingPeriodType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 62
+    },
+    "TC-APP-009-VAL-0370": {
+      "verdict": "PASS",
+      "observed": "«interestCalculationType» ausente: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.interestCalculationType.cannot.be.blank, validation.msg.savingsaccount.interestCalculationType.is.not.one.of.expected.enumerations] · «interestCalculationType» valor 9999 fuera de enumeración: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.interestCalculationType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 51
+    },
+    "TC-APP-009-VAL-0371": {
+      "verdict": "PASS",
+      "observed": "«interestCalculationDaysInYearType» ausente: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.interestCalculationDaysInYearType.cannot.be.blank, validation.msg.savingsaccount.interestCalculationDaysInYearType.is.not.one.of.expected.enumerations] · «interestCalculationDaysInYearType» valor 9999 fuera de enumeración: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.interestCalculationDaysInYearType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 57
+    },
+    "TC-APP-009-VAL-0372": {
+      "verdict": "PASS",
+      "observed": "«minRequiredOpeningBalance» valor -1: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.minRequiredOpeningBalance.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 34
+    },
+    "TC-APP-009-VAL-0373": {
+      "verdict": "PASS",
+      "observed": "«lockinPeriodFrequency» valor -1: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.lockinPeriodFrequency.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 31
+    },
+    "TC-APP-009-VAL-0374": {
+      "verdict": "PASS",
+      "observed": "«lockinPeriodFrequencyType» valor 4: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.lockinPeriodFrequencyType.is.not.within.expected.range]",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-VAL-0375": {
+      "verdict": "FAIL",
+      "observed": "«withdrawalFeeForTransfers» valor no booleano: PUT /v1/savingsaccounts/307 → HTTP 200",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-VAL-0376": {
+      "verdict": "PASS",
+      "observed": "«withHoldTax» valor no booleano: PUT /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccount.withHoldTax.value.should.true.or.false]",
+      "evidence": [],
+      "ms": 25
+    },
+    "TC-APP-009-VAL-0377": {
+      "verdict": "FAIL",
+      "observed": "«lienAllowed» valor no booleano: POST /v1/savingsaccounts → HTTP 200",
+      "evidence": [],
+      "ms": 39
+    },
+    "TC-APP-009-VAL-0378": {
+      "verdict": "FAIL",
+      "observed": "«maxAllowedLienLimit» valor -1: POST /v1/savingsaccounts → HTTP 200",
+      "evidence": [],
+      "ms": 35
+    },
+    "TC-APP-009-VAL-0380": {
+      "verdict": "FAIL",
+      "observed": "«allowOverdraft» valor no booleano: POST /v1/savingsaccounts → HTTP 200",
+      "evidence": [],
+      "ms": 35
+    },
+    "TC-APP-009-VAL-0381": {
+      "verdict": "PASS",
+      "observed": "«overdraftLimit» valor -1: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.overdraftLimit.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-VAL-0382": {
+      "verdict": "PASS",
+      "observed": "«nominalAnnualInterestRateOverdraft» valor -1: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.nominalAnnualInterestRateOverdraft.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 29
+    },
+    "TC-APP-009-VAL-0383": {
+      "verdict": "PASS",
+      "observed": "«minOverdraftForInterestCalculation» valor -1: POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.minOverdraftForInterestCalculation.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-VAL-0384": {
+      "verdict": "PASS",
+      "observed": "«toSavingsOfficerId» ausente: POST /v1/savingsaccounts/303 → HTTP 400 [validation.msg.savingsaccount.toSavingsOfficerId.cannot.be.blank] · «toSavingsOfficerId» valor 0: POST /v1/savingsaccounts/303 → HTTP 400 [validation.msg.savingsaccount.toSavingsOfficerId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 62
+    },
+    "TC-APP-009-VAL-0385": {
+      "verdict": "PASS",
+      "observed": "«assignmentDate» vacío: POST /v1/savingsaccounts/303 → HTTP 400 [validation.msg.savingsaccount.assignmentDate.cannot.be.blank]",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-VAL-0386": {
+      "verdict": "PASS",
+      "observed": "«assignmentDate» ausente: POST /v1/savingsaccounts/303 → HTTP 400 [validation.msg.savingsaccount.assignmentDate.cannot.be.blank]",
+      "evidence": [],
+      "ms": 25
+    },
+    "TC-APP-009-VAL-0387": {
+      "verdict": "PASS",
+      "observed": "«unassignedDate» vacío: POST /v1/savingsaccounts/303 → HTTP 400 [validation.msg.savingsaccount.unassignedDate.cannot.be.blank]",
+      "evidence": [],
+      "ms": 29
+    },
+    "TC-APP-009-VAL-0388": {
+      "verdict": "PASS",
+      "observed": "«unassignedDate» ausente: POST /v1/savingsaccounts/303 → HTTP 400 [validation.msg.savingsaccount.unassignedDate.cannot.be.blank]",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-VAL-0389": {
+      "verdict": "PASS",
+      "observed": "«transactionDate» ausente: POST /v1/savingsaccounts/303/transactions → HTTP 400 [validation.msg.savingsaccount.transaction.transactionDate.cannot.be.blank]",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-VAL-0390": {
+      "verdict": "PASS",
+      "observed": "«transactionAmount» ausente: POST /v1/savingsaccounts/303/transactions → HTTP 400 [validation.msg.savingsaccount.transaction.transactionAmount.cannot.be.blank] · «transactionAmount» valor 0: POST /v1/savingsaccounts/303/transactions → HTTP 400 [validation.msg.savingsaccount.transaction.transactionAmount.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 56
+    },
+    "TC-APP-009-VAL-0391": {
+      "verdict": "PASS",
+      "observed": "«externalId» longitud 101: POST /v1/savingsaccounts/303/transactions → HTTP 400 [validation.msg.savingsaccount.transaction.externalId.exceeds.max.length]",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-VAL-0392": {
+      "verdict": "PASS",
+      "observed": "«activatedOnDate» ausente: POST /v1/savingsaccounts/311 → HTTP 400 [validation.msg.savingsaccount.activatedOnDate.cannot.be.blank]",
+      "evidence": [],
+      "ms": 97
+    },
+    "TC-APP-009-VAL-0393": {
+      "verdict": "PASS",
+      "observed": "«closedOnDate» ausente: POST /v1/savingsaccounts/303 → HTTP 400 [validation.msg.savingsaccount.closedOnDate.cannot.be.blank]",
+      "evidence": [],
+      "ms": 42
+    },
+    "TC-APP-009-VAL-0394": {
+      "verdict": "FAIL",
+      "observed": "«withdrawBalance» valor no booleano: POST /v1/savingsaccounts/303 → HTTP 400 [validation.msg.savingsaccount.close.results.in.balance.not.zero]",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-VAL-0398": {
+      "verdict": "PASS",
+      "observed": "«paymentTypeId» valor 0: POST /v1/savingsaccounts/303/transactions → HTTP 400 [validation.msg.savingsaccount.transaction.paymentTypeId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 33
+    },
+    "TC-APP-009-VAL-0399": {
+      "verdict": "NOT_EXECUTABLE",
+      "observed": "El parámetro no es admitido por la operación de referencia («paymentDetailParameterName» longitud 51: POST /v1/savingsaccounts/303/transactions → HTTP 400 [error.msg.parameter.unsupported]); la validación pertenece a otro flujo.",
+      "ms": 29
+    },
+    "TC-APP-009-VAL-0400": {
+      "verdict": "PASS",
+      "observed": "«paymentTypeId» vacío: POST /v1/savingsaccounts/303/transactions → HTTP 400 [validation.msg.savingsaccount.transaction.paymentTypeId.cannot.be.blank]",
+      "evidence": [],
+      "ms": 32
+    },
+    "TC-APP-009-VAL-0401": {
+      "verdict": "FAIL",
+      "observed": "«transactionAmount» ausente: POST /v1/savingsaccounts/303/transactions → HTTP 500 · «transactionAmount» valor 0: POST /v1/savingsaccounts/303/transactions → HTTP 400 [validation.msg.savingsaccount.transactionAmount.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 72
+    },
+    "TC-APP-009-VAL-0402": {
+      "verdict": "PASS",
+      "observed": "«externalId» longitud 101: POST /v1/savingsaccounts/303/transactions → HTTP 400 [validation.msg.savingsaccount.externalId.exceeds.max.length]",
+      "evidence": [],
+      "ms": 35
+    },
+    "TC-APP-009-VAL-0403": {
+      "verdict": "PASS",
+      "observed": "«reasonForBlock» vacío: POST /v1/savingsaccounts/303/transactions → HTTP 400 [validation.msg.savingsaccount.reasonForBlock.cannot.be.blank] · «reasonForBlock» longitud 101: POST /v1/savingsaccounts/303/transactions → HTTP 400 [validation.msg.savingsaccount.reasonForBlock.exceeds.max.length]",
+      "evidence": [],
+      "ms": 68
+    },
+    "TC-APP-009-VAL-0404": {
+      "verdict": "PASS",
+      "observed": "«transactionDate» ausente: POST /v1/savingsaccounts/303/transactions → HTTP 400 [validation.msg.savingsaccount.transactionDate.cannot.be.blank, validation.msg.savingsaccount.date.validation.msg.date.can.not.be.before.last.transaction.date]",
+      "evidence": [],
+      "ms": 32
+    },
+    "TC-APP-009-VAL-0417": {
+      "verdict": "PASS",
+      "observed": "«externalId» longitud 101: POST /v1/savingsaccounts/303 → HTTP 400 [validation.msg.savingsaccount.transaction.externalId.exceeds.max.length]",
+      "evidence": [],
+      "ms": 29
+    },
+    "TC-APP-009-VAL-0418": {
+      "verdict": "FAIL",
+      "observed": "«isPostInterestAsOn» valor no booleano: POST /v1/savingsaccounts/303 → HTTP 200",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-VAL-0419": {
+      "verdict": "FAIL",
+      "observed": "«postInterestManualOrAutomatic» valor no booleano: POST /v1/savingsaccounts/303 → HTTP 200",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-VAL-0437": {
+      "verdict": "PASS",
+      "observed": "«name» vacío: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.name.cannot.be.blank] · «name» longitud 101: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.name.exceeds.max.length]",
+      "evidence": [],
+      "ms": 58
+    },
+    "TC-APP-009-VAL-0438": {
+      "verdict": "PASS",
+      "observed": "«shortName» vacío: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.shortName.cannot.be.blank] · «shortName» longitud 9: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.shortName.exceeds.max.length]",
+      "evidence": [],
+      "ms": 58
+    },
+    "TC-APP-009-VAL-0439": {
+      "verdict": "PASS",
+      "observed": "«currencyCode» vacío: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.currencyCode.cannot.be.blank]",
+      "evidence": [],
+      "ms": 27
+    },
+    "TC-APP-009-VAL-0440": {
+      "verdict": "PASS",
+      "observed": "«digitsAfterDecimal» ausente: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.digitsAfterDecimal.cannot.be.blank] · «digitsAfterDecimal» valor 7: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.digitsAfterDecimal.is.not.within.expected.range]",
+      "evidence": [],
+      "ms": 53
+    },
+    "TC-APP-009-VAL-0441": {
+      "verdict": "PASS",
+      "observed": "«inMultiplesOf» valor -1: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.inMultiplesOf.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-VAL-0442": {
+      "verdict": "PASS",
+      "observed": "«nominalAnnualInterestRate» ausente: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.nominalAnnualInterestRate.cannot.be.blank] · «nominalAnnualInterestRate» valor -1: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.nominalAnnualInterestRate.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 57
+    },
+    "TC-APP-009-VAL-0443": {
+      "verdict": "PASS",
+      "observed": "«interestCompoundingPeriodType» ausente: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.interestCompoundingPeriodType.cannot.be.blank, validation.msg.savingsproduct.interestCompoundingPeriodType.is.not.one.of.expected.enumerations] · «interestCompoundingPeriodType» valor 9999 fuera de enumeración: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.interestCompoundingPeriodType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 52
+    },
+    "TC-APP-009-VAL-0444": {
+      "verdict": "PASS",
+      "observed": "«interestPostingPeriodType» ausente: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.interestPostingPeriodType.cannot.be.blank, validation.msg.savingsproduct.interestPostingPeriodType.is.not.one.of.expected.enumerations] · «interestPostingPeriodType» valor 9999 fuera de enumeración: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.interestPostingPeriodType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 58
+    },
+    "TC-APP-009-VAL-0445": {
+      "verdict": "PASS",
+      "observed": "«interestCalculationType» ausente: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.interestCalculationType.cannot.be.blank, validation.msg.savingsproduct.interestCalculationType.is.not.one.of.expected.enumerations] · «interestCalculationType» valor 9999 fuera de enumeración: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.interestCalculationType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 57
+    },
+    "TC-APP-009-VAL-0446": {
+      "verdict": "PASS",
+      "observed": "«interestCalculationDaysInYearType» ausente: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.interestCalculationDaysInYearType.cannot.be.blank, validation.msg.savingsproduct.interestCalculationDaysInYearType.is.not.one.of.expected.enumerations] · «interestCalculationDaysInYearType» valor 9999 fuera de enumeración: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.interestCalculationDaysInYearType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 54
+    },
+    "TC-APP-009-VAL-0447": {
+      "verdict": "PASS",
+      "observed": "«description» longitud 501: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.description.exceeds.max.length]",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-VAL-0448": {
+      "verdict": "PASS",
+      "observed": "«minRequiredOpeningBalance» valor -1: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.minRequiredOpeningBalance.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 31
+    },
+    "TC-APP-009-VAL-0449": {
+      "verdict": "PASS",
+      "observed": "«lockinPeriodFrequency» valor -1: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.lockinPeriodFrequency.not.zero.or.greater, validation.msg.savingsproduct.lockinPeriodFrequencyType.cannot.be.blank]",
+      "evidence": [],
+      "ms": 29
+    },
+    "TC-APP-009-VAL-0450": {
+      "verdict": "FAIL",
+      "observed": "«lockinPeriodFrequencyType» ausente: POST /v1/savingsproducts → HTTP 200 · «lockinPeriodFrequencyType» valor 4: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.lockinPeriodFrequencyType.is.not.within.expected.range, validation.msg.savingsproduct.lockinPeriodFrequency.cannot.be.blank]",
+      "evidence": [],
+      "ms": 56
+    },
+    "TC-APP-009-VAL-0451": {
+      "verdict": "PASS",
+      "observed": "«lockinPeriodFrequencyType» valor 4: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.lockinPeriodFrequencyType.is.not.within.expected.range, validation.msg.savingsproduct.lockinPeriodFrequency.cannot.be.blank]",
+      "evidence": [],
+      "ms": 24
+    },
+    "TC-APP-009-VAL-0452": {
+      "verdict": "FAIL",
+      "observed": "«lockinPeriodFrequency» ausente: POST /v1/savingsproducts → HTTP 200 · «lockinPeriodFrequency» valor -1: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.lockinPeriodFrequency.not.zero.or.greater, validation.msg.savingsproduct.lockinPeriodFrequencyType.cannot.be.blank]",
+      "evidence": [],
+      "ms": 57
+    },
+    "TC-APP-009-VAL-0453": {
+      "verdict": "FAIL",
+      "observed": "«withdrawalFeeForTransfers» valor no booleano: POST /v1/savingsproducts → HTTP 200",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-VAL-0454": {
+      "verdict": "PASS",
+      "observed": "«feeAmount» valor -1: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.feeAmount.not.zero.or.greater, validation.msg.savingsproduct.feeOnMonthDay.cannot.be.blank]",
+      "evidence": [],
+      "ms": 33
+    },
+    "TC-APP-009-VAL-0455": {
+      "verdict": "FAIL",
+      "observed": "«feeOnMonthDay» ausente: POST /v1/savingsproducts → HTTP 200",
+      "evidence": [],
+      "ms": 21
+    },
+    "TC-APP-009-VAL-0456": {
+      "verdict": "FAIL",
+      "observed": "«feeAmount» ausente: POST /v1/savingsproducts → HTTP 200 · «feeAmount» valor -1: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.feeAmount.not.zero.or.greater, validation.msg.savingsproduct.feeOnMonthDay.cannot.be.blank]",
+      "evidence": [],
+      "ms": 55
+    },
+    "TC-APP-009-VAL-0457": {
+      "verdict": "FAIL",
+      "observed": "«daysToInactive» ausente: POST /v1/savingsproducts → HTTP 200 · «daysToInactive» valor 0: POST /v1/savingsproducts → HTTP 200",
+      "evidence": [],
+      "ms": 51
+    },
+    "TC-APP-009-VAL-0458": {
+      "verdict": "FAIL",
+      "observed": "«daysToDormancy» ausente: POST /v1/savingsproducts → HTTP 200 · «daysToDormancy» valor 0: POST /v1/savingsproducts → HTTP 200",
+      "evidence": [],
+      "ms": 51
+    },
+    "TC-APP-009-VAL-0459": {
+      "verdict": "FAIL",
+      "observed": "«daysToEscheat» ausente: POST /v1/savingsproducts → HTTP 200 · «daysToEscheat» valor 0: POST /v1/savingsproducts → HTTP 200",
+      "evidence": [],
+      "ms": 47
+    },
+    "TC-APP-009-VAL-0462": {
+      "verdict": "PASS",
+      "observed": "«accountingRule» ausente: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.accountingRule.cannot.be.blank] · «accountingRule» valor 4: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.accountingRule.is.not.within.expected.range]",
+      "evidence": [],
+      "ms": 64
+    },
+    "TC-APP-009-VAL-0463": {
+      "verdict": "PASS",
+      "observed": "«minBalanceForInterestCalculation» valor -1: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.minBalanceForInterestCalculation.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 29
+    },
+    "TC-APP-009-VAL-0464": {
+      "verdict": "PASS",
+      "observed": "«name» vacío: PUT /v1/savingsproducts/136 → HTTP 400 [validation.msg.savingsproduct.name.cannot.be.blank] · «name» longitud 101: PUT /v1/savingsproducts/136 → HTTP 400 [validation.msg.savingsproduct.name.exceeds.max.length]",
+      "evidence": [],
+      "ms": 68
+    },
+    "TC-APP-009-VAL-0465": {
+      "verdict": "PASS",
+      "observed": "«shortName» vacío: PUT /v1/savingsproducts/136 → HTTP 400 [validation.msg.savingsproduct.shortName.cannot.be.blank] · «shortName» longitud 9: PUT /v1/savingsproducts/136 → HTTP 400 [validation.msg.savingsproduct.shortName.exceeds.max.length]",
+      "evidence": [],
+      "ms": 63
+    },
+    "TC-APP-009-VAL-0466": {
+      "verdict": "PASS",
+      "observed": "«description» vacío: PUT /v1/savingsproducts/136 → HTTP 400 [validation.msg.savingsproduct.description.cannot.be.blank] · «description» longitud 501: PUT /v1/savingsproducts/136 → HTTP 400 [validation.msg.savingsproduct.description.exceeds.max.length]",
+      "evidence": [],
+      "ms": 63
+    },
+    "TC-APP-009-VAL-0467": {
+      "verdict": "PASS",
+      "observed": "«currencyCode» vacío: PUT /v1/savingsproducts/136 → HTTP 400 [validation.msg.savingsproduct.currencyCode.cannot.be.blank]",
+      "evidence": [],
+      "ms": 32
+    },
+    "TC-APP-009-VAL-0468": {
+      "verdict": "PASS",
+      "observed": "«digitsAfterDecimal» ausente: PUT /v1/savingsproducts/136 → HTTP 400 [validation.msg.savingsproduct.digitsAfterDecimal.cannot.be.blank] · «digitsAfterDecimal» valor 7: PUT /v1/savingsproducts/136 → HTTP 400 [validation.msg.savingsproduct.digitsAfterDecimal.is.not.within.expected.range]",
+      "evidence": [],
+      "ms": 53
+    },
+    "TC-APP-009-VAL-0469": {
+      "verdict": "PASS",
+      "observed": "«inMultiplesOf» valor -1: PUT /v1/savingsproducts/136 → HTTP 400 [validation.msg.savingsproduct.inMultiplesOf.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-VAL-0470": {
+      "verdict": "PASS",
+      "observed": "«nominalAnnualInterestRate» ausente: PUT /v1/savingsproducts/136 → HTTP 400 [validation.msg.savingsproduct.nominalAnnualInterestRate.cannot.be.blank] · «nominalAnnualInterestRate» valor -1: PUT /v1/savingsproducts/136 → HTTP 400 [validation.msg.savingsproduct.nominalAnnualInterestRate.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 55
+    },
+    "TC-APP-009-VAL-0471": {
+      "verdict": "PASS",
+      "observed": "«interestCompoundingPeriodType» ausente: PUT /v1/savingsproducts/136 → HTTP 400 [validation.msg.savingsproduct.interestCompoundingPeriodType.cannot.be.blank, validation.msg.savingsproduct.interestCompoundingPeriodType.is.not.one.of.expected.enumerations] · «interestCompoundingPeriodType» valor 9999 fuera de enumeración: PUT /v1/savingsproducts/136 → HTTP 400 [validation.msg.savingsproduct.interestCompoundingPeriodType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 56
+    },
+    "TC-APP-009-VAL-0472": {
+      "verdict": "PASS",
+      "observed": "«interestCalculationType» ausente: PUT /v1/savingsproducts/136 → HTTP 400 [validation.msg.savingsproduct.interestCalculationType.cannot.be.blank] · «interestCalculationType» valor 3: PUT /v1/savingsproducts/136 → HTTP 400 [validation.msg.savingsproduct.interestCalculationType.is.not.within.expected.range]",
+      "evidence": [],
+      "ms": 58
+    },
+    "TC-APP-009-VAL-0473": {
+      "verdict": "PASS",
+      "observed": "«interestCalculationDaysInYearType» ausente: PUT /v1/savingsproducts/136 → HTTP 400 [validation.msg.savingsproduct.interestCalculationDaysInYearType.cannot.be.blank, validation.msg.savingsproduct.interestCalculationDaysInYearType.is.not.one.of.expected.enumerations] · «interestCalculationDaysInYearType» valor 9999 fuera de enumeración: PUT /v1/savingsproducts/136 → HTTP 400 [validation.msg.savingsproduct.interestCalculationDaysInYearType.is.not.one.of.expected.enumerations]",
+      "evidence": [],
+      "ms": 58
+    },
+    "TC-APP-009-VAL-0474": {
+      "verdict": "PASS",
+      "observed": "«minRequiredOpeningBalance» valor -1: PUT /v1/savingsproducts/136 → HTTP 400 [validation.msg.savingsproduct.minRequiredOpeningBalance.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-VAL-0475": {
+      "verdict": "PASS",
+      "observed": "«lockinPeriodFrequency» valor -1: PUT /v1/savingsproducts/136 → HTTP 400 [validation.msg.savingsproduct.lockinPeriodFrequency.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 25
+    },
+    "TC-APP-009-VAL-0476": {
+      "verdict": "PASS",
+      "observed": "«lockinPeriodFrequencyType» valor 4: PUT /v1/savingsproducts/136 → HTTP 400 [validation.msg.savingsproduct.lockinPeriodFrequencyType.is.not.within.expected.range]",
+      "evidence": [],
+      "ms": 31
+    },
+    "TC-APP-009-VAL-0477": {
+      "verdict": "FAIL",
+      "observed": "«withdrawalFeeForTransfers» valor no booleano: PUT /v1/savingsproducts/136 → HTTP 200",
+      "evidence": [],
+      "ms": 24
+    },
+    "TC-APP-009-VAL-0478": {
+      "verdict": "PASS",
+      "observed": "«feeAmount» valor -1: PUT /v1/savingsproducts/136 → HTTP 400 [validation.msg.savingsproduct.feeAmount.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 33
+    },
+    "TC-APP-009-VAL-0480": {
+      "verdict": "PASS",
+      "observed": "«accountingRule» ausente: PUT /v1/savingsproducts/136 → HTTP 400 [validation.msg.savingsproduct.accountingRule.cannot.be.blank] · «accountingRule» valor 4: PUT /v1/savingsproducts/136 → HTTP 400 [validation.msg.savingsproduct.accountingRule.is.not.within.expected.range]",
+      "evidence": [],
+      "ms": 83
+    },
+    "TC-APP-009-VAL-0481": {
+      "verdict": "FAIL",
+      "observed": "«daysToInactive» ausente: PUT /v1/savingsproducts/136 → HTTP 200 · «daysToInactive» valor 0: PUT /v1/savingsproducts/136 → HTTP 200",
+      "evidence": [],
+      "ms": 52
+    },
+    "TC-APP-009-VAL-0482": {
+      "verdict": "FAIL",
+      "observed": "«daysToDormancy» ausente: PUT /v1/savingsproducts/136 → HTTP 200 · «daysToDormancy» valor 0: PUT /v1/savingsproducts/136 → HTTP 200",
+      "evidence": [],
+      "ms": 47
+    },
+    "TC-APP-009-VAL-0483": {
+      "verdict": "FAIL",
+      "observed": "«daysToEscheat» ausente: PUT /v1/savingsproducts/136 → HTTP 200 · «daysToEscheat» valor 0: PUT /v1/savingsproducts/136 → HTTP 200",
+      "evidence": [],
+      "ms": 65
+    },
+    "TC-APP-009-VAL-0487": {
+      "verdict": "PASS",
+      "observed": "«minBalanceForInterestCalculation» valor -1: PUT /v1/savingsproducts/136 → HTTP 400 [validation.msg.savingsproduct.minBalanceForInterestCalculation.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-VAL-0488": {
+      "verdict": "FAIL",
+      "observed": "«allowOverdraft» valor no booleano: POST /v1/savingsproducts → HTTP 200",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-VAL-0489": {
+      "verdict": "PASS",
+      "observed": "«overdraftLimit» valor -1: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.overdraftLimit.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 32
+    },
+    "TC-APP-009-VAL-0490": {
+      "verdict": "PASS",
+      "observed": "«nominalAnnualInterestRateOverdraft» valor -1: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.nominalAnnualInterestRateOverdraft.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-VAL-0491": {
+      "verdict": "PASS",
+      "observed": "«minOverdraftForInterestCalculation» valor -1: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.minOverdraftForInterestCalculation.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 60
+    },
+    "TC-APP-009-VAL-0492": {
+      "verdict": "FAIL",
+      "observed": "«lienAllowed» valor no booleano: POST /v1/savingsproducts → HTTP 200",
+      "evidence": [],
+      "ms": 25
+    },
+    "TC-APP-009-VAL-0493": {
+      "verdict": "PASS",
+      "observed": "«maxAllowedLienLimit» valor -1: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.maxAllowedLienLimit.not.zero.or.greater]",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-VAL-0495": {
+      "verdict": "PASS",
+      "observed": "«withHoldTax» valor no booleano: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.withHoldTax.value.should.true.or.false]",
+      "evidence": [],
+      "ms": 29
+    },
+    "TC-APP-009-VAL-0496": {
+      "verdict": "PASS",
+      "observed": "«taxGroupId» valor 0: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.taxGroupId.not.greater.than.zero]",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-VAL-0497": {
+      "verdict": "FAIL",
+      "observed": "«taxGroupId» vacío: POST /v1/savingsproducts → HTTP 200",
+      "evidence": [],
+      "ms": 25
+    },
+    "TC-APP-009-VAL-0498": {
+      "verdict": "FAIL",
+      "observed": "«taxGroupId» vacío: POST /v1/savingsproducts → HTTP 200",
+      "evidence": [],
+      "ms": 23
+    },
+    "TC-APP-009-VAL-0499": {
+      "verdict": "PASS",
+      "observed": "«lockinPeriodFrequencyType» valor 4: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.lockinPeriodFrequencyType.is.not.within.expected.range, validation.msg.savingsproduct.lockinPeriodFrequency.cannot.be.blank]",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-VAL-0500": {
+      "verdict": "FAIL",
+      "observed": "«lockinPeriodFrequency» ausente: POST /v1/savingsproducts → HTTP 200 · «lockinPeriodFrequency» valor -1: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.lockinPeriodFrequency.not.zero.or.greater, validation.msg.savingsproduct.lockinPeriodFrequencyType.cannot.be.blank]",
+      "evidence": [],
+      "ms": 46
+    },
+    "TC-APP-009-VAL-0501": {
+      "verdict": "PASS",
+      "observed": "«lockinPeriodFrequency» valor -1: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.lockinPeriodFrequency.not.zero.or.greater, validation.msg.savingsproduct.lockinPeriodFrequencyType.cannot.be.blank]",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-VAL-0502": {
+      "verdict": "FAIL",
+      "observed": "«lockinPeriodFrequencyType» ausente: POST /v1/savingsproducts → HTTP 200 · «lockinPeriodFrequencyType» valor 4: POST /v1/savingsproducts → HTTP 400 [validation.msg.savingsproduct.lockinPeriodFrequencyType.is.not.within.expected.range, validation.msg.savingsproduct.lockinPeriodFrequency.cannot.be.blank]",
+      "evidence": [],
+      "ms": 50
+    },
+    "TC-APP-009-VAL-0684": {
+      "verdict": "PASS",
+      "observed": "«withdrawnOnDate» ausente: POST /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccountapplication.withdrawnOnDate.cannot.be.blank]",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-VAL-0685": {
+      "verdict": "PASS",
+      "observed": "«note» longitud 1001: POST /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccountapplication.note.exceeds.max.length]",
+      "evidence": [],
+      "ms": 31
+    },
+    "TC-APP-009-VAL-0687": {
+      "verdict": "PASS",
+      "observed": "«approvedOnDate» ausente: POST /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccountapplication.approvedOnDate.cannot.be.blank]",
+      "evidence": [],
+      "ms": 36
+    },
+    "TC-APP-009-VAL-0688": {
+      "verdict": "PASS",
+      "observed": "«note» longitud 1001: POST /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccountapplication.note.exceeds.max.length]",
+      "evidence": [],
+      "ms": 32
+    },
+    "TC-APP-009-VAL-0689": {
+      "verdict": "PASS",
+      "observed": "«rejectedOnDate» ausente: POST /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccountapplication.rejectedOnDate.cannot.be.blank]",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-VAL-0690": {
+      "verdict": "PASS",
+      "observed": "«note» longitud 1001: POST /v1/savingsaccounts/307 → HTTP 400 [validation.msg.savingsaccountapplication.note.exceeds.max.length]",
+      "evidence": [],
+      "ms": 27
+    },
+    "TC-R-SA-01": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.summital.cannot.be.a.future.date]",
+      "evidence": [],
+      "ms": 33
+    },
+    "TC-R-SA-02": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts → HTTP 400 [validation.msg.savingsaccount.summital.cannot.be.before.client.activation.date]",
+      "evidence": [],
+      "ms": 35
+    },
+    "TC-R-SA-03": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts → HTTP 403 [validation.msg.domain.rule.violation, error.msg.client.not.active.exception]",
+      "evidence": [],
+      "ms": 34
+    },
+    "TC-R-DA-01": {
+      "verdict": "PASS",
+      "observed": "POST /v1/fixeddepositaccounts → HTTP 403 [validation.msg.domain.rule.violation, error.msg.client.not.active.exception]",
+      "evidence": [],
+      "ms": 36
+    },
+    "TC-R-SA-04": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/312 → HTTP 400 [validation.msg.savingsaccount.approval.not.in.submittedandpendingapproval.state]",
+      "evidence": [],
+      "ms": 99
+    },
+    "TC-R-SA-05": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/313 → HTTP 400 [validation.msg.savingsaccount.undoApproval.not.in.approved.state]",
+      "evidence": [],
+      "ms": 58
+    },
+    "TC-R-SA-06": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/314 → HTTP 400 [validation.msg.savingsaccount.activate.not.in.approved.state]",
+      "evidence": [],
+      "ms": 62
+    },
+    "TC-R-SA-07": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/315 → HTTP 400 [validation.msg.savingsaccount.activate.cannot.be.before.approval.date]",
+      "evidence": [],
+      "ms": 86
+    },
+    "TC-R-SA-08": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/316 → HTTP 400 [validation.msg.savingsaccount.activate.cannot.be.a.future.date]",
+      "evidence": [],
+      "ms": 92
+    },
+    "TC-R-SA-09": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/317 → HTTP 400 [validation.msg.savingsaccount.close.not.in.active.state]",
+      "evidence": [],
+      "ms": 101
+    },
+    "TC-R-SA-10": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/318 → HTTP 400 [validation.msg.savingsaccount.close.closedOnDate.must.be.after.activation.date]",
+      "evidence": [],
+      "ms": 147
+    },
+    "TC-R-SA-11": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/319 → HTTP 400 [validation.msg.savingsaccount.close.closedOnDate.cannot.be.a.future.date]",
+      "evidence": [],
+      "ms": 118
+    },
+    "TC-R-SA-12": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/320 → HTTP 400 [validation.msg.savingsaccount.close.results.in.balance.not.zero]",
+      "evidence": [],
+      "ms": 166
+    },
+    "TC-R-SA-13": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/321 → HTTP 400 [validation.msg.savingsaccount.close.closedOnDate.must.be.after.last.transaction.date]",
+      "evidence": [],
+      "ms": 181
+    },
+    "TC-R-SA-14": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/322/transactions → HTTP 403 [validation.msg.domain.rule.violation, error.msg.savingsaccount.transaction.insufficient.account.balance]",
+      "evidence": [],
+      "ms": 168
+    },
+    "TC-R-SA-15": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/323/transactions → HTTP 400 [error.msg.savingsaccount.transaction.account.is.not.active]",
+      "evidence": [],
+      "ms": 110
+    },
+    "TC-R-SA-16": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/324/transactions → HTTP 400 [error.msg.savingsaccount.transaction.before.activation.date]",
+      "evidence": [],
+      "ms": 122
+    },
+    "TC-R-SA-17": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/325/transactions → HTTP 400 [error.msg.savingsaccount.transaction.in.the.future]",
+      "evidence": [],
+      "ms": 114
+    },
+    "TC-R-SA-18": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/326 → HTTP 400 [validation.msg.savingsaccount.unblock.not.in.blocked.state]",
+      "evidence": [],
+      "ms": 126
+    },
+    "TC-R-SA-19": {
+      "verdict": "FAIL",
+      "observed": "POST /v1/savingsaccounts/327 → HTTP 200",
+      "evidence": [],
+      "ms": 151
+    },
+    "TC-R-SA-20": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/328 → HTTP 400 [validation.msg.savingsaccount.unblockCredits.credits.are.not.blocked]",
+      "evidence": [],
+      "ms": 121
+    },
+    "TC-R-SA-21": {
+      "verdict": "FAIL",
+      "observed": "POST /v1/savingsaccounts/329 → HTTP 200",
+      "evidence": [],
+      "ms": 125
+    },
+    "TC-R-SA-22": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/330 → HTTP 400 [validation.msg.savingsaccount.unblockDebits.debits.are.not.blocked]",
+      "evidence": [],
+      "ms": 127
+    },
+    "TC-R-SA-23": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/331/transactions → HTTP 403 [validation.msg.domain.rule.violation, error.msg.savings.account.debit.transaction.not.allowed]",
+      "evidence": [],
+      "ms": 179
+    },
+    "TC-R-SA-24": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/332/transactions → HTTP 403 [validation.msg.domain.rule.violation, error.msg.savings.account.credit.transaction.not.allowed]",
+      "evidence": [],
+      "ms": 144
+    },
+    "TC-R-SA-25": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/333/transactions → HTTP 403 [validation.msg.domain.rule.violation, error.msg.saving.account.blocked.transaction.not.allowed]",
+      "evidence": [],
+      "ms": 148
+    },
+    "TC-R-SA-26": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/334/transactions → HTTP 400 [validation.msg.savingsaccount.reasonForBlock.cannot.be.blank]",
+      "evidence": [],
+      "ms": 154
+    },
+    "TC-R-SA-27": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/335/transactions/999999 → HTTP 404 [error.msg.resource.not.found, error.msg.saving.account.trasaction.id.invalid]",
+      "evidence": [],
+      "ms": 117
+    },
+    "TC-R-SA-28": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/336/transactions/575 → HTTP 403 [validation.msg.domain.rule.violation, error.msg.savings.account.transaction.already.reversed]",
+      "evidence": [],
+      "ms": 179
+    },
+    "TC-R-SA-29": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/337/transactions/999999 → HTTP 404 [error.msg.resource.not.found, error.msg.saving.account.trasaction.id.invalid]",
+      "evidence": [],
+      "ms": 136
+    },
+    "TC-R-CH-01": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/338/charges/39 → HTTP 400 [validation.msg.savingsaccount.transaction.invalid.account.charge.is.paid]",
+      "evidence": [],
+      "ms": 224
+    },
+    "TC-R-CH-02": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/339/charges/40 → HTTP 400 [validation.msg.savingsaccount.transaction.invalid.charge.amount.paid.in.access]",
+      "evidence": [],
+      "ms": 173
+    },
+    "TC-R-CH-03": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/340/charges/41 → HTTP 400 [validation.msg.savingsaccount.transaction.is.futureDate]",
+      "evidence": [],
+      "ms": 178
+    },
+    "TC-R-CH-04": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/341/charges/42 → HTTP 400 [validation.msg.savingsaccount.transaction.invalid.account.charge.is.paid]",
+      "evidence": [],
+      "ms": 197
+    },
+    "TC-R-CH-05": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/342/charges/43 → HTTP 400 [validation.msg.savingsaccount.transaction.invalid.account.charge.is.already.waived]",
+      "evidence": [],
+      "ms": 198
+    },
+    "TC-R-CH-06": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/343/charges → HTTP 400 [validation.msg.savingsaccount.multiple.annual.fee.per.account.not.supported]",
+      "evidence": [],
+      "ms": 144
+    },
+    "TC-R-CH-07": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/344/charges → HTTP 400 [validation.msg.savingsaccount.not.valid.account.status.cannot.add.activation.time.charge]",
+      "evidence": [],
+      "ms": 115
+    },
+    "TC-R-CH-08": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/345/charges → HTTP 400 [validation.msg.savingsaccount.transaction.invalid.account.is.closed]",
+      "evidence": [],
+      "ms": 147
+    },
+    "TC-R-CH-09": {
+      "verdict": "PASS",
+      "observed": "DELETE /v1/savingsaccounts/346/charges/45 → HTTP 400 [validation.msg.savingsaccount.delete.transaction.invalid.account.is.active]",
+      "evidence": [],
+      "ms": 145
+    },
+    "TC-R-CH-10": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/347/charges/46 → HTTP 400 [validation.msg.savingsaccountcharge.charge.inactivation.allowed.only.for.recurring.charges]",
+      "evidence": [],
+      "ms": 162
+    },
+    "TC-R-FP-01": {
+      "verdict": "PASS",
+      "observed": "POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.max.term.lessthan.min.term]",
+      "evidence": [],
+      "ms": 29
+    },
+    "TC-R-FP-02": {
+      "verdict": "FAIL",
+      "observed": "POST /v1/fixeddepositproducts → HTTP 400 [validation.msg.fixeddepositproduct.charts.cannot.be.blank]",
+      "evidence": [],
+      "ms": 31
+    },
+    "TC-R-RP-01": {
+      "verdict": "PASS",
+      "observed": "POST /v1/recurringdepositproducts → HTTP 400 [validation.msg.recurringdepositproduct.max.term.lessthan.min.term]",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-R-RP-02": {
+      "verdict": "FAIL",
+      "observed": "POST /v1/recurringdepositproducts → HTTP 400 [validation.msg.recurringdepositproduct.charts.cannot.be.blank]",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-R-SP-01": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsproducts → HTTP 403 [error.msg.savingsproduct.duplicate.name, error.msg.savingsproduct.duplicate.name]",
+      "evidence": [],
+      "ms": 34
+    },
+    "TC-R-FA-01": {
+      "verdict": "PASS",
+      "observed": "POST /v1/fixeddepositaccounts → HTTP 400 [validation.msg.fixeddepositaccount.deposit.period.not.between.min.and.max.deposit.term]",
+      "evidence": [],
+      "ms": 29
+    },
+    "TC-R-FA-02": {
+      "verdict": "FAIL",
+      "observed": "POST /v1/fixeddepositaccounts/348 → HTTP 403 [validation.msg.domain.rule.violation, error.msg.savingsaccount.transaction.insufficient.account.balance]",
+      "evidence": [],
+      "ms": 146
+    },
+    "TC-R-FA-03": {
+      "verdict": "PASS",
+      "observed": "POST /v1/fixeddepositaccounts/349 → HTTP 400 [error.msg.savingsaccount.transaction.in.the.future]",
+      "evidence": [],
+      "ms": 148
+    },
+    "TC-R-FA-04": {
+      "verdict": "PASS",
+      "observed": "POST /v1/fixeddepositaccounts/350 → HTTP 400 [error.msg.savingsaccount.transaction.before.activation.date]",
+      "evidence": [],
+      "ms": 123
+    },
+    "TC-R-RA-01": {
+      "verdict": "PASS",
+      "observed": "POST /v1/recurringdepositaccounts/351 → HTTP 400 [validation.msg.recurringdepositaccount.close.not.in.matured.state]",
+      "evidence": [],
+      "ms": 172
+    },
+    "TC-R-RA-02": {
+      "verdict": "PASS",
+      "observed": "POST /v1/recurringdepositaccounts/352 → HTTP 400 [error.msg.savingsaccount.transaction.in.the.future]",
+      "evidence": [],
+      "ms": 141
+    },
+    "TC-R-RA-03": {
+      "verdict": "FAIL",
+      "observed": "POST /v1/recurringdepositaccounts/353 → HTTP 200",
+      "evidence": [],
+      "ms": 87
+    },
+    "TC-R-RA-04": {
+      "verdict": "PASS",
+      "observed": "POST /v1/recurringdepositaccounts → HTTP 400 [validation.msg.recurringdepositaccount.deposit.period.not.between.min.and.max.deposit.term]",
+      "evidence": [],
+      "ms": 32
+    },
+    "TC-R-API-01": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/354 → HTTP 400 [error.msg.query.parameter.value.unsupported]",
+      "evidence": [],
+      "ms": 103
+    },
+    "TC-R-API-02": {
+      "verdict": "PASS",
+      "observed": "POST /v1/savingsaccounts/355/transactions → HTTP 400 [error.msg.query.parameter.value.unsupported]",
+      "evidence": [],
+      "ms": 107
+    },
+    "TC-R-API-03": {
+      "verdict": "PASS",
+      "observed": "GET /v1/savingsaccounts/356 → HTTP 400 [error.msg.query.parameter.value.unsupported]",
+      "evidence": [],
+      "ms": 108
+    },
+    "TC-R-API-04": {
+      "verdict": "PASS",
+      "observed": "GET /v1/savingsaccounts/99999999 → HTTP 404 [error.msg.resource.not.found, error.msg.saving.account.id.invalid]",
+      "evidence": [],
+      "ms": 15
+    },
+    "TC-R-API-05": {
+      "verdict": "PASS",
+      "observed": "GET /v1/savingsproducts/99999999 → HTTP 404 [error.msg.resource.not.found, error.msg.savingproduct.id.invalid]",
+      "evidence": [],
+      "ms": 16
+    },
+    "TC-F-SA-01": {
+      "verdict": "PASS",
+      "observed": "✔ Alta de solicitud: POST /v1/savingsaccounts → HTTP 200\n✔ Consulta: pendiente de aprobación: GET /v1/savingsaccounts/357 → HTTP 200\n✔ Modificación de la solicitud: PUT /v1/savingsaccounts/357 → HTTP 200\n✔ Aprobación: POST /v1/savingsaccounts/357 → HTTP 200\n✔ Consulta: aprobada: GET /v1/savingsaccounts/357 → HTTP 200\n✔ Deshacer aprobación: POST /v1/savingsaccounts/357 → HTTP 200\n✔ Consulta: de nuevo pendiente: GET /v1/savingsaccounts/357 → HTTP 200\n✔ Aprobación: POST /v1/savingsaccounts/357 → HTTP 200\n✔ Activación: POST /v1/savingsaccounts/357 → HTTP 200\n✔ Consulta: activa: GET /v1/savingsaccounts/357 → HTTP 200\n✔ Ingreso 1.000: POST /v1/savingsaccounts/357/transactions → HTTP 200\n✔ Reintegro 400: POST /v1/savingsaccounts/357/transactions → HTTP 200\n✔ Consulta de movimiento: GET /v1/savingsaccounts/357/transactions/602 → HTTP 200\n✔ Saldo 600: GET /v1/savingsaccounts/357 → HTTP 200\n✔ Listado contiene la cuenta: GET /v1/savingsaccounts → HTTP 200\n✔ Cierre con retirada de saldo: POST /v1/savingsaccounts/357 → HTTP 200\n✔ Consulta: cerrada y saldo 0: GET /v1/savingsaccounts/357 → HTTP 200\n✔ Evento SavingsCreateBusinessEvent\n✔ Evento SavingsApproveBusinessEvent\n✔ Evento SavingsActivateBusinessEvent\n✔ Evento SavingsDepositBusinessEvent\n✔ Evento SavingsWithdrawalBusinessEvent\n✔ Evento SavingsCloseBusinessEvent",
+      "ms": 570
+    },
+    "TC-F-SA-02": {
+      "verdict": "PASS",
+      "observed": "✔ Rechazo: POST /v1/savingsaccounts/358 → HTTP 200\n✔ Consulta: rechazada: GET /v1/savingsaccounts/358 → HTTP 200\n✔ Desistimiento: POST /v1/savingsaccounts/359 → HTTP 200\n✔ Consulta: desistida: GET /v1/savingsaccounts/359 → HTTP 200\n✔ Borrado: DELETE /v1/savingsaccounts/360 → HTTP 200\n✔ Consulta tras borrado: GET /v1/savingsaccounts/360 → HTTP 404 [error.msg.resource.not.found, error.msg.saving.account.id.invalid]\n✔ Evento SavingsRejectBusinessEvent",
+      "ms": 415
+    },
+    "TC-F-SA-03": {
+      "verdict": "PASS",
+      "observed": "✔ Consulta por externalId: GET /v1/savingsaccounts/external-id/EXT-Amxez0ern-8lnhh2 → HTTP 200\n✔ Modificación por externalId: PUT /v1/savingsaccounts/external-id/EXT-Amxez0ern-8lnhh2 → HTTP 200\n✔ Aprobación por externalId: POST /v1/savingsaccounts/external-id/EXT-Amxez0ern-8lnhh2 → HTTP 200\n✔ Activación por externalId: POST /v1/savingsaccounts/external-id/EXT-Amxez0ern-8lnhh2 → HTTP 200\n✔ Ingreso por externalId: POST /v1/savingsaccounts/external-id/EXT-Amxez0ern-8lnhh2/transactions → HTTP 200\n✔ Plantilla de movimiento por externalId: GET /v1/savingsaccounts/external-id/EXT-Amxez0ern-8lnhh2/transactions/template → HTTP 200\n✔ Consulta del movimiento por externalId: GET /v1/savingsaccounts/external-id/EXT-Amxez0ern-8lnhh2/transactions/external-id/TX-Amxez0ern-q0vgo1 → HTTP 200\n✔ Búsqueda de movimientos: GET /v1/savingsaccounts/external-id/EXT-Amxez0ern-8lnhh2/transactions/search → HTTP 200\n✔ Consulta avanzada de movimientos: POST /v1/savingsaccounts/external-id/EXT-Amxez0ern-8lnhh2/transactions/query → HTTP 200\n✔ Anulación del movimiento por externalId: POST /v1/savingsaccounts/external-id/EXT-Amxez0ern-8lnhh2/transactions/external-id/TX-Amxez0ern-q0vgo1 → HTTP 200\n✔ Borrado por externalId: DELETE /v1/savingsaccounts/external-id/EXT-Amxez0ern-laajiz → HTTP 200",
+      "ms": 359
+    },
+    "TC-F-SA-04": {
+      "verdict": "PASS",
+      "observed": "✔ Plantilla de movimientos: GET /v1/savingsaccounts/363/transactions/template → HTTP 200\n✔ Modificación a 150: POST /v1/savingsaccounts/363/transactions/606 → HTTP 200\n✔ Anulación: POST /v1/savingsaccounts/363/transactions/607 → HTTP 200\n✔ Consulta: anulado: GET /v1/savingsaccounts/363/transactions/607 → HTTP 200\n✔ Reversión: POST /v1/savingsaccounts/363/transactions/608 → HTTP 200\n✔ Saldo 150: GET /v1/savingsaccounts/363 → HTTP 200\n✔ Búsqueda por tipo de movimiento: GET /v1/savingsaccounts/363/transactions/search → HTTP 200",
+      "ms": 349
+    },
+    "TC-F-SA-05": {
+      "verdict": "PASS",
+      "observed": "✔ Bloqueo total: POST /v1/savingsaccounts/364 → HTTP 200\n✔ Subestado bloqueado: GET /v1/savingsaccounts/364 → HTTP 200\n✔ Ingreso rechazado: POST /v1/savingsaccounts/364/transactions → HTTP 403 [validation.msg.domain.rule.violation, error.msg.saving.account.blocked.transaction.not.allowed]\n✔ Desbloqueo: POST /v1/savingsaccounts/364 → HTTP 200\n✔ Bloqueo de abonos: POST /v1/savingsaccounts/364 → HTTP 200\n✔ Subestado abonos bloqueados: GET /v1/savingsaccounts/364 → HTTP 200\n✔ Ingreso rechazado: POST /v1/savingsaccounts/364/transactions → HTTP 403 [validation.msg.domain.rule.violation, error.msg.savings.account.credit.transaction.not.allowed]\n✔ Desbloqueo de abonos: POST /v1/savingsaccounts/364 → HTTP 200\n✔ Bloqueo de cargos: POST /v1/savingsaccounts/364 → HTTP 200\n✔ Subestado cargos bloqueados: GET /v1/savingsaccounts/364 → HTTP 200\n✔ Reintegro rechazado: POST /v1/savingsaccounts/364/transactions → HTTP 403 [validation.msg.domain.rule.violation, error.msg.savings.account.debit.transaction.not.allowed]\n✔ Desbloqueo de cargos: POST /v1/savingsaccounts/364 → HTTP 200\n✔ Ingreso aceptado: POST /v1/savingsaccounts/364/transactions → HTTP 200\n✔ Reintegro aceptado: POST /v1/savingsaccounts/364/transactions → HTTP 200",
+      "ms": 507
+    },
+    "TC-F-SA-06": {
+      "verdict": "PASS",
+      "observed": "✔ Retención 300: POST /v1/savingsaccounts/365/transactions → HTTP 200\n✔ Saldo disponible 700: GET /v1/savingsaccounts/365 → HTTP 200\n✔ Reintegro 800 rechazado: POST /v1/savingsaccounts/365/transactions → HTTP 403 [validation.msg.domain.rule.violation, error.msg.savingsaccount.transaction.insufficient.account.balance]\n✔ Consulta de retenciones: GET /v1/savingsaccounts/365/onholdtransactions → HTTP 200\n✔ Liberación: POST /v1/savingsaccounts/365/transactions/615 → HTTP 200\n✔ Reintegro 800 aceptado: POST /v1/savingsaccounts/365/transactions → HTTP 200",
+      "ms": 364
+    },
+    "TC-F-SA-07": {
+      "verdict": "PASS",
+      "observed": "✔ Cálculo de intereses: POST /v1/savingsaccounts/366 → HTTP 200\n✔ Abono de intereses: POST /v1/savingsaccounts/366 → HTTP 200\n✔ Consulta con movimientos: GET /v1/savingsaccounts/366 → HTTP 200\n✔ Intereses abonados = oráculo: observado 11.44 · oráculo 11.44 (2026-10-01:3.02, 2026-11-01:4.27, 2026-12-01:4.15)\n✔ Saldo = 1.000 + intereses: saldo 1011.44\n✔ Evento SavingsPostInterestBusinessEvent",
+      "ms": 386
+    },
+    "TC-F-SA-08": {
+      "verdict": "PASS",
+      "observed": "✔ Asignar gestor: POST /v1/savingsaccounts/367 → HTTP 200\n✔ Gestor asignado: GET /v1/savingsaccounts/367 → HTTP 200\n✔ Desasignar gestor: POST /v1/savingsaccounts/367 → HTTP 200\n✔ Gestor desasignado: GET /v1/savingsaccounts/367 → HTTP 200\n✔ Retención fiscal sin grupo fiscal rechazada: POST /v1/savingsaccounts/367 → HTTP 400 [error.msg.query.parameter.value.unsupported]",
+      "ms": 200
+    },
+    "TC-F-CH-01": {
+      "verdict": "PASS",
+      "observed": "✔ Plantilla de cargos: GET /v1/savingsaccounts/368/charges/template → HTTP 200\n✔ Alta cargo puntual 10: POST /v1/savingsaccounts/368/charges → HTTP 200\n✔ Modificación a 12: PUT /v1/savingsaccounts/368/charges/47 → HTTP 200\n✔ Cobro: POST /v1/savingsaccounts/368/charges/47 → HTTP 200\n✔ Saldo 488: GET /v1/savingsaccounts/368 → HTTP 200\n✔ Alta segundo cargo: POST /v1/savingsaccounts/368/charges → HTTP 200\n✔ Condonación: POST /v1/savingsaccounts/368/charges/48 → HTTP 200\n✔ Saldo sigue en 488: GET /v1/savingsaccounts/368 → HTTP 200\n✔ Alta cuota mensual (vence en 10 días): POST /v1/savingsaccounts/368/charges → HTTP 200\n✔ Inactivación de la cuota: POST /v1/savingsaccounts/368/charges/49 → HTTP 200\n✔ Cargo en solicitud pendiente: POST /v1/savingsaccounts/369/charges → HTTP 200\n✔ Borrado del cargo: DELETE /v1/savingsaccounts/369/charges/50 → HTTP 200",
+      "ms": 456
+    },
+    "TC-F-CH-02": {
+      "verdict": "FAIL",
+      "observed": "✔ Alta cargo puntual 10: POST /v1/savingsaccounts/370/charges → HTTP 200\n✘ Listado de cargos: GET /v1/savingsaccounts/370/charges → HTTP 200 — el cargo no aparece\n✘ Consulta del cargo: GET /v1/savingsaccounts/370/charges/51 → HTTP 404 [error.msg.resource.not.found, error.msg.savings.account.charge.id.invalid] — importe undefined",
+      "ms": 177
+    },
+    "TC-F-PR-01": {
+      "verdict": "PASS",
+      "observed": "✔ Plantilla: GET /v1/savingsproducts/template → HTTP 200\n✔ Alta: POST /v1/savingsproducts → HTTP 200\n✔ Consulta: GET /v1/savingsproducts/168 → HTTP 200\n✔ Listado: GET /v1/savingsproducts → HTTP 200\n✔ Modificación: PUT /v1/savingsproducts/168 → HTTP 200\n✔ Tipo modificado: GET /v1/savingsproducts/168 → HTTP 200\n✔ Baja: DELETE /v1/savingsproducts/168 → HTTP 200\n✔ Consulta tras baja: GET /v1/savingsproducts/168 → HTTP 404 [error.msg.resource.not.found, error.msg.savingproduct.id.invalid]",
+      "ms": 191
+    },
+    "TC-F-PR-02": {
+      "verdict": "PASS",
+      "observed": "✔ Plantilla fixeddepositproducts: GET /v1/fixeddepositproducts/template → HTTP 200\n✔ Alta fixeddepositproducts: POST /v1/fixeddepositproducts → HTTP 200\n✔ Consulta fixeddepositproducts: GET /v1/fixeddepositproducts/169 → HTTP 200\n✔ Listado fixeddepositproducts: GET /v1/fixeddepositproducts → HTTP 200\n✔ Modificación fixeddepositproducts: PUT /v1/fixeddepositproducts/169 → HTTP 200\n✔ Plazo mínimo fixeddepositproducts: GET /v1/fixeddepositproducts/169 → HTTP 200\n✔ Baja fixeddepositproducts: DELETE /v1/fixeddepositproducts/169 → HTTP 200\n✔ Consulta tras baja fixeddepositproducts: GET /v1/fixeddepositproducts/169 → HTTP 404 [error.msg.resource.not.found, error.msg.fixeddepositproduct.id.invalid]\n✔ Plantilla recurringdepositproducts: GET /v1/recurringdepositproducts/template → HTTP 200\n✔ Alta recurringdepositproducts: POST /v1/recurringdepositproducts → HTTP 200\n✔ Consulta recurringdepositproducts: GET /v1/recurringdepositproducts/170 → HTTP 200\n✔ Listado recurringdepositproducts: GET /v1/recurringdepositproducts → HTTP 200\n✔ Modificación recurringdepositproducts: PUT /v1/recurringdepositproducts/170 → HTTP 200\n✔ Plazo mínimo recurringdepositproducts: GET /v1/recurringdepositproducts/170 → HTTP 200\n✔ Baja recurringdepositproducts: DELETE /v1/recurringdepositproducts/170 → HTTP 200\n✔ Consulta tras baja recurringdepositproducts: GET /v1/recurringdepositproducts/170 → HTTP 404 [error.msg.resource.not.found, error.msg.fixeddepositproduct.id.invalid]",
+      "ms": 402
+    },
+    "TC-F-FD-01": {
+      "verdict": "PASS",
+      "observed": "✔ Plantilla de alta: GET /v1/fixeddepositaccounts/template → HTTP 200\n✔ Alta de solicitud: POST /v1/fixeddepositaccounts → HTTP 200\n✔ Modificación del importe: PUT /v1/fixeddepositaccounts/371 → HTTP 200\n✔ Aprobación: POST /v1/fixeddepositaccounts/371 → HTTP 200\n✔ Deshacer aprobación: POST /v1/fixeddepositaccounts/371 → HTTP 200\n✔ Aprobación: POST /v1/fixeddepositaccounts/371 → HTTP 200\n✔ Activación: POST /v1/fixeddepositaccounts/371 → HTTP 200\n✔ Consulta: activo con 6.000: GET /v1/fixeddepositaccounts/371 → HTTP 200\n✔ Movimientos del depósito: GET /v1/fixeddepositaccounts/371/transactions → HTTP 200\n✔ Consulta del movimiento inicial: GET /v1/fixeddepositaccounts/371/transactions/626 → HTTP 200\n✔ Plantilla de movimiento: GET /v1/fixeddepositaccounts/371/transactions/template → HTTP 200\n✔ Cálculo de intereses: POST /v1/fixeddepositaccounts/371 → HTTP 200\n✔ Abono de intereses: POST /v1/fixeddepositaccounts/371 → HTTP 200\n✔ Cálculo de cancelación anticipada: POST /v1/fixeddepositaccounts/371 → HTTP 200\n✔ Plantilla de cierre: GET /v1/fixeddepositaccounts/371/template → HTTP 200\n✔ Cancelación anticipada (transferencia a ahorro no; retirada): POST /v1/fixeddepositaccounts/371 → HTTP 200\n✔ Consulta: cancelado: GET /v1/fixeddepositaccounts/371 → HTTP 200\n✔ Listado v1: GET /v1/fixeddepositaccounts → HTTP 200\n✔ Listado v2: GET /v2/fixeddepositaccounts → HTTP 200\n✔ Evento FixedDepositAccountCreateBusinessEvent",
+      "ms": 681
+    },
+    "TC-F-FD-04": {
+      "verdict": "FAIL",
+      "observed": "✔ Ingreso adicional: POST /v1/fixeddepositaccounts/372/transactions → HTTP 200\n✔ Anulación del ingreso: POST /v1/fixeddepositaccounts/372/transactions/632 → HTTP 200\n✘ Reintegro: POST /v1/fixeddepositaccounts/372/transactions → HTTP 503 [error.msg.platform.service.unavailable, error.msg.fixeddepositaccount.account.trasaction.withdraw.notallowed] — HTTP 503\n✔ Saldo ≤ 5.000: GET /v1/fixeddepositaccounts/372 → HTTP 200",
+      "ms": 251
+    },
+    "TC-F-FD-02": {
+      "verdict": "PASS",
+      "observed": "✔ Rechazo: POST /v1/fixeddepositaccounts/373 → HTTP 200\n✔ Consulta: rechazada: GET /v1/fixeddepositaccounts/373 → HTTP 200\n✔ Desistimiento: POST /v1/fixeddepositaccounts/374 → HTTP 200\n✔ Consulta: desistida: GET /v1/fixeddepositaccounts/374 → HTTP 200\n✔ Borrado: DELETE /v1/fixeddepositaccounts/375 → HTTP 200\n✔ Consulta tras borrado: GET /v1/fixeddepositaccounts/375 → HTTP 404 [error.msg.resource.not.found, error.msg.depositaccounttype.fixeddeposit.id.invalid]",
+      "ms": 236
+    },
+    "TC-F-FD-03": {
+      "verdict": "PASS",
+      "observed": "✔ Simulación: GET /v1/fixeddepositaccounts/calculate-fd-interest → HTTP 200\n✔ Importe al vencimiento: observado 10303.391906640625 · esperado 10303.391907\n✔ Plazo no divisible rechazado: GET /v1/fixeddepositaccounts/calculate-fd-interest → HTTP 400 [validation.msg.fixeddepositaccount.interestCompoundingPeriodInMonths.parameter.relational.validation]",
+      "ms": 28
+    },
+    "TC-F-RD-01": {
+      "verdict": "PASS",
+      "observed": "✔ Plantilla de alta: GET /v1/recurringdepositaccounts/template → HTTP 200\n✔ Consulta: pendiente: GET /v1/recurringdepositaccounts/376 → HTTP 200\n✔ Modificación: PUT /v1/recurringdepositaccounts/376 → HTTP 200\n✔ Aprobación: POST /v1/recurringdepositaccounts/376 → HTTP 200\n✔ Deshacer aprobación: POST /v1/recurringdepositaccounts/376 → HTTP 200\n✔ Aprobación: POST /v1/recurringdepositaccounts/376 → HTTP 200\n✔ Activación: POST /v1/recurringdepositaccounts/376 → HTTP 200\n✔ Plantilla de cuota: GET /v1/recurringdepositaccounts/376/transactions/template → HTTP 200\n✔ Cuota 1: POST /v1/recurringdepositaccounts/376/transactions → HTTP 200\n✔ Cuota 2: POST /v1/recurringdepositaccounts/376/transactions → HTTP 200\n✔ Consulta de la cuota 1: GET /v1/recurringdepositaccounts/376/transactions/633 → HTTP 200\n✔ Modificación de la cuota 1 a 100 (ajuste): POST /v1/recurringdepositaccounts/376/transactions/633 → HTTP 200\n✔ Anulación de la cuota 2: POST /v1/recurringdepositaccounts/376/transactions/634 → HTTP 200\n✔ Saldo 100: GET /v1/recurringdepositaccounts/376 → HTTP 200\n✔ Modificación de la cuota recomendada: POST /v1/recurringdepositaccounts/376 → HTTP 200\n✔ Cálculo de intereses: POST /v1/recurringdepositaccounts/376 → HTTP 200\n✔ Abono de intereses: POST /v1/recurringdepositaccounts/376 → HTTP 200\n✔ Plantilla de cierre: GET /v1/recurringdepositaccounts/376/template → HTTP 200\n✔ Cancelación anticipada: POST /v1/recurringdepositaccounts/376 → HTTP 200\n✔ Consulta: cancelado: GET /v1/recurringdepositaccounts/376 → HTTP 200\n✔ Listado v1: GET /v1/recurringdepositaccounts → HTTP 200\n✔ Listado v2: GET /v2/recurringdepositaccounts → HTTP 200\n✔ Evento RecurringDepositAccountCreateBusinessEvent",
+      "ms": 797
+    },
+    "TC-F-RD-02": {
+      "verdict": "PASS",
+      "observed": "✔ Rechazo: POST /v1/recurringdepositaccounts/377 → HTTP 200\n✔ Consulta: rechazada: GET /v1/recurringdepositaccounts/377 → HTTP 200\n✔ Desistimiento: POST /v1/recurringdepositaccounts/378 → HTTP 200\n✔ Consulta: desistida: GET /v1/recurringdepositaccounts/378 → HTTP 200\n✔ Borrado: DELETE /v1/recurringdepositaccounts/379 → HTTP 200\n✔ Consulta tras borrado: GET /v1/recurringdepositaccounts/379 → HTTP 404 [error.msg.resource.not.found, error.msg.depositaccounttype.recurringdeposit.id.invalid]",
+      "ms": 255
+    },
+    "TC-F-GS-01": {
+      "verdict": "PASS",
+      "observed": "✔ Alta GSIM: POST /v1/savingsaccounts/gsim → HTTP 200\n✔ GSIM padre localizado: gsimId 8\n✔ Modificación GSIM: PUT /v1/savingsaccounts/gsim/8 → HTTP 200\n✔ Aprobación GSIM: POST /v1/savingsaccounts/gsimcommands/8 → HTTP 200\n✔ Cuenta hija aprobada: GET /v1/savingsaccounts/380 → HTTP 200\n✔ Deshacer aprobación GSIM: POST /v1/savingsaccounts/gsimcommands/8 → HTTP 200\n✔ Aprobación GSIM: POST /v1/savingsaccounts/gsimcommands/8 → HTTP 200\n✔ Activación GSIM: POST /v1/savingsaccounts/gsimcommands/8 → HTTP 200\n✔ Cuenta hija activa: GET /v1/savingsaccounts/380 → HTTP 200\n✔ Cierre GSIM: POST /v1/savingsaccounts/gsimcommands/8 → HTTP 200\n✔ Cuenta hija cerrada: GET /v1/savingsaccounts/380 → HTTP 200\n✔ Alta GSIM: POST /v1/savingsaccounts/gsim → HTTP 200\n✔ Rechazo GSIM: POST /v1/savingsaccounts/gsimcommands/9 → HTTP 200\n✔ Cuenta hija rechazada: GET /v1/savingsaccounts/381 → HTTP 200",
+      "ms": 400
+    },
+    "TC-F-SA-09": {
+      "verdict": "PASS",
+      "observed": "✔ Plantilla cliente: GET /v1/savingsaccounts/template → HTTP 200\n✔ Plantilla grupo: GET /v1/savingsaccounts/template → HTTP 200\n✔ Listado paginado: GET /v1/savingsaccounts → HTTP 200\n✔ Consulta por estado 300: GET /v1/internal/savingsaccounts/status/300 → HTTP 200",
+      "ms": 240
+    },
+    "TC-F-SA-10": {
+      "verdict": "PASS",
+      "observed": "✔ Reintegro rechazado: POST /v1/savingsaccounts/383/transactions → HTTP 403 [validation.msg.domain.rule.violation, error.msg.savingsaccount.transaction.insufficient.account.balance]\n✔ Saldo sin cambios: 100 → 100\n✔ Movimientos sin cambios",
+      "ms": 193
+    },
+    "TC-F-IMP-01": {
+      "verdict": "PASS",
+      "observed": "✔ Descarga /v1/savingsaccounts/downloadtemplate: GET /v1/savingsaccounts/downloadtemplate → HTTP 200\n✔ Descarga /v1/savingsaccounts/transactions/downloadtemplate: GET /v1/savingsaccounts/transactions/downloadtemplate → HTTP 200\n✔ Descarga /v1/fixeddepositaccounts/downloadtemplate: GET /v1/fixeddepositaccounts/downloadtemplate → HTTP 200\n✔ Descarga /v1/fixeddepositaccounts/transaction/downloadtemplate: GET /v1/fixeddepositaccounts/transaction/downloadtemplate → HTTP 200\n✔ Descarga /v1/recurringdepositaccounts/downloadtemplate: GET /v1/recurringdepositaccounts/downloadtemplate → HTTP 200\n✔ Descarga /v1/recurringdepositaccounts/transactions/downloadtemplate: GET /v1/recurringdepositaccounts/transactions/downloadtemplate → HTTP 200",
+      "ms": 8146
+    },
+    "TC-APP-009-AUTH-0001": {
+      "verdict": "PASS",
+      "observed": "ACTIVATE_FIXEDDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 46
+    },
+    "TC-APP-009-AUTH-0002": {
+      "verdict": "PASS",
+      "observed": "ACTIVATE_FIXEDDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 71
+    },
+    "TC-APP-009-AUTH-0003": {
+      "verdict": "PASS",
+      "observed": "ACTIVATE_GSIMACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0004": {
+      "verdict": "PASS",
+      "observed": "ACTIVATE_RECURRINGDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0005": {
+      "verdict": "PASS",
+      "observed": "ACTIVATE_RECURRINGDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 31
+    },
+    "TC-APP-009-AUTH-0006": {
+      "verdict": "PASS",
+      "observed": "ACTIVATE_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0007": {
+      "verdict": "PASS",
+      "observed": "ACTIVATE_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 27
+    },
+    "TC-APP-009-AUTH-0008": {
+      "verdict": "PASS",
+      "observed": "ADJUSTTRANSACTION_FIXEDDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0009": {
+      "verdict": "PASS",
+      "observed": "ADJUSTTRANSACTION_RECURRINGDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0010": {
+      "verdict": "PASS",
+      "observed": "ADJUSTTRANSACTION_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0011": {
+      "verdict": "PASS",
+      "observed": "APPLYANNUALFEE_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0012": {
+      "verdict": "PASS",
+      "observed": "APPLYANNUALFEE_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 27
+    },
+    "TC-APP-009-AUTH-0013": {
+      "verdict": "PASS",
+      "observed": "APPROVALUNDO_FIXEDDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0014": {
+      "verdict": "PASS",
+      "observed": "APPROVALUNDO_FIXEDDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-AUTH-0015": {
+      "verdict": "PASS",
+      "observed": "APPROVALUNDO_GSIMACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0016": {
+      "verdict": "PASS",
+      "observed": "APPROVALUNDO_RECURRINGDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0017": {
+      "verdict": "PASS",
+      "observed": "APPROVALUNDO_RECURRINGDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 35
+    },
+    "TC-APP-009-AUTH-0018": {
+      "verdict": "PASS",
+      "observed": "APPROVALUNDO_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0019": {
+      "verdict": "PASS",
+      "observed": "APPROVALUNDO_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 41
+    },
+    "TC-APP-009-AUTH-0020": {
+      "verdict": "PASS",
+      "observed": "APPROVE_FIXEDDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0021": {
+      "verdict": "PASS",
+      "observed": "APPROVE_FIXEDDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-AUTH-0022": {
+      "verdict": "PASS",
+      "observed": "APPROVE_GSIMACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0023": {
+      "verdict": "PASS",
+      "observed": "APPROVE_RECURRINGDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0024": {
+      "verdict": "PASS",
+      "observed": "APPROVE_RECURRINGDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-AUTH-0025": {
+      "verdict": "PASS",
+      "observed": "APPROVE_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0026": {
+      "verdict": "PASS",
+      "observed": "APPROVE_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 24
+    },
+    "TC-APP-009-AUTH-0027": {
+      "verdict": "PASS",
+      "observed": "BLOCKCREDIT_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0028": {
+      "verdict": "PASS",
+      "observed": "BLOCKCREDIT_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-AUTH-0029": {
+      "verdict": "PASS",
+      "observed": "BLOCKDEBIT_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0030": {
+      "verdict": "PASS",
+      "observed": "BLOCKDEBIT_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-AUTH-0031": {
+      "verdict": "PASS",
+      "observed": "BLOCK_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0032": {
+      "verdict": "PASS",
+      "observed": "BLOCK_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-AUTH-0033": {
+      "verdict": "PASS",
+      "observed": "CALCULATEINTEREST_FIXEDDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0034": {
+      "verdict": "PASS",
+      "observed": "CALCULATEINTEREST_FIXEDDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-AUTH-0035": {
+      "verdict": "PASS",
+      "observed": "CALCULATEINTEREST_RECURRINGDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0036": {
+      "verdict": "PASS",
+      "observed": "CALCULATEINTEREST_RECURRINGDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-AUTH-0037": {
+      "verdict": "PASS",
+      "observed": "CALCULATEINTEREST_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0038": {
+      "verdict": "PASS",
+      "observed": "CALCULATEINTEREST_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 27
+    },
+    "TC-APP-009-AUTH-0039": {
+      "verdict": "PASS",
+      "observed": "CLOSE_FIXEDDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0040": {
+      "verdict": "PASS",
+      "observed": "CLOSE_FIXEDDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 31
+    },
+    "TC-APP-009-AUTH-0041": {
+      "verdict": "PASS",
+      "observed": "CLOSE_GSIMACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0042": {
+      "verdict": "PASS",
+      "observed": "CLOSE_RECURRINGDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0043": {
+      "verdict": "PASS",
+      "observed": "CLOSE_RECURRINGDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-AUTH-0044": {
+      "verdict": "PASS",
+      "observed": "CLOSE_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0045": {
+      "verdict": "PASS",
+      "observed": "CLOSE_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 31
+    },
+    "TC-APP-009-AUTH-0046": {
+      "verdict": "PASS",
+      "observed": "CREATE_FIXEDDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0047": {
+      "verdict": "PASS",
+      "observed": "CREATE_FIXEDDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-AUTH-0048": {
+      "verdict": "PASS",
+      "observed": "CREATE_FIXEDDEPOSITPRODUCT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0049": {
+      "verdict": "PASS",
+      "observed": "CREATE_FIXEDDEPOSITPRODUCT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 43
+    },
+    "TC-APP-009-AUTH-0050": {
+      "verdict": "PASS",
+      "observed": "CREATE_GSIMACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0051": {
+      "verdict": "PASS",
+      "observed": "CREATE_RECURRINGDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0052": {
+      "verdict": "PASS",
+      "observed": "CREATE_RECURRINGDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 32
+    },
+    "TC-APP-009-AUTH-0053": {
+      "verdict": "PASS",
+      "observed": "CREATE_RECURRINGDEPOSITPRODUCT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0054": {
+      "verdict": "PASS",
+      "observed": "CREATE_RECURRINGDEPOSITPRODUCT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 35
+    },
+    "TC-APP-009-AUTH-0055": {
+      "verdict": "PASS",
+      "observed": "CREATE_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0056": {
+      "verdict": "PASS",
+      "observed": "CREATE_SAVINGSACCOUNTCHARGE presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0057": {
+      "verdict": "PASS",
+      "observed": "CREATE_SAVINGSACCOUNTCHARGE_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 25
+    },
+    "TC-APP-009-AUTH-0058": {
+      "verdict": "PASS",
+      "observed": "CREATE_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 25
+    },
+    "TC-APP-009-AUTH-0059": {
+      "verdict": "PASS",
+      "observed": "CREATE_SAVINGSPRODUCT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0060": {
+      "verdict": "PASS",
+      "observed": "CREATE_SAVINGSPRODUCT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 25
+    },
+    "TC-APP-009-AUTH-0061": {
+      "verdict": "PASS",
+      "observed": "DELETE_FIXEDDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0062": {
+      "verdict": "PASS",
+      "observed": "DELETE_FIXEDDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 30
+    },
+    "TC-APP-009-AUTH-0063": {
+      "verdict": "PASS",
+      "observed": "DELETE_FIXEDDEPOSITPRODUCT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0064": {
+      "verdict": "PASS",
+      "observed": "DELETE_FIXEDDEPOSITPRODUCT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 27
+    },
+    "TC-APP-009-AUTH-0065": {
+      "verdict": "PASS",
+      "observed": "DELETE_RECURRINGDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0066": {
+      "verdict": "PASS",
+      "observed": "DELETE_RECURRINGDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 29
+    },
+    "TC-APP-009-AUTH-0067": {
+      "verdict": "PASS",
+      "observed": "DELETE_RECURRINGDEPOSITPRODUCT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0068": {
+      "verdict": "PASS",
+      "observed": "DELETE_RECURRINGDEPOSITPRODUCT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 25
+    },
+    "TC-APP-009-AUTH-0069": {
+      "verdict": "PASS",
+      "observed": "DELETE_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0070": {
+      "verdict": "PASS",
+      "observed": "DELETE_SAVINGSACCOUNTCHARGE presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0071": {
+      "verdict": "PASS",
+      "observed": "DELETE_SAVINGSACCOUNTCHARGE_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-AUTH-0072": {
+      "verdict": "PASS",
+      "observed": "DELETE_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-AUTH-0073": {
+      "verdict": "PASS",
+      "observed": "DELETE_SAVINGSPRODUCT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0074": {
+      "verdict": "PASS",
+      "observed": "DELETE_SAVINGSPRODUCT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-AUTH-0075": {
+      "verdict": "PASS",
+      "observed": "DEPOSIT_FIXEDDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0076": {
+      "verdict": "PASS",
+      "observed": "DEPOSIT_FIXEDDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 29
+    },
+    "TC-APP-009-AUTH-0077": {
+      "verdict": "PASS",
+      "observed": "DEPOSIT_GSIMACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0078": {
+      "verdict": "PASS",
+      "observed": "DEPOSIT_RECURRINGDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0079": {
+      "verdict": "PASS",
+      "observed": "DEPOSIT_RECURRINGDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-AUTH-0080": {
+      "verdict": "PASS",
+      "observed": "DEPOSIT_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0081": {
+      "verdict": "PASS",
+      "observed": "DEPOSIT_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 29
+    },
+    "TC-APP-009-AUTH-0082": {
+      "verdict": "PASS",
+      "observed": "FORCE_WITHDRAWAL_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0083": {
+      "verdict": "PASS",
+      "observed": "FORCE_WITHDRAWAL_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-AUTH-0084": {
+      "verdict": "PASS",
+      "observed": "HOLDAMOUNT_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0085": {
+      "verdict": "PASS",
+      "observed": "HOLDAMOUNT_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 27
+    },
+    "TC-APP-009-AUTH-0086": {
+      "verdict": "PASS",
+      "observed": "INACTIVATE_SAVINGSACCOUNTCHARGE presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0087": {
+      "verdict": "PASS",
+      "observed": "INACTIVATE_SAVINGSACCOUNTCHARGE_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-AUTH-0088": {
+      "verdict": "PASS",
+      "observed": "PAY_SAVINGSACCOUNTCHARGE presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0089": {
+      "verdict": "PASS",
+      "observed": "PAY_SAVINGSACCOUNTCHARGE_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 25
+    },
+    "TC-APP-009-AUTH-0090": {
+      "verdict": "PASS",
+      "observed": "POSTINTERESTASONDATE_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0091": {
+      "verdict": "PASS",
+      "observed": "POSTINTERESTASONDATE_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-AUTH-0092": {
+      "verdict": "PASS",
+      "observed": "POSTINTEREST_FIXEDDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0093": {
+      "verdict": "PASS",
+      "observed": "POSTINTEREST_FIXEDDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 31
+    },
+    "TC-APP-009-AUTH-0094": {
+      "verdict": "PASS",
+      "observed": "POSTINTEREST_RECURRINGDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0095": {
+      "verdict": "PASS",
+      "observed": "POSTINTEREST_RECURRINGDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-AUTH-0096": {
+      "verdict": "PASS",
+      "observed": "POSTINTEREST_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0097": {
+      "verdict": "PASS",
+      "observed": "POSTINTEREST_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-AUTH-0098": {
+      "verdict": "PASS",
+      "observed": "PREMATURECLOSE_FIXEDDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0099": {
+      "verdict": "PASS",
+      "observed": "PREMATURECLOSE_FIXEDDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 29
+    },
+    "TC-APP-009-AUTH-0100": {
+      "verdict": "PASS",
+      "observed": "PREMATURECLOSE_RECURRINGDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0101": {
+      "verdict": "PASS",
+      "observed": "PREMATURECLOSE_RECURRINGDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-AUTH-0102": {
+      "verdict": "PASS",
+      "observed": "READ_FIXEDDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0103": {
+      "verdict": "PASS",
+      "observed": "READ_FIXEDDEPOSITPRODUCT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0104": {
+      "verdict": "PASS",
+      "observed": "READ_RECURRINGDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0105": {
+      "verdict": "PASS",
+      "observed": "READ_RECURRINGDEPOSITPRODUCT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0106": {
+      "verdict": "PASS",
+      "observed": "READ_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0107": {
+      "verdict": "PASS",
+      "observed": "READ_SAVINGSACCOUNTCHARGE presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0108": {
+      "verdict": "PASS",
+      "observed": "READ_SAVINGSPRODUCT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0109": {
+      "verdict": "PASS",
+      "observed": "REJECT_FIXEDDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0110": {
+      "verdict": "PASS",
+      "observed": "REJECT_FIXEDDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 31
+    },
+    "TC-APP-009-AUTH-0111": {
+      "verdict": "PASS",
+      "observed": "REJECT_GSIMACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0112": {
+      "verdict": "PASS",
+      "observed": "REJECT_RECURRINGDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0113": {
+      "verdict": "PASS",
+      "observed": "REJECT_RECURRINGDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 25
+    },
+    "TC-APP-009-AUTH-0114": {
+      "verdict": "PASS",
+      "observed": "REJECT_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0115": {
+      "verdict": "PASS",
+      "observed": "REJECT_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-AUTH-0116": {
+      "verdict": "PASS",
+      "observed": "RELEASEAMOUNT_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0117": {
+      "verdict": "PASS",
+      "observed": "RELEASEAMOUNT_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 32
+    },
+    "TC-APP-009-AUTH-0118": {
+      "verdict": "PASS",
+      "observed": "REMOVESAVINGSOFFICER_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0119": {
+      "verdict": "PASS",
+      "observed": "REMOVESAVINGSOFFICER_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-AUTH-0120": {
+      "verdict": "PASS",
+      "observed": "REVERSETRANSACTION_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0121": {
+      "verdict": "PASS",
+      "observed": "REVERSETRANSACTION_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 24
+    },
+    "TC-APP-009-AUTH-0122": {
+      "verdict": "PASS",
+      "observed": "UNBLOCKCREDIT_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0123": {
+      "verdict": "PASS",
+      "observed": "UNBLOCKCREDIT_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-AUTH-0124": {
+      "verdict": "PASS",
+      "observed": "UNBLOCKDEBIT_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0125": {
+      "verdict": "PASS",
+      "observed": "UNBLOCKDEBIT_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 23
+    },
+    "TC-APP-009-AUTH-0126": {
+      "verdict": "PASS",
+      "observed": "UNBLOCK_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0127": {
+      "verdict": "PASS",
+      "observed": "UNBLOCK_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 29
+    },
+    "TC-APP-009-AUTH-0128": {
+      "verdict": "PASS",
+      "observed": "UNDOTRANSACTION_FIXEDDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0129": {
+      "verdict": "PASS",
+      "observed": "UNDOTRANSACTION_FIXEDDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 25
+    },
+    "TC-APP-009-AUTH-0130": {
+      "verdict": "PASS",
+      "observed": "UNDOTRANSACTION_RECURRINGDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0131": {
+      "verdict": "PASS",
+      "observed": "UNDOTRANSACTION_RECURRINGDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-AUTH-0132": {
+      "verdict": "PASS",
+      "observed": "UNDOTRANSACTION_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0133": {
+      "verdict": "PASS",
+      "observed": "UNDOTRANSACTION_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 22
+    },
+    "TC-APP-009-AUTH-0134": {
+      "verdict": "PASS",
+      "observed": "UPDATEDEPOSITAMOUNT_RECURRINGDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0135": {
+      "verdict": "PASS",
+      "observed": "UPDATEDEPOSITAMOUNT_RECURRINGDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 32
+    },
+    "TC-APP-009-AUTH-0136": {
+      "verdict": "PASS",
+      "observed": "UPDATESAVINGSOFFICER_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0137": {
+      "verdict": "PASS",
+      "observed": "UPDATESAVINGSOFFICER_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 29
+    },
+    "TC-APP-009-AUTH-0138": {
+      "verdict": "PASS",
+      "observed": "UPDATEWITHHOLDTAX_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0139": {
+      "verdict": "PASS",
+      "observed": "UPDATEWITHHOLDTAX_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 27
+    },
+    "TC-APP-009-AUTH-0140": {
+      "verdict": "PASS",
+      "observed": "UPDATE_FIXEDDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0141": {
+      "verdict": "PASS",
+      "observed": "UPDATE_FIXEDDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-AUTH-0142": {
+      "verdict": "PASS",
+      "observed": "UPDATE_FIXEDDEPOSITPRODUCT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0143": {
+      "verdict": "PASS",
+      "observed": "UPDATE_FIXEDDEPOSITPRODUCT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 28
+    },
+    "TC-APP-009-AUTH-0144": {
+      "verdict": "PASS",
+      "observed": "UPDATE_GSIMACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0145": {
+      "verdict": "PASS",
+      "observed": "UPDATE_RECURRINGDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0146": {
+      "verdict": "PASS",
+      "observed": "UPDATE_RECURRINGDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-APP-009-AUTH-0147": {
+      "verdict": "PASS",
+      "observed": "UPDATE_RECURRINGDEPOSITPRODUCT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0148": {
+      "verdict": "PASS",
+      "observed": "UPDATE_RECURRINGDEPOSITPRODUCT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 25
+    },
+    "TC-APP-009-AUTH-0149": {
+      "verdict": "PASS",
+      "observed": "UPDATE_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0150": {
+      "verdict": "PASS",
+      "observed": "UPDATE_SAVINGSACCOUNTCHARGE presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0151": {
+      "verdict": "PASS",
+      "observed": "UPDATE_SAVINGSACCOUNTCHARGE_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 25
+    },
+    "TC-APP-009-AUTH-0152": {
+      "verdict": "PASS",
+      "observed": "UPDATE_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 25
+    },
+    "TC-APP-009-AUTH-0153": {
+      "verdict": "PASS",
+      "observed": "UPDATE_SAVINGSPRODUCT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 1
+    },
+    "TC-APP-009-AUTH-0154": {
+      "verdict": "PASS",
+      "observed": "UPDATE_SAVINGSPRODUCT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 24
+    },
+    "TC-APP-009-AUTH-0155": {
+      "verdict": "PASS",
+      "observed": "WAIVE_SAVINGSACCOUNTCHARGE presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0156": {
+      "verdict": "PASS",
+      "observed": "WAIVE_SAVINGSACCOUNTCHARGE_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 27
+    },
+    "TC-APP-009-AUTH-0157": {
+      "verdict": "PASS",
+      "observed": "WITHDRAWAL_FIXEDDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0158": {
+      "verdict": "PASS",
+      "observed": "WITHDRAWAL_FIXEDDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 25
+    },
+    "TC-APP-009-AUTH-0159": {
+      "verdict": "PASS",
+      "observed": "WITHDRAWAL_RECURRINGDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0160": {
+      "verdict": "PASS",
+      "observed": "WITHDRAWAL_RECURRINGDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 27
+    },
+    "TC-APP-009-AUTH-0161": {
+      "verdict": "PASS",
+      "observed": "WITHDRAWAL_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0162": {
+      "verdict": "PASS",
+      "observed": "WITHDRAWAL_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 27
+    },
+    "TC-APP-009-AUTH-0163": {
+      "verdict": "PASS",
+      "observed": "WITHDRAW_FIXEDDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0164": {
+      "verdict": "PASS",
+      "observed": "WITHDRAW_FIXEDDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 25
+    },
+    "TC-APP-009-AUTH-0165": {
+      "verdict": "PASS",
+      "observed": "WITHDRAW_RECURRINGDEPOSITACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0166": {
+      "verdict": "PASS",
+      "observed": "WITHDRAW_RECURRINGDEPOSITACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 29
+    },
+    "TC-APP-009-AUTH-0167": {
+      "verdict": "PASS",
+      "observed": "WITHDRAW_SAVINGSACCOUNT presente en GET /v1/permissions",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-AUTH-0168": {
+      "verdict": "PASS",
+      "observed": "WITHDRAW_SAVINGSACCOUNT_CHECKER no se lista en GET /v1/permissions, pero es asignable a un rol: PUT /v1/roles/7/permissions → HTTP 200",
+      "evidence": [],
+      "ms": 26
+    },
+    "TC-AUTH-ENF-01": {
+      "verdict": "PASS",
+      "observed": "✔ Consulta de cuenta (READ_SAVINGSACCOUNT): GET /v1/savingsaccounts/384 → HTTP 200\n✔ Consulta de productos (READ_SAVINGSPRODUCT): GET /v1/savingsproducts → HTTP 200\n✔ Ingreso sin DEPOSIT_SAVINGSACCOUNT: POST /v1/savingsaccounts/384/transactions → HTTP 403 [error.msg.not.authorized, error.msg.not.authorized]\n✔ Reintegro sin WITHDRAWAL_SAVINGSACCOUNT: POST /v1/savingsaccounts/384/transactions → HTTP 403 [error.msg.not.authorized, error.msg.not.authorized]\n✔ Aprobación sin APPROVE_SAVINGSACCOUNT: POST /v1/savingsaccounts/385 → HTTP 403 [error.msg.not.authorized, error.msg.not.authorized]\n✔ Alta de producto sin CREATE_SAVINGSPRODUCT: POST /v1/savingsproducts → HTTP 403 [error.msg.not.authorized, error.msg.not.authorized]",
+      "ms": 936
+    },
+    "TC-AUTH-ENF-02": {
+      "verdict": "PASS",
+      "observed": "GET /v1/savingsaccounts → HTTP 401",
+      "evidence": [],
+      "ms": 16
+    },
+    "TC-APP-009-DATA-0002": {
+      "verdict": "PASS",
+      "observed": "Tabla m_deposit_account_term_and_preclosure con 21 columnas",
+      "evidence": [],
+      "ms": 82
+    },
+    "TC-APP-009-DATA-0003": {
+      "verdict": "PASS",
+      "observed": "Tabla m_deposit_product_term_and_preclosure con 14 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0004": {
+      "verdict": "PASS",
+      "observed": "Tabla m_deposit_account_recurring_detail con 9 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0005": {
+      "verdict": "PASS",
+      "observed": "Tabla m_deposit_account_term_and_preclosure con 21 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0006": {
+      "verdict": "PASS",
+      "observed": "Tabla m_savings_account con 72 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0007": {
+      "verdict": "PASS",
+      "observed": "Tabla m_savings_product con 37 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0011": {
+      "verdict": "PASS",
+      "observed": "Tabla m_savings_account con 72 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0012": {
+      "verdict": "PASS",
+      "observed": "Tabla m_savings_product con 37 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0013": {
+      "verdict": "PASS",
+      "observed": "Tabla m_savings_account con 72 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0014": {
+      "verdict": "PASS",
+      "observed": "Tabla gsim_accounts con 8 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0015": {
+      "verdict": "PASS",
+      "observed": "Tabla m_deposit_account_on_hold_transaction con 11 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0016": {
+      "verdict": "PASS",
+      "observed": "Tabla m_deposit_account_recurring_detail con 9 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0017": {
+      "verdict": "PASS",
+      "observed": "Tabla m_deposit_account_term_and_preclosure con 21 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0018": {
+      "verdict": "PASS",
+      "observed": "Tabla m_deposit_product_interest_rate_chart con 2 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0019": {
+      "verdict": "PASS",
+      "observed": "Tabla m_deposit_product_recurring_detail con 5 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0020": {
+      "verdict": "PASS",
+      "observed": "Tabla m_deposit_product_term_and_preclosure con 14 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0024": {
+      "verdict": "PASS",
+      "observed": "Tabla m_mandatory_savings_schedule con 17 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0025": {
+      "verdict": "PASS",
+      "observed": "Tabla m_savings_account con 72 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0026": {
+      "verdict": "PASS",
+      "observed": "Tabla m_savings_account_charge con 27 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0027": {
+      "verdict": "PASS",
+      "observed": "Tabla m_savings_account_charge_paid_by con 4 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0028": {
+      "verdict": "PASS",
+      "observed": "Tabla m_savings_account_interest_rate_chart con 7 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0029": {
+      "verdict": "PASS",
+      "observed": "Tabla m_savings_account_interest_rate_slab con 10 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0030": {
+      "verdict": "PASS",
+      "observed": "Tabla m_savings_account_locks con 7 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0031": {
+      "verdict": "PASS",
+      "observed": "Tabla m_savings_account_transaction con 31 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0032": {
+      "verdict": "PASS",
+      "observed": "Tabla m_savings_account_transaction_tax_details con 4 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0033": {
+      "verdict": "PASS",
+      "observed": "Tabla m_savings_interest_incentives con 8 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0034": {
+      "verdict": "PASS",
+      "observed": "Tabla m_savings_officer_assignment_history con 11 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0035": {
+      "verdict": "PASS",
+      "observed": "Tabla m_savings_product con 37 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0036": {
+      "verdict": "PASS",
+      "observed": "Tabla m_savings_product_charge con 2 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0021": {
+      "verdict": "PASS",
+      "observed": "Tabla m_interest_incentives con 8 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0022": {
+      "verdict": "PASS",
+      "observed": "Tabla m_interest_rate_chart con 6 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-DATA-0023": {
+      "verdict": "PASS",
+      "observed": "Tabla m_interest_rate_slab con 10 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-013-DATA-0005": {
+      "verdict": "PASS",
+      "observed": "Tabla m_payment_detail con 7 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-013-DATA-0006": {
+      "verdict": "PASS",
+      "observed": "Tabla m_payment_type con 7 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-020-DATA-0001": {
+      "verdict": "PASS",
+      "observed": "Tabla m_import_document con 10 columnas",
+      "evidence": [],
+      "ms": 0
+    },
+    "TC-APP-009-BAT-0001": {
+      "verdict": "PASS",
+      "observed": "GET /v1/jobs/SAVINGS_CLOSE_OF_BUSINESS/available-steps → HTTP 200 · ADD_ACCRUAL_TRANSACTIONS_FOR_SAVINGS disponible",
+      "evidence": [],
+      "ms": 18
+    },
+    "TC-APP-009-BAT-0002": {
+      "verdict": "PASS",
+      "observed": "GET /v1/jobs/SAVINGS_CLOSE_OF_BUSINESS/available-steps → HTTP 200 · APPLY_ANNUAL_FEE_FOR_SAVINGS disponible",
+      "evidence": [],
+      "ms": 16
+    },
+    "TC-APP-009-BAT-0003": {
+      "verdict": "PASS",
+      "observed": "GET /v1/jobs/SAVINGS_CLOSE_OF_BUSINESS/available-steps → HTTP 200 · PAY_DUE_SAVINGS_CHARGES disponible",
+      "evidence": [],
+      "ms": 14
+    },
+    "TC-APP-009-BAT-0004": {
+      "verdict": "PASS",
+      "observed": "GET /v1/jobs/SAVINGS_CLOSE_OF_BUSINESS/available-steps → HTTP 200 · POST_INTEREST_FOR_SAVINGS disponible",
+      "evidence": [],
+      "ms": 15
+    },
+    "TC-APP-009-BAT-0005": {
+      "verdict": "PASS",
+      "observed": "GET /v1/jobs/SAVINGS_CLOSE_OF_BUSINESS/available-steps → HTTP 200 · UPDATE_DEPOSITS_ACCOUNT_MATURITY_DETAILS disponible",
+      "evidence": [],
+      "ms": 13
+    },
+    "TC-APP-009-BAT-0006": {
+      "verdict": "PASS",
+      "observed": "GET /v1/jobs/SAVINGS_CLOSE_OF_BUSINESS/available-steps → HTTP 200 · UPDATE_SAVINGS_DORMANT_STATUS disponible",
+      "evidence": [],
+      "ms": 14
+    },
+    "TC-APP-009-BAT-0007": {
+      "verdict": "PASS",
+      "observed": "Job 42 «Add Accrual Transactions For Savings» cron «0 1 0 1/1 * ? *» activo=false\nPOST /v1/jobs/42 → HTTP 202 · ejecución success",
+      "ms": 1092
+    },
+    "TC-APP-009-BAT-0008": {
+      "verdict": "FAIL",
+      "observed": "Job 4 «Apply Annual Fee For Savings» cron «0 20 22 1/1 * ? *» activo=true\nPOST /v1/jobs/4 → HTTP 202 · ejecución failed",
+      "ms": 1035
+    },
+    "TC-APP-009-BAT-0009": {
+      "verdict": "PASS",
+      "observed": "Job 29 «Generate AdhocClient Schedule» cron «0 0 12 1/1 * ? *» activo=true\nPOST /v1/jobs/29 → HTTP 202 · ejecución success",
+      "ms": 1032
+    },
+    "TC-APP-009-BAT-0010": {
+      "verdict": "PASS",
+      "observed": "Job 18 «Generate Mandatory Savings Schedule» cron «0 5 0 1/1 * ? *» activo=true\nPOST /v1/jobs/18 → HTTP 202 · ejecución success",
+      "ms": 1030
+    },
+    "TC-APP-009-BAT-0011": {
+      "verdict": "PASS",
+      "observed": "Job 8 «Pay Due Savings Charges» cron «0 0 12 * * ?» activo=true\nPOST /v1/jobs/8 → HTTP 202 · ejecución success",
+      "ms": 1036
+    },
+    "TC-APP-009-BAT-0012": {
+      "verdict": "PASS",
+      "observed": "Job 6 «Post Interest For Savings» cron «0 0 0 1/1 * ? *» activo=true\nPOST /v1/jobs/6 → HTTP 202 · ejecución success\n✔ abonos de interés generados por el job: 3",
+      "ms": 1113
+    },
+    "TC-APP-009-BAT-0013": {
+      "verdict": "PASS",
+      "observed": "Job 43 «Savings COB» cron «0 0 1 * * ?» activo=false\nPOST /v1/jobs/43 → HTTP 202 · ejecución success",
+      "ms": 1027
+    },
+    "TC-APP-009-BAT-0014": {
+      "verdict": "PASS",
+      "observed": "Job 14 «Transfer Interest To Savings» cron «0 2 0 1/1 * ? *» activo=true\nPOST /v1/jobs/14 → HTTP 202 · ejecución success",
+      "ms": 1033
+    },
+    "TC-APP-009-BAT-0015": {
+      "verdict": "PASS",
+      "observed": "Job 15 «Update Deposit Accounts Maturity details» cron «0 0 0 1/1 * ? *» activo=true\nPOST /v1/jobs/15 → HTTP 202 · ejecución success",
+      "ms": 1032
+    },
+    "TC-APP-009-BAT-0016": {
+      "verdict": "PASS",
+      "observed": "Job 21 «Update Savings Dormant Accounts» cron «0 0 0 1/1 * ? *» activo=true\nPOST /v1/jobs/21 → HTTP 202 · ejecución success",
+      "ms": 1030
+    },
+    "TC-APP-009-CFG-0001": {
+      "verdict": "PASS",
+      "observed": "GET /v1/configurations/name/allow-force-withdrawal-on-savings-account → HTTP 200 · enabled=false value=0",
+      "ms": 8
+    },
+    "TC-APP-009-CFG-0002": {
+      "verdict": "PASS",
+      "observed": "GET /v1/configurations/name/fixed-deposit-transfer-interest-next-day-for-period-end-posting → HTTP 200 · enabled=false value=undefined",
+      "ms": 5
+    },
+    "TC-APP-009-CFG-0003": {
+      "verdict": "FAIL",
+      "observed": "GET /v1/configurations/name/force-withdrawal-on-savings-account-limit → HTTP 404 [error.msg.resource.not.found, error.msg.configuration.property.invalid]",
+      "evidence": [],
+      "ms": 5
+    },
+    "TC-APP-009-CFG-0004": {
+      "verdict": "PASS",
+      "observed": "GET /v1/configurations/name/savings-interest-posting-current-period-end → HTTP 200 · enabled=false value=undefined",
+      "ms": 6
+    },
+    "TC-APP-009-UI-0001": {
+      "verdict": "NOT_ACCESSIBLE",
+      "observed": "Fineract es solo backend; la UI (openMF/web-app) es un repositorio externo no incluido en el análisis",
+      "ms": 0
+    }
+  }
+}

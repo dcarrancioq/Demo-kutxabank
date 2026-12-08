@@ -1,0 +1,61 @@
+{
+  "executedAt": "2026-12-08T17:32:04.472Z",
+  "node": "v22.23.3",
+  "gates": [
+    {
+      "gate": "ESLint",
+      "command": "npx eslint .",
+      "result": "PASS",
+      "seconds": 1.9,
+      "evidence": ""
+    },
+    {
+      "gate": "Prettier",
+      "command": "npx prettier --check .",
+      "result": "PASS",
+      "seconds": 4.5,
+      "evidence": "Checking formatting...\nAll matched files use Prettier code style!"
+    },
+    {
+      "gate": "TypeScript (typecheck)",
+      "command": "npm run typecheck",
+      "result": "PASS",
+      "seconds": 6.9,
+      "evidence": "> dom-f04-depositos-ahorro@0.1.0 typecheck\n> tsc -p packages/shared && tsc -p apps/api && tsc -p apps/web && tsc -p functional-tests"
+    },
+    {
+      "gate": "Vitest (unitarias shared/api/web)",
+      "command": "npx vitest run",
+      "result": "PASS",
+      "seconds": 3.9,
+      "evidence": " ✓ |api| test/api.test.ts (9 tests) 1075ms\n\n Test Files  3 passed (3)\n      Tests  22 passed (22)\n   Start at  17:31:43\n   Duration  3.34s (transform 339ms, setup 40ms, collect 816ms, tests 1.11s, environment 247ms, prepare 157ms)"
+    },
+    {
+      "gate": "Build (Vite + tsup)",
+      "command": "npm run build",
+      "result": "PASS",
+      "seconds": 3.7,
+      "evidence": "CLI Using tsup config: /home/ubuntu/work/pr11/app-dom-f04-depositos-ahorro/apps/api/tsup.config.ts\nCLI Target: node22\nCLI Cleaning output folder\nESM Build start\nESM dist/server.js 402.43 KB\nESM ⚡️ Build success in 37ms"
+    },
+    {
+      "gate": "Health del backend (dist)",
+      "command": "GET /health",
+      "result": "PASS",
+      "evidence": "{\"status\":\"UP\",\"domain\":\"DOM-F04\",\"domainStatus\":\"PROPOSED\"}"
+    },
+    {
+      "gate": "Validación OpenAPI 3.1 (openapi-spec-validator)",
+      "command": "python3 -c \"import json;from openapi_spec_validator.validation.validators import OpenAPIV31SpecValidator as V;d=json.load(open('/tmp/f04-gates-openapi.json'));e=list(V(d).iter_errors());ops=[o for p in d['paths'].values() for o in p.values()];print('openapi',d['openapi'],'operaciones',len(ops),'heredadas',sum(1 for o in ops if o.get('x-inherited-operation')),'errores',len(e));exit(1 if e or d['openapi']!='3.1.0' else 0)\"",
+      "result": "PASS",
+      "seconds": 1.7,
+      "evidence": "openapi 3.1.0 operaciones 127 heredadas 91 errores 0"
+    },
+    {
+      "gate": "Playwright (UI/E2E)",
+      "command": "npx playwright test",
+      "result": "PASS",
+      "seconds": 10.9,
+      "evidence": "  ✓  3 [chromium] › apps/web/e2e/depositos.spec.ts:27:1 › ciclo de vida de una cuenta de ahorro desde la UI (3.3s)\n  ✓  4 [chromium] › apps/web/e2e/depositos.spec.ts:54:1 › simulador de plazo fijo coincide con el cálculo AS-IS (1.6s)\n  ✓  5 [chromium] › apps/web/e2e/depositos.spec.ts:61:1 › productos con tabla de tipos (828ms)\n  ✓  6 [chromium] › apps/web/e2e/depositos.spec.ts:68:1 › trazabilidad: 91 operaciones heredadas y 12 eventos (855ms)\n\n  6 passed (10.3s)"
+    }
+  ]
+}
