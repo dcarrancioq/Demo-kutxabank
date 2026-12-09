@@ -634,14 +634,15 @@ export async function activate(db: Tx, kind: Kind, a: SavingsAccount, b: Body, u
     },
   });
   const fresh = (await db.savingsAccount.findUnique({ where: { id: a.id } }))!;
-  await applyActivationCharges(db, fresh, d, userId);
+  // SavingsAccountWritePlatformServiceJpaRepositoryImpl.processPostActiveActions: depósito de apertura y luego cargos de activación.
   if (kind === 'savings' && (fresh.min_required_opening_balance ?? 0) > 0)
     await deposit(db, fresh, { date: d, amount: fresh.min_required_opening_balance!, userId });
   if (kind === 'fixed') {
     const t = await db.depositAccountTermAndPreclosure.findFirst({ where: { savings_account_id: a.id } });
     await deposit(db, fresh, { date: d, amount: t?.deposit_amount ?? 0, userId });
-    await refreshDepositTerms(db, kind, a.id);
   }
+  await applyActivationCharges(db, (await db.savingsAccount.findUnique({ where: { id: a.id } }))!, d, userId);
+  if (kind === 'fixed') await refreshDepositTerms(db, kind, a.id);
   if (kind === 'recurring') {
     await refreshDepositTerms(db, kind, a.id);
     await generateRecurringSchedule(db, a.id);

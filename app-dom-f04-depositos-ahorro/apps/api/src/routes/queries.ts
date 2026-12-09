@@ -7,6 +7,7 @@ import ExcelJS from 'exceljs';
 import multipart from '@fastify/multipart';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { asArray, parseDate, today } from '@f04/shared';
+import { hasPermission } from '../auth';
 import { prisma } from '../db';
 import { ApiFailure, validationErrors } from '../errors';
 import { op, route } from '../registry';
@@ -143,7 +144,14 @@ const cell = (row: ExcelJS.Row, i: number) => {
   return v && typeof v === 'object' && 'result' in v ? (v as { result: unknown }).result : v;
 };
 
-async function importRows(kind: Kind, s: Sheet, buf: Buffer, dateFormat: string, uid: number | null) {
+async function importRows(
+  kind: Kind,
+  s: Sheet,
+  buf: Buffer,
+  dateFormat: string,
+  uid: number | null,
+  allowed: (code: string) => boolean,
+) {
   const wb = new ExcelJS.Workbook();
   try {
     await wb.xlsx.load(buf as unknown as ArrayBuffer);
@@ -209,7 +217,12 @@ async function importRows(kind: Kind, s: Sheet, buf: Buffer, dateFormat: string,
         } else {
           const a = await loadAccount(db, Number(v(0)), kind);
           const t = { date: toDate(v(3)) ?? today(), amount: Number(v(2)), userId: uid };
-          if (String(v(1)).toLowerCase().startsWith('withdraw')) await withdraw(db, a, t);
+          const out = String(v(1)).toLowerCase().startsWith('withdraw');
+          // Cada fila se autoriza como su comando (DEPOSIT_/WITHDRAWAL_), igual que el pipeline de comandos AS-IS.
+          const code = `${out ? 'WITHDRAWAL' : 'DEPOSIT'}_${KIND_RESOURCE[kind].toUpperCase()}`;
+          if (!allowed(code))
+            throw new ApiFailure(403, 'error.msg.not.authorized', `User has no authority to: ${code}`, []);
+          if (out) await withdraw(db, a, t);
           else await deposit(db, a, t);
         }
       });
@@ -311,7 +324,9 @@ export function registerQueries(app: FastifyInstance) {
               defaultUserMessage: 'The parameter `file` is mandatory.',
             },
           ]);
-        const res = await importRows(kind, s, buf, fields.dateFormat ?? 'dd MMMM yyyy', userId(req));
+        const res = await importRows(kind, s, buf, fields.dateFormat ?? 'dd MMMM yyyy', userId(req), (c) =>
+          hasPermission(req.principal!, c),
+        );
         const doc = await prisma.extImportDocument.create({
           data: { entity: ENTITY[kind][s], file_name: name, rows: res.total },
         });

@@ -120,7 +120,9 @@ export async function loadAccount(db: Tx, id: number, kind: Kind | null) {
   return a;
 }
 export async function accountByExternalId(db: Tx, externalId: string) {
-  const a = await db.savingsAccount.findFirst({ where: { external_id: externalId } });
+  const a = await db.savingsAccount.findFirst({
+    where: { external_id: externalId, deposit_type_enum: KIND_TYPE.savings },
+  });
   if (!a)
     throw notFound(
       'error.msg.saving.account.id.invalid',
