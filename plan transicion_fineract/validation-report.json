@@ -1,0 +1,227 @@
+{
+ "status": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+ "checks": [
+  {
+   "check": "Todos los requisitos AS-IS tienen exactamente una oleada",
+   "result": "PASS",
+   "detail": "12718/12718"
+  },
+  {
+   "check": "Oleadas válidas en requisitos",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Dominio propietario coincide con el mapping TO-BE",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Estado de aprobación preservado",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Todas las tablas de la matriz de propiedad tienen oleada",
+   "result": "PASS",
+   "detail": "297"
+  },
+  {
+   "check": "Cada tabla tiene un único propietario",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Sincronización inversa no termina antes de la migración de la tabla",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "27 aplicaciones con plan de decomisión",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Decomisión funcional >= primera oleada",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Retirada física sólo en W11 (despliegue único)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Al menos una aplicación se decomisiona en la última oleada",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Plan marcado PROPOSED",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "W0 tiene entrada, salida, pruebas, rollback y PONR",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "W1 tiene entrada, salida, pruebas, rollback y PONR",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "W2 tiene entrada, salida, pruebas, rollback y PONR",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "W3 tiene entrada, salida, pruebas, rollback y PONR",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "W4 tiene entrada, salida, pruebas, rollback y PONR",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "W5 tiene entrada, salida, pruebas, rollback y PONR",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "W6 tiene entrada, salida, pruebas, rollback y PONR",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "W7 tiene entrada, salida, pruebas, rollback y PONR",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "W8 tiene entrada, salida, pruebas, rollback y PONR",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "W9 tiene entrada, salida, pruebas, rollback y PONR",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "W10 tiene entrada, salida, pruebas, rollback y PONR",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "W11 tiene entrada, salida, pruebas, rollback y PONR",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Todos los dominios tienen oleada",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Consumidores transaccionales de DOM-T01 migran después o con él",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "check": "Consumidores transaccionales de DOM-F10 migran después o con él",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "check": "Consumidores transaccionales de DOM-F08 migran después o con él",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "check": "Consumidores transaccionales de DOM-F01 migran después o con él",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "check": "Consumidores transaccionales de DOM-F07 migran después o con él",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "check": "Dominio completo: requisitos migrados en la oleada de su dominio (sólo las retiradas van a la decomisión)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Dominio completo: tablas en la oleada de su dominio propietario",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Dominio completo: rutas API en la oleada de su dominio",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Dominio completo: jobs y pasos COB en la oleada de su dominio",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Cada dominio se asigna a una sola oleada de negocio (ni W0 ni la decomisión)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Todas las operaciones OpenAPI con origen AS-IS tienen ruta planificada",
+   "result": "PASS",
+   "detail": "866/866"
+  },
+  {
+   "check": "Todas las integraciones TO-BE tienen plan de convivencia",
+   "result": "PASS",
+   "detail": "407"
+  },
+  {
+   "check": "Jobs y pasos COB del AS-IS con oleada (42 / 26)",
+   "result": "PASS",
+   "detail": "{'JOB': 42, 'COB_STEP': 26}"
+  },
+  {
+   "check": "Ningún job aparece dos veces (no doble ejecución)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "DOCX OOXML válido",
+   "result": "PASS",
+   "detail": "454 párrafos, 61 tablas"
+  },
+  {
+   "check": "HTML autocontenido (sin recursos externos)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Datos embebidos del HTML parseables",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Sin secretos en los artefactos",
+   "result": "PASS",
+   "detail": "[]"
+  }
+ ],
+ "limitations": [
+  "Plan PROPOSED: no se ha ejecutado ninguna migración ni prueba sobre Fineract.",
+  "NFR, volúmenes, SLA, RPO/RTO y duraciones: UNKNOWN; se miden en W0.",
+  "Tecnologías de gateway, CDC y bus no elegidas (decisión pendiente).",
+  "Probabilidad e impacto de riesgos: valoración cualitativa.",
+  "2 endpoints AS-IS sin operación OpenAPI TO-BE asociada (866 de 868) quedan fuera del routing-plan; se enrutan con su prefijo."
+ ]
+}
