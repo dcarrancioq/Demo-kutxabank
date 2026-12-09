@@ -226,11 +226,11 @@ def build():
                 agg[(ap, e["id"], "EXTERNAL_INTEGRATION")] += 1
     edges = [{"s": s, "t": t, "type": ty, "n": n} for (s, t, ty), n in agg.items() if s != t]
     data = {"apps": apps, "exts": exts, "edges": edges, "view": "asis", "legend": LEGEND,
-            "stats": [["Aplicaciones lógicas", len(apps)], ["Sistemas externos / plataforma", len(exts)], ["Dependencias materiales / total", f"{sum(1 for d in P.DEPS if d['material'])} / {len(P.DEPS)}"],
+            "stats": [["Aplicaciones", len(apps)], ["Sistemas externos / plataforma", len(exts)], ["Dependencias materiales / total", f"{sum(1 for d in P.DEPS if d['material'])} / {len(P.DEPS)}"],
                       ["Requisitos AS-IS", len(P.R)], ["Endpoints API", sum(x["endpoints"] for x in apps)],
                       ["Jobs / pasos COB", f'{sum(x["jobs"] for x in apps)} / {sum(x["cob"] for x in apps)}'], ["Eventos", sum(x["events"] for x in apps)]],
             "footer": f"apache/fineract@{COMMIT[:12]} · generado {TODAY} · análisis estático. Sistemas externos NOT_ACCESSIBLE no se han analizado internamente."}
-    html = page("Landscape AS-IS — Apache Fineract", "Aplicaciones lógicas por capa bancaria, dependencias, bases de datos, middleware y sistemas externos", BODY, data, SCRIPT)
+    html = page("Landscape AS-IS — Apache Fineract", "Aplicaciones por capa bancaria, dependencias, bases de datos, middleware y sistemas externos", BODY, data, SCRIPT)
     (ASIS / "as-is-landscape.html").write_text(html, encoding="utf-8")
 
 
