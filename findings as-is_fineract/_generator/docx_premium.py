@@ -334,8 +334,9 @@ GV_HEAD = 'graph [fontname="Carlito" bgcolor="white" pad="0.25" nodesep="0.25" r
 # ---------------------------------------------------------------- document
 class PremiumDoc(Doc):
     def __init__(self, title, subtitle, meta, *, code, name, kind, accent=TEAL, workdir, toc_pages=None, tagline="", status="PROPOSED",
-                 footer="Apache Fineract → dominios TO-BE inspirados en BIAN · generado por Devin a partir de evidencias del código"):
+                 footer="Apache Fineract → dominios TO-BE inspirados en BIAN · generado por Devin a partir de evidencias del código", plan=None):
         self.footer_text = footer
+        self.plan, self._marks, self._done = plan, [], False
         self.code, self.name, self.kind, self.accent, self.status = code, name, kind, accent, status
         self.work = Path(workdir)
         self.work.mkdir(parents=True, exist_ok=True)
@@ -488,6 +489,9 @@ class PremiumDoc(Doc):
 
     # --- headings
     def h1(self, text):
+        if self.plan is not None:
+            self._marks.append((1, clean(text), self.d.add_heading(clean(text), level=1)._p))
+            return
         self.n = [self.n[0] + 1, 0, 0]
         h = self.d.add_heading("", level=1)
         r = h.add_run(f"{self.n[0]:02d}  ")
@@ -496,6 +500,9 @@ class PremiumDoc(Doc):
         self.headings.append((1, f"{self.n[0]:02d}  {clean(text)}"))
 
     def h2(self, text):
+        if self.plan is not None:
+            self._marks.append((2, clean(text), self.d.add_heading(clean(text), level=2)._p))
+            return
         self.n[1] += 1
         self.d.add_heading(f"{self.n[0]}.{self.n[1]}  {clean(text)}", level=2)
         self.headings.append((2, f"{self.n[0]}.{self.n[1]}  {clean(text)}"))
@@ -510,14 +517,20 @@ class PremiumDoc(Doc):
             h.add_run(clean(text))
 
     def part(self, num, title, desc, chapters):
+        if self.plan is not None:
+            return
+        self._separator(num, f"PARTE {num}", title, desc, chapters)
+        self.headings.append((0, f"Parte {num} · {title}"))
+
+    def _separator(self, seed, label, title, desc, chapters):
         if not self.after_break:
             self.d.add_page_break()
         self.after_break = False
         p = self.d.add_paragraph()
-        background(p, cover_art(self.work / f"part{num}.png", self.accent, dark=False, seed=num * 3, mode="part"))
+        background(p, cover_art(self.work / f"part{seed}.png", self.accent, dark=False, seed=seed * 3, mode="part"))
         for _ in range(10):
             self.d.add_paragraph()
-        self._run(self.d.add_paragraph(), f"PARTE {num}", 14, self.accent, True)
+        self._run(self.d.add_paragraph(), label, 14, self.accent, True)
         p = self._run(self.d.add_paragraph(), title, 34, NAVY, True)
         para_border(p, "bottom", 18, self.accent, 8)
         self._run(self.d.add_paragraph(), desc, 12, GREY)
@@ -527,8 +540,132 @@ class PremiumDoc(Doc):
             self._run(p, "›  ", 11, self.accent, True)
             self._run(p, c, 11, INK)
             p.paragraph_format.space_after = Pt(2)
-        self.headings.append((0, f"Parte {num} · {title}"))
         self.d.add_page_break()
+
+    # --- reestructuración por plan: partes y capítulos agrupados sin cambiar el contenido
+    def _restructure(self):
+        """Reordena los capítulos generados según self.plan.
+
+        plan = {"pre": [capítulo], "parts": [(título, descripción, [(capítulo nuevo, [fuentes])])], "annex": (título, descripción, [(anexo, [fuentes])])}.
+        Una fuente es el título de un capítulo generado o (capítulo, subcapítulo). Un capítulo nuevo con una sola fuente conserva sus
+        subcapítulos; con varias, cada fuente pasa a subcapítulo y sus subcapítulos a tercer nivel. Todo capítulo generado debe aparecer en el plan.
+        """
+        if self.plan is None or self._done:
+            return
+        self._done = True
+        from docx.text.paragraph import Paragraph
+        body = self.d.element.body
+        sect = body[-1]
+        mk = {id(m[2]): m for m in self._marks}
+        kids = list(body)
+        first = next(m[2] for m in self._marks if m[0] == 1)
+        flow = kids[kids.index(first):-1]
+        chunks, order, cur = {}, [], None
+        for el in flow:
+            body.remove(el)
+            m = mk.get(id(el))
+            if m and m[0] == 1:
+                assert m[1] not in chunks, f"capítulo duplicado: {m[1]}"
+                cur = chunks[m[1]] = []
+                order.append(m[1])
+                continue
+            cur.append(el)
+        is_break = lambda el: el.find(f"{qn('w:pPr')}/{qn('w:sectPr')}") is not None
+        breaks = []
+        for t in order[:-1]:
+            breaks += [el for el in chunks[t] if is_break(el)]
+            chunks[t] = [el for el in chunks[t] if not is_break(el)]
+        subs = {}
+
+        def take(src):
+            if isinstance(src, str):
+                return src, chunks.pop(src)
+            ch, sub = src
+            if ch not in subs:
+                parts, k = {None: []}, None
+                for el in chunks.pop(ch):
+                    m = mk.get(id(el))
+                    if m and m[0] == 2:
+                        k = m[1]
+                        parts[k] = []
+                        continue
+                    parts[k].append(el)
+                subs[ch] = parts
+            body_ = subs[ch].pop(sub)
+            lead = subs[ch].pop(None, [])
+            return sub, lead + body_
+
+        def heading(level, num, text):
+            h = self.d.add_heading("", level=level)
+            if level == 1 and num:
+                r = h.add_run(f"{num}  ")
+                r.font.color.rgb = rgb(self.accent)
+                h.add_run(clean(text))
+            else:
+                h.add_run(f"{num}  {clean(text)}" if num else clean(text))
+            heads.append((level, f"{num}  {clean(text)}" if num else clean(text)))
+
+        def retitle(el, level, text):
+            for r in el.findall(qn("w:r")):
+                el.remove(r)
+            para = Paragraph(el, self.d._body)
+            para.style = self.d.styles[f"Heading {level}"]
+            para.add_run(text)
+            if level <= 2:
+                heads.append((level, text))
+
+        def emit(els, prefix, level):
+            k = 0
+            for el in els:
+                m = mk.get(id(el))
+                if m and m[0] == 2:
+                    k += 1
+                    retitle(el, level, f"{prefix}.{k}  {m[1]}" if prefix else m[1])
+                sect.addprevious(el)
+
+        def chapter(num, sub, title, sources):
+            heading(1, num, title)
+            got = [take(s) for s in sources]
+            if len(got) == 1:
+                emit(got[0][1], sub, 2)
+                return
+            for k, (t, els) in enumerate(got, 1):
+                heading(2, f"{sub}.{k}", t)
+                emit(els, f"{sub}.{k}", 3)
+
+        heads = []
+        for t in self.plan.get("pre", []):
+            heading(1, "", t)
+            emit(chunks.pop(t), "", 2)
+        n = 0
+        roman = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
+        for i, (title, desc, chs) in enumerate(self.plan["parts"]):
+            labels = [f"{n + j + 1:02d} · {c[0]}" for j, c in enumerate(chs)]
+            self._separator(i + 1, f"PARTE {roman[i]}", title, desc, labels)
+            heads.append((0, f"Parte {roman[i]} · {title}"))
+            for c, srcs in chs:
+                n += 1
+                chapter(f"{n:02d}", str(n), c, srcs)
+        if self.plan.get("annex"):
+            title, desc, chs = self.plan["annex"]
+            letters = "ABCDEFGHIJ"
+            self._separator(9, "ANEXOS", title, desc, [f"{letters[j]} · {c[0]}" for j, c in enumerate(chs)])
+            heads.append((0, f"Anexos · {title}"))
+            for el in breaks:
+                sect.addprevious(el)
+            breaks = []
+            for j, (c, srcs) in enumerate(chs):
+                chapter(f"Anexo {letters[j]}", letters[j], c, srcs)
+        for el in breaks:
+            sect.addprevious(el)
+        left = list(chunks) + [f"{c} / {k}" for c, d in subs.items() for k, v in d.items() if v or k]
+        assert not left, f"capítulos sin ubicar en el plan: {left}"
+        fig = 0
+        for t in body.iter(qn("w:t")):
+            if re.fullmatch(r"Figura \d+\. ", t.text or ""):
+                fig += 1
+                t.text = f"Figura {fig}. "
+        self.headings = heads
 
     # --- blocks
     def p(self, text, bold=False, italic=False):
@@ -731,6 +868,7 @@ class PremiumDoc(Doc):
         self._run(self.d.add_paragraph(), f"Estado: {self.status} · documento generado por Devin (Cognition) a partir de evidencias del código fuente; no sustituye la validación del negocio.", 9, "8FA3C0", italic=True)
 
     def save(self, path):
+        self._restructure()
         self.d.core_properties.title = f"{self.code} {self.name} — {self.kind}"
         self.d.core_properties.author = "Devin (análisis estático automatizado)"
         self.d.core_properties.subject = "SDD inspirado en BIAN"

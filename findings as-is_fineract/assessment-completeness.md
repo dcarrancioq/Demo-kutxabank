@@ -1,6 +1,6 @@
 # Quality gate AS-IS — Apache Fineract
 
-Fecha: 2026-12-07 · commit `0c1124ac75b8a143edb24fcbcd1ab6c97e1e8fca`
+Fecha: 2026-12-10 · commit `0c1124ac75b8a143edb24fcbcd1ab6c97e1e8fca`
 
 **Estado: PASS_WITH_DOCUMENTED_LIMITATIONS**
 
@@ -31,7 +31,7 @@ Fecha: 2026-12-07 · commit `0c1124ac75b8a143edb24fcbcd1ab6c97e1e8fca`
 | Recuentos | 341 puntos evaluados por aplicación | PASS | 27 aplicaciones × 341 = 9207 |
 | Recuentos | Requisitos por aplicación = maestro | PASS | inventario 12718, maestro 12718, cobertura 12718 |
 | Recuentos | Suma de requirements.jsonl por aplicación = maestro | PASS | 12718 vs 12718 |
-| Documentos | DOCX válidos (OOXML) con 43 secciones (portada + 42) | PASS | 27/27 válidos |
+| Documentos | DOCX válidos (OOXML) con 22 capítulos (2 preliminares + 15 en 5 partes + 5 anexos) | PASS | 27/27 válidos |
 | Documentos | HTML parseable con datos JSON válidos | PASS | 29/29 |
 | Documentos | HTML autocontenidos (sin recursos remotos) | PASS | 0 recursos externos |
 | Documentos | Interacciones del landscape implementadas | PASS | hover, click/selección, panel lateral, profundidad, filtros, búsqueda, zoom, desplazamiento, reset, táctil (pellizco), teclado |

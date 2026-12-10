@@ -58,8 +58,9 @@ class Visuals:
         PS.summary_charts(doc, self.S, tc, len(rs))
         doc.callout("Este documento describe el comportamiento observado en el código del commit analizado (AS-IS). No es una propuesta: "
                     "lo que no se puede determinar con análisis estático se marca como UNKNOWN o NOT_ACCESSIBLE.", "warn", "Estado del documento.")
-        doc.callout("Parte I da el contexto; Parte II especifica el comportamiento (procesos, casos de uso, fichas de requisito, reglas, estados y criterios); "
-                    "Parte III cubre seguridad, integración, datos y arquitectura; Parte IV, limitaciones, trazabilidad y cobertura. Los anexos recogen findings, checklist y catálogo completo.",
+        doc.callout("Parte I da el contexto y el alcance; Parte II especifica el comportamiento (procesos, casos de uso, fichas de requisito, reglas, campos, errores y transacciones); "
+                    "Parte III recoge el modelo y el gobierno del dato; Parte IV, integraciones, seguridad, operación y arquitectura; Parte V, verificación, trazabilidad, fuentes y limitaciones. "
+                    "Los anexos recogen el glosario, los findings, la checklist, el modelo físico y el catálogo completo.",
                     "info", "Cómo leer este documento.")
 
     def context_after(self, doc, c):
@@ -166,6 +167,38 @@ class Visuals:
                         f"Origen: apache/fineract@{COMMIT[:8]} · {TODAY}"])
 
 
+PLAN = {
+    "pre": ["Control documental y versiones", "Resumen ejecutivo"],
+    "parts": [
+        ("Contexto y alcance de la aplicación", "Qué es la aplicación, para qué sirve, qué capacidades cubre y quién la usa.", [
+            ("Identificación y propósito", ["Identificación de la aplicación", "Descripción funcional — propósito y narrativa de negocio", "Contexto de negocio"]),
+            ("Alcance y capacidades", ["Alcance", "Mapa de capacidades", "Catálogo de funcionalidades"]),
+            ("Actores y roles", ["Actores y roles"])]),
+        ("Comportamiento funcional", "Qué hace la aplicación y con qué reglas: el comportamiento AS-IS especificado en lenguaje de negocio.", [
+            ("Procesos y casos de uso", ["Procesos de negocio", "Flujos funcionales", "Casos de uso", "Catálogo de pantallas y estados de respuesta"]),
+            ("Requerimientos funcionales", ["Requerimientos funcionales"]),
+            ("Reglas y lógica de negocio", ["Reglas de negocio", "Tablas de decisión", "Algoritmos y cálculos", "Máquinas de estado"]),
+            ("Campos, errores y transacciones", ["Especificaciones de campos", "Gestión de errores", "Gestión transaccional"])]),
+        ("Datos", "Qué datos gestiona la aplicación, cómo se crean, leen, modifican y eliminan, y de dónde proceden.", [
+            ("Modelo y gobierno del dato", ["Modelo conceptual y modelo de datos", "Diccionario de datos", "Matrices CRUD", "Linaje de datos", "Datos de referencia iniciales"])]),
+        ("Integración, operación y arquitectura", "Con qué se integra la aplicación, cómo se protege, cómo se opera y cómo está construida.", [
+            ("Integraciones", ["Especificaciones de integración"]),
+            ("Seguridad", ["Autenticación y autorización", "Especificaciones de seguridad"]),
+            ("Operación", ["Procesos batch", "Configuraciones con impacto funcional", "Requerimientos no funcionales conocidos"]),
+            ("Arquitectura", ["Arquitectura lógica", "Catálogo de componentes"])]),
+        ("Verificación y trazabilidad", "Cómo se verifica el comportamiento, cómo enlaza cada requisito con su evidencia y qué límites tiene el análisis.", [
+            ("Verificación", ["Criterios de aceptación", "Escenarios de prueba"]),
+            ("Trazabilidad y cobertura", ["Matriz de trazabilidad", "Evaluación de cobertura"]),
+            ("Fuentes y limitaciones", ["Fuentes analizadas", "Limitaciones", "Knowledge gaps"])])],
+    "annex": ("Glosario, findings y catálogos", "Glosario, findings, checklist tecnológica, modelo de datos físico y catálogo completo de requisitos.", [
+        ("Glosario", ["Glosario"]),
+        ("Findings", [("Anexos técnicos", "Findings")]),
+        ("Checklist tecnológica de 341 puntos", [("Anexos técnicos", "Checklist tecnológica de 341 puntos")]),
+        ("Modelo de datos físico", [("Anexos técnicos", "Modelo de datos físico")]),
+        ("Catálogo completo de requisitos", [("Anexos técnicos", "Catálogo completo de requisitos")])]),
+}
+
+
 HOOKS = ("front", "summary_after", "context_after", "data_after", "caps_after", "part2", "processes", "process", "usecases_after", "states_after", "part3",
          "events_after", "crud_after", "arch", "part4", "trace_after", "annex", "end")
 
@@ -181,7 +214,7 @@ def build(a, outdir=None, pdfdir=None):
     for _ in range(3):
         fac = lambda t, s, m: PR.PremiumDoc(t, s, m, code=a, name=APP_BY_ID[a][2], kind="SDD AS-IS", accent=ACCENT, workdir=work, toc_pages=toc, status="AS-IS OBSERVADO",
                                             tagline="Especificación funcional y técnica reconstruida a partir del código de Apache Fineract",
-                                            footer="Apache Fineract AS-IS · documentación reconstruida por Devin a partir de evidencias del código")
+                                            footer="Apache Fineract AS-IS · documentación reconstruida por Devin a partir de evidencias del código", plan=PLAN)
         doc = SA.build(a, factory=fac, hooks=hooks, out_path=out)
         pdf = PR.render_pdf(out, pdfdir)
         new = {"__entries__": PR.toc_pages(pdf, doc.headings)}

@@ -70,7 +70,6 @@ background:radial-gradient(circle at 1px 1px,#d8dee9 1px,transparent 0) 0 0/22px
 """
 
 BODY = """<style>""" + LCSS + """</style>
-<div class="stats" id="stats" style="padding:10px 14px 0"></div>
 <div id="wrap"><div id="side">
 <div class="sec"><h4>Buscar</h4><input type="search" id="q" placeholder="Buscar aplicación, sistema o tecnología" aria-label="Buscar"><div id="qinfo" role="status" aria-live="polite"></div></div>
 <div class="sec"><h4>Relaciones</h4><label>Profundidad de dependencias</label><select id="depth"><option value="1">Directas</option><option value="2">Dos niveles</option><option value="99">Transitivas</option></select>
@@ -98,7 +97,6 @@ SCRIPT = r"""
 
 const apps=DATA.apps,exts=DATA.exts,edges=DATA.edges;const N={};apps.forEach(a=>N[a.id]=a);exts.forEach(e=>N[e.id]=e);
 const PAL=['#4f46e5','#0891b2','#7c3aed','#db2777','#ea580c','#16a34a','#2563eb','#ca8a04','#0d9488','#9333ea','#dc2626','#475569','#0284c7'];
-document.getElementById('stats').innerHTML=DATA.stats.map((s,i)=>`<div class="stat${String(s[1]).length>11?' long':''}" style="--k:${PAL[i%PAL.length]}"><b>${esc(s[1])}</b><span>${esc(s[0])}</span></div>`).join('');
 const layers=[...new Set(apps.map(a=>a.layer))];const CW=236,CH=118,GX=14,NC=3,COLS=3;const BW=NC*(CW+GX)+18;const bandsG=document.getElementById('bands'),nodesG=document.getElementById('nodes'),edgesG=document.getElementById('edges');
 const NS='http://www.w3.org/2000/svg';function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 const LC={};layers.forEach((L,i)=>LC[L]=PAL[i%PAL.length]);
@@ -226,9 +224,6 @@ def build():
                 agg[(ap, e["id"], "EXTERNAL_INTEGRATION")] += 1
     edges = [{"s": s, "t": t, "type": ty, "n": n} for (s, t, ty), n in agg.items() if s != t]
     data = {"apps": apps, "exts": exts, "edges": edges, "view": "asis", "legend": LEGEND,
-            "stats": [["Aplicaciones", len(apps)], ["Sistemas externos / plataforma", len(exts)], ["Dependencias materiales / total", f"{sum(1 for d in P.DEPS if d['material'])} / {len(P.DEPS)}"],
-                      ["Requisitos AS-IS", len(P.R)], ["Endpoints API", sum(x["endpoints"] for x in apps)],
-                      ["Jobs / pasos COB", f'{sum(x["jobs"] for x in apps)} / {sum(x["cob"] for x in apps)}'], ["Eventos", sum(x["events"] for x in apps)]],
             "footer": f"apache/fineract@{COMMIT[:12]} · generado {TODAY} · análisis estático. Sistemas externos NOT_ACCESSIBLE no se han analizado internamente."}
     html = page("Landscape AS-IS — Apache Fineract", "Aplicaciones por capa bancaria, dependencias, bases de datos, middleware y sistemas externos", BODY, data, SCRIPT)
     (ASIS / "as-is-landscape.html").write_text(html, encoding="utf-8")

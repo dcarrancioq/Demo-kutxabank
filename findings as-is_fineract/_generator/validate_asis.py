@@ -123,11 +123,11 @@ def main():
                 assert "word/document.xml" in z.namelist() and z.testzip() is None
             d = Document(str(p))
             h = [x for x in d.paragraphs if x.style.name == "Heading 1"]
-            if len(h) < 42:
+            if len(h) < 22:
                 bad_docx.append(f"{a[0]}: {len(h)} secciones")
         except Exception as ex:  # noqa: BLE001
             bad_docx.append(f"{a[0]}: {ex}")
-    chk("Documentos", "DOCX válidos (OOXML) con 43 secciones (portada + 42)", not bad_docx, f"{27 - len(bad_docx)}/27 válidos" + (f"; {bad_docx}" if bad_docx else ""))
+    chk("Documentos", "DOCX válidos (OOXML) con 22 capítulos (2 preliminares + 15 en 5 partes + 5 anexos)", not bad_docx, f"{27 - len(bad_docx)}/27 válidos" + (f"; {bad_docx}" if bad_docx else ""))
     # ---- html
     htmls = [ASIS / "as-is-landscape.html", ASIS / "discovery-progress.html"] + [ASIS / app_folder(a[0]) / f"findings-{a[0]}.html" for a in APPS]
     bad_html, ext_req = [], []
