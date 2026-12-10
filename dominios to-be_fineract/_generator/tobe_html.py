@@ -82,9 +82,6 @@ def build():
     edges += [{"s": s, "t": t, "type": "TRACE", "n": n} for (s, t), n in trace.items()]
     cov = TP.P and __import__("json").load(open(TOBE / "modernization-coverage.json"))
     data = {"apps": nodes, "exts": exts, "edges": edges, "view": "tobe", "legend": LEGEND,
-            "stats": [["Dominios TO-BE", len(nodes)], ["Requisitos AS-IS mapeados", f"{cov['mapped_requirements']}/{cov['as_is_requirements']}"], ["Sin asignar", cov["unassigned"]],
-                      ["Filas de mapping", cov["mapping_rows"]], ["Pendientes de aprobación", cov["pending_approval"]], ["Dependencias", cov["dependencies"]],
-                      ["APIs", cov["apis"]], ["Eventos", cov["events"]], ["Referencia", BIAN_VERSION]],
             "footer": f"Propuesta TO-BE (PROPOSED) desde apache/fineract@{COMMIT[:12]} · {TODAY}. Los dominios no equivalen a microservicios. Nombres de Service Domain oficiales BIAN 12.0.0."}
     html = page("Landscape TO-BE — Fineract (inspirado en BIAN)", "Dominios propuestos, alineamiento BIAN, dependencias y trazabilidad desde aplicaciones AS-IS", body, data, s)
     (TOBE / "to-be-landscape.html").write_text(html, encoding="utf-8")

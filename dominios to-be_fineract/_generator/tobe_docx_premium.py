@@ -81,8 +81,9 @@ class Visuals:
         PS.summary_charts(doc, self.S, c["tc"], len(rs))
         doc.callout("Todo el contenido está en estado PROPOSED. Describe el comportamiento observado en el AS-IS, que el dominio TO-BE debe preservar; "
                     "nada se ha retirado ni cambiado sin aprobación.", "warn", "Estado del documento.")
-        doc.callout("Parte I da el contexto; Parte II especifica el comportamiento (procesos, fichas de requisito, reglas, estados, datos e integraciones); "
-                    "Parte III recoge los criterios de aceptación, la trazabilidad y las decisiones. El anexo lista todos los requisitos heredados.", "info", "Cómo leer este documento.")
+        doc.callout("Parte I da el contexto, el alcance y el encaje BIAN; Parte II especifica el comportamiento (procesos, fichas de requisito, reglas, validaciones y excepciones); "
+                    "Parte III recoge los datos; Parte IV, las integraciones con otros dominios, los eventos y los requisitos no funcionales; Parte V, la verificación, la trazabilidad "
+                    "y las decisiones. El anexo lista todos los requisitos heredados.", "info", "Cómo leer este documento.")
 
     def identity_after(self, doc, c):
         L = [f"digraph G {{ rankdir=LR; {GV_HEAD} splines=true;"]
@@ -185,6 +186,33 @@ class Visuals:
                         f"Origen: apache/fineract@{COMMIT[:8]} · referencia {BIAN_VERSION} · {TODAY}"])
 
 
+PLAN = {
+    "pre": ["Control documental y versiones", "Resumen ejecutivo"],
+    "parts": [
+        ("Contexto y alcance del dominio", "Qué es el dominio, qué responsabilidades asume, cómo se alinea con BIAN y de qué aplicaciones AS-IS procede.", [
+            ("Identificación y propósito", ["Identificación del dominio", "Descripción funcional", "Propósito"]),
+            ("Alcance y responsabilidades", ["Alcance", "Responsabilidades", "Responsabilidades excluidas", "Justificación de límites"]),
+            ("Encaje BIAN y origen AS-IS", ["Alineación BIAN", "Aplicaciones AS-IS de origen", "Capacidades heredadas", "Catálogo de funcionalidades"]),
+            ("Actores y roles", ["Actores", "Roles"])]),
+        ("Comportamiento funcional", "Qué hace el dominio y con qué reglas: el comportamiento AS-IS que el dominio TO-BE debe preservar.", [
+            ("Procesos y casos de uso", ["Procesos", "Casos de uso", "Operaciones"]),
+            ("Requerimientos funcionales", ["Requerimientos funcionales"]),
+            ("Reglas y lógica de negocio", ["Reglas de negocio", "Cálculos", "Estados y transiciones"]),
+            ("Validaciones y excepciones", ["Validaciones", "Excepciones"])]),
+        ("Datos", "Qué datos gestiona el dominio, cómo se relacionan y qué operaciones los modifican.", [
+            ("Datos gestionados", ["Datos gestionados"])]),
+        ("Integración, operación y arquitectura", "Cómo colabora el dominio con los demás, qué eventos publica y qué requisitos no funcionales hereda.", [
+            ("Integración con otros dominios", ["Integraciones funcionales", "Eventos de negocio", "Requisitos de soporte (otros propietarios)"]),
+            ("Requerimientos no funcionales heredados", ["Requerimientos no funcionales heredados"])]),
+        ("Verificación y trazabilidad", "Cómo se verifica el dominio, cómo enlaza cada requisito con su origen AS-IS y qué decisiones quedan abiertas.", [
+            ("Verificación", ["Criterios de aceptación", "Escenarios de prueba"]),
+            ("Trazabilidad y cobertura", ["Matriz de trazabilidad", "Evaluación de cobertura"]),
+            ("Decisiones y conocimiento pendiente", ["Decisiones y propuestas", "Knowledge gaps"])])],
+    "annex": ("Requisitos heredados", "Listado completo de los requisitos AS-IS de los que el dominio es propietario.", [
+        ("Requisitos heredados como propietario", ["Anexo — Requisitos heredados como propietario"])]),
+}
+
+
 HOOKS = ("front", "identity_after", "bian_after", "part2", "catalog_after", "processes", "process", "usecases_after", "events_after", "states_after", "data_after",
          "integrations_after", "part3", "trace_after", "annex", "end")
 
@@ -200,7 +228,7 @@ def build(d, outdir=None, pdfdir=None):
     toc = {}
     for _ in range(3):
         fac = lambda t, s, m: PR.PremiumDoc(t, s, m, code=d, name=DOM[d][2], kind="SDD funcional TO-BE", accent=TEAL, workdir=work, toc_pages=toc,
-                                            tagline="Especificación funcional inspirada en BIAN, derivada del análisis del código de Apache Fineract")
+                                            tagline="Especificación funcional inspirada en BIAN, derivada del análisis del código de Apache Fineract", plan=PLAN)
         doc = X.functional(d, factory=fac, hooks=hooks, out_path=out)
         pdf = PR.render_pdf(out, pdfdir)
         new = {"__entries__": PR.toc_pages(pdf, doc.headings)}

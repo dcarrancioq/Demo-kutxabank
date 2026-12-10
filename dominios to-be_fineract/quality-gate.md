@@ -1,6 +1,6 @@
 # Quality gate TO-BE — Fineract
 
-Fecha 2026-12-07 · origen apache/fineract@`0c1124ac75b8a143edb24fcbcd1ab6c97e1e8fca` · BIAN Service Landscape 12.0.0
+Fecha 2026-12-10 · origen apache/fineract@`0c1124ac75b8a143edb24fcbcd1ab6c97e1e8fca` · BIAN Service Landscape 12.0.0
 
 **Estado: PASS_WITH_DOCUMENTED_LIMITATIONS**
 
